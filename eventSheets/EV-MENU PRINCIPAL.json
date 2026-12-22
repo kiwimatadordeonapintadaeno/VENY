@@ -15,7 +15,7 @@
 			"eventType": "variable",
 			"name": "distanciaEntreTextosDeMenu",
 			"type": "number",
-			"initialValue": "150",
+			"initialValue": "135",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -382,7 +382,7 @@
 					"sid": 294835529294637,
 					"parameters": {
 						"x": "LayoutWidth + 400",
-						"y": "LayoutHeight/2 - 245"
+						"y": "LayoutHeight/2 - 135"
 					}
 				},
 				{
@@ -446,6 +446,23 @@
 					"parameters": {
 						"size-pt": "tamanhoInicialDosTextosDoMenu / 2"
 					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 343715737253267,
+					"parameters": {
+						"variable": "veioDoMapa",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-font-size",
+					"objectClass": "novoJogoTexto",
+					"sid": 140731361477826,
+					"parameters": {
+						"size-pt": "tamanhoInicialDosTextosDoMenu"
+					}
 				}
 			],
 			"sid": 172668614001526
@@ -503,6 +520,15 @@
 					"parameters": {
 						"x": "telaCheiaTexto.X + telaCheiaTexto.Width/3.5",
 						"y": "telaCheiaTexto.Y- 12"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "novoJogoTexto",
+					"sid": 927467773221032,
+					"parameters": {
+						"x": "jogarTexto.X",
+						"y": "jogarTexto.Y - distanciaEntreTextosDeMenu"
 					}
 				}
 			],
@@ -782,7 +808,7 @@
 									"sid": 982539079364471,
 									"parameters": {
 										"variable": "opcaoDoMenu",
-										"value": "1"
+										"value": "0"
 									}
 								}
 							],
@@ -1037,7 +1063,7 @@
 									"sid": 990824224132687,
 									"parameters": {
 										"variable": "opcaoDoMenu",
-										"value": "1"
+										"value": "0"
 									}
 								}
 							],
@@ -1102,7 +1128,7 @@
 									"sid": 885217631206941,
 									"parameters": {
 										"variable": "opcaoMinima",
-										"value": "1"
+										"value": "0"
 									}
 								},
 								{
@@ -1395,6 +1421,31 @@
 								}
 							],
 							"sid": 438476967958455
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "cursor-is-over-object",
+									"objectClass": "Mouse",
+									"sid": 424331183772500,
+									"parameters": {
+										"object": "novoJogoTexto"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 498406290666919,
+									"parameters": {
+										"variable": "opcaoDoMenu",
+										"value": "novoJogoTexto.posicao"
+									}
+								}
+							],
+							"sid": 175656342381349
 						}
 					],
 					"sid": 770876504454571
@@ -5280,6 +5331,222 @@
 					"actions": [],
 					"sid": 729252511422213,
 					"children": [
+						{
+							"eventType": "comment",
+							"text": "NOVO JOGO"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 813670875107611,
+									"parameters": {
+										"variable": "opcaoDoMenu",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-font-color",
+									"objectClass": "novoJogoTexto",
+									"sid": 460927349721496,
+									"parameters": {
+										"color": "rgbEx(200, 255, 0)"
+									}
+								}
+							],
+							"sid": 531544639190963,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-is-down",
+											"objectClass": "Keyboard",
+											"sid": 395430299422324,
+											"parameters": {
+												"key": 13
+											}
+										},
+										{
+											"id": "key-is-down",
+											"objectClass": "Keyboard",
+											"sid": 233093259638230,
+											"parameters": {
+												"key": 32
+											}
+										},
+										{
+											"id": "on-object-clicked",
+											"objectClass": "Mouse",
+											"sid": 870439827566432,
+											"parameters": {
+												"mouse-button": "left",
+												"click-type": "clicked",
+												"object-clicked": "novoJogoTexto"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 680482242225873,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 145792813028458,
+													"parameters": {
+														"variable": "trocandoDeTela",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 374422589718698,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "trigger-once-while-true",
+															"objectClass": "System",
+															"sid": 750829266436999
+														}
+													],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 137404986683240,
+															"parameters": {
+																"variable": "trocandoDeTela",
+																"value": "1"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 107392135208802,
+															"parameters": {
+																"audio-file": "escolher opcao do menu som",
+																"loop": "not-looping",
+																"volume": "audioSfx + 11",
+																"stereo-pan": "0",
+																"tag-optional": "\"sfx\""
+															}
+														},
+														{
+															"id": "tween-one-property",
+															"objectClass": "telaPreta",
+															"sid": 700906189763954,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "offsetOpacity",
+																"end-value": "100",
+																"time": "1.2",
+																"ease": "default",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 248908896376382,
+															"parameters": {
+																"seconds": "1.5"
+															}
+														},
+														{
+															"id": "stop-all",
+															"objectClass": "Audio",
+															"sid": 843783568422679
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 354186800016793,
+															"parameters": {
+																"variable": "faseLiberada",
+																"value": "0"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 956794162638087,
+															"parameters": {
+																"variable": "faseVista",
+																"value": "0"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 184998843190898,
+															"parameters": {
+																"variable": "noAtual",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 429207758984618,
+															"parameters": {
+																"variable": "menuPrincipal",
+																"value": "0"
+															}
+														},
+														{
+															"id": "go-to-layout",
+															"objectClass": "System",
+															"sid": 932709454931486,
+															"parameters": {
+																"layout": "tutorial"
+															}
+														}
+													],
+													"sid": 375332295543346
+												}
+											]
+										}
+									],
+									"isOrBlock": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 446128102156979
+								}
+							],
+							"actions": [
+								{
+									"id": "set-font-color",
+									"objectClass": "novoJogoTexto",
+									"sid": 391859563124109,
+									"parameters": {
+										"color": "rgbEx(255, 255, 255)"
+									}
+								}
+							],
+							"sid": 765518449906129
+						},
 						{
 							"eventType": "block",
 							"conditions": [

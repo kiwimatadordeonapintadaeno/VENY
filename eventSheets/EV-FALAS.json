@@ -1,0 +1,680 @@
+{
+	"name": "EV-FALAS",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "ESCREVA AS FALAS DO JOGO AQUI. O balao aparece, digita e passa sozinho."
+		},
+		{
+			"eventType": "comment",
+			"text": "CHAVE = nome da cena, traco e o numero da fala:  \"minhacena-1\", \"minhacena-2\", \"minhacena-3\"..."
+		},
+		{
+			"eventType": "comment",
+			"text": "VALOR = quem fala | o texto.  Quem pode falar:  abstrato , venymar , boss , narrador"
+		},
+		{
+			"eventType": "comment",
+			"text": "PRA TOCAR, em qualquer fase, use uma acao so:  definir dialogoCena para \"minhacena\""
+		},
+		{
+			"eventType": "comment",
+			"text": "QUANDO ACABA, a variavel dialogoTerminou fica com o nome da cena."
+		},
+		{
+			"eventType": "comment",
+			"text": "NORMAL: o player para e a fala passa com E, ENTER ou clique."
+		},
+		{
+			"eventType": "comment",
+			"text": "Com  |auto  no fim: a fala passa sozinha e o player continua livre (bom pra provocacao no meio da luta)."
+		},
+		{
+			"eventType": "comment",
+			"text": "Com  |livre  no fim: o balao fica na tela ate voce trocar a dialogoCena (bom pra instrucao)."
+		},
+		{
+			"eventType": "comment",
+			"text": "Ate uns 115 caracteres por fala. O tamanho do balao se ajusta sozinho."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 183143946019369
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 525155727522286,
+					"parameters": {
+						"first-value": "Dictionary.Count",
+						"comparison": 0,
+						"second-value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 630078956766500,
+					"parameters": {
+						"object-to-create": "Dictionary",
+						"layer": "0",
+						"x": "0",
+						"y": "0",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				}
+			],
+			"sid": 318113569227856
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-oi",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 439391470439804
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 563538059973750,
+							"parameters": {
+								"key": "\"tuto-oi-1\"",
+								"value": "\"abstrato|Acorda, Venymar! Esse topete não vai salvar ninguém sozinho.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 254959348281090,
+							"parameters": {
+								"key": "\"tuto-oi-2\"",
+								"value": "\"abstrato|Eu sou o ABSTRATO, seu mascote. Eu flutuo, eu brilho e não pago aluguel.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 799671538885284,
+							"parameters": {
+								"key": "\"tuto-oi-3\"",
+								"value": "\"venymar|Meu... mascote?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 801896674290659,
+							"parameters": {
+								"key": "\"tuto-oi-4\"",
+								"value": "\"abstrato|Isso aí. E antes de encarar os capangas do mestre, tu vai treinar comigo. Bora!\""
+							}
+						}
+					],
+					"sid": 355057937355931
+				}
+			],
+			"sid": 578941896539821
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-andar",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 199679884517358
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 244479735628096,
+							"parameters": {
+								"key": "\"tuto-andar-1\"",
+								"value": "\"abstrato|Usa A e D pra andar. Vai pra direita que eu te sigo!|livre\""
+							}
+						}
+					],
+					"sid": 790875881909882
+				}
+			],
+			"sid": 209203452206062
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-pular",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 632952924664119
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 240605654320805,
+							"parameters": {
+								"key": "\"tuto-pular-1\"",
+								"value": "\"abstrato|ESPAÇO ou W pula. Sobe nesses blocos aí, atleta!|livre\""
+							}
+						}
+					],
+					"sid": 302352986911705
+				}
+			],
+			"sid": 803694361873441
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-abaixar",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 365594560445460
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 313286349246169,
+							"parameters": {
+								"key": "\"tuto-abaixar-1\"",
+								"value": "\"abstrato|Essa coluna amassa topete! Segura S pra abaixar e passa quando ela sair de cima.|livre\""
+							}
+						}
+					],
+					"sid": 631082741825077
+				}
+			],
+			"sid": 878934254102619
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-seguir",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 681827240436409
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 815824047432433,
+							"parameters": {
+								"key": "\"tuto-seguir-1\"",
+								"value": "\"abstrato|Passou liso! Segue em frente, tem um alvo te esperando.|livre\""
+							}
+						}
+					],
+					"sid": 487300253244340
+				}
+			],
+			"sid": 980476026140339
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-mira",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 821204842877969
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 434345658621382,
+							"parameters": {
+								"key": "\"tuto-mira-1\"",
+								"value": "\"abstrato|Mira com o mouse e atira com o botão ESQUERDO. Acaba com ele!|livre\""
+							}
+						}
+					],
+					"sid": 310022294038655
+				}
+			],
+			"sid": 425922965663398
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-pesado",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 251483043148093
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 865384079462080,
+							"parameters": {
+								"key": "\"tuto-pesado-1\"",
+								"value": "\"abstrato|Agora o TIRO PESADO: segura o botão DIREITO e clica com o ESQUERDO.|livre\""
+							}
+						}
+					],
+					"sid": 938577425352716
+				}
+			],
+			"sid": 522406217815363
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-minhavez",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 987306866088036
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 732572948422322,
+							"parameters": {
+								"key": "\"tuto-minhavez-1\"",
+								"value": "\"venymar|Isso aqui dá um coice!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 633983917342892,
+							"parameters": {
+								"key": "\"tuto-minhavez-2\"",
+								"value": "\"abstrato|Legalzinho. Agora deixa o profissional trabalhar.\""
+							}
+						}
+					],
+					"sid": 501520717516322
+				}
+			],
+			"sid": 227310381126003
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-especial",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 487757003052864
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 427115032968510,
+							"parameters": {
+								"key": "\"tuto-especial-1\"",
+								"value": "\"abstrato|Aponta o mouse pro alvo e aperta Q. Eu faço o resto!|livre\""
+							}
+						}
+					],
+					"sid": 163145115618201
+				}
+			],
+			"sid": 699244321650104
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA tuto-fim",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 593832146726249
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 843319185113072,
+							"parameters": {
+								"key": "\"tuto-fim-1\"",
+								"value": "\"abstrato|EU SOU LINDO DEMAIS! Só que depois disso eu canso.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 783399457172933,
+							"parameters": {
+								"key": "\"tuto-fim-2\"",
+								"value": "\"abstrato|Quando eu ficar cinza, espera uns 15 segundos que eu volto.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 799401862542834,
+							"parameters": {
+								"key": "\"tuto-fim-3\"",
+								"value": "\"abstrato|Acabou o treino. Vai até a porta e aperta E!\""
+							}
+						}
+					],
+					"sid": 597716770370778
+				}
+			],
+			"sid": 223428543483735
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-1",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 613077536002820
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 583155990749205,
+							"parameters": {
+								"key": "\"mapa-1-1\"",
+								"value": "\"abstrato|Esse é o mapa. A FASE 1 tá liberada!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 614834521821751,
+							"parameters": {
+								"key": "\"mapa-1-2\"",
+								"value": "\"abstrato|Aperta ENTER pra entrar. Eu vou contigo, relaxa.\""
+							}
+						}
+					],
+					"sid": 604562309078213
+				}
+			],
+			"sid": 285111277733585
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-2",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 842655654671030
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 789880481394817,
+							"parameters": {
+								"key": "\"mapa-2-1\"",
+								"value": "\"abstrato|Um já foi! A FASE 2 abriu. Usa A e D pra andar no mapa.\""
+							}
+						}
+					],
+					"sid": 646457230288398
+				}
+			],
+			"sid": 135124421677164
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-3",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 984902533253404
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 935615624446224,
+							"parameters": {
+								"key": "\"mapa-3-1\"",
+								"value": "\"abstrato|Tchau, cientista! FASE 3 liberada. Tô sentindo cheiro de fruta.\""
+							}
+						}
+					],
+					"sid": 938330218003990
+				}
+			],
+			"sid": 967022021087113
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-4",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 329201664434328
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 914708254515867,
+							"parameters": {
+								"key": "\"mapa-4-1\"",
+								"value": "\"abstrato|FASE 4 liberada. Que castelo aconchegante. Vai tu na frente.\""
+							}
+						}
+					],
+					"sid": 167938177513782
+				}
+			],
+			"sid": 601935986221290
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-5",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 716019639753516
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 424047916211763,
+							"parameters": {
+								"key": "\"mapa-5-1\"",
+								"value": "\"abstrato|FASE 5... Esse lugar me lembra alguém.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 913109954786660,
+							"parameters": {
+								"key": "\"mapa-5-2\"",
+								"value": "\"venymar|Quem?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 135099140163269,
+							"parameters": {
+								"key": "\"mapa-5-3\"",
+								"value": "\"abstrato|Ninguém! Bora logo.\""
+							}
+						}
+					],
+					"sid": 832171740683307
+				}
+			],
+			"sid": 995330612346542
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA exemplo",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 768970347457965
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 958075217736884,
+							"parameters": {
+								"key": "\"exemplo-1\"",
+								"value": "\"boss|Eu falo sozinho no meio da luta! KKKKK!|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 979542329355088,
+							"parameters": {
+								"key": "\"exemplo-2\"",
+								"value": "\"narrador|Essa cena e so um exemplo. Nada toca ela ainda.|auto\""
+							}
+						}
+					],
+					"sid": 647996285789104
+				}
+			],
+			"sid": 452437224436733
+		}
+	],
+	"sid": 881298854236845
+}

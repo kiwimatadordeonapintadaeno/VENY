@@ -2,6 +2,10 @@
 	"name": "COMANDOS E MECANICAS PRINCIPAIS",
 	"events": [
 		{
+			"eventType": "include",
+			"includeSheet": "EV-DIALOGOS"
+		},
+		{
 			"eventType": "variable",
 			"name": "mortesDoPlayer",
 			"type": "number",
@@ -72,6 +76,116 @@
 			"sid": 166103105575846
 		},
 		{
+			"eventType": "variable",
+			"name": "faseLiberada",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "ate qual fase esta aberta no mapa",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 901168279139243
+		},
+		{
+			"eventType": "variable",
+			"name": "faseVista",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 666582459765672
+		},
+		{
+			"eventType": "variable",
+			"name": "noAtual",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "em que fase o venymar esta no mapa",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 985021013263561
+		},
+		{
+			"eventType": "variable",
+			"name": "veioDoMapa",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 315861113720189
+		},
+		{
+			"eventType": "variable",
+			"name": "mascoteSegue",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "1 = segue o player, 0 = vai pra mascoteX e mascoteY",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 854307562996448
+		},
+		{
+			"eventType": "variable",
+			"name": "mascoteX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 940726186852267
+		},
+		{
+			"eventType": "variable",
+			"name": "mascoteY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 231324506022524
+		},
+		{
+			"eventType": "variable",
+			"name": "mascotePodeEspecial",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 286311172822999
+		},
+		{
+			"eventType": "variable",
+			"name": "mascoteDano",
+			"type": "number",
+			"initialValue": "12",
+			"comment": "dano de cada triangulo do especial (sao 12)",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 867768253851732
+		},
+		{
+			"eventType": "variable",
+			"name": "mascoteRecarga",
+			"type": "number",
+			"initialValue": "15",
+			"comment": "segundos ate o especial voltar",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 881425353493565
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoTravou",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 807620146518540
+		},
+		{
 			"eventType": "comment",
 			"text": "RESET CENTRAL: toda fase comeca limpa, nao importa como a anterior acabou"
 		},
@@ -136,6 +250,33 @@
 					"parameters": {
 						"group-name": "\"PLAYER COMANDOS\"",
 						"state": "activated"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 649778877501062,
+					"parameters": {
+						"variable": "mascoteSegue",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 204650277642991,
+					"parameters": {
+						"variable": "mascotePodeEspecial",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 931788466459183,
+					"parameters": {
+						"variable": "dialogoTravou",
+						"value": "0"
 					}
 				}
 			],
@@ -1339,6 +1480,160 @@
 											"isOrBlock": true
 										}
 									]
+								},
+								{
+									"eventType": "comment",
+									"text": "ESPECIAL DO ABSTRATO: tecla Q"
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-key-pressed",
+											"objectClass": "Keyboard",
+											"sid": 552353525929090,
+											"parameters": {
+												"key": 81
+											}
+										}
+									],
+									"actions": [],
+									"sid": 798888771856111,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 145196817263825,
+													"parameters": {
+														"variable": "mascotePodeEspecial",
+														"comparison": 0,
+														"value": "1"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "mascoteAbstrato",
+													"sid": 487763297004185,
+													"parameters": {
+														"instance-variable": "recarga",
+														"comparison": 3,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "mascoteAbstrato",
+													"sid": 265412828069189,
+													"parameters": {
+														"instance-variable": "recarga",
+														"value": "(LayoutName = \"tutorial\") ? 4 : mascoteRecarga"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "mascoteAbstrato",
+													"sid": 344660057666200,
+													"parameters": {
+														"instance-variable": "especial",
+														"value": "1.3"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "mascoteAbstrato",
+													"sid": 775040948363129,
+													"parameters": {
+														"instance-variable": "pronto",
+														"value": "0"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 610691961438183,
+													"parameters": {
+														"audio-file": "estrelas se separando amarelo",
+														"loop": "not-looping",
+														"volume": "audioSfx + 6",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 287725017653664,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 459222590309191,
+															"parameters": {
+																"count": "12"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 642312453252271,
+															"parameters": {
+																"object-to-create": "tiroAbstrato",
+																"layer": "\"player\"",
+																"x": "mascoteAbstrato.X",
+																"y": "mascoteAbstrato.Y",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation-frame",
+															"objectClass": "tiroAbstrato",
+															"sid": 743408008242444,
+															"parameters": {
+																"frame-number": "loopindex % 4"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tiroAbstrato",
+															"sid": 475057500941792,
+															"parameters": {
+																"instance-variable": "ordem",
+																"value": "loopindex"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tiroAbstrato",
+															"sid": 575250139023461,
+															"parameters": {
+																"instance-variable": "idade",
+																"value": "loopindex * -0.05"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tiroAbstrato",
+															"sid": 544380404945206,
+															"parameters": {
+																"instance-variable": "solto",
+																"value": "0"
+															}
+														}
+													],
+													"sid": 305658350743010
+												}
+											]
+										}
+									]
 								}
 							],
 							"sid": 618652791206416
@@ -1864,6 +2159,825 @@
 				}
 			],
 			"sid": 297087260390567
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "MASCOTE ABSTRATO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 206066982969574
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 286475301046388,
+							"parameters": {
+								"first-value": "mascoteAbstrato.Count",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 403124432541084,
+							"parameters": {
+								"first-value": "player.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 878981491350231,
+							"parameters": {
+								"object-to-create": "mascoteAbstrato",
+								"layer": "\"player\"",
+								"x": "player.X - 120",
+								"y": "player.Y - 215",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 464514020651032
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 722940580709176,
+							"parameters": {
+								"variable": "mascoteSegue",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 948911148396953,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-mirrored",
+									"objectClass": "player",
+									"sid": 364917988140261
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 477679659110360,
+									"parameters": {
+										"variable": "mascoteX",
+										"value": "player.X + 125"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "mascoteAbstrato",
+									"sid": 876903234568653,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 179930325346179
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 636762951796410
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 340932191880827,
+									"parameters": {
+										"variable": "mascoteX",
+										"value": "player.X - 125"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "mascoteAbstrato",
+									"sid": 369971586410180,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 592330356248005
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 132732690406744,
+									"parameters": {
+										"variable": "mascoteY",
+										"value": "player.Y - 215"
+									}
+								}
+							],
+							"sid": 648377109537256
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 648675783515186
+						}
+					],
+					"actions": [],
+					"sid": 154609239876351,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "mascoteAbstrato",
+									"sid": 818816204814592,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "player.X"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "mascoteAbstrato",
+									"sid": 231627417999148,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 450191949280724
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 288176322669636
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "mascoteAbstrato",
+									"sid": 301736067763537,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 294020510957079
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 914364562556298
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "mascoteAbstrato",
+							"sid": 184092831519485,
+							"parameters": {
+								"x": "lerp(Self.X, clamp(mascoteX, ViewportLeft(0) + 100, ViewportLeft(0) + ViewportWidth(0) - 100), 1 - 0.01 ^ dt)",
+								"y": "lerp(Self.Y, max(mascoteY, ViewportTop(0) + 130) + sin(time * 140) * 14, 1 - 0.01 ^ dt)"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "mascoteAbstrato",
+							"sid": 521977410211289,
+							"parameters": {
+								"opacity": "player.Opacity"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "mascoteAbstrato",
+							"sid": 841204722551506,
+							"parameters": {
+								"instance-variable": "recarga",
+								"value": "max(0, Self.recarga - dt)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "mascoteAbstrato",
+							"sid": 406381761172825,
+							"parameters": {
+								"instance-variable": "especial",
+								"value": "max(0, Self.especial - dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "mascoteAbstrato",
+							"sid": 847233854106769,
+							"parameters": {
+								"animation": "(mascoteAbstrato.especial > 0) ? \"especial\" : (((dialogoTempo > 0) & (dialogoQuem = \"abstrato\")) ? \"falando\" : ((mascoteAbstrato.recarga > 0) ? \"cansado\" : \"voando\"))",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 129288493644326
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "mascoteAbstrato",
+							"sid": 106554338572878,
+							"parameters": {
+								"instance-variable": "recarga",
+								"comparison": 3,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "mascoteAbstrato",
+							"sid": 714913867526747,
+							"parameters": {
+								"instance-variable": "pronto",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "mascoteAbstrato",
+							"sid": 605073489510577,
+							"parameters": {
+								"instance-variable": "pronto",
+								"value": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 206635751937363,
+							"parameters": {
+								"audio-file": "placa 1 som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 833817223244982
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "TRIANGULOS DO ESPECIAL",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "tiroAbstrato",
+									"sid": 288259206268857,
+									"parameters": {
+										"instance-variable": "solto",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-instvar",
+									"objectClass": "tiroAbstrato",
+									"sid": 583117923852471,
+									"parameters": {
+										"instance-variable": "idade",
+										"value": "dt"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "tiroAbstrato",
+									"sid": 461439987058217,
+									"parameters": {
+										"x": "mascoteAbstrato.X + cos(Self.ordem * 30 + Self.idade * 500) * (25 + clamp(Self.idade / 0.4, 0, 1) * 55)",
+										"y": "mascoteAbstrato.Y + sin(Self.ordem * 30 + Self.idade * 500) * (25 + clamp(Self.idade / 0.4, 0, 1) * 55)"
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "tiroAbstrato",
+									"sid": 769956193623689,
+									"parameters": {
+										"angle": "Self.ordem * 30 + Self.idade * 500"
+									}
+								}
+							],
+							"sid": 510817182841185
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "tiroAbstrato",
+									"sid": 383017962478341,
+									"parameters": {
+										"instance-variable": "solto",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "tiroAbstrato",
+									"sid": 721209218921503,
+									"parameters": {
+										"instance-variable": "idade",
+										"comparison": 5,
+										"value": "0.5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "tiroAbstrato",
+									"sid": 557256574588208,
+									"parameters": {
+										"instance-variable": "solto",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "tiroAbstrato",
+									"sid": 184015563215394,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"state": "enabled"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "tiroAbstrato",
+									"sid": 124441637621197,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"speed": "1700"
+									}
+								},
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "tiroAbstrato",
+									"sid": 485844080314793,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "angle(Self.X, Self.Y, Mouse.X, Mouse.Y)"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 439141516638855,
+									"parameters": {
+										"audio-file": "tiro som",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 327449425551914
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 217317999082236,
+									"parameters": {
+										"object": "tiroAbstrato"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 615421368228597,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "tiroAbstrato",
+											"sid": 948635006930173,
+											"parameters": {
+												"object": "bosses"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "bosses",
+											"sid": 892630979211744,
+											"parameters": {
+												"instance-variable": "podeLevarDano",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "tiroAbstrato",
+											"sid": 689808934480046,
+											"parameters": {
+												"object": "textoHit",
+												"layer": "\"textos\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "subtract-from-instvar",
+											"objectClass": "bosses",
+											"sid": 526396158324751,
+											"parameters": {
+												"instance-variable": "bossesVida",
+												"value": "mascoteDano"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 492964938079894,
+											"parameters": {
+												"audio-file": "acertar dano no boss",
+												"loop": "not-looping",
+												"volume": "audioSfx",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "tiroAbstrato",
+											"sid": 860900512612819
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "bosses",
+											"sid": 704462420868775,
+											"parameters": {
+												"effect": "\"Brightness\"",
+												"parameter-index": "0",
+												"value": "140"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 180614156317318,
+											"parameters": {
+												"seconds": "0.08"
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "bosses",
+											"sid": 975571541695377,
+											"parameters": {
+												"effect": "\"Brightness\"",
+												"parameter-index": "0",
+												"value": "100"
+											}
+										}
+									],
+									"sid": 535517313521061
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "tiroAbstrato",
+											"sid": 680311923096712,
+											"parameters": {
+												"object": "miniBosses"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "miniBosses",
+											"sid": 465353316161419,
+											"parameters": {
+												"instance-variable": "podeLevarDano",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "tiroAbstrato",
+											"sid": 252723147998552,
+											"parameters": {
+												"object": "textoHit",
+												"layer": "\"textos\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "subtract-from-instvar",
+											"objectClass": "miniBosses",
+											"sid": 733727452150619,
+											"parameters": {
+												"instance-variable": "vidaMiniBosses",
+												"value": "mascoteDano"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 272661162896507,
+											"parameters": {
+												"audio-file": "acertar dano no boss",
+												"loop": "not-looping",
+												"volume": "audioSfx",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "tiroAbstrato",
+											"sid": 484663631480106
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "miniBosses",
+											"sid": 645450353708072,
+											"parameters": {
+												"effect": "\"Brightness\"",
+												"parameter-index": "0",
+												"value": "140"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 416825605133146,
+											"parameters": {
+												"seconds": "0.08"
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "miniBosses",
+											"sid": 499229719790367,
+											"parameters": {
+												"effect": "\"Brightness\"",
+												"parameter-index": "0",
+												"value": "100"
+											}
+										}
+									],
+									"sid": 754188050221638
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "tiroAbstrato",
+									"sid": 177291311745413,
+									"parameters": {
+										"instance-variable": "solto",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 611951074247288,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "tiroAbstrato",
+											"sid": 418472824129234,
+											"parameters": {
+												"object": "chao"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "tiroAbstrato",
+											"sid": 268750697129589,
+											"parameters": {
+												"object": "parede"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "tiroAbstrato",
+											"sid": 811182637874475
+										}
+									],
+									"sid": 574004320864899,
+									"isOrBlock": true
+								}
+							]
+						}
+					],
+					"sid": 514081185621329
+				}
+			],
+			"sid": 793544377834243
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "DIALOGO TRAVA O PLAYER",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 674696441910322,
+							"parameters": {
+								"variable": "dialogoCena",
+								"comparison": 1,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 574395750800252,
+							"parameters": {
+								"variable": "dialogoModo",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 903946099166443,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 423315322725309,
+							"parameters": {
+								"group-name": "\"PLAYER COMANDOS\"",
+								"state": "deactivated"
+							}
+						}
+					],
+					"sid": 935288954764057,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-on-floor",
+									"objectClass": "player",
+									"sid": 772840607258109,
+									"behaviorType": "Platform"
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "player",
+									"sid": 762182618643968,
+									"parameters": {
+										"animation": "\"parado-\" & skin",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 122421231126437
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 837895250820224
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 766258520712095,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 850313395328806,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 562668708299512,
+							"parameters": {
+								"group-name": "\"PLAYER COMANDOS\"",
+								"state": "activated"
+							}
+						}
+					],
+					"sid": 669308408344573
+				}
+			],
+			"sid": 391344272624222
 		},
 		{
 			"eventType": "group",
@@ -3026,6 +4140,14 @@
 										"x": "temCertezaQueDesejaSairTexto.X + 200",
 										"y": "temCertezaQueDesejaSairTexto.Y + 300"
 									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "temCertezaQueDesejaSairTexto",
+									"sid": 284754610072603,
+									"parameters": {
+										"text": "(veioDoMapa = 1) ? \"DESEJA VOLTAR PRO MAPA?\" : \"DESEJA RETORNAR AO MENU PRINCIPAL?\""
+									}
 								}
 							],
 							"sid": 412518336906363
@@ -4148,11 +5270,11 @@
 																							}
 																						},
 																						{
-																							"id": "go-to-layout",
+																							"id": "go-to-layout-by-name",
 																							"objectClass": "System",
 																							"sid": 391839337640388,
 																							"parameters": {
-																								"layout": "menu principal"
+																								"layout": "(veioDoMapa = 1) ? \"mapa\" : \"menu principal\""
 																							}
 																						}
 																					],
@@ -4198,11 +5320,11 @@
 																							}
 																						},
 																						{
-																							"id": "go-to-layout",
+																							"id": "go-to-layout-by-name",
 																							"objectClass": "System",
 																							"sid": 563338514034503,
 																							"parameters": {
-																								"layout": "menu principal"
+																								"layout": "(veioDoMapa = 1) ? \"mapa\" : \"menu principal\""
 																							}
 																						}
 																					],
@@ -5258,28 +6380,97 @@
 										"comparison": 0,
 										"value": "\"porta saida\""
 									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 748544759872146,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"tutorial\""
+									}
 								}
 							],
 							"actions": [
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 317265462699381,
+									"sid": 409567028133329,
 									"parameters": {
-										"variable": "vitoria",
-										"value": "0"
-									}
-								},
-								{
-									"id": "go-to-layout",
-									"objectClass": "System",
-									"sid": 972831416454514,
-									"parameters": {
-										"layout": "tela de carregamento"
+										"variable": "faseLiberada",
+										"value": "min(5, max(faseLiberada, int(right(LayoutName, 1)) + 1))"
 									}
 								}
 							],
-							"sid": 658560669925527
+							"sid": 658560669925527,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 964917788374670,
+											"parameters": {
+												"variable": "veioDoMapa",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 779939710112248,
+											"parameters": {
+												"variable": "vitoria",
+												"value": "0"
+											}
+										},
+										{
+											"id": "go-to-layout-by-name",
+											"objectClass": "System",
+											"sid": 482336488026242,
+											"parameters": {
+												"layout": "\"mapa\""
+											}
+										}
+									],
+									"sid": 325572053809425
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 624297482154949
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 317265462699381,
+											"parameters": {
+												"variable": "vitoria",
+												"value": "0"
+											}
+										},
+										{
+											"id": "go-to-layout",
+											"objectClass": "System",
+											"sid": 972831416454514,
+											"parameters": {
+												"layout": "tela de carregamento"
+											}
+										}
+									],
+									"sid": 553096378093935
+								}
+							]
 						}
 					]
 				}

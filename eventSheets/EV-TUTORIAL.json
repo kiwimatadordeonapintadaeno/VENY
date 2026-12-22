@@ -7,13 +7,13 @@
 		},
 		{
 			"eventType": "variable",
-			"name": "treinoDeMiraTutorial",
+			"name": "passoTutorial",
 			"type": "number",
 			"initialValue": "0",
-			"comment": "",
+			"comment": "em que parte do tutorial esta",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 367750237255752
+			"sid": 469408366184944
 		},
 		{
 			"eventType": "group",
@@ -28,14 +28,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 118097089933741
+							"sid": 680654418338046
 						}
 					],
 					"actions": [
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 617556580555506,
+							"sid": 913806909569585,
 							"parameters": {
 								"variable": "pause",
 								"value": "-1"
@@ -44,7 +44,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 811384875817113,
+							"sid": 439128329758324,
 							"parameters": {
 								"variable": "iniciarFase",
 								"value": "1"
@@ -53,14 +53,131 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 934359275155736,
+							"sid": 874901273411288,
 							"parameters": {
-								"variable": "treinoDeMiraTutorial",
+								"variable": "passoTutorial",
 								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 696344337035629,
+							"parameters": {
+								"variable": "mascotePodeEspecial",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 457333225938411,
+							"parameters": {
+								"variable": "mascoteSegue",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 958333193938565,
+							"parameters": {
+								"variable": "mascoteX",
+								"value": "player.X + 200"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 785535000984308,
+							"parameters": {
+								"variable": "mascoteY",
+								"value": "player.Y - 230"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "player",
+							"sid": 555278664184204,
+							"parameters": {
+								"animation": "\"parado-\" & skin",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "armaVenymar",
+							"sid": 979802292734033,
+							"parameters": {
+								"animation": "\"tras-\" & skin",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "telaPreta",
+							"sid": 833016145477037,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "telaPreta",
+							"sid": 998569828273639,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "1.2",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 194093416840192,
+							"parameters": {
+								"audio-file": "menu principal venymar",
+								"loop": "looping",
+								"volume": "audioMusica",
+								"stereo-pan": "0",
+								"tag-optional": "\"musica\""
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 885456932160234,
+							"parameters": {
+								"seconds": "2.2"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 603440363680510,
+							"parameters": {
+								"variable": "passoTutorial",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 778715564126948,
+							"parameters": {
+								"variable": "dialogoCena",
+								"value": "\"tuto-oi\""
 							}
 						}
 					],
-					"sid": 880408561435957
+					"sid": 117669029770751
 				},
 				{
 					"eventType": "block",
@@ -68,85 +185,71 @@
 						{
 							"id": "every-tick",
 							"objectClass": "System",
-							"sid": 221670179461839
+							"sid": 214132917320824
 						}
 					],
 					"actions": [
 						{
-							"id": "set-text",
-							"objectClass": "atks",
-							"sid": 901151983064872,
+							"id": "set-position",
+							"objectClass": "telaPreta",
+							"sid": 331561261886069,
 							"parameters": {
-								"text": "treinoDeMiraTutorial"
+								"x": "ViewportLeft(0) + ViewportWidth(0) / 2",
+								"y": "ViewportTop(0) + ViewportHeight(0) / 2"
 							}
 						}
 					],
-					"sid": 523584824872234,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-eventvar",
-									"objectClass": "System",
-									"sid": 874817030466275,
-									"parameters": {
-										"variable": "treinoDeMiraTutorial",
-										"comparison": 0,
-										"value": "0"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "scroll-to-position",
-									"objectClass": "System",
-									"sid": 286173332215261,
-									"parameters": {
-										"x": "lerp(scrollx, player.X + 50, 0.1)",
-										"y": "lerp(scrolly, player.Y, 0.1)"
-									}
-								}
-							],
-							"sid": 607633886111707,
-							"disabled": true
-						}
-					]
+					"sid": 815390276980124
 				},
 				{
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "compare-x",
-							"objectClass": "player",
-							"sid": 290148628833578,
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 960914688571111,
 							"parameters": {
-								"comparison": 4,
-								"x-co-ordinate": "6200"
-							}
-						},
-						{
-							"id": "compare-x",
-							"objectClass": "player",
-							"sid": 223708561257482,
-							"parameters": {
-								"comparison": 2,
-								"x-co-ordinate": "6300"
+								"variable": "passoTutorial",
+								"comparison": 0,
+								"value": "0"
 							}
 						},
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 851920847015835,
+							"sid": 422023374038099,
 							"parameters": {
-								"variable": "treinoDeMiraTutorial",
+								"variable": "passoTutorial",
 								"comparison": 0,
-								"value": "0"
+								"value": "12"
 							}
 						}
 					],
+					"actions": [
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 748783275069292,
+							"parameters": {
+								"group-name": "\"PLAYER COMANDOS\"",
+								"state": "deactivated"
+							}
+						}
+					],
+					"sid": 785032255592037,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-on-screen",
+							"objectClass": "venymarTexto",
+							"sid": 526807369149637
+						}
+					],
 					"actions": [],
-					"sid": 777688342805198,
+					"sid": 891130439877651,
 					"children": [
 						{
 							"eventType": "block",
@@ -154,35 +257,480 @@
 								{
 									"id": "trigger-once-while-true",
 									"objectClass": "System",
-									"sid": 843001294063934
+									"sid": 480706400783268
 								}
 							],
 							"actions": [
 								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 949126266580746,
+									"id": "start-fade",
+									"objectClass": "venymarTexto",
+									"sid": 820589597927754,
+									"behaviorType": "Fade"
+								}
+							],
+							"sid": 138776338545046
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "nao deixa pular partes do treino"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 680956098842444,
+							"parameters": {
+								"variable": "passoTutorial",
+								"comparison": 2,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 863951372073116,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "player",
+									"sid": 141924355118949,
 									"parameters": {
-										"group-name": "\"PLAYER COMANDOS\"",
-										"state": "deactivated"
+										"comparison": 4,
+										"x-co-ordinate": "2400"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-x",
+									"objectClass": "player",
+									"sid": 338577870538335,
+									"parameters": {
+										"x": "2400"
+									}
+								}
+							],
+							"sid": 534335813744816
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 746723625007336,
+							"parameters": {
+								"variable": "passoTutorial",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 588623621672664,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "player",
+									"sid": 894741272294156,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "4300"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-x",
+									"objectClass": "player",
+									"sid": 531515308165697,
+									"parameters": {
+										"x": "4300"
+									}
+								}
+							],
+							"sid": 828865231149711
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 920694232911115,
+							"parameters": {
+								"variable": "passoTutorial",
+								"comparison": 5,
+								"value": "4"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 938701176178975,
+							"parameters": {
+								"variable": "passoTutorial",
+								"comparison": 2,
+								"value": "6"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 476026157470487,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "player",
+									"sid": 324179482148435,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "6250"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-x",
+									"objectClass": "player",
+									"sid": 867697470046939,
+									"parameters": {
+										"x": "6250"
+									}
+								}
+							],
+							"sid": 440210481749596
+						}
+					]
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "PASSOS DO TUTORIAL",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "de tras pra frente, pra nunca passar dois passos de uma vez"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Keyboard",
+									"sid": 787231923063310,
+									"parameters": {
+										"key": 69
+									}
+								}
+							],
+							"actions": [],
+							"sid": 633444425112859,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 723684309431542,
+											"parameters": {
+												"variable": "passoTutorial",
+												"comparison": 0,
+												"value": "11"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "player",
+											"sid": 583234391674355,
+											"parameters": {
+												"instance-variable": "interacao",
+												"comparison": 0,
+												"value": "\"porta saida\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 377025785196929,
+											"parameters": {
+												"variable": "passoTutorial",
+												"value": "12"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 449554130971243,
+											"parameters": {
+												"variable": "pause",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 338775979011405,
+											"parameters": {
+												"variable": "faseLiberada",
+												"value": "max(faseLiberada, 1)"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "telaPreta",
+											"sid": 266494161578849,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "100",
+												"time": "1",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 790770923309046,
+											"parameters": {
+												"seconds": "1.2"
+											}
+										},
+										{
+											"id": "stop-all",
+											"objectClass": "Audio",
+											"sid": 526264013482788
+										},
+										{
+											"id": "go-to-layout",
+											"objectClass": "System",
+											"sid": 128593282421848,
+											"parameters": {
+												"layout": "mapa"
+											}
+										}
+									],
+									"sid": 965860256649769
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 471838072397358,
+									"parameters": {
+										"variable": "passoTutorial",
+										"comparison": 0,
+										"value": "10"
 									}
 								},
 								{
-									"id": "set-animation",
-									"objectClass": "player",
-									"sid": 567977397871751,
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 261926547632810,
 									"parameters": {
-										"animation": "\"parado-\" & skin",
-										"from": "beginning"
+										"variable": "dialogoTerminou",
+										"comparison": 0,
+										"value": "\"tuto-fim\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 150025053019748,
+									"parameters": {
+										"variable": "passoTutorial",
+										"value": "11"
 									}
 								},
 								{
 									"id": "tween-one-property",
 									"objectClass": "parede",
-									"sid": 961154330528163,
+									"sid": 831988888234377,
 									"behaviorType": "Tween",
 									"parameters": {
-										"tags": "\"paredes subir tutorial\"",
+										"tags": "\"paredes\"",
+										"property": "offsetY",
+										"end-value": "2100",
+										"time": "1",
+										"ease": "easeinexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 266074651235993
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 828855880495932,
+									"parameters": {
+										"variable": "passoTutorial",
+										"comparison": 0,
+										"value": "8"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 372106314701090,
+									"parameters": {
+										"variable": "dialogoTerminou",
+										"comparison": 0,
+										"value": "\"tuto-minhavez\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 624440965799765,
+									"parameters": {
+										"variable": "passoTutorial",
+										"value": "9"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 560922315245162,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"tuto-especial\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 291490747139450,
+									"parameters": {
+										"variable": "mascotePodeEspecial",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "alvo",
+									"sid": 883032128705348,
+									"parameters": {
+										"instance-variable": "vida",
+										"value": "60"
+									}
+								},
+								{
+									"id": "set-y",
+									"objectClass": "alvo",
+									"sid": 526960422086162,
+									"parameters": {
+										"y": "-150"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "alvo",
+									"sid": 295241273302171,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"alvo\"",
+										"property": "offsetY",
+										"end-value": "355",
+										"time": "1",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 512462617129839
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 467639356691857,
+									"parameters": {
+										"variable": "passoTutorial",
+										"comparison": 0,
+										"value": "5"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "player",
+									"sid": 158199649664296,
+									"parameters": {
+										"comparison": 5,
+										"x-co-ordinate": "6200"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 271652502528325,
+									"parameters": {
+										"variable": "passoTutorial",
+										"value": "6"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 870124862614488,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"tuto-mira\""
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "parede",
+									"sid": 942766060287845,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"paredes\"",
 										"property": "offsetY",
 										"end-value": "960",
 										"time": "1",
@@ -194,16 +742,33 @@
 									}
 								},
 								{
+									"id": "set-instvar-value",
+									"objectClass": "alvo",
+									"sid": 518670754164033,
+									"parameters": {
+										"instance-variable": "vida",
+										"value": "60"
+									}
+								},
+								{
+									"id": "set-y",
+									"objectClass": "alvo",
+									"sid": 349788318423390,
+									"parameters": {
+										"y": "-150"
+									}
+								},
+								{
 									"id": "tween-one-property",
 									"objectClass": "alvo",
-									"sid": 544192027791953,
+									"sid": 478692546163480,
 									"behaviorType": "Tween",
 									"parameters": {
-										"tags": "\"paredes subir tutorial\"",
+										"tags": "\"alvo\"",
 										"property": "offsetY",
 										"end-value": "355",
 										"time": "1",
-										"ease": "easeinoutexpo",
+										"ease": "easeoutexpo",
 										"destroy-on-complete": "no",
 										"loop": "no",
 										"ping-pong": "no",
@@ -211,233 +776,686 @@
 									}
 								},
 								{
-									"id": "wait",
-									"objectClass": "System",
-									"sid": 973212288336512,
+									"id": "set-instvar-value",
+									"objectClass": "alvo",
+									"sid": 785790520022445,
 									"parameters": {
-										"seconds": "1"
-									}
-								},
-								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 977013767149680,
-									"parameters": {
-										"group-name": "\"PLAYER COMANDOS\"",
-										"state": "activated"
+										"instance-variable": "vida",
+										"value": "40"
 									}
 								}
 							],
-							"sid": 146591591060458
-						}
-					]
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "is-on-screen",
-							"objectClass": "venymarTexto",
-							"sid": 645809854454381
-						}
-					],
-					"actions": [],
-					"sid": 641626670991014,
-					"children": [
+							"sid": 150565396105182
+						},
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "trigger-once-while-true",
+									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 256234853039404
+									"sid": 392457193899060,
+									"parameters": {
+										"variable": "passoTutorial",
+										"comparison": 0,
+										"value": "4"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "player",
+									"sid": 419890013578049,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "5150"
+									}
 								}
 							],
 							"actions": [
 								{
-									"id": "start-fade",
-									"objectClass": "venymarTexto",
-									"sid": 169399501327438,
-									"behaviorType": "Fade"
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 621042127057005,
+									"parameters": {
+										"variable": "passoTutorial",
+										"value": "5"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 327040469704735,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"tuto-seguir\""
+									}
 								}
 							],
-							"sid": 345470517069318
+							"sid": 600138356629110
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 543063835544937,
+									"parameters": {
+										"variable": "passoTutorial",
+										"comparison": 0,
+										"value": "3"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "player",
+									"sid": 935242489741663,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "3950"
+									}
+								},
+								{
+									"id": "is-on-floor",
+									"objectClass": "player",
+									"sid": 992611740626544,
+									"behaviorType": "Platform"
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 230584977568902,
+									"parameters": {
+										"variable": "passoTutorial",
+										"value": "4"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 512065161657058,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"tuto-abaixar\""
+									}
+								}
+							],
+							"sid": 309222218773734
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 748318561066811,
+									"parameters": {
+										"variable": "passoTutorial",
+										"comparison": 0,
+										"value": "2"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "player",
+									"sid": 529687628541370,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "1500"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 160492163084827,
+									"parameters": {
+										"variable": "passoTutorial",
+										"value": "3"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 843935853119122,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"tuto-pular\""
+									}
+								}
+							],
+							"sid": 605049797393216
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 969739175125038,
+									"parameters": {
+										"variable": "passoTutorial",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 157951422708189,
+									"parameters": {
+										"variable": "dialogoTerminou",
+										"comparison": 0,
+										"value": "\"tuto-oi\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 810103376489503,
+									"parameters": {
+										"variable": "passoTutorial",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 694724642768855,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"tuto-andar\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 680814527952232,
+									"parameters": {
+										"variable": "mascoteSegue",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 255959095171373
 						}
-					]
+					],
+					"sid": 172661108329424
 				},
 				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-tweens-finished",
-							"objectClass": "parede",
-							"sid": 177176645281748,
-							"behaviorType": "Tween",
-							"parameters": {
-								"tags": "\"paredes subir tutorial\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-eventvar-value",
-							"objectClass": "System",
-							"sid": 888209587246734,
-							"disabled": true,
-							"parameters": {
-								"variable": "treinoDeMiraTutorial",
-								"value": "1"
-							}
-						}
-					],
-					"sid": 154500926012635
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-collision-with-another-object",
-							"objectClass": "balaPlayer",
-							"sid": 437093126479271,
-							"parameters": {
-								"object": "alvo"
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "subtract-from-instvar",
-							"objectClass": "alvo",
-							"sid": 210488941219062,
-							"parameters": {
-								"instance-variable": "vida",
-								"value": "player.dano"
-							}
-						},
-						{
-							"id": "spawn-another-object",
-							"objectClass": "alvo",
-							"sid": 354873791703850,
-							"parameters": {
-								"object": "textoHit",
-								"layer": "\"textos\"",
-								"image-point": "0",
-								"create-hierarchy": false,
-								"template-name": "\"\""
-							}
-						},
-						{
-							"callFunction": "piscar",
-							"sid": 832310200301621
-						},
-						{
-							"id": "destroy",
-							"objectClass": "balaPlayer",
-							"sid": 561363724280787
-						}
-					],
-					"sid": 406136053596680
-				},
-				{
-					"functionName": "piscar",
-					"functionDescription": "",
-					"functionCategory": "",
-					"functionReturnType": "none",
-					"functionCopyPicked": false,
-					"functionIsAsync": false,
-					"functionParameters": [],
-					"eventType": "function-block",
-					"conditions": [],
-					"actions": [
-						{
-							"id": "set-effect-parameter",
-							"objectClass": "alvo",
-							"sid": 957008945675292,
-							"parameters": {
-								"effect": "\"Brightness\"",
-								"parameter-index": "0",
-								"value": "150"
-							}
-						},
-						{
-							"id": "wait",
-							"objectClass": "System",
-							"sid": 486847156662326,
-							"parameters": {
-								"seconds": "0.25"
-							}
-						},
-						{
-							"id": "set-effect-parameter",
-							"objectClass": "alvo",
-							"sid": 139665998754879,
-							"parameters": {
-								"effect": "\"Brightness\"",
-								"parameter-index": "0",
-								"value": "100"
-							}
-						}
-					],
-					"sid": 808003779535623
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-instance-variable",
-							"objectClass": "alvo",
-							"sid": 546372888752619,
-							"parameters": {
-								"instance-variable": "vida",
-								"comparison": 3,
-								"value": "0"
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "destroy",
-							"objectClass": "alvo",
-							"sid": 893852124804997
-						},
-						{
-							"id": "set-eventvar-value",
-							"objectClass": "System",
-							"sid": 388710101527057,
-							"parameters": {
-								"variable": "treinoDeMiraTutorial",
-								"value": "0"
-							}
-						}
-					],
-					"sid": 584454452142135,
+					"eventType": "group",
+					"disabled": false,
+					"title": "ALVO",
+					"description": "",
+					"isActiveOnStart": true,
 					"children": [
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "pick-by-unique-id",
-									"objectClass": "parede",
-									"sid": 700694155020561,
+									"id": "on-collision-with-another-object",
+									"objectClass": "balaPlayer",
+									"sid": 962514391294260,
 									"parameters": {
-										"unique-id": "147"
+										"object": "alvo"
 									}
 								}
 							],
 							"actions": [
 								{
 									"id": "destroy",
-									"objectClass": "parede",
-									"sid": 653351464195115
+									"objectClass": "balaPlayer",
+									"sid": 782764580941149
 								}
 							],
-							"sid": 939837420947624
+							"sid": 183681918254871,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 644612313521372,
+											"parameters": {
+												"variable": "passoTutorial",
+												"comparison": 0,
+												"value": "6"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "subtract-from-instvar",
+											"objectClass": "alvo",
+											"sid": 727152815495881,
+											"parameters": {
+												"instance-variable": "vida",
+												"value": "player.dano"
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "alvo",
+											"sid": 607413297882595,
+											"parameters": {
+												"object": "textoHit",
+												"layer": "\"textos\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 431685881313516,
+											"parameters": {
+												"audio-file": "acertar dano no mini boss",
+												"loop": "not-looping",
+												"volume": "audioSfx",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "alvo",
+											"sid": 939098848666293,
+											"parameters": {
+												"effect": "\"Brightness\"",
+												"parameter-index": "0",
+												"value": "150"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 134586626395430,
+											"parameters": {
+												"seconds": "0.1"
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "alvo",
+											"sid": 816371805347650,
+											"parameters": {
+												"effect": "\"Brightness\"",
+												"parameter-index": "0",
+												"value": "100"
+											}
+										}
+									],
+									"sid": 882270777277055
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 774123074627723,
+									"parameters": {
+										"variable": "passoTutorial",
+										"comparison": 0,
+										"value": "7"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "especialPlayer",
+									"sid": 914318475736631,
+									"parameters": {
+										"object": "alvo"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "subtract-from-instvar",
+									"objectClass": "alvo",
+									"sid": 782759373496147,
+									"parameters": {
+										"instance-variable": "vida",
+										"value": "especialPlayer.dano * 60 * dt"
+									}
+								}
+							],
+							"sid": 457430449230480
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 239934760469017,
+									"parameters": {
+										"variable": "passoTutorial",
+										"comparison": 0,
+										"value": "9"
+									}
+								},
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 883921676946104,
+									"parameters": {
+										"object": "tiroAbstrato"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 831281889782321,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "tiroAbstrato",
+											"sid": 655880673254036,
+											"parameters": {
+												"object": "alvo"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "subtract-from-instvar",
+											"objectClass": "alvo",
+											"sid": 914640484859220,
+											"parameters": {
+												"instance-variable": "vida",
+												"value": "mascoteDano"
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "tiroAbstrato",
+											"sid": 197650473820461,
+											"parameters": {
+												"object": "textoHit",
+												"layer": "\"textos\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 949201542023778,
+											"parameters": {
+												"audio-file": "acertar dano no mini boss",
+												"loop": "not-looping",
+												"volume": "audioSfx",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "tiroAbstrato",
+											"sid": 327260315529564
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "alvo",
+											"sid": 992234286105722,
+											"parameters": {
+												"effect": "\"Brightness\"",
+												"parameter-index": "0",
+												"value": "150"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 323078519987230,
+											"parameters": {
+												"seconds": "0.1"
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "alvo",
+											"sid": 856218692790515,
+											"parameters": {
+												"effect": "\"Brightness\"",
+												"parameter-index": "0",
+												"value": "100"
+											}
+										}
+									],
+									"sid": 314069014455287
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "alvo",
+									"sid": 522761264157452,
+									"parameters": {
+										"instance-variable": "vida",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "alvo",
+									"sid": 933163993560623,
+									"parameters": {
+										"object": "explosaoMiniBoss",
+										"layer": "\"inimigos\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 146457748389331,
+									"parameters": {
+										"audio-file": "bola roxa explodindo",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "alvo",
+									"sid": 484828066205528,
+									"parameters": {
+										"instance-variable": "vida",
+										"value": "60"
+									}
+								},
+								{
+									"id": "set-y",
+									"objectClass": "alvo",
+									"sid": 268128511874899,
+									"parameters": {
+										"y": "-400"
+									}
+								}
+							],
+							"sid": 528870637843245,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 412766396109509,
+											"parameters": {
+												"variable": "passoTutorial",
+												"comparison": 0,
+												"value": "9"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 443088552927402,
+											"parameters": {
+												"variable": "passoTutorial",
+												"value": "10"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 559068198296625,
+											"parameters": {
+												"variable": "dialogoCena",
+												"value": "\"tuto-fim\""
+											}
+										}
+									],
+									"sid": 675068107486357
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 138365048700675,
+											"parameters": {
+												"variable": "passoTutorial",
+												"comparison": 0,
+												"value": "7"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 568117482182098,
+											"parameters": {
+												"variable": "passoTutorial",
+												"value": "8"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 762302336893509,
+											"parameters": {
+												"variable": "dialogoCena",
+												"value": "\"tuto-minhavez\""
+											}
+										}
+									],
+									"sid": 849259415977276
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 531903680453635,
+											"parameters": {
+												"variable": "passoTutorial",
+												"comparison": 0,
+												"value": "6"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 712657201920627,
+											"parameters": {
+												"variable": "passoTutorial",
+												"value": "7"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 104091853064162,
+											"parameters": {
+												"variable": "dialogoCena",
+												"value": "\"tuto-pesado\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 847676436315041,
+											"parameters": {
+												"seconds": "0.8"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "alvo",
+											"sid": 821434841967244,
+											"parameters": {
+												"instance-variable": "vida",
+												"value": "60"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "alvo",
+											"sid": 198703684744058,
+											"parameters": {
+												"y": "-150"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "alvo",
+											"sid": 544427060801418,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"alvo\"",
+												"property": "offsetY",
+												"end-value": "355",
+												"time": "1",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 175625704904442
+								}
+							]
 						}
-					]
+					],
+					"sid": 537658412014256
 				}
 			],
-			"sid": 749471789440049
+			"sid": 573926432326423
 		}
 	],
-	"sid": 281500106012619
+	"sid": 110109349849091
 }

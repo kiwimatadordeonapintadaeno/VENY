@@ -611,6 +611,45 @@
 						"angle": 2.006513822472397,
 						"zElevation": 0
 					}
+				},
+				{
+					"type": "mascoteAbstrato",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "voando",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 295,
+					"sid": 194772173365798,
+					"tags": "",
+					"instanceVariables": {
+						"recarga": 0,
+						"especial": 0,
+						"pronto": 1
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 194772173365798,
+						"expanded": true
+					},
+					"world": {
+						"x": 1700,
+						"y": 60,
+						"width": 135.20000000000002,
+						"height": 135.20000000000002,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
 				}
 			],
 			"sid": 359458695822310,
@@ -873,184 +912,6 @@
 						"angle": 0,
 						"zElevation": 0
 					}
-				},
-				{
-					"type": "atks",
-					"properties": {
-						"text": "Text",
-						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 60,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"horizontal-alignment": "left",
-						"vertical-alignment": "top",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": false,
-						"origin": "top-left",
-						"read-aloud": false
-					},
-					"uid": 136,
-					"sid": 449696195780877,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"instanceFolderItem": {
-						"sid": 449696195780877,
-						"expanded": true
-					},
-					"world": {
-						"x": 6456,
-						"y": 345,
-						"width": 284,
-						"height": 134,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "venymarTexto",
-					"properties": {
-						"text": "Use o mouse para mirar e clique esquerdo para atirar.",
-						"enable-bbcode": true,
-						"font": "Arial Rounded MT",
-						"size": 60,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "center",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "center",
-						"read-aloud": false
-					},
-					"uid": 145,
-					"sid": 329747375686206,
-					"tags": "",
-					"instanceVariables": {
-						"yInicial": 0
-					},
-					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 4,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 10,
-								"magnitude-random": 0,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"Fade": {
-							"properties": {
-								"fade-in-time": 1,
-								"wait-time": 0,
-								"fade-out-time": 0,
-								"destroy": false,
-								"enabled": false,
-								"live-preview": false
-							}
-						}
-					},
-					"effects": {
-						"BetterOutline": {
-							"isEnabled": false,
-							"parameters": {
-								"color": [
-									0,
-									0,
-									0,
-									1
-								],
-								"width": 8,
-								"precision-step": 1,
-								"samples": 16,
-								"opacity": 1
-							}
-						},
-						"Water": {
-							"isEnabled": true,
-							"parameters": {
-								"speed": 0.5,
-								"x-speed": 0.3,
-								"y-speed": 0.3,
-								"intensity": 0.1,
-								"frequency": 4,
-								"angle": 7,
-								"delta": 20,
-								"reflectivity": 400,
-								"emboss": 0.3
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 5,
-								"cl": [
-									0,
-									0,
-									0,
-									1
-								],
-								"diag": 0.7071
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 329747375686206,
-						"expanded": true
-					},
-					"world": {
-						"x": 6287,
-						"y": 148,
-						"width": 1197,
-						"height": 204,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
 				}
 			],
 			"sid": 848281880016820,
@@ -1213,21 +1074,91 @@
 						"angle": 0,
 						"zElevation": 0
 					}
-				},
+				}
+			],
+			"sid": 425039695650890,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0.3686274509803922,
+				0.3686274509803922,
+				0.3686274509803922,
+				1
+			],
+			"isTransparent": true,
+			"parallaxX": 1,
+			"parallaxY": 1,
+			"scaleRate": 1,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "outros textos",
+			"overriden": 0,
+			"subLayers": [],
+			"instances": [
 				{
-					"type": "venymarTexto",
+					"type": "balaoFala",
 					"properties": {
-						"text": "Use \"A\" e \"D\" para andar.",
-						"enable-bbcode": true,
-						"font": "Arial Rounded MT",
-						"size": 60,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
+						"initially-visible": true,
+						"initial-animation": "pequeno",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 296,
+					"sid": 373730930560803,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 373730930560803,
+						"expanded": true
+					},
+					"world": {
+						"x": -900,
+						"y": -300,
+						"width": 420,
+						"height": 168,
+						"originX": 0.5,
+						"originY": 1,
 						"color": [
 							1,
 							1,
 							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "textoBalao",
+					"properties": {
+						"text": "",
+						"enable-bbcode": true,
+						"font": "Arial Rounded MT",
+						"size": 26,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.02,
+							0.02,
+							0.05,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -1239,96 +1170,20 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 129,
-					"sid": 229695921966232,
+					"uid": 297,
+					"sid": 217776016637195,
 					"tags": "",
-					"instanceVariables": {
-						"yInicial": 0
-					},
-					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 4,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 10,
-								"magnitude-random": 0,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"Fade": {
-							"properties": {
-								"fade-in-time": 1,
-								"wait-time": 0,
-								"fade-out-time": 0,
-								"destroy": false,
-								"enabled": false,
-								"live-preview": false
-							}
-						}
-					},
-					"effects": {
-						"BetterOutline": {
-							"isEnabled": false,
-							"parameters": {
-								"color": [
-									0,
-									0,
-									0,
-									1
-								],
-								"width": 8,
-								"precision-step": 1,
-								"samples": 16,
-								"opacity": 1
-							}
-						},
-						"Water": {
-							"isEnabled": true,
-							"parameters": {
-								"speed": 0.5,
-								"x-speed": 0.3,
-								"y-speed": 0.3,
-								"intensity": 0.1,
-								"frequency": 4,
-								"angle": 7,
-								"delta": 20,
-								"reflectivity": 400,
-								"emboss": 0.3
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 5,
-								"cl": [
-									0,
-									0,
-									0,
-									1
-								],
-								"diag": 0.7071
-							}
-						}
-					},
+					"instanceVariables": {},
+					"behaviors": {},
 					"instanceFolderItem": {
-						"sid": 229695921966232,
+						"sid": 217776016637195,
 						"expanded": true
 					},
 					"world": {
-						"x": 848,
-						"y": 491,
-						"width": 1197,
-						"height": 204,
+						"x": -900,
+						"y": -300,
+						"width": 360,
+						"height": 110,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1342,120 +1197,28 @@
 					}
 				},
 				{
-					"type": "venymarTexto",
+					"type": "setaBalao",
 					"properties": {
-						"text": "\"S\" para se agachar.",
-						"enable-bbcode": true,
-						"font": "Arial Rounded MT",
-						"size": 60,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "center",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "center",
-						"read-aloud": false
+						"initial-animation": "tecla",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
 					},
-					"uid": 130,
-					"sid": 917500221567954,
+					"uid": 298,
+					"sid": 307688630455158,
 					"tags": "",
-					"instanceVariables": {
-						"yInicial": 0
-					},
-					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 4,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 10,
-								"magnitude-random": 0,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"Fade": {
-							"properties": {
-								"fade-in-time": 1,
-								"wait-time": 0,
-								"fade-out-time": 0,
-								"destroy": false,
-								"enabled": false,
-								"live-preview": false
-							}
-						}
-					},
-					"effects": {
-						"BetterOutline": {
-							"isEnabled": false,
-							"parameters": {
-								"color": [
-									0,
-									0,
-									0,
-									1
-								],
-								"width": 8,
-								"precision-step": 1,
-								"samples": 16,
-								"opacity": 1
-							}
-						},
-						"Water": {
-							"isEnabled": true,
-							"parameters": {
-								"speed": 0.5,
-								"x-speed": 0.3,
-								"y-speed": 0.3,
-								"intensity": 0.1,
-								"frequency": 4,
-								"angle": 7,
-								"delta": 20,
-								"reflectivity": 400,
-								"emboss": 0.3
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 5,
-								"cl": [
-									0,
-									0,
-									0,
-									1
-								],
-								"diag": 0.7071
-							}
-						}
-					},
+					"instanceVariables": {},
+					"behaviors": {},
 					"instanceFolderItem": {
-						"sid": 917500221567954,
+						"sid": 307688630455158,
 						"expanded": true
 					},
 					"world": {
-						"x": 4705,
-						"y": 90,
-						"width": 1197,
-						"height": 204,
+						"x": -900,
+						"y": -300,
+						"width": 54,
+						"height": 54,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1469,120 +1232,47 @@
 					}
 				},
 				{
-					"type": "venymarTexto",
+					"type": "tiroAbstrato",
 					"properties": {
-						"text": "\"ESPAÇO\" ou \"W\" para pular.",
-						"enable-bbcode": true,
-						"font": "Arial Rounded MT",
-						"size": 60,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "center",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "center",
-						"read-aloud": false
+						"initial-animation": "cores",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
 					},
-					"uid": 132,
-					"sid": 895275614349991,
+					"uid": 299,
+					"sid": 225188481868417,
 					"tags": "",
 					"instanceVariables": {
-						"yInicial": 0
+						"ordem": 0,
+						"idade": 0,
+						"solto": 1
 					},
 					"behaviors": {
-						"Sine": {
+						"Bullet": {
 							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 4,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 10,
-								"magnitude-random": 0,
-								"enabled": false,
-								"live-preview": false
+								"speed": 0,
+								"acceleration": 0,
+								"gravity": 0,
+								"bounce-off-solids": false,
+								"set-angle": true,
+								"step": false,
+								"enabled": false
 							}
 						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"Fade": {
-							"properties": {
-								"fade-in-time": 1,
-								"wait-time": 0,
-								"fade-out-time": 0,
-								"destroy": false,
-								"enabled": false,
-								"live-preview": false
-							}
-						}
-					},
-					"effects": {
-						"BetterOutline": {
-							"isEnabled": false,
-							"parameters": {
-								"color": [
-									0,
-									0,
-									0,
-									1
-								],
-								"width": 8,
-								"precision-step": 1,
-								"samples": 16,
-								"opacity": 1
-							}
-						},
-						"Water": {
-							"isEnabled": true,
-							"parameters": {
-								"speed": 0.5,
-								"x-speed": 0.3,
-								"y-speed": 0.3,
-								"intensity": 0.1,
-								"frequency": 4,
-								"angle": 7,
-								"delta": 20,
-								"reflectivity": 400,
-								"emboss": 0.3
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 5,
-								"cl": [
-									0,
-									0,
-									0,
-									1
-								],
-								"diag": 0.7071
-							}
+						"DestroyOutsideLayout": {
+							"properties": {}
 						}
 					},
 					"instanceFolderItem": {
-						"sid": 895275614349991,
+						"sid": 225188481868417,
 						"expanded": true
 					},
 					"world": {
-						"x": 2788,
-						"y": 115,
-						"width": 1197,
-						"height": 204,
+						"x": -900,
+						"y": -300,
+						"width": 52,
+						"height": 52,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1596,7 +1286,7 @@
 					}
 				}
 			],
-			"sid": 425039695650890,
+			"sid": 459747219948696,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -2514,6 +2204,82 @@
 				}
 			],
 			"sid": 595834929810380,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0.3686274509803922,
+				0.3686274509803922,
+				0.3686274509803922,
+				1
+			],
+			"isTransparent": true,
+			"parallaxX": 1,
+			"parallaxY": 1,
+			"scaleRate": 1,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "escuro",
+			"overriden": 0,
+			"subLayers": [],
+			"instances": [
+				{
+					"type": "telaPreta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "preto",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 300,
+					"sid": 164435026736681,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 164435026736681,
+						"expanded": true
+					},
+					"world": {
+						"x": 854,
+						"y": 480,
+						"width": 2000,
+						"height": 1200,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				}
+			],
+			"sid": 814670711092447,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,

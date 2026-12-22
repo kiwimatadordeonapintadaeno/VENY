@@ -1,0 +1,28 @@
+{
+	"name": "novoJogoTexto",
+	"plugin-id": "Text",
+	"sid": 445055904937300,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "posicao",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 621970036127700
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 849484637364042
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "outline",
+			"name": "Outline"
+		}
+	]
+}

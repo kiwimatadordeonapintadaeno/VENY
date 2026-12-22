@@ -3575,11 +3575,11 @@
 											],
 											"actions": [
 												{
-													"id": "go-to-layout",
+													"id": "go-to-layout-by-name",
 													"objectClass": "System",
 													"sid": 823686292173753,
 													"parameters": {
-														"layout": "menu principal"
+														"layout": "(veioDoMapa = 1) ? \"mapa\" : \"menu principal\""
 													}
 												}
 											],
@@ -3599,11 +3599,11 @@
 											],
 											"actions": [
 												{
-													"id": "go-to-layout",
+													"id": "go-to-layout-by-name",
 													"objectClass": "System",
 													"sid": 314813974980222,
 													"parameters": {
-														"layout": "menu principal"
+														"layout": "(veioDoMapa = 1) ? \"mapa\" : \"menu principal\""
 													}
 												}
 											],

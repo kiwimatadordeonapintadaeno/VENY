@@ -1,0 +1,1244 @@
+{
+	"name": "EV-DIALOGOS",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-FALAS"
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoCena",
+			"type": "string",
+			"initialValue": "",
+			"comment": "coloque aqui o nome da cena pra ela tocar",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 914239731913888
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoTerminou",
+			"type": "string",
+			"initialValue": "",
+			"comment": "nome da ultima cena que acabou",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 794867442365270
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoTocando",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 716938066077631
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoLinha",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 565604977496260
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoNova",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 201576137132178
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoDigitar",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 654887649004428
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoQuem",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 680041267155305
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoTexto",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 861875235223546
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoModo",
+			"type": "string",
+			"initialValue": "",
+			"comment": "vazio = trava o player, auto ou livre",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 510209218416480
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoTempo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "segundos que faltam pra terminar de digitar",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 754341635399539
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoAuto",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 290362056961053
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoEspera",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 713082184881434
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 946016832441264
+		},
+		{
+			"eventType": "variable",
+			"name": "dialogoY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 580868667646371
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "MOTOR DOS DIALOGOS",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 101566460383880
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 236186982613352,
+							"parameters": {
+								"variable": "dialogoCena",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 714187297802315,
+							"parameters": {
+								"variable": "dialogoTerminou",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 495709511477977,
+							"parameters": {
+								"variable": "dialogoTocando",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 641849379475649,
+							"parameters": {
+								"variable": "dialogoQuem",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 792055328292725,
+							"parameters": {
+								"variable": "dialogoTexto",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 817255045981599,
+							"parameters": {
+								"variable": "dialogoModo",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 824651956411047,
+							"parameters": {
+								"variable": "dialogoLinha",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 726194169381227,
+							"parameters": {
+								"variable": "dialogoNova",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 205570715024992,
+							"parameters": {
+								"variable": "dialogoDigitar",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 256295377193273,
+							"parameters": {
+								"variable": "dialogoTempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 617120095183274,
+							"parameters": {
+								"variable": "dialogoAuto",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 759582235523738,
+							"parameters": {
+								"variable": "dialogoEspera",
+								"value": "0"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "balaoFala",
+							"sid": 647837833237162
+						},
+						{
+							"id": "destroy",
+							"objectClass": "textoBalao",
+							"sid": 701759766345399
+						},
+						{
+							"id": "destroy",
+							"objectClass": "setaBalao",
+							"sid": 506821183747506
+						}
+					],
+					"sid": 204050051290656
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 576601925105262
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 178275286341557,
+							"parameters": {
+								"variable": "dialogoTempo",
+								"value": "max(0, dialogoTempo - dt)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 892928301690006,
+							"parameters": {
+								"variable": "dialogoAuto",
+								"value": "max(0, dialogoAuto - dt)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 424340188867778,
+							"parameters": {
+								"variable": "dialogoEspera",
+								"value": "max(0, dialogoEspera - dt)"
+							}
+						}
+					],
+					"sid": 817230141167150
+				},
+				{
+					"eventType": "comment",
+					"text": "uma cena nova comecou (ou a atual foi cancelada com vazio)"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 413124598001537,
+							"parameters": {
+								"variable": "dialogoTocando",
+								"comparison": 1,
+								"value": "dialogoCena"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 977232275214620,
+							"parameters": {
+								"variable": "dialogoTocando",
+								"value": "dialogoCena"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 867654923406948,
+							"parameters": {
+								"variable": "dialogoLinha",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 895154998520944,
+							"parameters": {
+								"variable": "dialogoNova",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 336244301006069,
+							"parameters": {
+								"variable": "dialogoModo",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 475386502344030,
+							"parameters": {
+								"variable": "dialogoTempo",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 113987535513900,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 885625775653221,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 174630601932493,
+									"parameters": {
+										"variable": "dialogoNova",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 854891646121589,
+									"parameters": {
+										"variable": "dialogoDigitar",
+										"value": "0"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "balaoFala",
+									"sid": 681577415689386
+								},
+								{
+									"id": "destroy",
+									"objectClass": "textoBalao",
+									"sid": 307742483116807
+								},
+								{
+									"id": "destroy",
+									"objectClass": "setaBalao",
+									"sid": 673048831955218
+								}
+							],
+							"sid": 912965803987171
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "fala seguinte: procura na lista; se nao existe, a cena acabou"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 235898170876082,
+							"parameters": {
+								"variable": "dialogoNova",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 548293616708226,
+							"parameters": {
+								"variable": "dialogoNova",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 412319681110344,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "has-key",
+									"objectClass": "Dictionary",
+									"sid": 766255879861987,
+									"parameters": {
+										"key": "dialogoCena & \"-\" & dialogoLinha"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 531513327297527,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"value": "lowercase(trim(tokenat(Dictionary.Get(dialogoCena & \"-\" & dialogoLinha), 0, \"|\")))"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 757852046060498,
+									"parameters": {
+										"variable": "dialogoTexto",
+										"value": "tokenat(Dictionary.Get(dialogoCena & \"-\" & dialogoLinha), 1, \"|\")"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 962931249827875,
+									"parameters": {
+										"variable": "dialogoModo",
+										"value": "lowercase(trim(tokenat(Dictionary.Get(dialogoCena & \"-\" & dialogoLinha), 2, \"|\")))"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 106492373966354,
+									"parameters": {
+										"variable": "dialogoTempo",
+										"value": "len(dialogoTexto) / 38"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 628519993777209,
+									"parameters": {
+										"variable": "dialogoAuto",
+										"value": "dialogoTempo + 1.4 + len(dialogoTexto) / 30"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 677824018269633,
+									"parameters": {
+										"variable": "dialogoDigitar",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 440163039103903
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 759635823643194
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 428162321075548,
+									"parameters": {
+										"variable": "dialogoTerminou",
+										"value": "dialogoCena"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 171218115486866,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 671048513390406,
+									"parameters": {
+										"variable": "dialogoTocando",
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 514318870178029,
+									"parameters": {
+										"variable": "dialogoModo",
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 132814774940181,
+									"parameters": {
+										"variable": "dialogoTempo",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 265255438534499,
+									"parameters": {
+										"variable": "dialogoEspera",
+										"value": "0.2"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "balaoFala",
+									"sid": 681986840200058
+								},
+								{
+									"id": "destroy",
+									"objectClass": "textoBalao",
+									"sid": 345136502792108
+								},
+								{
+									"id": "destroy",
+									"objectClass": "setaBalao",
+									"sid": 731650923954720
+								}
+							],
+							"sid": 555899841729306
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 494971012428701,
+							"parameters": {
+								"variable": "dialogoCena",
+								"comparison": 1,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 979250304742253,
+							"parameters": {
+								"first-value": "balaoFala.Count",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 701399447575897,
+							"parameters": {
+								"object-to-create": "balaoFala",
+								"layer": "\"outros textos\"",
+								"x": "-900",
+								"y": "-900",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 137636366190906,
+							"parameters": {
+								"object-to-create": "textoBalao",
+								"layer": "\"outros textos\"",
+								"x": "-900",
+								"y": "-900",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 753090654099461,
+							"parameters": {
+								"object-to-create": "setaBalao",
+								"layer": "\"outros textos\"",
+								"x": "-900",
+								"y": "-900",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 274811525320397
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 800133726476679,
+							"parameters": {
+								"variable": "dialogoDigitar",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-x",
+							"objectClass": "textoBalao",
+							"sid": 119924837951213,
+							"parameters": {
+								"comparison": 5,
+								"x-co-ordinate": "-100000"
+							}
+						},
+						{
+							"id": "compare-x",
+							"objectClass": "balaoFala",
+							"sid": 501158871750223,
+							"parameters": {
+								"comparison": 5,
+								"x-co-ordinate": "-100000"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 482493960458262,
+							"parameters": {
+								"variable": "dialogoDigitar",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "balaoFala",
+							"sid": 288855320536911,
+							"parameters": {
+								"animation": "(dialogoQuem = \"narrador\") ? \"narrador\" : ((len(dialogoTexto) <= 26) ? \"pequeno\" : ((len(dialogoTexto) <= 62) ? \"medio\" : \"grande\"))",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "balaoFala",
+							"sid": 309537642932552,
+							"parameters": {
+								"width": "(dialogoQuem = \"narrador\") ? 792 : ((len(dialogoTexto) <= 26) ? 420 : ((len(dialogoTexto) <= 62) ? 600 : 792))",
+								"height": "(dialogoQuem = \"narrador\") ? 288 : ((len(dialogoTexto) <= 26) ? 168 : ((len(dialogoTexto) <= 62) ? 228 : 288))"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "textoBalao",
+							"sid": 465892619999947,
+							"parameters": {
+								"width": "balaoFala.Width - 56",
+								"height": "balaoFala.Height - 50"
+							}
+						},
+						{
+							"id": "typewriter-text",
+							"objectClass": "textoBalao",
+							"sid": 320908711494457,
+							"parameters": {
+								"text": "dialogoTexto",
+								"duration": "dialogoTempo"
+							}
+						}
+					],
+					"sid": 975704946296286
+				},
+				{
+					"eventType": "comment",
+					"text": "de quem e o balao. Pra criar um personagem novo, copie um destes blocos"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 246282093283542
+						}
+					],
+					"actions": [],
+					"sid": 910676976599800,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 451208094450341,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"abstrato\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 135059504195947,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "mascoteAbstrato.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 628690432030446,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "mascoteAbstrato.Y - mascoteAbstrato.Height * 0.52"
+									}
+								}
+							],
+							"sid": 810350263222282
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 560828171448578,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"venymar\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 326245407167752,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "player.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 128651120080043,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "player.Y - player.Height * 1.02"
+									}
+								}
+							],
+							"sid": 522428950060745
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 238166416499304,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"boss\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 620471693896943,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "bosses.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 649483152077966,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "bosses.BBoxTop + 60"
+									}
+								}
+							],
+							"sid": 248985137948158
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 180059607709195,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"narrador\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 164407261023756,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "ViewportLeft(0) + ViewportWidth(0) / 2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 754071661240928,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "ViewportTop(0) + ViewportHeight(0) - 40"
+									}
+								}
+							],
+							"sid": 152425132522271
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "balaoFala",
+									"sid": 266734438751993,
+									"parameters": {
+										"x": "clamp(dialogoX, ViewportLeft(0) + Self.Width / 2 + 10, ViewportLeft(0) + ViewportWidth(0) - Self.Width / 2 - 10)",
+										"y": "clamp(dialogoY, ViewportTop(0) + Self.Height + 10, ViewportTop(0) + ViewportHeight(0) - 10)"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "textoBalao",
+									"sid": 295591840490809,
+									"parameters": {
+										"x": "balaoFala.X",
+										"y": "balaoFala.Y - 30 - (balaoFala.Height - 30) / 2"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "setaBalao",
+									"sid": 531532281169640,
+									"parameters": {
+										"x": "balaoFala.X + balaoFala.Width / 2 - 34",
+										"y": "balaoFala.Y - 40"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "setaBalao",
+									"sid": 495843007122509,
+									"parameters": {
+										"opacity": "((dialogoTempo <= 0) & (dialogoModo = \"\")) ? 100 : 0"
+									}
+								}
+							],
+							"sid": 558003554280433
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "passar a fala: E, ENTER ou clique. Se ainda esta digitando, mostra o texto todo"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 601523724113110,
+							"parameters": {
+								"key": 69
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 387665760936122,
+							"parameters": {
+								"key": 13
+							}
+						},
+						{
+							"id": "on-click",
+							"objectClass": "Mouse",
+							"sid": 643185764067508,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 795247305662216,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 434345569766654,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 1,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 920534319661418,
+									"parameters": {
+										"variable": "dialogoModo",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 459675947658051,
+									"parameters": {
+										"variable": "pause",
+										"comparison": 1,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 701622608508527,
+									"parameters": {
+										"variable": "dialogoNova",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 183046218123384,
+									"parameters": {
+										"variable": "dialogoDigitar",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 569734816451666,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 281911230416406,
+											"parameters": {
+												"variable": "dialogoTempo",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 339457146924575,
+											"parameters": {
+												"variable": "dialogoTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "typewriter-finish",
+											"objectClass": "textoBalao",
+											"sid": 162442405213693
+										}
+									],
+									"sid": 236249721613405
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 722564050125868
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 905677056823219,
+											"parameters": {
+												"variable": "dialogoLinha",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 767126527143743,
+											"parameters": {
+												"variable": "dialogoNova",
+												"value": "1"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 573314712222367,
+											"parameters": {
+												"audio-file": "selecionar opcoes som",
+												"loop": "not-looping",
+												"volume": "audioSfx + 4",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 836479010950674
+								}
+							]
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 399336144390654,
+							"parameters": {
+								"variable": "dialogoCena",
+								"comparison": 1,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 818417921789490,
+							"parameters": {
+								"variable": "dialogoModo",
+								"comparison": 0,
+								"value": "\"auto\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 487500127472650,
+							"parameters": {
+								"variable": "dialogoAuto",
+								"comparison": 3,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 370391766857298,
+							"parameters": {
+								"variable": "dialogoNova",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 620932392116690,
+							"parameters": {
+								"variable": "dialogoLinha",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 636250959973827,
+							"parameters": {
+								"variable": "dialogoNova",
+								"value": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 496522705248050,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 927771545801278
+				}
+			],
+			"sid": 497773089976233
+		}
+	],
+	"sid": 137428463652660
+}

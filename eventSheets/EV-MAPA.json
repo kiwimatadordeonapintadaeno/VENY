@@ -1,0 +1,1399 @@
+{
+	"name": "EV-MAPA",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-DIALOGOS"
+		},
+		{
+			"eventType": "variable",
+			"name": "mapaPronto",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 775582604303516
+		},
+		{
+			"eventType": "variable",
+			"name": "mapaAndando",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 357333015451591
+		},
+		{
+			"eventType": "variable",
+			"name": "mapaSaindo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 226123225815947
+		},
+		{
+			"eventType": "variable",
+			"name": "mapaEntrar",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 112827440588214
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "MAPA",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 731781091705870
+						}
+					],
+					"actions": [
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 683410832512915,
+							"parameters": {
+								"time-scale": "1"
+							}
+						},
+						{
+							"id": "stop-all",
+							"objectClass": "Audio",
+							"sid": 567072643690512
+						},
+						{
+							"id": "remove-all-effects",
+							"objectClass": "Audio",
+							"sid": 900188646850855,
+							"parameters": {
+								"tag": "\"musica\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 288299476043056,
+							"parameters": {
+								"variable": "mapaPronto",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 254724190141956,
+							"parameters": {
+								"variable": "mapaAndando",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 815218310566559,
+							"parameters": {
+								"variable": "mapaSaindo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 101581849113572,
+							"parameters": {
+								"variable": "mapaEntrar",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 626239256004621,
+							"parameters": {
+								"variable": "iniciarFase",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 813212076904535,
+							"parameters": {
+								"variable": "pause",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 853328821943903,
+							"parameters": {
+								"variable": "vitoria",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 232618844608407,
+							"parameters": {
+								"variable": "finalFase5",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 795148991442257,
+							"parameters": {
+								"variable": "brilhoDasLayers",
+								"value": "100"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 829594131358042,
+							"parameters": {
+								"variable": "mortesDoPlayer",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 819452225946287,
+							"parameters": {
+								"variable": "criticosDoPlayer",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 806291915938730,
+							"parameters": {
+								"variable": "menuPrincipal",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 285171684260340,
+							"parameters": {
+								"variable": "veioDoMapa",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 830165336461056,
+							"parameters": {
+								"variable": "opcaoSelecionada",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 647660558288926,
+							"parameters": {
+								"variable": "faseLiberada",
+								"value": "clamp(faseLiberada, 1, 5)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 853513891401090,
+							"parameters": {
+								"variable": "noAtual",
+								"value": "clamp(noAtual, 1, faseLiberada)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "player",
+							"sid": 806499811292042,
+							"parameters": {
+								"animation": "\"parado-\" & skin",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "armaVenymar",
+							"sid": 101855564834197,
+							"parameters": {
+								"animation": "\"frente-\" & skin",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-mirrored",
+							"objectClass": "player",
+							"sid": 907632358192691,
+							"parameters": {
+								"state": "not-mirrored"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 429661804477141,
+							"parameters": {
+								"audio-file": "menu principal venymar",
+								"loop": "looping",
+								"volume": "audioMusica",
+								"stereo-pan": "0",
+								"tag-optional": "\"musica\""
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "telaPreta",
+							"sid": 968780622372980,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "telaPreta",
+							"sid": 805488925716617,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.8",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 488912604788952,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "noFase",
+									"sid": 161172195034473,
+									"parameters": {
+										"instance-variable": "numero",
+										"comparison": 0,
+										"value": "noAtual"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "player",
+									"sid": 923667893541238,
+									"parameters": {
+										"x": "noFase.X",
+										"y": "noFase.Y"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "mascoteAbstrato",
+									"sid": 618364079822423,
+									"parameters": {
+										"x": "noFase.X - 100",
+										"y": "noFase.Y - 130"
+									}
+								}
+							],
+							"sid": 929040612758914
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 145187545951613,
+									"parameters": {
+										"seconds": "0.9"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 826112192385165,
+									"parameters": {
+										"variable": "mapaPronto",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 625525034238589
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 938578173541033
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position-to-another-object",
+							"objectClass": "armaVenymar",
+							"sid": 123648127714502,
+							"parameters": {
+								"object": "player",
+								"image-point-optional": "1"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoMapa",
+							"sid": 376095937024130,
+							"parameters": {
+								"text": "\"FASE \" & noAtual & \": \" & tokenat(\"CRIANÇA ROXA|CIENTISTA AMARELO|VERDE|VAMPIRO|???\", noAtual - 1, \"|\") & newline & \"[size=24]A e D andam   ENTER entra   ESC volta pro menu[/size]\""
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "mascoteAbstrato",
+							"sid": 686969785625351,
+							"parameters": {
+								"x": "lerp(Self.X, player.X - 100, 1 - 0.01 ^ dt)",
+								"y": "lerp(Self.Y, player.Y - 130 + sin(time * 140) * 9, 1 - 0.01 ^ dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "mascoteAbstrato",
+							"sid": 989675006309514,
+							"parameters": {
+								"animation": "((dialogoTempo > 0) & (dialogoQuem = \"abstrato\")) ? \"falando\" : \"voando\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 110932840681621,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-mirrored",
+									"objectClass": "player",
+									"sid": 121229509138679
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle",
+									"objectClass": "armaVenymar",
+									"sid": 788630259072439,
+									"parameters": {
+										"angle": "160"
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "armaVenymar",
+									"sid": 640501096800941,
+									"parameters": {
+										"height": "-20"
+									}
+								}
+							],
+							"sid": 275526270704434
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 958949795182322
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle",
+									"objectClass": "armaVenymar",
+									"sid": 809109657091319,
+									"parameters": {
+										"angle": "20"
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "armaVenymar",
+									"sid": 776429079930204,
+									"parameters": {
+										"height": "20"
+									}
+								}
+							],
+							"sid": 273015058056612
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 181493116634152,
+									"parameters": {
+										"object": "noFase"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "noFase",
+									"sid": 443753546796468,
+									"parameters": {
+										"animation": "(noFase.numero < faseLiberada) ? \"vencida\" : ((noFase.numero = faseLiberada) ? \"aberta\" : \"bloqueada\")",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 181386094553444
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "quando libera uma fase nova, o Abstrato comenta (cenas mapa-1 ate mapa-5)"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 605436068585271,
+							"parameters": {
+								"variable": "mapaPronto",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 939235347040244,
+							"parameters": {
+								"variable": "faseVista",
+								"comparison": 2,
+								"value": "faseLiberada"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 839203575845739,
+							"parameters": {
+								"variable": "faseVista",
+								"value": "faseLiberada"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 150205468390587,
+							"parameters": {
+								"variable": "dialogoCena",
+								"value": "\"mapa-\" & faseLiberada"
+							}
+						}
+					],
+					"sid": 413767345898188
+				},
+				{
+					"eventType": "comment",
+					"text": "andar"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 282364184124798,
+							"parameters": {
+								"key": 68
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 994242003309146,
+							"parameters": {
+								"key": 39
+							}
+						}
+					],
+					"actions": [],
+					"sid": 160125442228678,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 896737654890633,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 430384877752968,
+									"parameters": {
+										"variable": "dialogoEspera",
+										"comparison": 3,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 810429348034550,
+									"parameters": {
+										"variable": "mapaAndando",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 627407158231187,
+									"parameters": {
+										"variable": "mapaSaindo",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 224771266931352,
+									"parameters": {
+										"variable": "mapaPronto",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 533038440393874,
+									"parameters": {
+										"variable": "noAtual",
+										"comparison": 2,
+										"value": "faseLiberada"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 882338306198161,
+									"parameters": {
+										"variable": "noAtual",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 968538259340522,
+									"parameters": {
+										"variable": "mapaAndando",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 421005750129332
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 413625451104096,
+							"parameters": {
+								"key": 65
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 744008576452202,
+							"parameters": {
+								"key": 37
+							}
+						}
+					],
+					"actions": [],
+					"sid": 847418721221243,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 879923639532889,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 400753119370284,
+									"parameters": {
+										"variable": "dialogoEspera",
+										"comparison": 3,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 574245780904062,
+									"parameters": {
+										"variable": "mapaAndando",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 859749012023347,
+									"parameters": {
+										"variable": "mapaSaindo",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 585320919595084,
+									"parameters": {
+										"variable": "mapaPronto",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 974592685768853,
+									"parameters": {
+										"variable": "noAtual",
+										"comparison": 4,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "subtract-from-eventvar",
+									"objectClass": "System",
+									"sid": 819629462924688,
+									"parameters": {
+										"variable": "noAtual",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 728333911170971,
+									"parameters": {
+										"variable": "mapaAndando",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 106040495529034
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 770928666543584,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "noFase"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 185830090000981,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 168830040502222,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 861472429554608,
+									"parameters": {
+										"variable": "dialogoEspera",
+										"comparison": 3,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 538233118739265,
+									"parameters": {
+										"variable": "mapaAndando",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 223600861422217,
+									"parameters": {
+										"variable": "mapaSaindo",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 204340747893540,
+									"parameters": {
+										"variable": "mapaPronto",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 972656239254181,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "noFase",
+											"sid": 748365399157353,
+											"parameters": {
+												"instance-variable": "numero",
+												"comparison": 4,
+												"value": "faseLiberada"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 900417011690044,
+											"parameters": {
+												"audio-file": "placa errada som",
+												"loop": "not-looping",
+												"volume": "audioSfx",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 228608113247001
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 240050886961342
+										}
+									],
+									"actions": [],
+									"sid": 591011761091755,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "noFase",
+													"sid": 915729704752485,
+													"parameters": {
+														"instance-variable": "numero",
+														"comparison": 0,
+														"value": "noAtual"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 852057086493408,
+													"parameters": {
+														"variable": "mapaEntrar",
+														"value": "1"
+													}
+												}
+											],
+											"sid": 819628518646291
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 828448576195507
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 310145950055995,
+													"parameters": {
+														"variable": "noAtual",
+														"value": "noFase.numero"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 117368262265349,
+													"parameters": {
+														"variable": "mapaAndando",
+														"value": "1"
+													}
+												}
+											],
+											"sid": 883693610911249
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 303419037442098,
+							"parameters": {
+								"variable": "mapaAndando",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "noFase",
+							"sid": 785621749991086,
+							"parameters": {
+								"instance-variable": "numero",
+								"comparison": 0,
+								"value": "noAtual"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 786666970894154,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 264058476317308
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 114069142525872,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "player",
+									"sid": 114944859139720,
+									"parameters": {
+										"animation": "\"correr-\" & skin",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "player",
+									"sid": 250839298959104,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "position",
+										"end-x": "noFase.X",
+										"end-y": "noFase.Y",
+										"time": "0.7",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 817736387710509,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-x",
+											"objectClass": "noFase",
+											"sid": 532211625159958,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "player.X"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "player",
+											"sid": 274444048751582,
+											"parameters": {
+												"state": "mirrored"
+											}
+										}
+									],
+									"sid": 432034847046861
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 769940368667346
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "player",
+											"sid": 590153143195481,
+											"parameters": {
+												"state": "not-mirrored"
+											}
+										}
+									],
+									"sid": 420536361870509
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 912343501393882,
+											"parameters": {
+												"seconds": "0.75"
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "player",
+											"sid": 232722096606591,
+											"parameters": {
+												"animation": "\"parado-\" & skin",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 826613002293244,
+											"parameters": {
+												"variable": "mapaAndando",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 112721171252045
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "entrar na fase"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 665380322707945,
+							"parameters": {
+								"key": 13
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 183925865465465,
+							"parameters": {
+								"key": 32
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 805624550464231,
+							"parameters": {
+								"key": 69
+							}
+						}
+					],
+					"actions": [],
+					"sid": 438758812262094,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 278500143954401,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 121393190305497,
+									"parameters": {
+										"variable": "dialogoEspera",
+										"comparison": 3,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 916741856958377,
+									"parameters": {
+										"variable": "mapaAndando",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 330615224630373,
+									"parameters": {
+										"variable": "mapaSaindo",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 249294383903194,
+									"parameters": {
+										"variable": "mapaPronto",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 163620761488051,
+									"parameters": {
+										"variable": "mapaEntrar",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 582718732681826
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 144090891751321,
+							"parameters": {
+								"variable": "mapaEntrar",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 191733743855334,
+							"parameters": {
+								"variable": "mapaSaindo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 796879188240627,
+							"parameters": {
+								"variable": "mapaSaindo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 579019283872258,
+							"parameters": {
+								"audio-file": "escolher opcao do menu som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 11",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "telaPreta",
+							"sid": 854246297445514,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.7",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 817297820620536,
+							"parameters": {
+								"seconds": "0.9"
+							}
+						},
+						{
+							"id": "stop-all",
+							"objectClass": "Audio",
+							"sid": 554745214930742
+						},
+						{
+							"id": "go-to-layout-by-name",
+							"objectClass": "System",
+							"sid": 415579495839828,
+							"parameters": {
+								"layout": "\"fase \" & noAtual"
+							}
+						}
+					],
+					"sid": 582040141834697
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 964265357428908,
+							"parameters": {
+								"key": 27
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 866069219199862,
+							"parameters": {
+								"key": 8
+							}
+						}
+					],
+					"actions": [],
+					"sid": 623886500135457,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 934728202796036,
+									"parameters": {
+										"variable": "mapaSaindo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 524496086590203,
+									"parameters": {
+										"variable": "mapaSaindo",
+										"value": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "telaPreta",
+									"sid": 753125454028664,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.7",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 486718361706800,
+									"parameters": {
+										"seconds": "0.9"
+									}
+								},
+								{
+									"id": "stop-all",
+									"objectClass": "Audio",
+									"sid": 580648782897870
+								},
+								{
+									"id": "go-to-layout",
+									"objectClass": "System",
+									"sid": 737314011402644,
+									"parameters": {
+										"layout": "menu principal"
+									}
+								}
+							],
+							"sid": 120385419048648
+						}
+					],
+					"isOrBlock": true
+				}
+			],
+			"sid": 322257461372907
+		}
+	],
+	"sid": 504246003867731
+}
