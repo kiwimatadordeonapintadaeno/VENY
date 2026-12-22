@@ -172,6 +172,14 @@
 			],
 			"actions": [
 				{
+					"id": "set-time-scale",
+					"objectClass": "System",
+					"sid": 196178262084317,
+					"parameters": {
+						"time-scale": "1"
+					}
+				},
+				{
 					"id": "reset-global-variables",
 					"objectClass": "System",
 					"sid": 869720571856578,
@@ -2401,7 +2409,80 @@
 											}
 										}
 									],
-									"sid": 984916448012910
+									"sid": 984916448012910,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 213079200492381,
+													"parameters": {
+														"key": 13
+													}
+												},
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 225693792469520,
+													"parameters": {
+														"key": 32
+													}
+												}
+											],
+											"actions": [],
+											"sid": 145665158545539,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-eventvar",
+															"objectClass": "System",
+															"sid": 515674562932459,
+															"parameters": {
+																"variable": "trocandoDeTela",
+																"comparison": 0,
+																"value": "0"
+															}
+														},
+														{
+															"id": "trigger-once-while-true",
+															"objectClass": "System",
+															"sid": 419506108293475
+														}
+													],
+													"actions": [
+														{
+															"id": "stop-all",
+															"objectClass": "Audio",
+															"sid": 174122119325057
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 124624211371149,
+															"parameters": {
+																"variable": "menuPrincipal",
+																"value": "0"
+															}
+														},
+														{
+															"id": "go-to-layout",
+															"objectClass": "System",
+															"sid": 691826171258269,
+															"parameters": {
+																"layout": "fase 4"
+															}
+														}
+													],
+													"sid": 919628134421024
+												}
+											],
+											"isOrBlock": true
+										}
+									]
 								},
 								{
 									"eventType": "block",

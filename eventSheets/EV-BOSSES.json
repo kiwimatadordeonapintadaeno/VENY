@@ -209,27 +209,6 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "every-tick",
-													"objectClass": "System",
-													"sid": 311297007081916
-												}
-											],
-											"actions": [
-												{
-													"id": "set-width",
-													"objectClass": "barraVidaBoss",
-													"sid": 665882362700403,
-													"parameters": {
-														"width": "lerp(Self.Width, criancaRoxa.vida, 0.1)"
-													}
-												}
-											],
-											"sid": 310969800156733
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
 													"id": "compare-instance-variable",
 													"objectClass": "criancaRoxa",
 													"sid": 842482450864953,
@@ -8074,6 +8053,16 @@
 											"parameters": {
 												"variable": "spawn_de_maca"
 											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 304563166565277,
+											"parameters": {
+												"variable": "vitoria",
+												"comparison": 0,
+												"value": "0"
+											}
 										}
 									],
 									"actions": [],
@@ -8162,7 +8151,7 @@
 											"behaviorType": "Orbit",
 											"parameters": {
 												"x": "lerp(Self.Orbit.TargetX, player.X, 0.05)",
-												"y": "lerp(Self.Orbit.TargetY, player.X, 0.05)"
+												"y": "lerp(Self.Orbit.TargetY, player.Y, 0.05)"
 											}
 										},
 										{
@@ -10504,16 +10493,20 @@
 									"isActiveOnStart": true,
 									"children": [
 										{
+											"eventType": "comment",
+											"text": "ULTIMA PARTE: o verde volta pro centro e voce termina de derrotar ele"
+										},
+										{
 											"eventType": "block",
 											"conditions": [
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "verde",
-													"sid": 240190114702563,
+													"sid": 618662055330627,
 													"parameters": {
 														"instance-variable": "bossesAtk",
 														"comparison": 5,
-														"value": "3"
+														"value": "4"
 													}
 												}
 											],
@@ -10526,21 +10519,202 @@
 														{
 															"id": "trigger-once-while-true",
 															"objectClass": "System",
-															"sid": 444269647451638
+															"sid": 277695640264651
+														}
+													],
+													"actions": [
+														{
+															"id": "tween-two-properties",
+															"objectClass": "verde",
+															"sid": 331363044999528,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "position",
+																"end-x": "LayoutWidth/2",
+																"end-y": "480",
+																"time": "2",
+																"ease": "easeinoutexpo",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														}
+													],
+													"sid": 866407715687218
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "verde",
+															"sid": 348132321621045,
+															"parameters": {
+																"instance-variable": "bossesVida",
+																"comparison": 3,
+																"value": "0"
+															}
 														}
 													],
 													"actions": [],
-													"sid": 576135142851770
+													"sid": 432894185728884,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "trigger-once-while-true",
+																	"objectClass": "System",
+																	"sid": 248348336473339
+																}
+															],
+															"actions": [
+																{
+																	"id": "spawn-another-object",
+																	"objectClass": "verde",
+																	"sid": 221409043652885,
+																	"parameters": {
+																		"object": "explosaoBoss",
+																		"layer": "\"inimigos\"",
+																		"image-point": "0",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 489441127813901,
+																	"parameters": {
+																		"variable": "vitoria",
+																		"value": "1"
+																	}
+																}
+															],
+															"sid": 561944500008850
+														}
+													]
 												}
 											]
 										}
 									],
 									"sid": 520745130088856
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 856464234800475,
+											"parameters": {
+												"variable": "vitoria",
+												"comparison": 5,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "maca",
+											"sid": 909228687202666
+										}
+									],
+									"sid": 895097713755162
 								}
 							]
 						}
 					],
 					"sid": 313222480263947
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "VAMPIRO",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 470919082766803,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 4\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 715928588301505,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "OS ATAQUES DO VAMPIRO ENTRAM AQUI (bossesAtk = 1 quando a luta comeca)"
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "vampiro",
+											"sid": 242478474817196,
+											"parameters": {
+												"instance-variable": "bossesVida",
+												"comparison": 3,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 683994559929947,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 517954277576895
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "vampiro",
+													"sid": 876936979192920,
+													"parameters": {
+														"object": "explosaoBoss",
+														"layer": "\"inimigos\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 971786848319272,
+													"parameters": {
+														"variable": "vitoria",
+														"value": "1"
+													}
+												}
+											],
+											"sid": 551239037806366
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 797865597025474
 				},
 				{
 					"eventType": "group",
@@ -11857,6 +12031,107 @@
 										}
 									],
 									"sid": 204357148552842
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 874885639854483,
+											"parameters": {
+												"variable": "finalFase5",
+												"comparison": 0,
+												"value": "1"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "abstrato",
+											"sid": 238215536932113,
+											"parameters": {
+												"instance-variable": "bossesVida",
+												"comparison": 3,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 754749191345280,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 553778961836384
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 463397559992187,
+													"parameters": {
+														"variable": "finalFase5",
+														"value": "2"
+													}
+												},
+												{
+													"id": "stop-all",
+													"objectClass": "Audio",
+													"sid": 254624500656400
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "abstrato",
+													"sid": 182228949383534,
+													"parameters": {
+														"object": "explosaoBoss",
+														"layer": "\"inimigos\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 201233877378187,
+													"parameters": {
+														"audio-file": "explosao amarelo",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												},
+												{
+													"id": "destroy",
+													"objectClass": "abstrato",
+													"sid": 967881726153142
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 772093915895402,
+													"parameters": {
+														"seconds": "3"
+													}
+												},
+												{
+													"id": "go-to-layout",
+													"objectClass": "System",
+													"sid": 216718836819279,
+													"parameters": {
+														"layout": "creditos"
+													}
+												}
+											],
+											"sid": 393271746909956
+										}
+									]
 								}
 							]
 						},
@@ -11924,6 +12199,96 @@
 										"y": "1200",
 										"create-hierarchy": false,
 										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "abstrato",
+									"sid": 115273509793070,
+									"parameters": {
+										"instance-variable": "bossesVida",
+										"value": "1055"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "abstrato",
+									"sid": 587613827539044,
+									"parameters": {
+										"instance-variable": "podeLevarDano",
+										"value": "1"
+									}
+								},
+								{
+									"id": "stop-all-tweens",
+									"objectClass": "portaSaida",
+									"sid": 852826584833270,
+									"behaviorType": "Tween"
+								},
+								{
+									"id": "set-position",
+									"objectClass": "portaSaida",
+									"sid": 962698590453510,
+									"parameters": {
+										"x": "-600",
+										"y": "-600"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 164587184513080,
+									"parameters": {
+										"group-name": "\"PAUSE\"",
+										"state": "activated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 881508720162662,
+									"parameters": {
+										"group-name": "\"FUNCAO LEVAR DANO\"",
+										"state": "activated"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "vidas",
+									"sid": 760114004758214,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 392250620393834,
+									"parameters": {
+										"object-to-create": "barraVidaBoss",
+										"layer": "\"boss\"",
+										"x": "LayoutWidth/2 - 1055/2",
+										"y": "-100",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 776117961776085,
+									"parameters": {
+										"variable": "vidaMaxBoss",
+										"value": "1055"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 852620350926392,
+									"parameters": {
+										"variable": "finalFase5",
+										"value": "1"
 									}
 								},
 								{

@@ -62,6 +62,36 @@
 			"sid": 339273493493718
 		},
 		{
+			"eventType": "variable",
+			"name": "vidaMaxBoss",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 696538406119463
+		},
+		{
+			"eventType": "variable",
+			"name": "vidaAtualBoss",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 609521805411011
+		},
+		{
+			"eventType": "variable",
+			"name": "finalFase5",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 500504047331699
+		},
+		{
 			"eventType": "include",
 			"includeSheet": "EV-BOSSES"
 		},
@@ -324,6 +354,33 @@
 									"parameters": {
 										"variable": "vitoria",
 										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 534280388737018,
+									"parameters": {
+										"variable": "finalFase5",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 910130647389214,
+									"parameters": {
+										"variable": "vidaMaxBoss",
+										"value": "LayoutName = \"fase 2\" ? 2600 : max(1, bosses.bossesVida)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 398503983813376,
+									"parameters": {
+										"variable": "vidaAtualBoss",
+										"value": "vidaMaxBoss"
 									}
 								},
 								{
@@ -1542,90 +1599,18 @@
 												"create-hierarchy": false,
 												"template-name": "\"\""
 											}
+										},
+										{
+											"id": "set-text",
+											"objectClass": "textoCreditos",
+											"sid": 592783191244666,
+											"parameters": {
+												"text": "\"SUA BATALHA DUROU \" & zeropad(tempoMin, 2) & \":\" & zeropad(tempoSeg, 2)"
+											}
 										}
 									],
 									"sid": 124789419150981,
 									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-eventvar",
-													"objectClass": "System",
-													"sid": 717213070076016,
-													"parameters": {
-														"variable": "tempoMin",
-														"comparison": 2,
-														"value": "10"
-													}
-												}
-											],
-											"actions": [],
-											"sid": 875907802600446,
-											"children": [
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "trigger-once-while-true",
-															"objectClass": "System",
-															"sid": 324795698111652
-														}
-													],
-													"actions": [
-														{
-															"id": "set-text",
-															"objectClass": "textoCreditos",
-															"sid": 899339977599127,
-															"parameters": {
-																"text": "\"SUA BATALHA DUROU 0\" & tempoMin & \":\" & tempoSeg"
-															}
-														}
-													],
-													"sid": 909763492386346
-												}
-											]
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-eventvar",
-													"objectClass": "System",
-													"sid": 281120085655838,
-													"parameters": {
-														"variable": "tempoSeg",
-														"comparison": 2,
-														"value": "10"
-													}
-												}
-											],
-											"actions": [],
-											"sid": 407676482565099,
-											"children": [
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "trigger-once-while-true",
-															"objectClass": "System",
-															"sid": 428238417548194
-														}
-													],
-													"actions": [
-														{
-															"id": "set-text",
-															"objectClass": "textoCreditos",
-															"sid": 828939971060827,
-															"parameters": {
-																"text": "\"SUA BATALHA DUROU \" & tempoMin & \":0\" & tempoSeg"
-															}
-														}
-													],
-													"sid": 573286889132614
-												}
-											]
-										},
 										{
 											"eventType": "block",
 											"conditions": [],
@@ -3473,11 +3458,13 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "every-x-seconds",
+							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 411094867433683,
+							"sid": 875577046308502,
 							"parameters": {
-								"interval-seconds": "60"
+								"variable": "tempoSeg",
+								"comparison": 5,
+								"value": "60"
 							}
 						}
 					],
@@ -3502,6 +3489,208 @@
 						}
 					],
 					"sid": 425565172498268
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "BARRA DE VIDA DO BOSS (todas as fases)"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 713623117657640
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "barraVidaBoss",
+					"sid": 546473437006671,
+					"parameters": {
+						"x": "LayoutWidth/2 - 1055/2"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "barraVidaBoss",
+					"sid": 973590128511147,
+					"parameters": {
+						"width": "lerp(Self.Width, 1055 * clamp(vidaAtualBoss / vidaMaxBoss, 0, 1), 0.1)"
+					}
+				}
+			],
+			"sid": 803426902171050,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 286135617178964,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 0,
+								"second-value": "\"fase 2\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 138182960628742,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 812791362022009,
+									"parameters": {
+										"first-value": "amarelo.Count",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 842970521280142,
+									"parameters": {
+										"variable": "vidaAtualBoss",
+										"value": "max(1000, amarelo.bossesVida - 900)"
+									}
+								}
+							],
+							"sid": 454870038010315
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 831389303746685
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 683403856740344,
+									"parameters": {
+										"variable": "vidaAtualBoss",
+										"value": "amareloMonstro.Count > 0 ? amareloMonstro.vidaMiniBosses : 0"
+									}
+								}
+							],
+							"sid": 395101479734344
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 777879576846205
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 197344963237413,
+							"parameters": {
+								"variable": "vidaAtualBoss",
+								"value": "bosses.Count > 0 ? bosses.bossesVida : 0"
+							}
+						}
+					],
+					"sid": 670395508611235
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 582384904776790,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 0,
+								"second-value": "\"fase 1\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 908776183540231,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 263660993506142,
+									"parameters": {
+										"variable": "iniciarFase",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 445332669538758,
+									"parameters": {
+										"first-value": "(vitoria = 0 & LayoutName <> \"fase 5\") | finalFase5 = 1",
+										"comparison": 1,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "barraVidaBoss",
+									"sid": 945653481695954,
+									"parameters": {
+										"y": "lerp(Self.Y, 105, 0.1)"
+									}
+								}
+							],
+							"sid": 364865120179043
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 755981100147763
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "barraVidaBoss",
+									"sid": 331480719930826,
+									"parameters": {
+										"y": "lerp(Self.Y, -100, 0.1)"
+									}
+								}
+							],
+							"sid": 777569581374804
+						}
+					]
 				}
 			]
 		}

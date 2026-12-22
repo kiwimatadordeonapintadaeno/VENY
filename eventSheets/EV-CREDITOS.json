@@ -2,10 +2,6 @@
 	"name": "EV-CREDITOS",
 	"events": [
 		{
-			"eventType": "comment",
-			"text": "TESTE DO CLAUDE: se voce esta vendo isso no GitHub Desktop, funcionou!"
-		},
-		{
 			"eventType": "variable",
 			"name": "tempoTextoVenymarEscrever",
 			"type": "number",
@@ -183,6 +179,99 @@
 				}
 			],
 			"sid": 105040151733237
+		},
+		{
+			"eventType": "comment",
+			"text": "SAIR DOS CREDITOS: Esc, Enter, Espaco, Backspace ou quando o texto acaba"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 802771933572160,
+					"parameters": {
+						"key": 27
+					}
+				},
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 954525780918206,
+					"parameters": {
+						"key": 13
+					}
+				},
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 550016061808550,
+					"parameters": {
+						"key": 32
+					}
+				},
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 599737488052116,
+					"parameters": {
+						"key": 8
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 929122186709013,
+					"parameters": {
+						"layout": "menu principal"
+					}
+				}
+			],
+			"sid": 306017939502288,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 898093888381255,
+					"parameters": {
+						"first-value": "textoCreditos.Y + textoCreditos.Height/2",
+						"comparison": 2,
+						"second-value": "0"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 686721121826631,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 154585832682779
+						}
+					],
+					"actions": [
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 197235222934156,
+							"parameters": {
+								"layout": "menu principal"
+							}
+						}
+					],
+					"sid": 587303693047341
+				}
+			]
 		}
 	],
 	"sid": 372343972246286
