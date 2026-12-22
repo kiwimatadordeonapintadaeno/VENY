@@ -2,6 +2,10 @@
 	"name": "EV-CREDITOS",
 	"events": [
 		{
+			"eventType": "comment",
+			"text": "TESTE DO CLAUDE: se voce esta vendo isso no GitHub Desktop, funcionou!"
+		},
+		{
 			"eventType": "variable",
 			"name": "tempoTextoVenymarEscrever",
 			"type": "number",
