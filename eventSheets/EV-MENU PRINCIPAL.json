@@ -115,7 +115,7 @@
 			"eventType": "variable",
 			"name": "audioSfx",
 			"type": "number",
-			"initialValue": "0",
+			"initialValue": "-11",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -125,7 +125,7 @@
 			"eventType": "variable",
 			"name": "audioMusica",
 			"type": "number",
-			"initialValue": "0",
+			"initialValue": "-10",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -180,11 +180,124 @@
 					}
 				},
 				{
-					"id": "reset-global-variables",
+					"type": "comment",
+					"text": "zera so o que e da partida; volume, skin e tela cheia continuam"
+				},
+				{
+					"id": "set-eventvar-value",
 					"objectClass": "System",
-					"sid": 869720571856578,
+					"sid": 109931339076937,
 					"parameters": {
-						"reset-static": true
+						"variable": "opcaoDoMenu",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 319900330407227,
+					"parameters": {
+						"variable": "trocandoDeTela",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 767590398323072,
+					"parameters": {
+						"variable": "faseSelecionada",
+						"value": "-1"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 215841558025027,
+					"parameters": {
+						"variable": "menuPrincipal",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 250026409284723,
+					"parameters": {
+						"variable": "mortesDoPlayer",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 964750516268870,
+					"parameters": {
+						"variable": "criticosDoPlayer",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 459883004486912,
+					"parameters": {
+						"variable": "tempoSeg",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 561184174794948,
+					"parameters": {
+						"variable": "tempoMin",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 574607485529371,
+					"parameters": {
+						"variable": "iniciarFase",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 122426916715212,
+					"parameters": {
+						"variable": "brilhoDasLayers",
+						"value": "100"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 780421737288704,
+					"parameters": {
+						"variable": "pause",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 673641938473232,
+					"parameters": {
+						"variable": "vitoria",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 114009540355253,
+					"parameters": {
+						"variable": "finalFase5",
+						"value": "0"
 					}
 				},
 				{
@@ -203,14 +316,6 @@
 					"id": "stop-all",
 					"objectClass": "Audio",
 					"sid": 270655646651132
-				},
-				{
-					"id": "reset-global-variables",
-					"objectClass": "System",
-					"sid": 638758432171693,
-					"parameters": {
-						"reset-static": true
-					}
 				},
 				{
 					"id": "set-eventvar-value",
@@ -532,7 +637,7 @@
 											"parameters": {
 												"audio-file": "som inicio venymar",
 												"loop": "not-looping",
-												"volume": "-5",
+												"volume": "audioSfx + 6",
 												"stereo-pan": "0",
 												"tag-optional": "\"menu\""
 											}
@@ -552,7 +657,7 @@
 											"parameters": {
 												"audio-file": "som inicio venymar",
 												"loop": "not-looping",
-												"volume": "-5",
+												"volume": "audioSfx + 6",
 												"stereo-pan": "0",
 												"tag-optional": "\"menu\""
 											}
@@ -572,7 +677,7 @@
 											"parameters": {
 												"audio-file": "som inicio venymar 2",
 												"loop": "not-looping",
-												"volume": "0",
+												"volume": "audioSfx + 11",
 												"stereo-pan": "0",
 												"tag-optional": "\"menu\""
 											}
@@ -592,7 +697,7 @@
 											"parameters": {
 												"audio-file": "som inicio venymar 2",
 												"loop": "not-looping",
-												"volume": "0",
+												"volume": "audioSfx + 11",
 												"stereo-pan": "0",
 												"tag-optional": "\"menu\""
 											}
@@ -787,7 +892,7 @@
 											"parameters": {
 												"audio-file": "som inicio venymar",
 												"loop": "not-looping",
-												"volume": "-5",
+												"volume": "audioSfx + 6",
 												"stereo-pan": "0",
 												"tag-optional": "\"menu\""
 											}
@@ -807,7 +912,7 @@
 											"parameters": {
 												"audio-file": "som inicio venymar",
 												"loop": "not-looping",
-												"volume": "-5",
+												"volume": "audioSfx + 6",
 												"stereo-pan": "0",
 												"tag-optional": "\"menu\""
 											}
@@ -827,7 +932,7 @@
 											"parameters": {
 												"audio-file": "som inicio venymar 2",
 												"loop": "not-looping",
-												"volume": "0",
+												"volume": "audioSfx + 11",
 												"stereo-pan": "0",
 												"tag-optional": "\"menu\""
 											}
@@ -847,7 +952,7 @@
 											"parameters": {
 												"audio-file": "som inicio venymar 2",
 												"loop": "not-looping",
-												"volume": "0",
+												"volume": "audioSfx + 11",
 												"stereo-pan": "0",
 												"tag-optional": "\"menu\""
 											}
@@ -1068,7 +1173,7 @@
 													"parameters": {
 														"audio-file": "selecionar opcoes som",
 														"loop": "not-looping",
-														"volume": "0",
+														"volume": "audioSfx + 11",
 														"stereo-pan": "0",
 														"tag-optional": "\"sfx\""
 													}
@@ -2960,12 +3065,30 @@
 											}
 										},
 										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 923814888234384,
+											"parameters": {
+												"variable": "audioSfx",
+												"value": "max(-100, 20 * log10(volSfx / 10) + 20 * log10(VolGeral / 10) - 11)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 984915693245837,
+											"parameters": {
+												"variable": "audioMusica",
+												"value": "max(-100, 20 * log10(volMusica / 10) + 20 * log10(VolGeral / 10) - 10)"
+											}
+										},
+										{
 											"id": "set-volume",
 											"objectClass": "Audio",
 											"sid": 257532407151115,
 											"parameters": {
 												"tag": "\"musica\"",
-												"db": "audioMusica"
+												"db": "audioMusica + 10"
 											}
 										},
 										{
@@ -4153,7 +4276,7 @@
 											"parameters": {
 												"name": "\"i\"",
 												"start-index": "0",
-												"end-index": "9"
+												"end-index": "2"
 											}
 										}
 									],
@@ -4218,7 +4341,7 @@
 											"sid": 214598306912475,
 											"parameters": {
 												"x": "capaSkin.X",
-												"y": "capaSkin.X"
+												"y": "capaSkin.Y"
 											}
 										}
 									],
@@ -4690,7 +4813,7 @@
 													"parameters": {
 														"audio-file": "selecionar opcoes som",
 														"loop": "not-looping",
-														"volume": "0",
+														"volume": "audioSfx + 11",
 														"stereo-pan": "0",
 														"tag-optional": "\"sfx\""
 													}
@@ -4925,7 +5048,7 @@
 																	"parameters": {
 																		"audio-file": "escolher opcao do menu som",
 																		"loop": "not-looping",
-																		"volume": "0",
+																		"volume": "audioSfx + 11",
 																		"stereo-pan": "0",
 																		"tag-optional": "\"sfx\""
 																	}
@@ -5280,7 +5403,7 @@
 															"parameters": {
 																"audio-file": "escolher opcao do menu som",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"sfx\""
 															}
@@ -5659,7 +5782,7 @@
 															"parameters": {
 																"audio-file": "escolher opcao do menu som",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"sfx\""
 															}
@@ -5879,7 +6002,7 @@
 															"parameters": {
 																"audio-file": "escolher opcao do menu som",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"sfx\""
 															}
@@ -6272,7 +6395,7 @@
 									"parameters": {
 										"audio-file": "escolher opcao do menu som",
 										"loop": "not-looping",
-										"volume": "0",
+										"volume": "audioSfx + 11",
 										"stereo-pan": "0",
 										"tag-optional": "\"sfx\""
 									}
@@ -6363,7 +6486,7 @@
 									"parameters": {
 										"audio-file": "escolher opcao do menu som",
 										"loop": "not-looping",
-										"volume": "0",
+										"volume": "audioSfx + 11",
 										"stereo-pan": "0",
 										"tag-optional": "\"sfx\""
 									}
@@ -6409,7 +6532,7 @@
 									"sid": 553276749847426,
 									"parameters": {
 										"variable": "opcaoDoMenu",
-										"value": "4"
+										"value": "3"
 									}
 								},
 								{

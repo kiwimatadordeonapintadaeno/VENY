@@ -62,6 +62,16 @@
 			"sid": 333285789663914
 		},
 		{
+			"eventType": "variable",
+			"name": "modoTeste",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "1 = teclas de teste ligadas (V vence, J creditos). Coloque 0 antes de lancar o jogo",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 166103105575846
+		},
+		{
 			"eventType": "comment",
 			"text": "RESET CENTRAL: toda fase comeca limpa, nao importa como a anterior acabou"
 		},
@@ -148,7 +158,7 @@
 							"sid": 623038789459289,
 							"parameters": {
 								"variable": "audioSfx",
-								"value": "(20 * log10(volSfx/ 10) + (20 * log10(VolGeral/ 10))) - (volSfx * 1.1)"
+								"value": "max(-100, 20 * log10(volSfx / 10) + 20 * log10(VolGeral / 10) - 11)"
 							}
 						},
 						{
@@ -157,14 +167,13 @@
 							"sid": 447450445658933,
 							"parameters": {
 								"variable": "audioMusica",
-								"value": "(20 * log10(volMusica/ 10) + (20 * log10(VolGeral/ 10))) - (volMusica * 0.8)"
+								"value": "max(-100, 20 * log10(volMusica / 10) + 20 * log10(VolGeral / 10) - 10)"
 							}
 						},
 						{
 							"id": "set-volume",
 							"objectClass": "Audio",
 							"sid": 980719906661810,
-							"disabled": true,
 							"parameters": {
 								"tag": "\"musica\"",
 								"db": "audioMusica"
@@ -3703,9 +3712,149 @@
 																			"parameters": {
 																				"color": "rgbEx(200, 255, 0)"
 																			}
+																		},
+																		{
+																			"id": "set-text",
+																			"objectClass": "opcoesTexto",
+																			"sid": 185256505938598,
+																			"parameters": {
+																				"text": "\"VOLUME: \" & VolGeral"
+																			}
 																		}
 																	],
-																	"sid": 988323872198293
+																	"sid": 988323872198293,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "compare-eventvar",
+																					"objectClass": "System",
+																					"sid": 642157361669008,
+																					"parameters": {
+																						"variable": "opcaoSelecionada",
+																						"comparison": 0,
+																						"value": "\"sair\""
+																					},
+																					"isInverted": true
+																				}
+																			],
+																			"actions": [],
+																			"sid": 710967987172607,
+																			"children": [
+																				{
+																					"eventType": "comment",
+																					"text": "esquerda e direita mudam o volume"
+																				},
+																				{
+																					"eventType": "block",
+																					"conditions": [
+																						{
+																							"id": "compare-eventvar",
+																							"objectClass": "System",
+																							"sid": 657452978057986,
+																							"parameters": {
+																								"variable": "VolGeral",
+																								"comparison": 2,
+																								"value": "10"
+																							}
+																						}
+																					],
+																					"actions": [],
+																					"sid": 711083483715709,
+																					"children": [
+																						{
+																							"eventType": "block",
+																							"conditions": [
+																								{
+																									"id": "on-key-pressed",
+																									"objectClass": "Keyboard",
+																									"sid": 752307410845283,
+																									"parameters": {
+																										"key": 68
+																									}
+																								},
+																								{
+																									"id": "on-key-pressed",
+																									"objectClass": "Keyboard",
+																									"sid": 435293665268181,
+																									"parameters": {
+																										"key": 39
+																									}
+																								}
+																							],
+																							"actions": [
+																								{
+																									"id": "add-to-eventvar",
+																									"objectClass": "System",
+																									"sid": 395976368060642,
+																									"parameters": {
+																										"variable": "VolGeral",
+																										"value": "1"
+																									}
+																								}
+																							],
+																							"sid": 193102700715994,
+																							"isOrBlock": true
+																						}
+																					]
+																				},
+																				{
+																					"eventType": "block",
+																					"conditions": [
+																						{
+																							"id": "compare-eventvar",
+																							"objectClass": "System",
+																							"sid": 854113083076753,
+																							"parameters": {
+																								"variable": "VolGeral",
+																								"comparison": 4,
+																								"value": "0"
+																							}
+																						}
+																					],
+																					"actions": [],
+																					"sid": 235900881070188,
+																					"children": [
+																						{
+																							"eventType": "block",
+																							"conditions": [
+																								{
+																									"id": "on-key-pressed",
+																									"objectClass": "Keyboard",
+																									"sid": 927264881929441,
+																									"parameters": {
+																										"key": 65
+																									}
+																								},
+																								{
+																									"id": "on-key-pressed",
+																									"objectClass": "Keyboard",
+																									"sid": 558701273679052,
+																									"parameters": {
+																										"key": 37
+																									}
+																								}
+																							],
+																							"actions": [
+																								{
+																									"id": "subtract-from-eventvar",
+																									"objectClass": "System",
+																									"sid": 813633641700206,
+																									"parameters": {
+																										"variable": "VolGeral",
+																										"value": "1"
+																									}
+																								}
+																							],
+																							"sid": 920856770208858,
+																							"isOrBlock": true
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
 																},
 																{
 																	"eventType": "block",
@@ -3723,6 +3872,14 @@
 																			"sid": 668880036838797,
 																			"parameters": {
 																				"color": "rgbEx(255, 255, 255)"
+																			}
+																		},
+																		{
+																			"id": "set-text",
+																			"objectClass": "opcoesTexto",
+																			"sid": 424181700387437,
+																			"parameters": {
+																				"text": "\"OPÇÕES\""
 																			}
 																		}
 																	],
@@ -4613,7 +4770,71 @@
 							}
 						}
 					],
-					"sid": 805584270199769
+					"sid": 805584270199769,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoHit",
+									"sid": 855990432074276,
+									"parameters": {
+										"instance-variable": "critico",
+										"comparison": 0,
+										"value": "5"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 171710510419314,
+									"parameters": {
+										"variable": "iniciarFase",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 309293563406710,
+									"parameters": {
+										"object-to-create": "textoCritico",
+										"layer": "\"outros textos\"",
+										"x": "textoHit.X",
+										"y": "textoHit.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 577542582934369,
+									"parameters": {
+										"audio-file": "dano critico som",
+										"loop": "not-looping",
+										"volume": "10",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 650330884173751,
+									"parameters": {
+										"variable": "criticosDoPlayer",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 294194717278993
+						}
+					]
 				},
 				{
 					"eventType": "block",
@@ -4700,72 +4921,6 @@
 						}
 					],
 					"sid": 156406884639852
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-instance-variable",
-							"objectClass": "textoHit",
-							"sid": 118660146049679,
-							"parameters": {
-								"instance-variable": "critico",
-								"comparison": 0,
-								"value": "5"
-							}
-						}
-					],
-					"actions": [],
-					"sid": 437002340719247,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "trigger-once-while-true",
-									"objectClass": "System",
-									"sid": 794694021424426
-								}
-							],
-							"actions": [
-								{
-									"id": "create-object",
-									"objectClass": "System",
-									"sid": 309293563406710,
-									"parameters": {
-										"object-to-create": "textoCritico",
-										"layer": "\"outros textos\"",
-										"x": "textoHit.X",
-										"y": "textoHit.Y",
-										"create-hierarchy": false,
-										"template-name": "\"\""
-									}
-								},
-								{
-									"id": "play",
-									"objectClass": "Audio",
-									"sid": 577542582934369,
-									"parameters": {
-										"audio-file": "dano critico som",
-										"loop": "not-looping",
-										"volume": "10",
-										"stereo-pan": "0",
-										"tag-optional": "\"sfx\""
-									}
-								},
-								{
-									"id": "add-to-eventvar",
-									"objectClass": "System",
-									"sid": 650330884173751,
-									"parameters": {
-										"variable": "criticosDoPlayer",
-										"value": "1"
-									}
-								}
-							],
-							"sid": 161957984363359
-						}
-					]
 				}
 			],
 			"sid": 798769064258197
@@ -4891,7 +5046,7 @@
 							"objectClass": "explosaoBoss",
 							"sid": 773751382926994,
 							"parameters": {
-								"animation": "(LayoutName = \"fase 1\" | LayoutName = \"fase 2\" | LayoutName = \"fase 3\") ? LayoutName : \"fase 1\"",
+								"animation": "((LayoutName = \"fase 1\") | (LayoutName = \"fase 2\") | (LayoutName = \"fase 3\")) ? LayoutName : \"fase 1\"",
 								"from": "beginning"
 							}
 						},
@@ -4900,7 +5055,7 @@
 							"objectClass": "explosaoMiniBoss",
 							"sid": 244867298386483,
 							"parameters": {
-								"animation": "(LayoutName = \"fase 1\" | LayoutName = \"fase 2\" | LayoutName = \"fase 3\") ? LayoutName : \"fase 1\"",
+								"animation": "((LayoutName = \"fase 1\") | (LayoutName = \"fase 2\") | (LayoutName = \"fase 3\")) ? LayoutName : \"fase 1\"",
 								"from": "beginning"
 							}
 						},
@@ -4909,7 +5064,7 @@
 							"objectClass": "explosaoBomba",
 							"sid": 174802788601695,
 							"parameters": {
-								"animation": "(LayoutName = \"fase 1\" | LayoutName = \"fase 2\" | LayoutName = \"fase 3\") ? LayoutName : \"fase 1\"",
+								"animation": "((LayoutName = \"fase 1\") | (LayoutName = \"fase 2\") | (LayoutName = \"fase 3\")) ? LayoutName : \"fase 1\"",
 								"from": "beginning"
 							}
 						}
@@ -4950,6 +5105,16 @@
 					"sid": 579217003245166,
 					"parameters": {
 						"key": 74
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 147830728049215,
+					"parameters": {
+						"variable": "modoTeste",
+						"comparison": 0,
+						"value": "1"
 					}
 				}
 			],

@@ -10914,7 +10914,7 @@
 															"parameters": {
 																"audio-file": "estrela abstrato soltando olho",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"\""
 															}
@@ -10990,7 +10990,7 @@
 															"parameters": {
 																"audio-file": "olho estrela abstrato batendo",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"\""
 															}
@@ -11055,7 +11055,7 @@
 															"parameters": {
 																"audio-file": "estrela abstrato indo",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"\""
 															}
@@ -11093,7 +11093,7 @@
 															"parameters": {
 																"audio-file": "olho estrela abstrato batendo",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"\""
 															}
@@ -11158,7 +11158,7 @@
 															"parameters": {
 																"audio-file": "estrela abstrato indo",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"\""
 															}
@@ -11187,7 +11187,7 @@
 															"parameters": {
 																"audio-file": "estrela abstrato encaixando olho",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"\""
 															}
@@ -11277,7 +11277,7 @@
 															"parameters": {
 																"audio-file": "estrela abstrato soltando olho",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"\""
 															}
@@ -11370,7 +11370,7 @@
 															"parameters": {
 																"audio-file": "cabeca venymar batendo na parede",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"\""
 															}
@@ -11398,7 +11398,7 @@
 															"parameters": {
 																"audio-file": "cabeca venymar batendo na parede",
 																"loop": "not-looping",
-																"volume": "0",
+																"volume": "audioSfx + 11",
 																"stereo-pan": "0",
 																"tag-optional": "\"\""
 															}
@@ -11785,7 +11785,7 @@
 																	"parameters": {
 																		"audio-file": "preparacao disparador de laser abstrato",
 																		"loop": "not-looping",
-																		"volume": "0",
+																		"volume": "audioSfx + 11",
 																		"stereo-pan": "0",
 																		"tag-optional": "\"\""
 																	}
@@ -11846,7 +11846,7 @@
 																	"parameters": {
 																		"audio-file": "laser disparador de laser abstrato",
 																		"loop": "not-looping",
-																		"volume": "-10",
+																		"volume": "audioSfx + 1",
 																		"stereo-pan": "0",
 																		"tag-optional": "\"\""
 																	}
@@ -12173,7 +12173,7 @@
 									"parameters": {
 										"audio-file": "risada abstrato inicio",
 										"loop": "not-looping",
-										"volume": "0",
+										"volume": "audioSfx + 11",
 										"stereo-pan": "0",
 										"tag-optional": "\"\""
 									}
@@ -12332,9 +12332,9 @@
 									"parameters": {
 										"audio-file": "fase 5 verdadeira",
 										"loop": "looping",
-										"volume": "0",
+										"volume": "audioMusica",
 										"stereo-pan": "0",
-										"tag-optional": "\"\""
+										"tag-optional": "\"musica\""
 									}
 								},
 								{

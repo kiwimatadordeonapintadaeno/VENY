@@ -91,7 +91,7 @@
 							"parameters": {
 								"audio-file": "venymar coral creditos",
 								"loop": "not-looping",
-								"volume": "0",
+								"volume": "audioMusica + 10",
 								"stereo-pan": "0",
 								"tag-optional": "\"\""
 							}
@@ -111,7 +111,7 @@
 							"parameters": {
 								"audio-file": "musica creditos venymar",
 								"loop": "looping",
-								"volume": "0",
+								"volume": "audioMusica + 10",
 								"stereo-pan": "0",
 								"tag-optional": "\"\""
 							}

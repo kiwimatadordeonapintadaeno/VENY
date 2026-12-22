@@ -12,6 +12,28 @@
 			"sid": 444275483546041
 		},
 		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 546200000092841
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 354237022507317,
+					"parameters": {
+						"variable": "porcentagemCarregada",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 476883879760127
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "TRANSICOES",

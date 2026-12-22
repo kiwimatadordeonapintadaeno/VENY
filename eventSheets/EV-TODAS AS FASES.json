@@ -371,7 +371,7 @@
 									"sid": 910130647389214,
 									"parameters": {
 										"variable": "vidaMaxBoss",
-										"value": "LayoutName = \"fase 2\" ? 2600 : max(1, bosses.bossesVida)"
+										"value": "(LayoutName = \"fase 2\") ? 2600 : max(1, bosses.bossesVida)"
 									}
 								},
 								{
@@ -1077,7 +1077,7 @@
 										"folder": "music",
 										"audio-file-name": "LayoutName",
 										"loop": "looping",
-										"volume": "-10",
+										"volume": "audioMusica",
 										"stereo-pan": "0",
 										"tag-optional": "\"musica\""
 									}
@@ -1385,7 +1385,7 @@
 											"parameters": {
 												"audio-file": "musica vitoria venymar",
 												"loop": "not-looping",
-												"volume": "0",
+												"volume": "audioMusica + 10",
 												"stereo-pan": "0",
 												"tag-optional": "\"\""
 											}
@@ -1737,6 +1737,16 @@
 							"sid": 225068706102605,
 							"parameters": {
 								"variable": "iniciarFase",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 404448993144160,
+							"parameters": {
+								"variable": "modoTeste",
 								"comparison": 0,
 								"value": "1"
 							}
@@ -2673,6 +2683,345 @@
 								}
 							],
 							"sid": 586517959125052
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "FALAS VERDE",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 801476472646802
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 839169089417750,
+											"parameters": {
+												"key": "\"fase 3-1\"",
+												"value": "\"''Você perdeu pra uma salada, Venymar! KKKKKK!''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 761991142757120,
+											"parameters": {
+												"key": "\"fase 3-2\"",
+												"value": "\"''Come fruta que faz bem, eles disseram...''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 790758049404095,
+											"parameters": {
+												"key": "\"fase 3-3\"",
+												"value": "\"''Esse seu topete parece a coroa do meu abacaxi.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 500096754440286,
+											"parameters": {
+												"key": "\"fase 3-4\"",
+												"value": "\"''Não chora, laranja azeda sou eu que espremo.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 109282021960444,
+											"parameters": {
+												"key": "\"fase 3-5\"",
+												"value": "\"''Uma maçã por dia mantém o Venymar longe!''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 413797014750816,
+											"parameters": {
+												"key": "\"fase 3-6\"",
+												"value": "\"''O mestre plantou a gente aqui. Você só veio adubar.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 606564762242530,
+											"parameters": {
+												"key": "\"fase 3-7\"",
+												"value": "\"''Escorregou, foi? E olha que eu nem usei a banana.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 559998770428029,
+											"parameters": {
+												"key": "\"fase 3-8\"",
+												"value": "\"''Você ainda tá muito verde pra essa luta! KKKKK!''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 970688701450618,
+											"parameters": {
+												"key": "\"fase 3-9\"",
+												"value": "\"''Cuidado com o caroço. Ops, tarde demais.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 502717808256127,
+											"parameters": {
+												"key": "\"fase 3-10\"",
+												"value": "\"''Volta quando estiver maduro.''\""
+											}
+										}
+									],
+									"sid": 277438932016934
+								}
+							],
+							"sid": 572320782955475
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "FALAS VAMPIRO",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 380093858757437
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 756719720977627,
+											"parameters": {
+												"key": "\"fase 4-1\"",
+												"value": "\"''Seu sangue tem gosto de gel de cabelo.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 976953070461622,
+											"parameters": {
+												"key": "\"fase 4-2\"",
+												"value": "\"''A noite é longa, Venymar. A sua foi curta.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 599991634194419,
+											"parameters": {
+												"key": "\"fase 4-3\"",
+												"value": "\"''Eu durmo há séculos e você ainda conseguiu me dar sono.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 137708907455671,
+											"parameters": {
+												"key": "\"fase 4-4\"",
+												"value": "\"''O mestre me prometeu o seu pescoço.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 499781639824020,
+											"parameters": {
+												"key": "\"fase 4-5\"",
+												"value": "\"''Já vi mortais melhores... e mais bem penteados.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 247084974200151,
+											"parameters": {
+												"key": "\"fase 4-6\"",
+												"value": "\"''Pode gritar. Aqui ninguém abre a janela.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 415056134103231,
+											"parameters": {
+												"key": "\"fase 4-7\"",
+												"value": "\"''Nem precisei sair do caixão direito.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 259658637931468,
+											"parameters": {
+												"key": "\"fase 4-8\"",
+												"value": "\"''Você devia ter trazido alho.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 479957340664685,
+											"parameters": {
+												"key": "\"fase 4-9\"",
+												"value": "\"''Seu amigo de chapéu correu mais rápido que você.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 921654140168067,
+											"parameters": {
+												"key": "\"fase 4-10\"",
+												"value": "\"''Boa noite, Venymar. Dessa vez, pra sempre.''\""
+											}
+										}
+									],
+									"sid": 997140816547592
+								}
+							],
+							"sid": 402431217095648
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "FALAS ABSTRATO",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 124794842269060
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 319006060495390,
+											"parameters": {
+												"key": "\"fase 5-1\"",
+												"value": "\"''VOCÊ NÃO ESTÁ ACORDADO, VENYMAR.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 996056485402520,
+											"parameters": {
+												"key": "\"fase 5-2\"",
+												"value": "\"''FORMA. COR. DOR. É TUDO A MESMA COISA.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 815770761893362,
+											"parameters": {
+												"key": "\"fase 5-3\"",
+												"value": "\"''EU SOU O QUE SOBROU QUANDO VOCÊ FECHOU OS OLHOS.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 892937356074180,
+											"parameters": {
+												"key": "\"fase 5-4\"",
+												"value": "\"''O MESTRE NÃO ME CRIOU. ELE ME ENCONTROU.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 609579343438124,
+											"parameters": {
+												"key": "\"fase 5-5\"",
+												"value": "\"''OLHE PRO CENTRO. ELE JÁ ESTÁ OLHANDO PRA VOCÊ.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 656204526577044,
+											"parameters": {
+												"key": "\"fase 5-6\"",
+												"value": "\"''ESSA NÃO FOI A PRIMEIRA VEZ QUE VOCÊ PERDEU AQUI.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 159859730200366,
+											"parameters": {
+												"key": "\"fase 5-7\"",
+												"value": "\"''SEU ROSTO GIRA. VOCÊ RECONHECE?''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 705731216048206,
+											"parameters": {
+												"key": "\"fase 5-8\"",
+												"value": "\"''TRÊS LADOS. NENHUMA SAÍDA.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 839408575364565,
+											"parameters": {
+												"key": "\"fase 5-9\"",
+												"value": "\"''ATÉ O SEU TOPETE É FEITO DE LINHAS.''\""
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Dictionary",
+											"sid": 670085701249290,
+											"parameters": {
+												"key": "\"fase 5-10\"",
+												"value": "\"''DE NOVO. DE NOVO. DE NOVO.''\""
+											}
+										}
+									],
+									"sid": 405749635146284
+								}
+							],
+							"sid": 656337401383394
 						}
 					],
 					"sid": 985271105879546
@@ -2953,7 +3302,7 @@
 									"objectClass": "textoTelaDeMorte",
 									"sid": 351396150274493,
 									"parameters": {
-										"text": "Dictionary.Get(LayoutName & \"-\" & str(floor(random(1, 31))))",
+										"text": "Dictionary.Get(LayoutName & \"-\" & str(floor(random(1, ((LayoutName = \"fase 1\") | (LayoutName = \"fase 2\")) ? 31 : 11))))",
 										"duration": "1"
 									}
 								},
@@ -3585,7 +3934,7 @@
 									"sid": 683403856740344,
 									"parameters": {
 										"variable": "vidaAtualBoss",
-										"value": "amareloMonstro.Count > 0 ? amareloMonstro.vidaMiniBosses : 0"
+										"value": "(amareloMonstro.Count > 0) ? amareloMonstro.vidaMiniBosses : 0"
 									}
 								}
 							],
@@ -3609,7 +3958,7 @@
 							"sid": 197344963237413,
 							"parameters": {
 								"variable": "vidaAtualBoss",
-								"value": "bosses.Count > 0 ? bosses.bossesVida : 0"
+								"value": "(bosses.Count > 0) ? bosses.bossesVida : 0"
 							}
 						}
 					],
@@ -3651,7 +4000,7 @@
 									"objectClass": "System",
 									"sid": 445332669538758,
 									"parameters": {
-										"first-value": "(vitoria = 0 & LayoutName <> \"fase 5\") | finalFase5 = 1",
+										"first-value": "((vitoria = 0) & (LayoutName <> \"fase 5\")) | (finalFase5 = 1)",
 										"comparison": 1,
 										"second-value": "0"
 									}
