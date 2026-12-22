@@ -1,0 +1,59 @@
+{
+	"name": "miniBosses",
+	"plugin-id": "Sprite",
+	"sid": 914759090175496,
+	"instanceVariables": [
+		{
+			"name": "vidaMiniBosses",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 456827275807483
+		},
+		{
+			"name": "distanciaBarraDeVida",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 562421369214238
+		},
+		{
+			"name": "podeLevarDano",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 697865781447946
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "brightness",
+			"name": "Brightness"
+		}
+	],
+	"members": [
+		"bolaRoxa",
+		"bocaCriancaRoxa",
+		"olhoEsquerdoCriancaRoxa",
+		"olhoDireitoCriancaRoxa",
+		"miniBolaCriancaRoxa",
+		"missilAmarelo",
+		"amareloMonstro",
+		"olhoAmareloMonstro",
+		"abacaxi",
+		"abacate",
+		"bananas",
+		"melancia",
+		"laranja",
+		"coco",
+		"uva",
+		"estrelaAbstrata",
+		"cabecaVenymarGiratoria",
+		"disparadorDeLaserAbstrato",
+		"abacateParteDoCaroco",
+		"caroco",
+		"maca",
+		"pedacoDaLaranja"
+	]
+}
