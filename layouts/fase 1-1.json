@@ -16353,8 +16353,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500
+						"knockbackX": 300,
+						"knockbackY": 750
 					},
 					"behaviors": {
 						"Sine": {
@@ -16374,7 +16374,7 @@
 					},
 					"effects": {
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -16393,10 +16393,10 @@
 					"world": {
 						"x": 5808,
 						"y": 1176,
-						"width": 556,
-						"height": 556,
-						"originX": 0.47541966426858506,
-						"originY": 0,
+						"width": 568,
+						"height": 568,
+						"originX": 0.4759389671361502,
+						"originY": 0.01056338028169014,
 						"color": [
 							1,
 							1,
@@ -16421,8 +16421,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500
+						"knockbackX": 300,
+						"knockbackY": 750
 					},
 					"behaviors": {
 						"Sine": {
@@ -16442,7 +16442,7 @@
 					},
 					"effects": {
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -16461,10 +16461,10 @@
 					"world": {
 						"x": 10512,
 						"y": 1800,
-						"width": 556,
-						"height": 556,
-						"originX": 0.47541966426858506,
-						"originY": 0,
+						"width": 568,
+						"height": 568,
+						"originX": 0.4759389671361502,
+						"originY": 0.01056338028169014,
 						"color": [
 							1,
 							1,
@@ -16489,8 +16489,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500
+						"knockbackX": 300,
+						"knockbackY": 750
 					},
 					"behaviors": {
 						"Sine": {
@@ -16510,7 +16510,7 @@
 					},
 					"effects": {
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -16529,10 +16529,10 @@
 					"world": {
 						"x": 18048,
 						"y": 2184,
-						"width": 556,
-						"height": 556,
-						"originX": 0.47541966426858506,
-						"originY": 0,
+						"width": 568,
+						"height": 568,
+						"originX": 0.4759389671361502,
+						"originY": 0.01056338028169014,
 						"color": [
 							1,
 							1,
@@ -16557,8 +16557,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500
+						"knockbackX": 300,
+						"knockbackY": 750
 					},
 					"behaviors": {
 						"Sine": {
@@ -16578,7 +16578,7 @@
 					},
 					"effects": {
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -16597,10 +16597,10 @@
 					"world": {
 						"x": 24624,
 						"y": 1608,
-						"width": 556,
-						"height": 556,
-						"originX": 0.47541966426858506,
-						"originY": 0,
+						"width": 568,
+						"height": 568,
+						"originX": 0.4759389671361502,
+						"originY": 0.01056338028169014,
 						"color": [
 							1,
 							1,
@@ -38383,6 +38383,111 @@
 						"angle": 0,
 						"zElevation": 0
 					}
+				},
+				{
+					"type": "cristalCura",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "brilho",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000044,
+					"sid": 297122051188275,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 297122051188275,
+						"expanded": true
+					},
+					"world": {
+						"x": 7752,
+						"y": 1926,
+						"width": 86,
+						"height": 88,
+						"originX": 0.5116279069767442,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "cristalCura",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "brilho",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000045,
+					"sid": 936357530766618,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 936357530766618,
+						"expanded": true
+					},
+					"world": {
+						"x": 15024,
+						"y": 1734,
+						"width": 86,
+						"height": 88,
+						"originX": 0.5116279069767442,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "cristalCura",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "brilho",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000046,
+					"sid": 335564211692074,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 335564211692074,
+						"expanded": true
+					},
+					"world": {
+						"x": 21840,
+						"y": 2118,
+						"width": 86,
+						"height": 88,
+						"originX": 0.5116279069767442,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
 				}
 			],
 			"sid": 777385619313395,
@@ -38450,7 +38555,7 @@
 								"max-speed": 760,
 								"acceleration": 2550,
 								"deceleration": 2550,
-								"jump-strength": 1320,
+								"jump-strength": 1130,
 								"gravity": 2850,
 								"max-fall-speed": 1250,
 								"double-jump": false,
@@ -38766,84 +38871,10 @@
 					"world": {
 						"x": 2400,
 						"y": 2016,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000619,
-					"sid": 201157896836395,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 5376,
-						"rgY": 1632,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 201157896836395,
-						"expanded": true
-					},
-					"world": {
-						"x": 5376,
-						"y": 1632,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
 						"color": [
 							1,
 							1,
@@ -38914,158 +38945,10 @@
 					"world": {
 						"x": 8928,
 						"y": 1152,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000621,
-					"sid": 751394647751172,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 9888,
-						"rgY": 2016,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 751394647751172,
-						"expanded": true
-					},
-					"world": {
-						"x": 9888,
-						"y": 2016,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000622,
-					"sid": 985245790385821,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 11616,
-						"rgY": 1824,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 985245790385821,
-						"expanded": true
-					},
-					"world": {
-						"x": 11616,
-						"y": 1824,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
 						"color": [
 							1,
 							1,
@@ -39136,956 +39019,10 @@
 					"world": {
 						"x": 16320,
 						"y": 528,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000624,
-					"sid": 303538661288223,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 17472,
-						"rgY": 2784,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 303538661288223,
-						"expanded": true
-					},
-					"world": {
-						"x": 17472,
-						"y": 2784,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000625,
-					"sid": 406340294980673,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 19968,
-						"rgY": 2784,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 406340294980673,
-						"expanded": true
-					},
-					"world": {
-						"x": 19968,
-						"y": 2784,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000626,
-					"sid": 918813129869459,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 25632,
-						"rgY": 1920,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 918813129869459,
-						"expanded": true
-					},
-					"world": {
-						"x": 25632,
-						"y": 1920,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000627,
-					"sid": 110956688390437,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 1920,
-						"rgY": 2016,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 110956688390437,
-						"expanded": true
-					},
-					"world": {
-						"x": 1920,
-						"y": 2016,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000628,
-					"sid": 656730081286746,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 3984,
-						"rgY": 1632,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 656730081286746,
-						"expanded": true
-					},
-					"world": {
-						"x": 3984,
-						"y": 1632,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000629,
-					"sid": 355010360678589,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 9216,
-						"rgY": 2016,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 355010360678589,
-						"expanded": true
-					},
-					"world": {
-						"x": 9216,
-						"y": 2016,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000630,
-					"sid": 826437054390954,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 10656,
-						"rgY": 2400,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 826437054390954,
-						"expanded": true
-					},
-					"world": {
-						"x": 10656,
-						"y": 2400,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000631,
-					"sid": 613369127625998,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 15840,
-						"rgY": 528,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 613369127625998,
-						"expanded": true
-					},
-					"world": {
-						"x": 15840,
-						"y": 528,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000632,
-					"sid": 765393924014152,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 18384,
-						"rgY": 2784,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 765393924014152,
-						"expanded": true
-					},
-					"world": {
-						"x": 18384,
-						"y": 2784,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000633,
-					"sid": 252992989633969,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 19632,
-						"rgY": 2784,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 252992989633969,
-						"expanded": true
-					},
-					"world": {
-						"x": 19632,
-						"y": 2784,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000634,
-					"sid": 965012018716657,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 6768,
-						"rgY": 1440,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 965012018716657,
-						"expanded": true
-					},
-					"world": {
-						"x": 6768,
-						"y": 1440,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
 						"color": [
 							1,
 							1,
@@ -40141,1562 +39078,15 @@
 					"world": {
 						"x": 7488,
 						"y": 1680,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
+						"width": 108,
+						"height": 158,
+						"originX": 0.5555555555555556,
+						"originY": 0.620253164556962,
 						"color": [
 							1,
 							1,
 							1,
 							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000636,
-					"sid": 648531550061444,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 8304,
-						"rgY": 960,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 648531550061444,
-						"expanded": true
-					},
-					"world": {
-						"x": 8304,
-						"y": 960,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000637,
-					"sid": 899677930196013,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 15024,
-						"rgY": 1296,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 899677930196013,
-						"expanded": true
-					},
-					"world": {
-						"x": 15024,
-						"y": 1296,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000638,
-					"sid": 866617462852690,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 15072,
-						"rgY": 672,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 866617462852690,
-						"expanded": true
-					},
-					"world": {
-						"x": 15072,
-						"y": 672,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000639,
-					"sid": 832788505467708,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 18432,
-						"rgY": 2496,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 832788505467708,
-						"expanded": true
-					},
-					"world": {
-						"x": 18432,
-						"y": 2496,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000640,
-					"sid": 235467989215959,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 0,
-						"rgOnda": 0,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 25392,
-						"rgY": 1632,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 235467989215959,
-						"expanded": true
-					},
-					"world": {
-						"x": 25392,
-						"y": 1632,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000642,
-					"sid": 234838778768219,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 1,
-						"rgOnda": 1,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 13008,
-						"rgY": 1824,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 234838778768219,
-						"expanded": true
-					},
-					"world": {
-						"x": 13008,
-						"y": 1824,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000643,
-					"sid": 753279376265162,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 1,
-						"rgOnda": 1,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 14448,
-						"rgY": 1824,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 753279376265162,
-						"expanded": true
-					},
-					"world": {
-						"x": 14448,
-						"y": 1824,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000644,
-					"sid": 846749444812496,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 1,
-						"rgOnda": 2,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 13248,
-						"rgY": 1824,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 846749444812496,
-						"expanded": true
-					},
-					"world": {
-						"x": 13248,
-						"y": 1824,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000645,
-					"sid": 252581459179010,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 1,
-						"rgOnda": 2,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 14208,
-						"rgY": 1824,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 252581459179010,
-						"expanded": true
-					},
-					"world": {
-						"x": 14208,
-						"y": 1824,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000646,
-					"sid": 810248754793238,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 1,
-						"rgOnda": 2,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 13728,
-						"rgY": 1296,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 810248754793238,
-						"expanded": true
-					},
-					"world": {
-						"x": 13728,
-						"y": 1296,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000647,
-					"sid": 254945507321043,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 1,
-						"rgOnda": 3,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 13008,
-						"rgY": 1824,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 254945507321043,
-						"expanded": true
-					},
-					"world": {
-						"x": 13008,
-						"y": 1824,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000648,
-					"sid": 297222170907351,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 1,
-						"rgOnda": 3,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 13440,
-						"rgY": 1296,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 297222170907351,
-						"expanded": true
-					},
-					"world": {
-						"x": 13440,
-						"y": 1296,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000649,
-					"sid": 575255205309186,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 1,
-						"rgOnda": 3,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 14448,
-						"rgY": 1824,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 575255205309186,
-						"expanded": true
-					},
-					"world": {
-						"x": 14448,
-						"y": 1824,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000651,
-					"sid": 552807888655113,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 2,
-						"rgOnda": 1,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 22704,
-						"rgY": 1680,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 552807888655113,
-						"expanded": true
-					},
-					"world": {
-						"x": 22704,
-						"y": 1680,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000652,
-					"sid": 665568908427210,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 2,
-						"rgOnda": 1,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 23568,
-						"rgY": 1680,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 665568908427210,
-						"expanded": true
-					},
-					"world": {
-						"x": 23568,
-						"y": 1680,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000653,
-					"sid": 491605446253208,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 2,
-						"rgOnda": 2,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 22416,
-						"rgY": 2208,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 491605446253208,
-						"expanded": true
-					},
-					"world": {
-						"x": 22416,
-						"y": 2208,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000654,
-					"sid": 574647492854007,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 2,
-						"rgOnda": 2,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 23856,
-						"rgY": 2208,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 574647492854007,
-						"expanded": true
-					},
-					"world": {
-						"x": 23856,
-						"y": 2208,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000655,
-					"sid": 557336637293723,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 2,
-						"rgOnda": 2,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 23472,
-						"rgY": 2208,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 557336637293723,
-						"expanded": true
-					},
-					"world": {
-						"x": 23472,
-						"y": 2208,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "guardaPicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "parado",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000656,
-					"sid": 656022530288107,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 300,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 2,
-						"rgOnda": 3,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 23856,
-						"rgY": 2208,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 170,
-								"acceleration": 99999,
-								"deceleration": 99999,
-								"jump-strength": 1000,
-								"gravity": 2600,
-								"max-fall-speed": 1100,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 656022530288107,
-						"expanded": true
-					},
-					"world": {
-						"x": 23856,
-						"y": 2208,
-						"width": 160,
-						"height": 156,
-						"originX": 0.5125,
-						"originY": 0.9743589743589743,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000657,
-					"sid": 150611682478404,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 2,
-						"rgOnda": 3,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 22704,
-						"rgY": 1680,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 150611682478404,
-						"expanded": true
-					},
-					"world": {
-						"x": 22704,
-						"y": 1680,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "dronePicareta",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "voando",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000658,
-					"sid": 126888243443071,
-					"tags": "",
-					"instanceVariables": {
-						"vidaMiniBosses": 200,
-						"distanciaBarraDeVida": 0,
-						"podeLevarDano": 0,
-						"danoSuperior": 0,
-						"rgArena": 2,
-						"rgOnda": 3,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 23472,
-						"rgY": 1680,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0
-					},
-					"behaviors": {},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 126888243443071,
-						"expanded": true
-					},
-					"world": {
-						"x": 23472,
-						"y": 1680,
-						"width": 104,
-						"height": 112,
-						"originX": 0.5576923076923077,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "miniBolaRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "pular",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000659,
-					"sid": 344292410585110,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 1,
-						"knockbackX": 450,
-						"knockbackY": 1500,
-						"vidaMiniBosses": 320,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"rgArena": 2,
-						"rgOnda": 3,
-						"rgAtivo": 0,
-						"rgTempo": 0,
-						"rgX": 22800,
-						"rgY": 2208,
-						"rgLado": 0,
-						"rgEstado": 0,
-						"rgBatido": 0,
-						"rgVidaAnt": 0,
-						"rgFlash": 0,
-						"distancia": 384
-					},
-					"behaviors": {
-						"Platform": {
-							"properties": {
-								"max-speed": 330,
-								"acceleration": 1500,
-								"deceleration": 1500,
-								"jump-strength": 750,
-								"gravity": 1300,
-								"max-fall-speed": 1000,
-								"double-jump": false,
-								"jump-sustain": 0,
-								"default-controls": false,
-								"enabled": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": 0.25,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 344292410585110,
-						"expanded": true
-					},
-					"world": {
-						"x": 22800,
-						"y": 2208,
-						"width": -96,
-						"height": 96,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							0
 						],
 						"angle": 0,
 						"zElevation": 0
@@ -41828,7 +39218,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -41847,10 +39237,10 @@
 					"world": {
 						"x": 4272,
 						"y": 1590.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -41910,7 +39300,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -41929,10 +39319,10 @@
 					"world": {
 						"x": 4404,
 						"y": 1590.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -41992,7 +39382,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42011,10 +39401,10 @@
 					"world": {
 						"x": 4536,
 						"y": 1590.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42074,7 +39464,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42093,10 +39483,10 @@
 					"world": {
 						"x": 4992,
 						"y": 1590.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42156,7 +39546,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42175,10 +39565,10 @@
 					"world": {
 						"x": 5124,
 						"y": 1590.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42238,7 +39628,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42257,10 +39647,10 @@
 					"world": {
 						"x": 5256,
 						"y": 1590.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42320,7 +39710,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42339,10 +39729,10 @@
 					"world": {
 						"x": 8544,
 						"y": 1974.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42402,7 +39792,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42421,10 +39811,10 @@
 					"world": {
 						"x": 8676,
 						"y": 1974.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42484,7 +39874,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42503,10 +39893,10 @@
 					"world": {
 						"x": 15528,
 						"y": 486.71999999999997,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42566,7 +39956,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42585,10 +39975,10 @@
 					"world": {
 						"x": 15660,
 						"y": 486.71999999999997,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42648,7 +40038,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42667,10 +40057,10 @@
 					"world": {
 						"x": 19032,
 						"y": 2742.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42730,7 +40120,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42749,10 +40139,10 @@
 					"world": {
 						"x": 19164,
 						"y": 2742.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42812,7 +40202,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42831,10 +40221,10 @@
 					"world": {
 						"x": 24048,
 						"y": 2166.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42894,7 +40284,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42913,10 +40303,10 @@
 					"world": {
 						"x": 24180,
 						"y": 2166.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -42976,7 +40366,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 3,
 								"quality": 0,
@@ -42995,375 +40385,10 @@
 					"world": {
 						"x": 24312,
 						"y": 2166.72,
-						"width": 86,
-						"height": 86,
-						"originX": 0.49612403100775193,
-						"originY": 0.49612403100775193,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "bolaEspinhoRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "normal",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000681,
-					"sid": 647730044568308,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 0,
-						"knockbackX": 450,
-						"knockbackY": 500,
-						"vidaMiniBosses": 8,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"darDano": 0
-					},
-					"behaviors": {
-						"LineOfSight2": {
-							"properties": {
-								"obstacles": "custom",
-								"range": 600,
-								"cone-of-view": 360,
-								"use-collision-cells": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": -6,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 647730044568308,
-						"expanded": true
-					},
-					"world": {
-						"x": 10296,
-						"y": 2208,
-						"width": 96,
-						"height": 64,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "bolaEspinhoRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "normal",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000682,
-					"sid": 574680717786732,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 0,
-						"knockbackX": 450,
-						"knockbackY": 500,
-						"vidaMiniBosses": 8,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"darDano": 0
-					},
-					"behaviors": {
-						"LineOfSight2": {
-							"properties": {
-								"obstacles": "custom",
-								"range": 600,
-								"cone-of-view": 360,
-								"use-collision-cells": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": -6,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 574680717786732,
-						"expanded": true
-					},
-					"world": {
-						"x": 12096,
-						"y": 1824,
-						"width": 96,
-						"height": 64,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "bolaEspinhoRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "normal",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000683,
-					"sid": 951484518070020,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 0,
-						"knockbackX": 450,
-						"knockbackY": 500,
-						"vidaMiniBosses": 8,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"darDano": 0
-					},
-					"behaviors": {
-						"LineOfSight2": {
-							"properties": {
-								"obstacles": "custom",
-								"range": 600,
-								"cone-of-view": 360,
-								"use-collision-cells": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": -6,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 951484518070020,
-						"expanded": true
-					},
-					"world": {
-						"x": 16128,
-						"y": 384,
-						"width": 96,
-						"height": 64,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "bolaEspinhoRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "normal",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000684,
-					"sid": 616118158760599,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 0,
-						"knockbackX": 450,
-						"knockbackY": 500,
-						"vidaMiniBosses": 8,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"darDano": 0
-					},
-					"behaviors": {
-						"LineOfSight2": {
-							"properties": {
-								"obstacles": "custom",
-								"range": 600,
-								"cone-of-view": 360,
-								"use-collision-cells": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": -6,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 616118158760599,
-						"expanded": true
-					},
-					"world": {
-						"x": 19248,
-						"y": 2784,
-						"width": 96,
-						"height": 64,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"zElevation": 0
-					}
-				},
-				{
-					"type": "bolaEspinhoRoxa",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "normal",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 2000685,
-					"sid": 917568907697742,
-					"tags": "",
-					"instanceVariables": {
-						"podeDarDano": 0,
-						"knockbackX": 450,
-						"knockbackY": 500,
-						"vidaMiniBosses": 8,
-						"distanciaBarraDeVida": 120,
-						"podeLevarDano": 1,
-						"danoSuperior": 0,
-						"darDano": 0
-					},
-					"behaviors": {
-						"LineOfSight2": {
-							"properties": {
-								"obstacles": "custom",
-								"range": 600,
-								"cone-of-view": 360,
-								"use-collision-cells": true
-							}
-						}
-					},
-					"effects": {
-						"Brightness": {
-							"isEnabled": true,
-							"parameters": {
-								"brightness": 1
-							}
-						},
-						"Outline": {
-							"isEnabled": true,
-							"parameters": {
-								"width": 3,
-								"quality": -6,
-								"opacity": 1,
-								"hue": 0,
-								"saturation": 0,
-								"brightness": 0,
-								"edgehardness": 1
-							}
-						}
-					},
-					"instanceFolderItem": {
-						"sid": 917568907697742,
-						"expanded": true
-					},
-					"world": {
-						"x": 25200,
-						"y": 2064,
-						"width": 96,
-						"height": 64,
-						"originX": 0.5,
-						"originY": 1,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
 						"color": [
 							1,
 							1,
@@ -43743,8 +40768,8 @@
 					"world": {
 						"x": -900,
 						"y": -900,
-						"width": 44,
-						"height": 28,
+						"width": 48,
+						"height": 32,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -43832,6 +40857,3190 @@
 							1,
 							1,
 							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000001,
+					"sid": 790627364208151,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 11520,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 790627364208151,
+						"expanded": true
+					},
+					"world": {
+						"x": 11520,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000002,
+					"sid": 400389257218760,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 11664,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 400389257218760,
+						"expanded": true
+					},
+					"world": {
+						"x": 11664,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000003,
+					"sid": 919299140219028,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 11808,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 919299140219028,
+						"expanded": true
+					},
+					"world": {
+						"x": 11808,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000004,
+					"sid": 553455568876348,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 11952,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 553455568876348,
+						"expanded": true
+					},
+					"world": {
+						"x": 11952,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000005,
+					"sid": 552636494664887,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 12096,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 552636494664887,
+						"expanded": true
+					},
+					"world": {
+						"x": 12096,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000006,
+					"sid": 163520832592341,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 19584,
+						"rgY": 2784,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 163520832592341,
+						"expanded": true
+					},
+					"world": {
+						"x": 19584,
+						"y": 2784,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000007,
+					"sid": 435646679838490,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 19704,
+						"rgY": 2784,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 435646679838490,
+						"expanded": true
+					},
+					"world": {
+						"x": 19704,
+						"y": 2784,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000008,
+					"sid": 766384094582994,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 19824,
+						"rgY": 2784,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 766384094582994,
+						"expanded": true
+					},
+					"world": {
+						"x": 19824,
+						"y": 2784,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000009,
+					"sid": 845418416639779,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 19944,
+						"rgY": 2784,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 845418416639779,
+						"expanded": true
+					},
+					"world": {
+						"x": 19944,
+						"y": 2784,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000010,
+					"sid": 981071068895934,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 0,
+						"rgOnda": 0,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 20064,
+						"rgY": 2784,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 981071068895934,
+						"expanded": true
+					},
+					"world": {
+						"x": 20064,
+						"y": 2784,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "miniRoxo",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "normal",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000011,
+					"sid": 555120088877005,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 1,
+						"distanciaBarraDeVida": 120,
+						"podeLevarDano": 1,
+						"danoSuperior": 0,
+						"cair": 0
+					},
+					"behaviors": {
+						"Physics": {
+							"properties": {
+								"immovable": true,
+								"collision-mask": "use-collision-polygon",
+								"prevent-rotation": false,
+								"density": 1,
+								"friction": 0.5,
+								"elasticity": 0.2,
+								"linear-damping": 0,
+								"angular-damping": 0.01,
+								"bullet": false,
+								"enabled": true
+							}
+						},
+						"Sólido": {
+							"properties": {
+								"enabled": true,
+								"tags": ""
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						},
+						"Outline": {
+							"isEnabled": false,
+							"parameters": {
+								"width": 3,
+								"quality": 0,
+								"opacity": 1,
+								"hue": 0,
+								"saturation": 0,
+								"brightness": 0,
+								"edgehardness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 555120088877005,
+						"expanded": true
+					},
+					"world": {
+						"x": 9168,
+						"y": 1976.64,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "miniRoxo",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "normal",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000012,
+					"sid": 799720497612044,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 1,
+						"distanciaBarraDeVida": 120,
+						"podeLevarDano": 1,
+						"danoSuperior": 0,
+						"cair": 0
+					},
+					"behaviors": {
+						"Physics": {
+							"properties": {
+								"immovable": true,
+								"collision-mask": "use-collision-polygon",
+								"prevent-rotation": false,
+								"density": 1,
+								"friction": 0.5,
+								"elasticity": 0.2,
+								"linear-damping": 0,
+								"angular-damping": 0.01,
+								"bullet": false,
+								"enabled": true
+							}
+						},
+						"Sólido": {
+							"properties": {
+								"enabled": true,
+								"tags": ""
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						},
+						"Outline": {
+							"isEnabled": false,
+							"parameters": {
+								"width": 3,
+								"quality": 0,
+								"opacity": 1,
+								"hue": 0,
+								"saturation": 0,
+								"brightness": 0,
+								"edgehardness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 799720497612044,
+						"expanded": true
+					},
+					"world": {
+						"x": 9300,
+						"y": 1976.64,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "miniRoxo",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "normal",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000013,
+					"sid": 357445830547723,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 1,
+						"distanciaBarraDeVida": 120,
+						"podeLevarDano": 1,
+						"danoSuperior": 0,
+						"cair": 0
+					},
+					"behaviors": {
+						"Physics": {
+							"properties": {
+								"immovable": true,
+								"collision-mask": "use-collision-polygon",
+								"prevent-rotation": false,
+								"density": 1,
+								"friction": 0.5,
+								"elasticity": 0.2,
+								"linear-damping": 0,
+								"angular-damping": 0.01,
+								"bullet": false,
+								"enabled": true
+							}
+						},
+						"Sólido": {
+							"properties": {
+								"enabled": true,
+								"tags": ""
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						},
+						"Outline": {
+							"isEnabled": false,
+							"parameters": {
+								"width": 3,
+								"quality": 0,
+								"opacity": 1,
+								"hue": 0,
+								"saturation": 0,
+								"brightness": 0,
+								"edgehardness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 357445830547723,
+						"expanded": true
+					},
+					"world": {
+						"x": 17472,
+						"y": 2744.64,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "miniRoxo",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "normal",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000014,
+					"sid": 912646826438928,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 1,
+						"distanciaBarraDeVida": 120,
+						"podeLevarDano": 1,
+						"danoSuperior": 0,
+						"cair": 0
+					},
+					"behaviors": {
+						"Physics": {
+							"properties": {
+								"immovable": true,
+								"collision-mask": "use-collision-polygon",
+								"prevent-rotation": false,
+								"density": 1,
+								"friction": 0.5,
+								"elasticity": 0.2,
+								"linear-damping": 0,
+								"angular-damping": 0.01,
+								"bullet": false,
+								"enabled": true
+							}
+						},
+						"Sólido": {
+							"properties": {
+								"enabled": true,
+								"tags": ""
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						},
+						"Outline": {
+							"isEnabled": false,
+							"parameters": {
+								"width": 3,
+								"quality": 0,
+								"opacity": 1,
+								"hue": 0,
+								"saturation": 0,
+								"brightness": 0,
+								"edgehardness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 912646826438928,
+						"expanded": true
+					},
+					"world": {
+						"x": 17604,
+						"y": 2744.64,
+						"width": 98,
+						"height": 98,
+						"originX": 0.4965986394557823,
+						"originY": 0.4965986394557823,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000015,
+					"sid": 813316470983057,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 1,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 14160,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 813316470983057,
+						"expanded": true
+					},
+					"world": {
+						"x": 14160,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000016,
+					"sid": 429318773180541,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 1,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 14304,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 429318773180541,
+						"expanded": true
+					},
+					"world": {
+						"x": 14304,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000017,
+					"sid": 609749749552301,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 1,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 14448,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 609749749552301,
+						"expanded": true
+					},
+					"world": {
+						"x": 14448,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000018,
+					"sid": 985980006860520,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 2,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 12960,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 985980006860520,
+						"expanded": true
+					},
+					"world": {
+						"x": 12960,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000019,
+					"sid": 721461698319148,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 2,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 13104,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 721461698319148,
+						"expanded": true
+					},
+					"world": {
+						"x": 13104,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000020,
+					"sid": 716575467628591,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 2,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 14352,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 716575467628591,
+						"expanded": true
+					},
+					"world": {
+						"x": 14352,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000021,
+					"sid": 616771506899896,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 2,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 14496,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 616771506899896,
+						"expanded": true
+					},
+					"world": {
+						"x": 14496,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000022,
+					"sid": 892722031660897,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 12960,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 892722031660897,
+						"expanded": true
+					},
+					"world": {
+						"x": 12960,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000023,
+					"sid": 145619278929661,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 13104,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 145619278929661,
+						"expanded": true
+					},
+					"world": {
+						"x": 13104,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000024,
+					"sid": 691217797396302,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 13248,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 691217797396302,
+						"expanded": true
+					},
+					"world": {
+						"x": 13248,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000025,
+					"sid": 657191718378313,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 14208,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 657191718378313,
+						"expanded": true
+					},
+					"world": {
+						"x": 14208,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000026,
+					"sid": 411256777022443,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 14352,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 411256777022443,
+						"expanded": true
+					},
+					"world": {
+						"x": 14352,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000027,
+					"sid": 459649963979755,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 14496,
+						"rgY": 1824,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 459649963979755,
+						"expanded": true
+					},
+					"world": {
+						"x": 14496,
+						"y": 1824,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000028,
+					"sid": 974878191533634,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 1,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 22464,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 974878191533634,
+						"expanded": true
+					},
+					"world": {
+						"x": 22464,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000029,
+					"sid": 335053762728612,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 1,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 22608,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 335053762728612,
+						"expanded": true
+					},
+					"world": {
+						"x": 22608,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000030,
+					"sid": 136521782892279,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 1,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 23664,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 136521782892279,
+						"expanded": true
+					},
+					"world": {
+						"x": 23664,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000031,
+					"sid": 502862024839782,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 1,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 23808,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 502862024839782,
+						"expanded": true
+					},
+					"world": {
+						"x": 23808,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "dronePicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "voando",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000032,
+					"sid": 631877856595192,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 2,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 22752,
+						"rgY": 1680,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 631877856595192,
+						"expanded": true
+					},
+					"world": {
+						"x": 22752,
+						"y": 1680,
+						"width": 108,
+						"height": 158,
+						"originX": 0.5555555555555556,
+						"originY": 0.620253164556962,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "dronePicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "voando",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000033,
+					"sid": 901629663288455,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 2,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 23520,
+						"rgY": 1680,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 901629663288455,
+						"expanded": true
+					},
+					"world": {
+						"x": 23520,
+						"y": 1680,
+						"width": 108,
+						"height": 158,
+						"originX": 0.5555555555555556,
+						"originY": 0.620253164556962,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000034,
+					"sid": 676466242521991,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 2,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 22416,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 676466242521991,
+						"expanded": true
+					},
+					"world": {
+						"x": 22416,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000035,
+					"sid": 438894443418974,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 2,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 23856,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 438894443418974,
+						"expanded": true
+					},
+					"world": {
+						"x": 23856,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000036,
+					"sid": 601887258531038,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 22368,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 601887258531038,
+						"expanded": true
+					},
+					"world": {
+						"x": 22368,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000037,
+					"sid": 789752167428790,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 22464,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 789752167428790,
+						"expanded": true
+					},
+					"world": {
+						"x": 22464,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000038,
+					"sid": 502016806507780,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 22560,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 502016806507780,
+						"expanded": true
+					},
+					"world": {
+						"x": 22560,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000039,
+					"sid": 156446085571359,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 22656,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 156446085571359,
+						"expanded": true
+					},
+					"world": {
+						"x": 22656,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000040,
+					"sid": 603588167983766,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 23616,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 603588167983766,
+						"expanded": true
+					},
+					"world": {
+						"x": 23616,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000041,
+					"sid": 803345835960125,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 23712,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 803345835960125,
+						"expanded": true
+					},
+					"world": {
+						"x": 23712,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000042,
+					"sid": 506651661949679,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 23808,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 506651661949679,
+						"expanded": true
+					},
+					"world": {
+						"x": 23808,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "guardaPicareta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 5000043,
+					"sid": 903787915030837,
+					"tags": "",
+					"instanceVariables": {
+						"vidaMiniBosses": 150,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 2,
+						"rgOnda": 3,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 23904,
+						"rgY": 2208,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 170,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 903787915030837,
+						"expanded": true
+					},
+					"world": {
+						"x": 23904,
+						"y": 2208,
+						"width": 162,
+						"height": 218,
+						"originX": 0.5185185185185185,
+						"originY": 0.9724770642201835,
+						"color": [
+							1,
+							1,
+							1,
+							0
 						],
 						"angle": 0,
 						"zElevation": 0

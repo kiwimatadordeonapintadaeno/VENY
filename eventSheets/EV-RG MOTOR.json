@@ -19,6 +19,26 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "rgQuem",
+			"type": "string",
+			"initialValue": "",
+			"comment": "o que acertou o Venymar por ultimo",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 795398435971998
+		},
+		{
+			"eventType": "variable",
+			"name": "rgVidaP",
+			"type": "number",
+			"initialValue": "3",
+			"comment": "vida no quadro anterior",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 249925223538126
+		},
+		{
+			"eventType": "variable",
 			"name": "rgCheckpointX",
 			"type": "number",
 			"initialValue": "0",
@@ -2236,6 +2256,15 @@
 									}
 								},
 								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 288274804459870,
+									"parameters": {
+										"variable": "rgQuem",
+										"value": "\"BURACO\""
+									}
+								},
+								{
 									"callFunction": "player levar dano",
 									"sid": 566739138510632
 								}
@@ -2277,6 +2306,33 @@
 							"parameters": {
 								"variable": "rgMorrendo",
 								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 605818561088494,
+							"parameters": {
+								"variable": "camMorte",
+								"value": "1.7"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 881654757544665,
+							"parameters": {
+								"variable": "camMorteX",
+								"value": "player.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 778092326041620,
+							"parameters": {
+								"variable": "camMorteY",
+								"value": "player.Y - 90"
 							}
 						},
 						{
@@ -2966,7 +3022,7 @@
 													"sid": 818494083759101,
 													"parameters": {
 														"instance-variable": "rgTempo",
-														"value": "random(0.5, 0.9)"
+														"value": "random(0.5, 1.4)"
 													}
 												},
 												{
@@ -3205,7 +3261,7 @@
 							"sid": 631673944241294,
 							"parameters": {
 								"instance-variable": "rgTempo",
-								"value": "random(0.5, 0.9)"
+								"value": "random(0.5, 1.4)"
 							}
 						},
 						{
@@ -3328,7 +3384,7 @@
 							"sid": 524468379009271,
 							"parameters": {
 								"instance-variable": "podeLevarDano",
-								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 1020) & (abs(Self.Y - scrolly) < 760)) ? 1 : 0"
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
 							}
 						},
 						{
@@ -3337,7 +3393,7 @@
 							"sid": 449074663361939,
 							"parameters": {
 								"instance-variable": "podeLevarDano",
-								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 1020) & (abs(Self.Y - scrolly) < 760)) ? 1 : 0"
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
 							}
 						},
 						{
@@ -3346,7 +3402,7 @@
 							"sid": 304269649894578,
 							"parameters": {
 								"instance-variable": "podeLevarDano",
-								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 1020) & (abs(Self.Y - scrolly) < 760)) ? 1 : 0"
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
 							}
 						},
 						{
@@ -3355,7 +3411,7 @@
 							"sid": 743498520608419,
 							"parameters": {
 								"instance-variable": "podeLevarDano",
-								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 1020) & (abs(Self.Y - scrolly) < 760)) ? 1 : 0"
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
 							}
 						}
 					],
@@ -3954,7 +4010,7 @@
 											"parameters": {
 												"instance-variable": "rgTempo",
 												"comparison": 2,
-												"value": "1.4"
+												"value": "1.5"
 											}
 										}
 									],
@@ -4137,7 +4193,7 @@
 											"parameters": {
 												"instance-variable": "rgTempo",
 												"comparison": 5,
-												"value": "1.4"
+												"value": "1.5"
 											}
 										},
 										{
@@ -4147,7 +4203,7 @@
 											"parameters": {
 												"instance-variable": "rgTempo",
 												"comparison": 2,
-												"value": "1.95"
+												"value": "2.2"
 											}
 										}
 									],
@@ -4174,7 +4230,7 @@
 											"parameters": {
 												"instance-variable": "rgTempo",
 												"comparison": 5,
-												"value": "1.95"
+												"value": "2.2"
 											}
 										}
 									],
@@ -4185,7 +4241,7 @@
 											"sid": 798398861389665,
 											"parameters": {
 												"instance-variable": "rgTempo",
-												"value": "0"
+												"value": "random(-0.5, 0)"
 											}
 										}
 									],
@@ -4212,6 +4268,16 @@
 														"first-value": "abs(player.Y - guardaPicareta.Y)",
 														"comparison": 2,
 														"second-value": "420"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 728727722063814,
+													"parameters": {
+														"first-value": "tiroInimigo.Count",
+														"comparison": 2,
+														"second-value": "3"
 													}
 												}
 											],
@@ -4243,8 +4309,8 @@
 													"objectClass": "tiroInimigo",
 													"sid": 450294471397367,
 													"parameters": {
-														"width": "44",
-														"height": "28"
+														"width": "48",
+														"height": "32"
 													}
 												},
 												{
@@ -4262,7 +4328,7 @@
 													"sid": 503441277781440,
 													"behaviorType": "Bullet",
 													"parameters": {
-														"speed": "780"
+														"speed": "600"
 													}
 												},
 												{
@@ -4462,8 +4528,8 @@
 													"objectClass": "tiroInimigo",
 													"sid": 248197544246127,
 													"parameters": {
-														"width": "48",
-														"height": "56"
+														"width": "52",
+														"height": "60"
 													}
 												},
 												{
@@ -5058,8 +5124,8 @@
 															"objectClass": "tiroInimigo",
 															"sid": 869840419274702,
 															"parameters": {
-																"width": "48",
-																"height": "56"
+																"width": "52",
+																"height": "60"
 															}
 														},
 														{
@@ -5428,8 +5494,8 @@
 															"objectClass": "tiroInimigo",
 															"sid": 114161349022181,
 															"parameters": {
-																"width": "70",
-																"height": "82"
+																"width": "74",
+																"height": "86"
 															}
 														},
 														{
@@ -8225,6 +8291,330 @@
 				}
 			],
 			"sid": 561938454614783
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "QUEM ME ACERTOU",
+			"description": "",
+			"isActiveOnStart": true,
+			"sid": 190161164720376,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "guarda quem bateu e escreve em cima do Venymar, pra ninguem morrer sem saber por que"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 975136437049754,
+							"parameters": {
+								"object": "tiroInimigo"
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "tiroInimigo",
+							"sid": 667416516022271,
+							"parameters": {
+								"animation": "\"bala\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 387790194669444,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"TIRO DO GUARDA\""
+							}
+						}
+					],
+					"sid": 595414893275931
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 214579399176169,
+							"parameters": {
+								"object": "tiroInimigo"
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "tiroInimigo",
+							"sid": 547833428020454,
+							"parameters": {
+								"animation": "\"cristal\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 835214579362224,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"CRISTAL CAINDO\""
+							}
+						}
+					],
+					"sid": 663252204753551
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 652659288668342,
+							"parameters": {
+								"object": "tiroInimigo"
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "tiroInimigo",
+							"sid": 283684436374682,
+							"parameters": {
+								"animation": "\"onda\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 374305857687939,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"ONDA NO CHÃO\""
+							}
+						}
+					],
+					"sid": 986036261552239
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 363645586416619,
+							"parameters": {
+								"object": "miniBolaRoxa"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 753505748881608,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"BOLA PULANTE\""
+							}
+						}
+					],
+					"sid": 579082063870987
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 596704633739896,
+							"parameters": {
+								"object": "bolaEspinhoRoxa"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 975803576255160,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"ESPINHO\""
+							}
+						}
+					],
+					"sid": 448784814146222
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 531798194757195,
+							"parameters": {
+								"object": "bolaDeDemolicao"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 404712281080408,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"BOLA DE DEMOLIÇÃO\""
+							}
+						}
+					],
+					"sid": 923614203561204
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 242570736609658,
+							"parameters": {
+								"object": "minibossRoxa"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 776812423238086,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"MADAME\""
+							}
+						}
+					],
+					"sid": 512020200822442
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 564433631254519
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 244274933317455,
+							"parameters": {
+								"variable": "rgVidaP",
+								"value": "3"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 662021300629802,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"\""
+							}
+						}
+					],
+					"sid": 123707582976633
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 874268584715447,
+							"parameters": {
+								"instance-variable": "vidas",
+								"comparison": 2,
+								"value": "rgVidaP"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 300364863424645,
+							"parameters": {
+								"variable": "rgQuem",
+								"comparison": 1,
+								"value": "\"\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 642020421772190,
+							"parameters": {
+								"object-to-create": "textoColetar",
+								"layer": "\"textos\"",
+								"x": "player.X",
+								"y": "player.Y - 200",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoColetar",
+							"sid": 602106863820239,
+							"parameters": {
+								"text": "((player.vidas <= 0) ? \"QUEM TE PEGOU: \" : \"AI! \") & rgQuem"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 402568761743090,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "max(camTremor, 16)"
+							}
+						}
+					],
+					"sid": 670145849249549
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 172960363741153
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 449235397743517,
+							"parameters": {
+								"variable": "rgVidaP",
+								"value": "player.vidas"
+							}
+						}
+					],
+					"sid": 130841165498976
+				}
+			]
 		}
 	],
 	"sid": 608199411885771
