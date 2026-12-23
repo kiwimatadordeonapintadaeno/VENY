@@ -617,6 +617,15 @@
 													"parameters": {
 														"vector-y": "-1200"
 													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "bolaRoxa",
+													"sid": 491818497138907,
+													"parameters": {
+														"instance-variable": "vidaMiniBosses",
+														"value": "1100"
+													}
 												}
 											],
 											"sid": 445641048886228
@@ -1935,6 +1944,33 @@
 															"sid": 526687243657390
 														},
 														{
+															"id": "set-instvar-value",
+															"objectClass": "olhoDireitoCriancaRoxa",
+															"sid": 250215310704990,
+															"parameters": {
+																"instance-variable": "vidaMiniBosses",
+																"value": "700"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "olhoEsquerdoCriancaRoxa",
+															"sid": 426781859204816,
+															"parameters": {
+																"instance-variable": "vidaMiniBosses",
+																"value": "700"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "bocaCriancaRoxa",
+															"sid": 102276548827704,
+															"parameters": {
+																"instance-variable": "vidaMiniBosses",
+																"value": "1100"
+															}
+														},
+														{
 															"id": "set-angle",
 															"objectClass": "olhoDireitoCriancaRoxa",
 															"sid": 195997578177685,
@@ -2303,29 +2339,19 @@
 										},
 										{
 											"eventType": "comment",
-											"text": "TODO O ATK3 SO ACONTECE SE ESSA VARIAVEL FOR 1"
+											"text": "TODO O ATK3 SO ACONTECE DEPOIS QUE A VARIAVEL vitoria VIRA 0.5 (antes dependia dos dois olhos vivos, e parava tudo quando um morria)"
 										},
 										{
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "compare-instance-variable",
-													"objectClass": "olhoDireitoCriancaRoxa",
-													"sid": 913664577890454,
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 632113243053057,
 													"parameters": {
-														"instance-variable": "comeco",
+														"variable": "vitoria",
 														"comparison": 0,
-														"value": "1"
-													}
-												},
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "olhoEsquerdoCriancaRoxa",
-													"sid": 937596225644403,
-													"parameters": {
-														"instance-variable": "comeco",
-														"comparison": 0,
-														"value": "1"
+														"value": "0.5"
 													}
 												}
 											],
@@ -2345,6 +2371,16 @@
 															"sid": 619681035273632,
 															"parameters": {
 																"interval-seconds": "3"
+															}
+														},
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 685615450739000,
+															"parameters": {
+																"first-value": "bocaCriancaRoxa.Count",
+																"comparison": 4,
+																"second-value": "0"
 															}
 														}
 													],
@@ -2590,6 +2626,16 @@
 															"parameters": {
 																"interval-seconds": "6"
 															}
+														},
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 898642915004090,
+															"parameters": {
+																"first-value": "olhoDireitoCriancaRoxa.Count",
+																"comparison": 4,
+																"second-value": "0"
+															}
 														}
 													],
 													"actions": [
@@ -2770,6 +2816,16 @@
 															"sid": 718217718892267,
 															"parameters": {
 																"interval-seconds": "2.5"
+															}
+														},
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 522313477038575,
+															"parameters": {
+																"first-value": "olhoEsquerdoCriancaRoxa.Count",
+																"comparison": 4,
+																"second-value": "0"
 															}
 														}
 													],

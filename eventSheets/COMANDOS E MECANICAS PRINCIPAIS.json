@@ -227,6 +227,26 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "especialRecarga",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "segundos que faltam pro especial da arma voltar",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 629237700283951
+		},
+		{
+			"eventType": "variable",
+			"name": "especialEspera",
+			"type": "number",
+			"initialValue": "8",
+			"comment": "de quanto em quanto tempo da pra usar o especial da arma (em segundos)",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 670656235868252
+		},
+		{
+			"eventType": "variable",
 			"name": "pBuffer",
 			"type": "number",
 			"initialValue": "0",
@@ -560,6 +580,15 @@
 					"sid": 529096437083047,
 					"parameters": {
 						"variable": "pPulo",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 311967311827702,
+					"parameters": {
+						"variable": "especialRecarga",
 						"value": "0"
 					}
 				}
@@ -2089,7 +2118,7 @@
 									"sid": 633456934545253,
 									"behaviorType": "Platform",
 									"parameters": {
-										"max-speed": "velBase * 1.5"
+										"max-speed": "velBase * 1.15"
 									}
 								},
 								{
@@ -2098,7 +2127,7 @@
 									"sid": 507939793703614,
 									"behaviorType": "Platform",
 									"parameters": {
-										"deceleration": "velBase * 0.9"
+										"deceleration": "velBase * 0.75"
 									}
 								},
 								{
@@ -2107,7 +2136,7 @@
 									"sid": 360827409740011,
 									"behaviorType": "Platform",
 									"parameters": {
-										"vector-x": "sign(player.Platform.VectorX) * velBase * 1.5"
+										"vector-x": "sign(player.Platform.VectorX) * velBase * 1.15"
 									}
 								},
 								{
@@ -2842,6 +2871,16 @@
 									"parameters": {
 										"key": 83
 									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 116759843650064,
+									"parameters": {
+										"first-value": "player.Platform.VectorY",
+										"comparison": 4,
+										"second-value": "0"
+									}
 								}
 							],
 							"actions": [
@@ -2851,7 +2890,7 @@
 									"sid": 498167299052379,
 									"behaviorType": "Platform",
 									"parameters": {
-										"max-fall-speed": "quedaBase * 1.35"
+										"max-fall-speed": "quedaBase * 1.08"
 									}
 								},
 								{
@@ -2860,7 +2899,7 @@
 									"sid": 965878442831429,
 									"behaviorType": "Platform",
 									"parameters": {
-										"vector-y": "min(Self.Platform.VectorY + 5200 * dt, quedaBase * 1.35)"
+										"vector-y": "min(Self.Platform.VectorY + 600 * dt, quedaBase * 1.08)"
 									}
 								}
 							],
@@ -3477,6 +3516,16 @@
 											"parameters": {
 												"mouse-button": "right"
 											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 526528405103058,
+											"parameters": {
+												"variable": "especialRecarga",
+												"comparison": 3,
+												"value": "0"
+											}
 										}
 									],
 									"actions": [],
@@ -3578,6 +3627,15 @@
 											],
 											"actions": [
 												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 520375089784176,
+													"parameters": {
+														"variable": "especialRecarga",
+														"value": "especialEspera"
+													}
+												},
+												{
 													"id": "move-at-angle",
 													"objectClass": "player",
 													"sid": 830526048419242,
@@ -3644,6 +3702,97 @@
 												}
 											],
 											"sid": 707178793942820
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "RECARGA DO ESPECIAL DA ARMA: o tempo fica na variavel especialEspera. Quando volta, toca um som e a arma pisca"
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 556691705010939,
+											"parameters": {
+												"variable": "especialRecarga",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 415245288706325,
+											"parameters": {
+												"variable": "especialRecarga",
+												"value": "max(0, especialRecarga - dt)"
+											}
+										}
+									],
+									"sid": 395691699743137,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 285136108838066,
+													"parameters": {
+														"variable": "especialRecarga",
+														"comparison": 3,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 757470279090043,
+													"parameters": {
+														"audio-file": "placa 1 som",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												},
+												{
+													"id": "set-effect-parameter",
+													"objectClass": "armaVenymar",
+													"sid": 571388959707046,
+													"parameters": {
+														"effect": "\"Brightness\"",
+														"parameter-index": "0",
+														"value": "220"
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 350674827601617,
+													"parameters": {
+														"seconds": "0.12"
+													}
+												},
+												{
+													"id": "set-effect-parameter",
+													"objectClass": "armaVenymar",
+													"sid": 516916204812532,
+													"parameters": {
+														"effect": "\"Brightness\"",
+														"parameter-index": "0",
+														"value": "100"
+													}
+												}
+											],
+											"sid": 829609893319504
 										}
 									]
 								},
@@ -5615,6 +5764,58 @@
 													"sid": 127828264185506
 												}
 											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 389168551301525,
+											"parameters": {
+												"object": "espinhoRoxo"
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "espinhoRoxo",
+											"sid": 467956273412811,
+											"parameters": {
+												"comparison": 2,
+												"y-co-ordinate": "1150"
+											}
+										},
+										{
+											"id": "compare-opacity",
+											"objectClass": "espinhoRoxo",
+											"sid": 465400635398330,
+											"parameters": {
+												"comparison": 4,
+												"opacity": "50"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 897533622960836,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 845829194774293
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "player levar dano",
+													"sid": 842396685420877
+												}
+											],
+											"sid": 284874174027327
 										}
 									]
 								}
