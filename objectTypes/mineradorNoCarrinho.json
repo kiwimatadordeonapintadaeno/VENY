@@ -1,0 +1,1304 @@
+{
+	"name": "mineradorNoCarrinho",
+	"plugin-id": "Sprite",
+	"sid": 526536970542366,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "velocidade",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 560431504140114
+		},
+		{
+			"name": "levandoDano",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 517988877699232
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 622880333565475
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "xhxiaiein_effect_outline",
+			"name": "Outline"
+		},
+		{
+			"effectId": "brightness",
+			"name": "Brightness"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3282182,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5981970,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1706933,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1849436,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7414540,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1367977,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2393085,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4411820,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 259043474667886,
+				"name": "normal",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
+			},
+			{
+				"frames": [
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1868838,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8602666,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4825233,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3885858,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3699337,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8575119,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1835746,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9397937,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1874557,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1608476,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8122511,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 291964675380839,
+				"name": "caindo",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 16
+			},
+			{
+				"frames": [
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9235191,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8256219,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9271475,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6432371,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9637999,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4196388,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9973556,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 980829091317903,
+				"name": "cair",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 16
+			},
+			{
+				"frames": [
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7113079,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 0.5,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4866198,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 0.7,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 223694,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1036613,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7514687,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 35,
+						"originX": 0.5,
+						"originY": 0.8428571428571422,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8906903,
+						"collisionPoly": {
+							"points": [
+								0.6375000953674316,
+								0.17142865862165205,
+								0.6843748092651369,
+								1,
+								0.3968749046325687,
+								1,
+								0.4156248092651366,
+								0.16571428571428576
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "dano cima",
+								"x": 0.53125,
+								"y": 0.2857142857142857
+							},
+							{
+								"name": "hitbox",
+								"x": 0.8125,
+								"y": 0.6571428571428571
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 514712811632419,
+				"name": "dano cima",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
+			}
+		],
+		"subfolders": []
+	}
+}

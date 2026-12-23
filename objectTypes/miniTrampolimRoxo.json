@@ -1,0 +1,77 @@
+{
+	"name": "miniTrampolimRoxo",
+	"plugin-id": "Sprite",
+	"sid": 380675533685493,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "widthInicial",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 113758994682359
+		},
+		{
+			"name": "heightInicial",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 280259536687861
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 734604714758925
+		},
+		{
+			"behaviorId": "solid",
+			"name": "Solid",
+			"sid": 998048515312140
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "xhxiaiein_effect_outline",
+			"name": "Outline"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 34,
+						"height": 34,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2236904,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.5,
+								"y": 0.29411764705882354
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 474366213739147,
+				"name": "normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

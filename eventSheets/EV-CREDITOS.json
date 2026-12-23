@@ -20,23 +20,34 @@
 					"sid": 701590414330941
 				}
 			],
-			"actions": [
-				{
-					"id": "set-position",
-					"objectClass": "venymarTexto",
-					"sid": 152068530774685,
-					"parameters": {
-						"x": "LayoutWidth/2",
-						"y": "LayoutHeight/2"
-					}
-				}
-			],
+			"actions": [],
 			"sid": 939518689854129,
 			"children": [
 				{
 					"eventType": "block",
 					"conditions": [],
 					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "venymarTexto",
+							"sid": 462197673787720,
+							"parameters": {
+								"x": "LayoutWidth/2",
+								"y": "LayoutHeight/2"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 532214347275476,
+							"parameters": {
+								"audio-file": "venymar coral creditos",
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
 						{
 							"id": "set-text",
 							"objectClass": "venymarTexto",
@@ -84,18 +95,6 @@
 					"eventType": "block",
 					"conditions": [],
 					"actions": [
-						{
-							"id": "play",
-							"objectClass": "Audio",
-							"sid": 355387234204248,
-							"parameters": {
-								"audio-file": "venymar coral creditos",
-								"loop": "not-looping",
-								"volume": "audioMusica + 10",
-								"stereo-pan": "0",
-								"tag-optional": "\"\""
-							}
-						},
 						{
 							"id": "wait",
 							"objectClass": "System",
@@ -274,5 +273,5 @@
 			]
 		}
 	],
-	"sid": 372343972246286
+	"sid": 958150336515336
 }

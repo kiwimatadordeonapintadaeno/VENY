@@ -1,0 +1,129 @@
+{
+	"name": "dronePicareta",
+	"plugin-id": "Sprite",
+	"sid": 931659712874914,
+	"isGlobal": false,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 60,
+						"height": 46,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5149936,
+						"collisionPoly": {
+							"points": [
+								0.12,
+								0.2,
+								0.88,
+								0.2,
+								0.88,
+								0.86,
+								0.12,
+								0.86
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 60,
+						"height": 46,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2024537,
+						"collisionPoly": {
+							"points": [
+								0.12,
+								0.2,
+								0.88,
+								0.2,
+								0.88,
+								0.86,
+								0.12,
+								0.86
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 60,
+						"height": 46,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6715819,
+						"collisionPoly": {
+							"points": [
+								0.12,
+								0.2,
+								0.88,
+								0.2,
+								0.88,
+								0.86,
+								0.12,
+								0.86
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 60,
+						"height": 46,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6835633,
+						"collisionPoly": {
+							"points": [
+								0.12,
+								0.2,
+								0.88,
+								0.2,
+								0.88,
+								0.86,
+								0.12,
+								0.86
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 164306077277453,
+				"name": "voando",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 18
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,168 @@
+{
+	"name": "colisoesTilemap",
+	"plugin-id": "Tilemap",
+	"sid": 317612676608532,
+	"isGlobal": false,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "solid",
+			"name": "Sólido",
+			"sid": 346022374278829
+		}
+	],
+	"effectTypes": [],
+	"image": {
+		"width": 1280,
+		"height": 1280,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 6876212,
+		"useCollisionPoly": true,
+		"tag": ""
+	},
+	"tile-collision-polys": {
+		"126": {
+			"collisionPoly": {
+				"points": [
+					1,
+					1,
+					0.5,
+					1,
+					1,
+					0
+				]
+			},
+			"useCollisionPoly": true
+		},
+		"127": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0,
+					0.5,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": true
+		},
+		"146": {
+			"collisionPoly": {
+				"points": [
+					0.46875,
+					0,
+					1,
+					0,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": true
+		},
+		"147": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0,
+					0.53125,
+					0,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": true
+		},
+		"189": {
+			"collisionPoly": {
+				"points": [
+					1,
+					0,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": true
+		},
+		"191": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": true
+		},
+		"193": {
+			"collisionPoly": {
+				"points": [
+					1,
+					0.5,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": true
+		},
+		"194": {
+			"collisionPoly": {
+				"points": [
+					1,
+					0,
+					1,
+					1,
+					0,
+					1,
+					0,
+					0.5
+				]
+			},
+			"useCollisionPoly": true
+		},
+		"195": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0,
+					1,
+					0.5,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": true
+		},
+		"196": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0.5,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": true
+		}
+	}
+}

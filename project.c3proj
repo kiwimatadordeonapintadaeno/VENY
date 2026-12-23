@@ -3,7 +3,7 @@
 	"savedWithRelease": 40702,
 	"name": "venymar",
 	"runtime": "c3",
-	"useWorker": "worker",
+	"useWorker": "auto",
 	"bundleAddons": false,
 	"usedAddons": [
 		{
@@ -78,8 +78,22 @@
 		},
 		{
 			"type": "plugin",
+			"id": "Tilemap",
+			"name": "Tilemap",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
 			"id": "progressbar",
 			"name": "Progress bar",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Anchor",
+			"name": "Anchor",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -106,15 +120,15 @@
 		},
 		{
 			"type": "behavior",
-			"id": "MoveTo",
-			"name": "Move To",
+			"id": "LOS",
+			"name": "Line of sight",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
-			"id": "Orbit",
-			"name": "Orbit",
+			"id": "MoveTo",
+			"name": "Move To",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -162,13 +176,6 @@
 		},
 		{
 			"type": "behavior",
-			"id": "bound",
-			"name": "Bound to layout",
-			"author": "Scirra",
-			"bundled": false
-		},
-		{
-			"type": "behavior",
 			"id": "custom",
 			"name": "Custom",
 			"author": "Scirra",
@@ -211,8 +218,22 @@
 		},
 		{
 			"type": "effect",
+			"id": "blacknwhite",
+			"name": "Black & white",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "brightness",
 			"name": "Brightness",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "contrast",
+			"name": "Contrast",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -230,6 +251,20 @@
 			"author": "Richard Lems",
 			"bundled": false,
 			"version": "1.0.0.0"
+		},
+		{
+			"type": "effect",
+			"id": "pixellate",
+			"name": "Pixellate",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "sharpen",
+			"name": "Sharpen",
+			"author": "Brad Larson",
+			"bundled": false
 		},
 		{
 			"type": "effect",
@@ -318,18 +353,8 @@
 			"bolhaAmareloMonstro",
 			"estrelaQueSobeAmarelo",
 			"venymarSelecaoSkins",
-			"verde",
-			"bananas",
-			"abacaxi",
-			"melancia",
-			"laranja",
-			"abacate",
-			"coco",
-			"jatoAbacaxi",
-			"uva",
-			"bumerangueAbacaxi",
 			"textoCreditos",
-			"abstrato",
+			"abstratoBoss",
 			"estrelaAbstrata",
 			"olhoEstrelaAbstrato",
 			"cabecaVenymarGiratoria",
@@ -340,12 +365,8 @@
 			"portaSaida",
 			"textoE",
 			"vampiro",
-			"caroco",
-			"abacateParteDoCaroco",
 			"alvo",
-			"maca",
 			"cursorSelecaoSkins",
-			"pedacoDaLaranja",
 			"fundo",
 			"chaoFundo",
 			"efeitoCairPlayer",
@@ -354,15 +375,12 @@
 			"SOFTLOCK",
 			"montanhasParallax",
 			"luaParallax",
-			"pedacoCarocoAbacate",
 			"cursorMouse",
-			"gotaDeLaranja",
 			"especialPlayer",
 			"cam",
 			"telabranca",
 			"fundo_cientista",
 			"mascoteAbstrato",
-			"tiroAbstrato",
 			"balaoFala",
 			"setaBalao",
 			"noFase",
@@ -370,7 +388,88 @@
 			"telaPreta",
 			"textoBalao",
 			"textoMapa",
-			"novoJogoTexto"
+			"novoJogoTexto",
+			"chica",
+			"mar",
+			"caixaoHorizontalVampiro",
+			"ratoQueCaminha",
+			"bracoDireitoVampiro",
+			"aviaoRato",
+			"explosaoAviaoRato",
+			"ratoAviao",
+			"chao2",
+			"plataforma",
+			"besta",
+			"flechaBestaVampiro",
+			"tesla",
+			"raioTeslaVampiro",
+			"coco",
+			"explosaoverde",
+			"uva",
+			"marFundo",
+			"ratoSniper",
+			"balaRatoSniperVampiro",
+			"ratoNinja",
+			"canhao",
+			"melancia",
+			"shurikenRatoNinja",
+			"explosaoShurikenRatoNinja",
+			"ratoMago",
+			"fantasmasRato",
+			"ratoMinibossVampiro",
+			"abacaxi",
+			"fundoFase1_1",
+			"Tilemap",
+			"montanhasFase1_1",
+			"gradesFundoFase1_1",
+			"miniBolaRoxa",
+			"miniTrampolimRoxo",
+			"abstrato",
+			"cabanaFlorista",
+			"tilemapColisoesBUGADO",
+			"porDoSol",
+			"caverna",
+			"miniRoxo",
+			"arcoIrisFase1_1",
+			"bolaDaLinguaRoxa",
+			"bolaDeDemolicao",
+			"moedaGrande",
+			"moedaSimples",
+			"moedasTexto",
+			"textoColetar",
+			"moedaLogo",
+			"colisoesTilemap",
+			"elevador",
+			"lava",
+			"minerador",
+			"bolaEspinhoRoxa",
+			"mineradorNoCarrinho",
+			"sensorCamera",
+			"controlador",
+			"sensorInimigo",
+			"lavaa",
+			"carrinhoMineracao",
+			"tempoRunAndGunTexto",
+			"plataformaPadrao",
+			"hitboxDarDano",
+			"tilemapDiagonais",
+			"miraArmaVenymar",
+			"raio",
+			"guardaPicareta",
+			"dronePicareta",
+			"capataz",
+			"tiroInimigo",
+			"cristalCura",
+			"marmita",
+			"checkpoint",
+			"morador",
+			"tvPicareta",
+			"gatilhoCena",
+			"arenaLuta",
+			"terraRoxa",
+			"bordaRoxa",
+			"fossoRoxo",
+			"textoPular"
 		],
 		"subfolders": [
 			{
@@ -459,12 +558,15 @@
 			"miniBosses",
 			"playerFamilia",
 			"placasColoridas",
-			"frutas",
 			"interagiveis",
 			"coisasInteragiveis",
 			"especiais",
 			"aGrandeFamiliaAbsoluta",
-			"objFUNDO"
+			"objFUNDO",
+			"ratosVampiro",
+			"sensoresDeCamera",
+			"miniroxosEspinho",
+			"inimigosRG"
 		],
 		"subfolders": [
 			{
@@ -487,9 +589,12 @@
 			"fase 3",
 			"fase 4",
 			"fase 5",
-			"creditos",
 			"SOFTLOCK",
-			"mapa"
+			"creditos",
+			"mapa",
+			"fase 1-1",
+			"fase 2-1",
+			"testar mecanicas"
 		],
 		"subfolders": []
 	},
@@ -501,11 +606,14 @@
 			"EV-TRANSICOES",
 			"COMANDOS E MECANICAS PRINCIPAIS",
 			"EV-TUTORIAL",
-			"EV-CREDITOS",
 			"EV - SOFT LOCK",
+			"EV-CREDITOS",
 			"EV-DIALOGOS",
 			"EV-FALAS",
-			"EV-MAPA"
+			"EV-MAPA",
+			"EV- RUN AND GUNS",
+			"EV-RG MOTOR",
+			"EV-ILHA 1 FASE 1"
 		],
 		"subfolders": []
 	},
@@ -875,6 +983,62 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "hit mini roxos 1.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 562844018476632,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "hit mini roxos 2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 756173223874063,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "hit mini roxos 3.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 910157273045720,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "hit mini roxos.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 781295418011768,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "rasteira.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 543877517613585,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "alarme.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 784511306957535,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "mini roxos espinho.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 565126902949452,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": [
@@ -1015,9 +1179,40 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "run and gun ilha roxa 1.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 130010136148904,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
-			"subfolders": []
+			"subfolders": [
+				{
+					"items": [
+						{
+							"name": "fase 1-1.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 510823110332518,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "run and gun caverna roxa.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 852301237845762,
+							"file-info": {
+								"purpose": "none"
+							}
+						}
+					],
+					"subfolders": [],
+					"name": "fase 1"
+				}
+			]
 		},
 		"video": {
 			"items": [],
@@ -1102,7 +1297,9 @@
 		}
 	},
 	"timelines": {
-		"items": [],
+		"items": [
+			"carrinho"
+		],
 		"subfolders": [
 			{
 				"items": [],
@@ -1121,12 +1318,12 @@
 		"authorEmail": "",
 		"authorWebsite": "",
 		"appId": "",
-		"pixelRounding": true,
+		"pixelRounding": false,
 		"zAxisScale": "normalized",
 		"fov": 0.7853981633974483,
 		"useLoaderLayout": true,
-		"fullscreenMode": "letterbox-scale",
-		"fullscreenQuality": "low",
+		"fullscreenMode": "scale-inner",
+		"fullscreenQuality": "high",
 		"viewportFit": "auto",
 		"backgroundColor": [
 			0,
@@ -1165,7 +1362,7 @@
 		"cordovaAndroidScheme": "https",
 		"autoReloadScriptsOnPreview": false,
 		"exportFileStructure": "folders",
-		"uidAllocationMode": "increment"
+		"uidAllocationMode": "random"
 	},
 	"viewportWidth": 1708,
 	"viewportHeight": 960,

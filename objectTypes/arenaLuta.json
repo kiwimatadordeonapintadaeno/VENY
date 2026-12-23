@@ -1,0 +1,61 @@
+{
+	"name": "arenaLuta",
+	"plugin-id": "Sprite",
+	"sid": 259310975358701,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "numero",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 342051274311013
+		},
+		{
+			"name": "ondas",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 570207601508448
+		},
+		{
+			"name": "feita",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 129038322822831
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 32,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4075740,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 839350348989749,
+				"name": "area",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1136,7 +1136,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 239934760469017,
+									"sid": 668491654730646,
 									"parameters": {
 										"variable": "passoTutorial",
 										"comparison": 0,
@@ -1144,55 +1144,44 @@
 									}
 								},
 								{
-									"id": "for-each",
-									"objectClass": "System",
-									"sid": 883921676946104,
+									"id": "is-overlapping-another-object",
+									"objectClass": "raio",
+									"sid": 513270426823286,
 									"parameters": {
-										"object": "tiroAbstrato"
+										"object": "alvo"
 									}
 								}
 							],
-							"actions": [],
+							"actions": [
+								{
+									"id": "subtract-from-instvar",
+									"objectClass": "alvo",
+									"sid": 754383407485819,
+									"parameters": {
+										"instance-variable": "vida",
+										"value": "150 * dt"
+									}
+								}
+							],
 							"sid": 831281889782321,
 							"children": [
 								{
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "is-overlapping-another-object",
-											"objectClass": "tiroAbstrato",
-											"sid": 655880673254036,
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 908944063978530,
 											"parameters": {
-												"object": "alvo"
+												"interval-seconds": "0.1"
 											}
 										}
 									],
 									"actions": [
 										{
-											"id": "subtract-from-instvar",
-											"objectClass": "alvo",
-											"sid": 914640484859220,
-											"parameters": {
-												"instance-variable": "vida",
-												"value": "mascoteDano"
-											}
-										},
-										{
-											"id": "spawn-another-object",
-											"objectClass": "tiroAbstrato",
-											"sid": 197650473820461,
-											"parameters": {
-												"object": "textoHit",
-												"layer": "\"textos\"",
-												"image-point": "0",
-												"create-hierarchy": false,
-												"template-name": "\"\""
-											}
-										},
-										{
 											"id": "play",
 											"objectClass": "Audio",
-											"sid": 949201542023778,
+											"sid": 855382751026108,
 											"parameters": {
 												"audio-file": "acertar dano no mini boss",
 												"loop": "not-looping",
@@ -1202,40 +1191,19 @@
 											}
 										},
 										{
-											"id": "destroy",
-											"objectClass": "tiroAbstrato",
-											"sid": 327260315529564
-										},
-										{
-											"id": "set-effect-parameter",
+											"id": "spawn-another-object",
 											"objectClass": "alvo",
-											"sid": 992234286105722,
+											"sid": 838769721711519,
 											"parameters": {
-												"effect": "\"Brightness\"",
-												"parameter-index": "0",
-												"value": "150"
-											}
-										},
-										{
-											"id": "wait",
-											"objectClass": "System",
-											"sid": 323078519987230,
-											"parameters": {
-												"seconds": "0.1"
-											}
-										},
-										{
-											"id": "set-effect-parameter",
-											"objectClass": "alvo",
-											"sid": 856218692790515,
-											"parameters": {
-												"effect": "\"Brightness\"",
-												"parameter-index": "0",
-												"value": "100"
+												"object": "textoHit",
+												"layer": "\"textos\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
 											}
 										}
 									],
-									"sid": 314069014455287
+									"sid": 650508872962468
 								}
 							]
 						},

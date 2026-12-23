@@ -1,0 +1,94 @@
+{
+	"name": "carrinhoMineracao",
+	"plugin-id": "Sprite",
+	"sid": 275698362190105,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "yTras",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 945102840548404
+		},
+		{
+			"name": "yFrente",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 178970066219363
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "custom",
+			"name": "Custom",
+			"sid": 591299455385106
+		},
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 366815863162857
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 403239574759095
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 64,
+						"height": 64,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9568822,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.390625,
+								1,
+								0.390625,
+								1,
+								1,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "tras",
+								"x": 0,
+								"y": 0.5
+							},
+							{
+								"name": "frente",
+								"x": 1,
+								"y": 0.5
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 418086491394027,
+				"name": "normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,3369 @@
+{
+	"name": "EV- RUN AND GUNS",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "cameraSeguir",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 533938008872049
+		},
+		{
+			"eventType": "variable",
+			"name": "CamPosX",
+			"type": "number",
+			"initialValue": "50",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 819829056183883
+		},
+		{
+			"eventType": "variable",
+			"name": "CamPosY",
+			"type": "number",
+			"initialValue": "90",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 622925122618743
+		},
+		{
+			"eventType": "variable",
+			"name": "moedas",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 317064138129435
+		},
+		{
+			"eventType": "variable",
+			"name": "cameraWidth",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 772235355326616
+		},
+		{
+			"eventType": "variable",
+			"name": "cameraHeight",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 282449962191363
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "COMANDOS E MECANICAS PRINCIPAIS"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CONFIGURACOES",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "INICIAR FASE!",
+					"text-color": [
+						0,
+						0,
+						0,
+						0
+					],
+					"background-color": [
+						1,
+						0.8666666666666667,
+						0,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 487390286290670
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 713177635486166,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 1-1\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 615994288882227,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 254205234800188,
+									"parameters": {
+										"variable": "cameraWidth",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 755489697873000,
+									"parameters": {
+										"variable": "cameraHeight",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 171572564139317,
+									"parameters": {
+										"variable": "cameraWidth",
+										"value": "ViewportWidth(0)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 481323408328343,
+									"parameters": {
+										"variable": "cameraHeight",
+										"value": "ViewportHeight(0)"
+									}
+								}
+							],
+							"sid": 720991166723393
+						},
+						{
+							"eventType": "comment",
+							"text": "RESETAR VARIAVEIS"
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-layout-scale",
+									"objectClass": "System",
+									"sid": 191568652072684,
+									"parameters": {
+										"scale": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 490494369152343,
+									"parameters": {
+										"variable": "CamPosX",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 556462193011621,
+									"parameters": {
+										"variable": "CamPosY",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 173386116038279
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 473583286749513,
+									"parameters": {
+										"variable": "moedas",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 313181504504583,
+									"parameters": {
+										"variable": "cameraSeguir",
+										"value": "0"
+									}
+								},
+								{
+									"id": "scroll-to-position",
+									"objectClass": "System",
+									"sid": 862217266423764,
+									"parameters": {
+										"x": "controlador.xInicioCamera",
+										"y": "controlador.yInicioCamera"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 204115847380738,
+									"parameters": {
+										"audio-file": "run and gun caverna roxa",
+										"loop": "looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"musica\""
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "player",
+									"sid": 488649221708585,
+									"disabled": true
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 236686388421611,
+									"parameters": {
+										"seconds": "0.5"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 769333223958627,
+									"disabled": true,
+									"parameters": {
+										"object-to-create": "player",
+										"layer": "\"player\"",
+										"x": "250",
+										"y": "300",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "player",
+									"sid": 476403074761222,
+									"parameters": {
+										"x": "controlador.xInicioPlayer",
+										"y": "controlador.yInicioPlayer"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "player",
+									"sid": 333493845288555,
+									"disabled": true,
+									"parameters": {
+										"x": "16020",
+										"y": "controlador.yInicioPlayer - 300"
+									}
+								},
+								{
+									"id": "move-to-top",
+									"objectClass": "armaVenymar",
+									"sid": 237305414816957
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 329644313310031,
+									"parameters": {
+										"object-to-create": "explosaoMiniBoss",
+										"layer": "\"player\"",
+										"x": "player.X",
+										"y": "player.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "player",
+									"sid": 479158798356741,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetX",
+										"end-value": "Self.X + 400",
+										"time": "2",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 818947888038637,
+									"parameters": {
+										"seconds": "0.5"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 554416388171075,
+									"parameters": {
+										"variable": "cameraSeguir",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 978062497011865
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 843357444977797,
+							"parameters": {
+								"variable": "cameraSeguir",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "atks",
+							"sid": 740863265807294,
+							"parameters": {
+								"text": "player.Platform.Speed"
+							}
+						}
+					],
+					"sid": 664270768623984,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "SEGUIR"
+								},
+								{
+									"id": "scroll-to-x",
+									"objectClass": "System",
+									"sid": 163722423130683,
+									"parameters": {
+										"x": "lerp(scrollx, CamPosX , 0.07)"
+									}
+								},
+								{
+									"id": "scroll-to-y",
+									"objectClass": "System",
+									"sid": 493153786493974,
+									"parameters": {
+										"y": "lerp(scrolly, player.Y - 130 , 0.07)"
+									}
+								},
+								{
+									"type": "comment",
+									"text": "SEGUIR"
+								}
+							],
+							"sid": 251309261776129
+						},
+						{
+							"eventType": "comment",
+							"text": "SENSOR"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 138055967789854,
+									"parameters": {
+										"object": "sensorCamera"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 357028751090303,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 221534920009447
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "sensoresDeCamera",
+											"sid": 661348076417460,
+											"parameters": {
+												"instance-variable": "ultimo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 835978044747975
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 307681125525550
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "sensorCamera",
+											"sid": 260075552115113,
+											"parameters": {
+												"instance-variable": "ultimo",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 850464844315861
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 731487598938555,
+									"parameters": {
+										"object": "sensorCamera"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sensoresDeCamera",
+									"sid": 234750946457490,
+									"parameters": {
+										"instance-variable": "ultimo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 992608703897847,
+									"parameters": {
+										"variable": "CamPosX",
+										"value": "player.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 250668741162001,
+									"parameters": {
+										"variable": "CamPosY",
+										"value": "player.Y"
+									}
+								}
+							],
+							"sid": 401761318524646
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sensorCamera",
+									"sid": 182488351628383,
+									"parameters": {
+										"instance-variable": "ultimo",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-layout-scale",
+									"objectClass": "System",
+									"sid": 680024349685749,
+									"parameters": {
+										"scale": "lerp(LayoutScale, sensorCamera.escala, sensorCamera.lerp)"
+									}
+								}
+							],
+							"sid": 699261242752114,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "sensorCamera",
+											"sid": 881162948324800,
+											"parameters": {
+												"instance-variable": "camX",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "sensorCamera",
+											"sid": 242064995557545,
+											"parameters": {
+												"instance-variable": "camY",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 168216499468466,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-another-object",
+													"objectClass": "player",
+													"sid": 644696043416543,
+													"parameters": {
+														"object": "sensorCamera"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 187472660990716,
+													"parameters": {
+														"variable": "CamPosX",
+														"value": "player.X"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 491652279771773,
+													"parameters": {
+														"variable": "CamPosY",
+														"value": "player.Y - 150"
+													}
+												}
+											],
+											"sid": 673587832341158
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 183117225981113
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 582066722555707,
+											"parameters": {
+												"variable": "CamPosX",
+												"value": "sensorCamera.camX"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 260866141618254,
+											"parameters": {
+												"variable": "CamPosY",
+												"value": "sensorCamera.camY"
+											}
+										}
+									],
+									"sid": 154931118438425
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 838731402496867
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "sensorCamera",
+									"sid": 801682109872816,
+									"parameters": {
+										"frame-number": "Self.ultimo"
+									}
+								}
+							],
+							"sid": 934141618720305
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 970583296925277,
+									"parameters": {
+										"key": 68
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "scroll-to-x",
+									"objectClass": "System",
+									"sid": 254413523449497,
+									"parameters": {
+										"x": "scrollx + 5"
+									}
+								}
+							],
+							"sid": 508281815933938
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 353160325336768,
+									"parameters": {
+										"key": 65
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "scroll-to-x",
+									"objectClass": "System",
+									"sid": 783512405354338,
+									"parameters": {
+										"x": "scrollx - 5"
+									}
+								}
+							],
+							"sid": 711692019554884
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 814889996847001
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "moedasTexto",
+							"sid": 320632978975295,
+							"parameters": {
+								"text": "\"MOEDAS: \" & moedas"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "tempoRunAndGunTexto",
+							"sid": 377084701215806,
+							"parameters": {
+								"text": "\"TEMPO: \" & controlador.tempo"
+							}
+						}
+					],
+					"sid": 237476837965975
+				},
+				{
+					"eventType": "comment",
+					"text": "TEMPO"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 416965601072060,
+							"parameters": {
+								"interval-seconds": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "controlador",
+							"sid": 985838957398445,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 805592005841334
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "controlador",
+							"sid": 627595668165483,
+							"parameters": {
+								"instance-variable": "tempo",
+								"comparison": 0,
+								"value": "10"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 601042573614861,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 603660452280045
+								}
+							],
+							"actions": [
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 685415988924724,
+									"parameters": {
+										"tag": "\"musica\"",
+										"playback-rate": "1.25"
+									}
+								}
+							],
+							"sid": 685856906564839
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "controlador",
+							"sid": 507403416505063,
+							"parameters": {
+								"instance-variable": "tempo",
+								"comparison": 0,
+								"value": "5"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 308033663097461,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 243539549728391
+								}
+							],
+							"actions": [
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 299193987582971,
+									"parameters": {
+										"tag": "\"musica\"",
+										"playback-rate": "1.5"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 593485118107677,
+									"parameters": {
+										"audio-file": "alarme",
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 224800222251512
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "controlador",
+							"sid": 579195827256275,
+							"parameters": {
+								"instance-variable": "tempo",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 172928239341199,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 161967738590573
+								}
+							],
+							"actions": [
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 179334993112779,
+									"parameters": {
+										"tag": "\"musica\"",
+										"playback-rate": "1.8"
+									}
+								}
+							],
+							"sid": 547210467894248
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "controlador",
+							"sid": 937530553086672,
+							"parameters": {
+								"instance-variable": "tempo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 806360481605333,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 251547481032819
+								}
+							],
+							"actions": [
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 855477625034777,
+									"parameters": {
+										"tag": "\"musica\"",
+										"playback-rate": "2"
+									}
+								}
+							],
+							"sid": 680247980167434
+						}
+					]
+				}
+			],
+			"sid": 706027969991272
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "GERAL",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 783933130809855,
+							"parameters": {
+								"object": "moedaSimples"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "moedaSimples",
+							"sid": 346406052362674,
+							"parameters": {
+								"instance-variable": "coletada",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "moedaSimples",
+							"sid": 126896163602271,
+							"disabled": true
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "moedaSimples",
+							"sid": 534150280153851,
+							"parameters": {
+								"instance-variable": "coletada",
+								"value": "1"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "moedaSimples",
+							"sid": 772173782575572,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": "1",
+								"end-y": "1",
+								"time": "0.2",
+								"ease": "easeinexpo",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 185350646762159,
+							"parameters": {
+								"variable": "moedas",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "moedaSimples",
+							"sid": 417096052027389,
+							"parameters": {
+								"instance-variable": "coletada",
+								"value": "1"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 873308046152270,
+							"parameters": {
+								"object-to-create": "textoColetar",
+								"layer": "\"textos\"",
+								"x": "moedaSimples.X + 30",
+								"y": "moedaSimples.Y - 120",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 278546613057621,
+							"parameters": {
+								"variable": "venycoins",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 472989552901213,
+							"parameters": {
+								"variable": "rgPegos",
+								"value": "rgPegos & \"m\" & round(moedaSimples.X) & \"|\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 789106017508855,
+							"parameters": {
+								"audio-file": "placa 1 som",
+								"loop": "not-looping",
+								"volume": "audioSfx - 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 702603267809682
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 804938054464433,
+							"parameters": {
+								"object": "moedaGrande"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "moedaGrande",
+							"sid": 899961155871986,
+							"parameters": {
+								"instance-variable": "coletada",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "moedaSimples",
+							"sid": 903321351318762,
+							"disabled": true
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "moedaGrande",
+							"sid": 684926175271829,
+							"parameters": {
+								"instance-variable": "coletada",
+								"value": "1"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "moedaGrande",
+							"sid": 953041410826713,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": "1",
+								"end-y": "1",
+								"time": "0.2",
+								"ease": "easeinexpo",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 498585122250314,
+							"parameters": {
+								"variable": "moedas",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "moedaGrande",
+							"sid": 424367698832024,
+							"parameters": {
+								"instance-variable": "coletada",
+								"value": "1"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 895650434817653,
+							"parameters": {
+								"object-to-create": "textoColetar",
+								"layer": "\"textos\"",
+								"x": "moedaGrande.X + 30",
+								"y": "moedaGrande.Y - 120",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 633754253764640,
+							"parameters": {
+								"variable": "venycoins",
+								"value": "5"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 663184923812624,
+							"parameters": {
+								"variable": "rgPegos",
+								"value": "rgPegos & \"m\" & round(moedaGrande.X) & \"|\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 341112399807151,
+							"parameters": {
+								"audio-file": "placa 1 som",
+								"loop": "not-looping",
+								"volume": "audioSfx - 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 475451655433306
+				}
+			],
+			"sid": 365824068996693
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "RUN AND GUN 1-1",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "TRAMPOLIM ROXO",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "miniTrampolimRoxo",
+									"sid": 529140943715257
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "miniTrampolimRoxo",
+									"sid": 157666001962481,
+									"parameters": {
+										"instance-variable": "widthInicial",
+										"value": "Self.Width"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "miniTrampolimRoxo",
+									"sid": 402728208449697,
+									"parameters": {
+										"instance-variable": "heightInicial",
+										"value": "Self.Height"
+									}
+								}
+							],
+							"sid": 397890567258418
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "player",
+									"sid": 477950624382560,
+									"parameters": {
+										"object": "miniTrampolimRoxo"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 487138379396950,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-y",
+											"objectClass": "player",
+											"sid": 870712871848425,
+											"parameters": {
+												"comparison": 3,
+												"y-co-ordinate": "miniTrampolimRoxo.ImagePointY(1)"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 589295313609166,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 301124448916142,
+													"parameters": {
+														"key": 32
+													}
+												},
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 961952859450553,
+													"parameters": {
+														"key": 87
+													}
+												}
+											],
+											"actions": [],
+											"sid": 599906617235345,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "trigger-once-while-true",
+															"objectClass": "System",
+															"sid": 567673226986266
+														}
+													],
+													"actions": [
+														{
+															"id": "set-vector-y",
+															"objectClass": "player",
+															"sid": 658322284467410,
+															"behaviorType": "Platform",
+															"parameters": {
+																"vector-y": "-(Self.Platform.JumpStrength * 1.5)"
+															}
+														}
+													],
+													"sid": 616094302395712
+												}
+											],
+											"isOrBlock": true
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 424874248776996
+												}
+											],
+											"actions": [],
+											"sid": 501605449854805,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "trigger-once-while-true",
+															"objectClass": "System",
+															"sid": 780866352234295
+														}
+													],
+													"actions": [
+														{
+															"id": "set-vector-y",
+															"objectClass": "player",
+															"sid": 494890600198503,
+															"behaviorType": "Platform",
+															"parameters": {
+																"vector-y": "-(Self.Platform.JumpStrength * 1.3)"
+															}
+														}
+													],
+													"sid": 969105009453043
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 291618793187552
+												}
+											],
+											"actions": [
+												{
+													"id": "set-size",
+													"objectClass": "miniTrampolimRoxo",
+													"sid": 515052205617900,
+													"parameters": {
+														"width": "Self.widthInicial * 1.3",
+														"height": "Self.heightInicial * 0.7"
+													}
+												},
+												{
+													"id": "tween-two-properties",
+													"objectClass": "miniTrampolimRoxo",
+													"sid": 886146751833423,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "size",
+														"end-x": "Self.widthInicial",
+														"end-y": "Self.heightInicial",
+														"time": "0.7",
+														"ease": "easeoutelastic",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 689898874946785
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 670012702237227
+										}
+									],
+									"actions": [],
+									"sid": 723607594433921,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 739542581905077
+												}
+											],
+											"actions": [
+												{
+													"id": "set-size",
+													"objectClass": "miniTrampolimRoxo",
+													"sid": 526500945293918,
+													"parameters": {
+														"width": "Self.widthInicial * 0.7",
+														"height": "Self.heightInicial"
+													}
+												},
+												{
+													"id": "tween-two-properties",
+													"objectClass": "miniTrampolimRoxo",
+													"sid": 337880059316568,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "size",
+														"end-x": "Self.widthInicial",
+														"end-y": "Self.heightInicial",
+														"time": "0.7",
+														"ease": "easeoutelastic",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "tween-one-property",
+													"objectClass": "player",
+													"sid": 305649758729373,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "offsetX",
+														"end-value": "Self.X - (sign(miniTrampolimRoxo.X - Self.X)) * 250",
+														"time": "1",
+														"ease": "easeoutexpo",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 676254672464193
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "carrinhoMineracao",
+									"sid": 221303170233853,
+									"parameters": {
+										"object": "miniTrampolimRoxo"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 550082779251526,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-y",
+											"objectClass": "carrinhoMineracao",
+											"sid": 188089481617342,
+											"parameters": {
+												"comparison": 3,
+												"y-co-ordinate": "miniTrampolimRoxo.ImagePointY(1)"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 534090301514821,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 662576497024235
+												}
+											],
+											"actions": [
+												{
+													"id": "set-vector-y",
+													"objectClass": "carrinhoMineracao",
+													"sid": 224680479794630,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "-(Self.Platform.JumpStrength * 1.5)"
+													}
+												},
+												{
+													"id": "set-size",
+													"objectClass": "miniTrampolimRoxo",
+													"sid": 680909536375745,
+													"parameters": {
+														"width": "Self.widthInicial * 1.3",
+														"height": "Self.heightInicial * 0.7"
+													}
+												},
+												{
+													"id": "tween-two-properties",
+													"objectClass": "miniTrampolimRoxo",
+													"sid": 842385636931027,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "size",
+														"end-x": "Self.widthInicial",
+														"end-y": "Self.heightInicial",
+														"time": "0.7",
+														"ease": "easeoutelastic",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 803196678587522
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 214832311217818
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-landed",
+							"objectClass": "miniBolaRoxa",
+							"sid": 364973158966792,
+							"behaviorType": "Platform"
+						}
+					],
+					"actions": [
+						{
+							"id": "stop-all-tweens",
+							"objectClass": "miniBolaRoxa",
+							"sid": 708967773536492,
+							"behaviorType": "Tween"
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "miniBolaRoxa",
+							"sid": 935486488925783,
+							"parameters": {
+								"animation": "\"cair\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 452666801275276,
+							"parameters": {
+								"seconds": "0.2"
+							}
+						},
+						{
+							"id": "simulate-control",
+							"objectClass": "miniBolaRoxa",
+							"sid": 251154186045495,
+							"behaviorType": "Platform",
+							"parameters": {
+								"control": "jump"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "miniBolaRoxa",
+							"sid": 590065223109709,
+							"parameters": {
+								"animation": "\"pular\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "miniBolaRoxa",
+							"sid": 795456629050033,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetX",
+								"end-value": "Self.X + (Self.distancia * sign(Self.Width))",
+								"time": "2",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-width",
+							"objectClass": "miniBolaRoxa",
+							"sid": 734822845595178,
+							"parameters": {
+								"width": "Self.Width * -1"
+							}
+						}
+					],
+					"sid": 245315164199116
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-at-offset",
+							"objectClass": "player",
+							"sid": 999057801269510,
+							"parameters": {
+								"object": "miniBolaRoxa",
+								"offset-x": "0",
+								"offset-y": "30"
+							}
+						},
+						{
+							"id": "compare-y",
+							"objectClass": "player",
+							"sid": 204876049783443,
+							"parameters": {
+								"comparison": 3,
+								"y-co-ordinate": "miniBolaRoxa.ImagePointY(1)"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "miniBolaRoxa",
+							"sid": 903852717584688,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 163294661366732,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 357143857637816
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "miniBolaRoxa",
+									"sid": 446955510999436
+								},
+								{
+									"id": "set-vector-y",
+									"objectClass": "player",
+									"sid": 167946497914103,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-y": "-(Self.Platform.JumpStrength * 1.1)"
+									}
+								}
+							],
+							"sid": 974318802895897
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-y",
+							"objectClass": "player",
+							"sid": 100165546856965,
+							"parameters": {
+								"comparison": 2,
+								"y-co-ordinate": "miniBolaRoxa.ImagePointY(1)"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "miniBolaRoxa",
+							"sid": 296551563728025,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 861437285692708
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-y",
+							"objectClass": "player",
+							"sid": 163957280626948,
+							"parameters": {
+								"comparison": 5,
+								"y-co-ordinate": "miniBolaRoxa.ImagePointY(1)"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "miniBolaRoxa",
+							"sid": 527416064936535,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 235528034422537
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 800879634615296,
+							"parameters": {
+								"object": "miniRoxo"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "miniRoxo",
+							"sid": 246240571856650,
+							"parameters": {
+								"instance-variable": "cair",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "player",
+							"sid": 941101267917886,
+							"parameters": {
+								"animation": "\"rasteira-\" & skin"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 124728404140736,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "-15",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "miniRoxo",
+							"sid": 615796711490118,
+							"parameters": {
+								"effect": "\"Brightness\"",
+								"parameter-index": "0",
+								"value": "150"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 483747072832358,
+							"parameters": {
+								"seconds": "0.05"
+							}
+						},
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "miniRoxo",
+							"sid": 105054547314840,
+							"parameters": {
+								"effect": "\"Brightness\"",
+								"parameter-index": "0",
+								"value": "100"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "miniRoxo",
+							"sid": 331098723507894,
+							"parameters": {
+								"animation": "\"morrer\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "miniRoxo",
+							"sid": 168599823339392,
+							"parameters": {
+								"instance-variable": "cair",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-immovable",
+							"objectClass": "miniRoxo",
+							"sid": 858837740926188,
+							"behaviorType": "Physics",
+							"parameters": {
+								"setting": "movable"
+							}
+						},
+						{
+							"id": "apply-impulse-towards-position",
+							"objectClass": "miniRoxo",
+							"sid": 902956757724076,
+							"behaviorType": "Physics",
+							"parameters": {
+								"impulse": "100",
+								"x": "random(Self.X - 350, Self.X + 350)",
+								"y": "-30",
+								"image-point": "0"
+							}
+						},
+						{
+							"id": "set-world-gravity",
+							"objectClass": "miniRoxo",
+							"sid": 341428728146761,
+							"behaviorType": "Physics",
+							"parameters": {
+								"gravity": "80"
+							}
+						}
+					],
+					"sid": 592042189698845
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 374616852114492,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-y",
+							"objectClass": "player",
+							"sid": 289072220607728,
+							"parameters": {
+								"comparison": 2,
+								"y-co-ordinate": "miniRoxo.Y"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "miniRoxo",
+							"sid": 539601739290650,
+							"behaviorType": "Sólido",
+							"parameters": {
+								"state": "disabled"
+							}
+						}
+					],
+					"sid": 415829174230011,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 822448031756974,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "miniRoxo",
+							"sid": 778770663148539,
+							"behaviorType": "Sólido",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 233698240088826,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 664324807085059,
+							"parameters": {
+								"object": "miniBosses"
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "player",
+							"sid": 804726471944639,
+							"parameters": {
+								"animation": "\"rasteira-\" & skin"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "miniBosses",
+							"sid": 403930959795303,
+							"parameters": {
+								"effect": "\"Brightness\"",
+								"parameter-index": "0",
+								"value": "150"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 622737784468300,
+							"parameters": {
+								"seconds": "0.05"
+							}
+						},
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "miniBosses",
+							"sid": 807516008822620,
+							"parameters": {
+								"effect": "\"Brightness\"",
+								"parameter-index": "0",
+								"value": "100"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "miniBosses",
+							"sid": 310912654735466,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "50"
+							}
+						}
+					],
+					"sid": 440753556996991,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "has-los-to-object",
+							"objectClass": "bolaDaLinguaRoxa",
+							"sid": 218960487320604,
+							"behaviorType": "LineOfSight",
+							"parameters": {
+								"object": "player",
+								"image-point": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 212320846403046,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "bolaDaLinguaRoxa",
+									"sid": 615558166281503,
+									"parameters": {
+										"animation": "\"atk\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 714923338003380,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 999452793152740
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "bolaDaLinguaRoxa",
+											"sid": 391341804589171,
+											"parameters": {
+												"animation": "\"atk\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 443647090369005
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "bolaDaLinguaRoxa",
+							"sid": 753054054996135,
+							"parameters": {
+								"animation": "\"atk\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "bolaDaLinguaRoxa",
+							"sid": 360720516710100,
+							"parameters": {
+								"animation": "\"parado\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 743760279337440
+				}
+			],
+			"sid": 412159007458753
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "RUN AND GUN 2-1",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "CARRINHO ROTA",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "carrinhoMineracao",
+									"sid": 574733218070836
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "carrinhoMineracao",
+									"sid": 976036637589307,
+									"parameters": {
+										"instance-variable": "yTras",
+										"value": "Self.ImagePointX(1)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "carrinhoMineracao",
+									"sid": 460162778686412,
+									"parameters": {
+										"instance-variable": "yFrente",
+										"value": "Self.ImagePointX(2)"
+									}
+								}
+							],
+							"sid": 219384208007947
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "player",
+									"sid": 434014363699676,
+									"parameters": {
+										"object": "carrinhoMineracao"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-speed",
+									"objectClass": "carrinhoMineracao",
+									"sid": 345132313780018,
+									"behaviorType": "Custom",
+									"parameters": {
+										"which": "horizontal",
+										"speed": "600"
+									}
+								}
+							],
+							"sid": 135175628662342
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "carrinhoMineracao",
+									"sid": 498945100368079,
+									"parameters": {
+										"object": "sensorInimigo"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-speed",
+									"objectClass": "carrinhoMineracao",
+									"sid": 489981181444925,
+									"behaviorType": "Custom",
+									"parameters": {
+										"which": "horizontal",
+										"speed": "sensorInimigo.velocidade"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "carrinhoMineracao",
+									"sid": 678850123657478,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "sensorInimigo.angulo",
+										"time": "sensorInimigo.tempoTween",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 240058649892756
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 297615030356521
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle",
+									"objectClass": "carrinhoMineracao",
+									"sid": 668389571702726,
+									"parameters": {
+										"angle": "angle(Self.ImagePointX(\"tras\"), Self.yFrente, Self.ImagePointX(\"frente\"), Self.yFrente)"
+									}
+								}
+							],
+							"sid": 656452583293530
+						}
+					],
+					"sid": 326806844788497
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 245565890207498,
+							"parameters": {
+								"tag": "\"elevador 2-1\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "elevador",
+							"sid": 110966867618431,
+							"behaviorType": "Interpolação",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetY",
+								"end-value": "Self.Y + (Self.distanciaY * Self.direcao)",
+								"time": "elevador.tempotween",
+								"ease": "noease",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "start-timer",
+							"objectClass": "elevador",
+							"sid": 477301657879796,
+							"behaviorType": "Timer",
+							"parameters": {
+								"duration": "Self.tempotween + Self.intervalotween",
+								"type": "once",
+								"tag": "\"tempo elevador 2-1\""
+							}
+						},
+						{
+							"id": "wait-for-signal",
+							"objectClass": "System",
+							"sid": 930376673808517,
+							"parameters": {
+								"tag": "\"elevador 2-1 fim do tempo\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "elevador",
+							"sid": 674815018198533,
+							"behaviorType": "Interpolação",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetY",
+								"end-value": "Self.Y - (Self.distanciaY * Self.direcao)",
+								"time": "elevador.tempotween",
+								"ease": "noease",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "start-timer",
+							"objectClass": "elevador",
+							"sid": 332988871948306,
+							"behaviorType": "Timer",
+							"parameters": {
+								"duration": "Self.tempotween + Self.intervalotween",
+								"type": "once",
+								"tag": "\"tempo elevador 2-1\""
+							}
+						},
+						{
+							"id": "wait-for-signal",
+							"objectClass": "System",
+							"sid": 935026220342839,
+							"parameters": {
+								"tag": "\"elevador 2-1 fim do tempo\""
+							}
+						},
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 355138956687317,
+							"parameters": {
+								"tag": "\"elevador 2-1\""
+							}
+						}
+					],
+					"sid": 721406716870787
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "elevador",
+							"sid": 525046906243438
+						}
+					],
+					"actions": [
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 692231554625638,
+							"parameters": {
+								"tag": "\"elevador 2-1\""
+							}
+						}
+					],
+					"sid": 760764415778138
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-timer",
+							"objectClass": "elevador",
+							"sid": 450438844466826,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"tempo elevador 2-1\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 342402218738609,
+							"parameters": {
+								"tag": "\"elevador 2-1 fim do tempo\""
+							}
+						}
+					],
+					"sid": 734498600533366
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 407393819271334,
+							"parameters": {
+								"object": "lava"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-vector-y",
+							"objectClass": "player",
+							"sid": 856435709533161,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "-2500"
+							}
+						}
+					],
+					"sid": 827190844127425
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-animation-frame-tag",
+							"objectClass": "minerador",
+							"sid": 658012576916463,
+							"parameters": {
+								"comparison": 0,
+								"tag": "\"dano\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "minerador",
+							"sid": 893639043795749,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 419236041739539
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 711063406433651
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "minerador",
+							"sid": 659054895864906,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 900173570304251
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 485643397512396,
+							"parameters": {
+								"object": "miniroxosEspinho"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 119453690016609,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "has-los-to-object",
+									"objectClass": "miniroxosEspinho",
+									"sid": 741970022941042,
+									"behaviorType": "LineOfSight2",
+									"parameters": {
+										"object": "player",
+										"image-point": "0"
+									}
+								},
+								{
+									"id": "has-los-to-object",
+									"objectClass": "miniroxosEspinho",
+									"sid": 861062874185284,
+									"behaviorType": "LineOfSight2",
+									"parameters": {
+										"object": "balaPlayer",
+										"image-point": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "miniroxosEspinho",
+									"sid": 371977894327650,
+									"parameters": {
+										"instance-variable": "darDano",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 755066267145555,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 956750832124057
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "miniroxosEspinho",
+									"sid": 305317637537146,
+									"parameters": {
+										"instance-variable": "darDano",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 161857215762421
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 359749676572003,
+							"parameters": {
+								"instance-variable": "darDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 338515174546044,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 933445314229415,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 165972757925433,
+							"parameters": {
+								"animation": "\"espinho\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 443070552803245,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 876029051553349
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 540047824827352,
+									"parameters": {
+										"audio-file": "mini roxos espinho",
+										"loop": "not-looping",
+										"volume": "-15",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 296175861222820
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 444053966023312
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 608440794175089,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 508500305962660,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 256031212277788,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 905138481996490
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "bolaEspinhoRoxa",
+									"sid": 339264664600273,
+									"parameters": {
+										"animation": "\"normal\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 897125119068478
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 300355052214872,
+							"parameters": {
+								"animation": "\"ativar\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 955367837945528,
+							"parameters": {
+								"animation": "\"espinho\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 927815465654371
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 891924073309446,
+							"parameters": {
+								"animation": "\"desativar\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "bolaEspinhoRoxa",
+							"sid": 825389372226015,
+							"parameters": {
+								"animation": "\"normal\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 474478460723361
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 171038016892684
+						}
+					],
+					"actions": [
+						{
+							"id": "move-forward",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 328247733305217,
+							"parameters": {
+								"distance": "Self.velocidade"
+							}
+						}
+					],
+					"sid": 571060852278479,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 779458186300090
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 879027046812836,
+							"parameters": {
+								"object": "hitboxDarDano",
+								"layer": "\"coisas invisiveis\"",
+								"image-point": "\"hitbox\"",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "add-child",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 296947637763735,
+							"parameters": {
+								"child": "hitboxDarDano",
+								"transform-x": true,
+								"transform-y": true,
+								"transform-w": false,
+								"transform-h": false,
+								"transform-a": true,
+								"transform-o": false,
+								"transform-z-elevation": false,
+								"transform-visibility": false,
+								"destroy-with-parent": false
+							}
+						}
+					],
+					"sid": 380704391551708
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 137506820991532
+						}
+					],
+					"actions": [],
+					"sid": 699809985742083,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-mirrored",
+									"objectClass": "mineradorNoCarrinho",
+									"sid": 460126297269382,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "mineradorNoCarrinho",
+									"sid": 183268657116258,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "right"
+									}
+								}
+							],
+							"sid": 419719643352951
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-mirrored",
+									"objectClass": "mineradorNoCarrinho",
+									"sid": 394913620556743
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "mineradorNoCarrinho",
+									"sid": 982024254283282,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "left"
+									}
+								}
+							],
+							"sid": 345080367258488
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-on-floor",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 664537402544524,
+							"behaviorType": "Platform"
+						}
+					],
+					"actions": [],
+					"sid": 794795362674116,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "mineradorNoCarrinho",
+									"sid": 864165371925105,
+									"parameters": {
+										"object": "tilemapDiagonais"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 876370557777156,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-tile-at",
+											"objectClass": "tilemapDiagonais",
+											"sid": 292200210554841,
+											"parameters": {
+												"tile-x": "Self.PositionToTileX(mineradorNoCarrinho.X)",
+												"tile-y": "Self.PositionToTileY(mineradorNoCarrinho.Y)",
+												"comparison": 0,
+												"tile": "189"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle-of-gravity",
+											"objectClass": "mineradorNoCarrinho",
+											"sid": 998984672502554,
+											"behaviorType": "Platform",
+											"parameters": {
+												"angle": "45"
+											}
+										}
+									],
+									"sid": 560894817319003
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-tile-at",
+											"objectClass": "tilemapDiagonais",
+											"sid": 799098461903523,
+											"parameters": {
+												"tile-x": "Self.PositionToTileX(mineradorNoCarrinho.X)",
+												"tile-y": "Self.PositionToTileY(mineradorNoCarrinho.Y)",
+												"comparison": 0,
+												"tile": "190"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle-of-gravity",
+											"objectClass": "mineradorNoCarrinho",
+											"sid": 272190236331179,
+											"behaviorType": "Platform",
+											"parameters": {
+												"angle": "90"
+											}
+										}
+									],
+									"sid": 170438503732020
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-tile-at",
+											"objectClass": "tilemapDiagonais",
+											"sid": 241760291600333,
+											"parameters": {
+												"tile-x": "Self.PositionToTileX(mineradorNoCarrinho.X)",
+												"tile-y": "Self.PositionToTileY(mineradorNoCarrinho.Y)",
+												"comparison": 0,
+												"tile": "191"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle-of-gravity",
+											"objectClass": "mineradorNoCarrinho",
+											"sid": 935679862297419,
+											"behaviorType": "Platform",
+											"parameters": {
+												"angle": "135"
+											}
+										}
+									],
+									"sid": 966942407477051
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 100224917398207
+						}
+					],
+					"actions": [
+						{
+							"id": "set-angle-of-gravity",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 518223011462633,
+							"behaviorType": "Platform",
+							"parameters": {
+								"angle": "90"
+							}
+						}
+					],
+					"sid": 280330689803436
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 435997558499002,
+							"parameters": {
+								"object": "tilemapDiagonais"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-angle-of-gravity",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 975992523540918,
+							"disabled": true,
+							"behaviorType": "Platform",
+							"parameters": {
+								"angle": "lerp(Self.Platform.GravityAngle, 90, 0.09)"
+							}
+						}
+					],
+					"sid": 760573843654247
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 517150852232657
+						}
+					],
+					"actions": [
+						{
+							"id": "set-angle",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 397460655932110,
+							"parameters": {
+								"angle": "anglelerp(Self.Angle, Self.Platform.GravityAngle - 90, 0.8)"
+							}
+						}
+					],
+					"sid": 361473594511285
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-landed",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 652716301807035,
+							"behaviorType": "Platform"
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 193535472913829,
+							"parameters": {
+								"animation": "\"cair\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 867760725512583
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 484947939976172,
+							"parameters": {
+								"object": "mineradorNoCarrinho"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 440410883176316,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "mineradorNoCarrinho",
+									"sid": 588713481130007,
+									"parameters": {
+										"comparison": 3,
+										"y-co-ordinate": "mineradorNoCarrinho.ImagePointY(\"dano cima\")"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "mineradorNoCarrinho",
+									"sid": 633834731573941,
+									"parameters": {
+										"animation": "\"dano cima\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-vector-y",
+									"objectClass": "mineradorNoCarrinho",
+									"sid": 567019568955843,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-y": "-Self.Platform.JumpStrength"
+									}
+								}
+							],
+							"sid": 177779523132926
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 235803478273347,
+							"parameters": {
+								"animation": "\"cair\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 261070481853220,
+							"parameters": {
+								"animation": "\"normal\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 725638502062607
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-falling",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 997657312337179,
+							"behaviorType": "Platform"
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 364593359306657,
+							"parameters": {
+								"animation": "\"caindo\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 768430475299334
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "mineradorNoCarrinho",
+							"sid": 325059240454353,
+							"parameters": {
+								"object": "sensorInimigo"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 384196192492163,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sensorInimigo",
+									"sid": 493848256531701,
+									"parameters": {
+										"instance-variable": "comando",
+										"comparison": 0,
+										"value": "\"virar\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 785729426225696,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-mirrored",
+											"objectClass": "mineradorNoCarrinho",
+											"sid": 680938334914548
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "mineradorNoCarrinho",
+											"sid": 872539525269663,
+											"parameters": {
+												"state": "not-mirrored"
+											}
+										}
+									],
+									"sid": 648368060053694
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-mirrored",
+											"objectClass": "mineradorNoCarrinho",
+											"sid": 543217657277615,
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "mineradorNoCarrinho",
+											"sid": 872075353079319,
+											"parameters": {
+												"state": "mirrored"
+											}
+										}
+									],
+									"sid": 160459056170158
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sensorInimigo",
+									"sid": 171356789170607,
+									"parameters": {
+										"instance-variable": "comando",
+										"comparison": 0,
+										"value": "\"pular\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "mineradorNoCarrinho",
+									"sid": 625777743495557,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "jump"
+									}
+								}
+							],
+							"sid": 544145721439158
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "REMOVER ISSO DEPOIS",
+					"text-color": [
+						1,
+						1,
+						1,
+						1
+					],
+					"background-color": [
+						1,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "mouse-button-is-down",
+							"objectClass": "Mouse",
+							"sid": 645603381750344,
+							"parameters": {
+								"mouse-button": "right"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 989193977575272,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 1-1\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 786894585241241,
+							"parameters": {
+								"variable": "modoTeste",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "player",
+							"sid": 745590562430266,
+							"parameters": {
+								"x": "Mouse.X",
+								"y": "Mouse.Y"
+							}
+						}
+					],
+					"sid": 690280192336614
+				},
+				{
+					"eventType": "comment",
+					"text": "REMOVER ISSO DEPOIS",
+					"text-color": [
+						1,
+						1,
+						1,
+						1
+					],
+					"background-color": [
+						1,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "minerador",
+							"sid": 336675486838100
+						}
+					],
+					"actions": [],
+					"sid": 412451650160764
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-timer",
+							"objectClass": "minerador",
+							"sid": 781284415820690,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"delay minerador\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 552061354219267,
+					"disabled": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 508042667616175,
+									"parameters": {
+										"object": "minerador"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "minerador",
+									"sid": 896907588097319,
+									"parameters": {
+										"animation": "\"normal\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 825136618778980,
+							"disabled": true
+						}
+					]
+				}
+			],
+			"sid": 857508388967388
+		}
+	],
+	"sid": 309178849231275
+}

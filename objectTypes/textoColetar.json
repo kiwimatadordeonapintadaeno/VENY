@@ -1,0 +1,33 @@
+{
+	"name": "textoColetar",
+	"plugin-id": "Text",
+	"sid": 350949763327431,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "critico",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 824759617186182
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Fade",
+			"name": "Fade",
+			"sid": 626440996429680
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 408605649341656
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "xhxiaiein_effect_outline",
+			"name": "Outline"
+		}
+	]
+}

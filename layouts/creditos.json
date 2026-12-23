@@ -2,7 +2,7 @@
 	"name": "creditos",
 	"layers": [
 		{
-			"name": "fundo",
+			"name": "Layer 0",
 			"overriden": 0,
 			"subLayers": [],
 			"instances": [
@@ -15,18 +15,18 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 274,
-					"sid": 123246282033262,
+					"uid": 311,
+					"sid": 435277133087147,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"instanceFolderItem": {
-						"sid": 123246282033262,
+						"sid": 435277133087147,
 						"expanded": true
 					},
 					"world": {
-						"x": 848,
-						"y": 484,
+						"x": 861,
+						"y": 469,
 						"width": 1743,
 						"height": 1004,
 						"originX": 0.5,
@@ -40,42 +40,7 @@
 						"angle": 0,
 						"zElevation": 0
 					}
-				}
-			],
-			"sid": 370999081982831,
-			"effectTypes": [],
-			"isInitiallyVisible": true,
-			"isInitiallyInteractive": true,
-			"isHTMLElementsLayer": false,
-			"color": [
-				1,
-				1,
-				1,
-				1
-			],
-			"backgroundColor": [
-				0,
-				0,
-				0,
-				1
-			],
-			"isTransparent": false,
-			"parallaxX": 1,
-			"parallaxY": 1,
-			"scaleRate": 1,
-			"forceOwnTexture": false,
-			"renderingMode": "3d",
-			"drawOrder": "z-order",
-			"useRenderCells": false,
-			"blendMode": "normal",
-			"zElevation": 0,
-			"global": false
-		},
-		{
-			"name": "texto venymar",
-			"overriden": 0,
-			"subLayers": [],
-			"instances": [
+				},
 				{
 					"type": "venymarTexto",
 					"properties": {
@@ -101,8 +66,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 275,
-					"sid": 224822651692145,
+					"uid": 312,
+					"sid": 244731129508141,
 					"tags": "",
 					"instanceVariables": {
 						"yInicial": 0
@@ -183,12 +148,12 @@
 						}
 					},
 					"instanceFolderItem": {
-						"sid": 224822651692145,
+						"sid": 244731129508141,
 						"expanded": true
 					},
 					"world": {
-						"x": 808,
-						"y": 500,
+						"x": 821,
+						"y": 485,
 						"width": 1760.352796759526,
 						"height": 466.3914189452089,
 						"originX": 0.5,
@@ -202,42 +167,7 @@
 						"angle": 0,
 						"zElevation": 0
 					}
-				}
-			],
-			"sid": 877765199538597,
-			"effectTypes": [],
-			"isInitiallyVisible": true,
-			"isInitiallyInteractive": true,
-			"isHTMLElementsLayer": false,
-			"color": [
-				1,
-				1,
-				1,
-				1
-			],
-			"backgroundColor": [
-				0.3686274509803922,
-				0.3686274509803922,
-				0.3686274509803922,
-				1
-			],
-			"isTransparent": true,
-			"parallaxX": 1,
-			"parallaxY": 1,
-			"scaleRate": 1,
-			"forceOwnTexture": false,
-			"renderingMode": "3d",
-			"drawOrder": "z-order",
-			"useRenderCells": false,
-			"blendMode": "normal",
-			"zElevation": 0,
-			"global": false
-		},
-		{
-			"name": "textos",
-			"overriden": 0,
-			"subLayers": [],
-			"instances": [
+				},
 				{
 					"type": "textoCreditos",
 					"properties": {
@@ -263,8 +193,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 276,
-					"sid": 231904053381947,
+					"uid": 313,
+					"sid": 573457828996130,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -301,12 +231,12 @@
 						}
 					},
 					"instanceFolderItem": {
-						"sid": 231904053381947,
+						"sid": 573457828996130,
 						"expanded": true
 					},
 					"world": {
-						"x": 831,
-						"y": 2764.5,
+						"x": 844,
+						"y": 2749,
 						"width": 1026,
 						"height": 3480,
 						"originX": 0.5,
@@ -322,7 +252,7 @@
 					}
 				}
 			],
-			"sid": 272246504644859,
+			"sid": 980246105794790,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -339,7 +269,7 @@
 				0.3686274509803922,
 				1
 			],
-			"isTransparent": true,
+			"isTransparent": false,
 			"parallaxX": 1,
 			"parallaxY": 1,
 			"scaleRate": 1,
@@ -356,7 +286,7 @@
 		"items": [],
 		"subfolders": []
 	},
-	"sid": 820670306758690,
+	"sid": 498372412313367,
 	"nonworld-instances": [],
 	"effectTypes": [],
 	"width": 1708,

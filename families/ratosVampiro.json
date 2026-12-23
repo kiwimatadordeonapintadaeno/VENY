@@ -1,0 +1,26 @@
+{
+	"name": "ratosVampiro",
+	"plugin-id": "Sprite",
+	"sid": 543699997866076,
+	"instanceVariables": [
+		{
+			"name": "atk",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 355372019858433
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 671750124047768
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"ratoNinja",
+		"ratoMago"
+	]
+}

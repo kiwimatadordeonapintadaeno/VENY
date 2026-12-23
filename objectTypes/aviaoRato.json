@@ -1,0 +1,78 @@
+{
+	"name": "aviaoRato",
+	"plugin-id": "Sprite",
+	"sid": 306157679287319,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "direcao",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 716468055913283
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 275886518758909
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 523567374928359
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 256,
+						"height": 256,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 547036,
+						"collisionPoly": {
+							"points": [
+								0.919921875,
+								0.234375,
+								0.958984375,
+								0.505859375,
+								0.837890625,
+								0.703125,
+								0.658203125,
+								0.78125,
+								0.4921875,
+								0.78125,
+								0.23046875,
+								0.763671875,
+								0.046875,
+								0.54296875,
+								0.30078125,
+								0.3671875
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 729710392722342,
+				"name": "normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,68 @@
+{
+	"name": "sensorInimigo",
+	"plugin-id": "Sprite",
+	"sid": 889608802250302,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "comando",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 670059571146935
+		},
+		{
+			"name": "angulo",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 993885909055162
+		},
+		{
+			"name": "velocidade",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 296310044232057
+		},
+		{
+			"name": "tempoTween",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 389590329572332
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 128,
+						"height": 128,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 315081,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 641892932079584,
+				"name": "normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

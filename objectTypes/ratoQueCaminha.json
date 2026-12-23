@@ -1,0 +1,138 @@
+{
+	"name": "ratoQueCaminha",
+	"plugin-id": "Sprite",
+	"sid": 955331529050396,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "velocidade",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 257987553821735
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 494509365307334
+		},
+		{
+			"behaviorId": "custom",
+			"name": "Custom",
+			"sid": 174561002330777
+		},
+		{
+			"behaviorId": "destroy",
+			"name": "DestroyOutsideLayout",
+			"sid": 699387985622758
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4935935,
+						"collisionPoly": {
+							"points": [
+								0.5980001831054687,
+								1,
+								0.2040000000000003,
+								1,
+								0.21199987792968744,
+								0.33599999999999997,
+								0.616,
+								0.3080000610351562
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 164327371482042,
+				"name": "parado",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8239333,
+						"collisionPoly": {
+							"points": [
+								0.5980001831054687,
+								1,
+								0.2040000000000003,
+								1,
+								0.21199987792968744,
+								0.33599999999999997,
+								0.616,
+								0.3080000610351562
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1760319,
+						"collisionPoly": {
+							"points": [
+								0.5980001831054687,
+								1,
+								0.2040000000000003,
+								1,
+								0.21199987792968744,
+								0.33599999999999997,
+								0.616,
+								0.3080000610351562
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 148870998761918,
+				"name": "caminhar",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -63,6 +63,15 @@
 					],
 					"actions": [
 						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 688628299051653,
+							"parameters": {
+								"variable": "rgFase",
+								"value": "\"\""
+							}
+						},
+						{
 							"id": "set-time-scale",
 							"objectClass": "System",
 							"sid": 683410832512915,
@@ -215,7 +224,7 @@
 							"sid": 647660558288926,
 							"parameters": {
 								"variable": "faseLiberada",
-								"value": "clamp(faseLiberada, 1, 5)"
+								"value": "clamp(faseLiberada, 1, 6)"
 							}
 						},
 						{
@@ -379,7 +388,7 @@
 							"objectClass": "textoMapa",
 							"sid": 376095937024130,
 							"parameters": {
-								"text": "\"FASE \" & noAtual & \": \" & tokenat(\"CRIANÇA ROXA|CIENTISTA AMARELO|VERDE|VAMPIRO|???\", noAtual - 1, \"|\") & newline & \"[size=24]A e D andam   ENTER entra   ESC volta pro menu[/size]\""
+								"text": "tokenat(\"VALE ROXO|CRIANÇA ROXA|DOUTOR DOCTOR|CHICA DELAS FRUTAS|VAMPIRO|???\", noAtual - 1, \"|\") & newline & \"[size=24]CLIQUE no lugar pra ir   A e D andam   ENTER entra   ESC volta pro menu[/size]\""
 							}
 						},
 						{
@@ -388,7 +397,7 @@
 							"sid": 686969785625351,
 							"parameters": {
 								"x": "lerp(Self.X, player.X - 100, 1 - 0.01 ^ dt)",
-								"y": "lerp(Self.Y, player.Y - 130 + sin(time * 140) * 9, 1 - 0.01 ^ dt)"
+								"y": "lerp(Self.Y, player.Y - 120 + sin(time * 140) * 9, 1 - 0.01 ^ dt)"
 							}
 						},
 						{
@@ -936,6 +945,15 @@
 														"variable": "mapaAndando",
 														"value": "1"
 													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 731584958314044,
+													"parameters": {
+														"variable": "mapaEntrar",
+														"value": "1"
+													}
 												}
 											],
 											"sid": 883693610911249
@@ -1235,6 +1253,26 @@
 								"comparison": 0,
 								"value": "0"
 							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 753595887801869,
+							"parameters": {
+								"variable": "mapaAndando",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 498116825017931,
+							"parameters": {
+								"variable": "mapaPronto",
+								"comparison": 0,
+								"value": "1"
+							}
 						}
 					],
 					"actions": [
@@ -1294,7 +1332,7 @@
 							"objectClass": "System",
 							"sid": 415579495839828,
 							"parameters": {
-								"layout": "\"fase \" & noAtual"
+								"layout": "tokenat(\"fase 1-1|fase 1|fase 2|fase 3|fase 4|fase 5\", noAtual - 1, \"|\")"
 							}
 						}
 					],

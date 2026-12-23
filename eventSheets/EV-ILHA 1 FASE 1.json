@@ -1,0 +1,475 @@
+{
+	"name": "EV-ILHA 1 FASE 1",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-RG MOTOR"
+		},
+		{
+			"eventType": "comment",
+			"text": "VALE ROXO: historia da primeira run and gun. As falas ficam na EV-FALAS, cenas rg1-..."
+		},
+		{
+			"eventType": "variable",
+			"name": "rg1Saindo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 587911261500140
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 997427986425895
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 101012315039928,
+					"parameters": {
+						"variable": "rg1Saindo",
+						"value": "0"
+					}
+				},
+				{
+					"id": "stop-all",
+					"objectClass": "Audio",
+					"sid": 963940493776577
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 450705758105643,
+					"parameters": {
+						"audio-file": "run and gun ilha roxa 1",
+						"loop": "looping",
+						"volume": "audioMusica",
+						"stereo-pan": "0",
+						"tag-optional": "\"musica\""
+					}
+				}
+			],
+			"sid": 678364429384906
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "MISSAO DAS MARMITAS",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 368017433930781,
+							"parameters": {
+								"variable": "dialogoTerminou",
+								"comparison": 0,
+								"value": "\"rg1-primo\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 676082845332754,
+							"parameters": {
+								"variable": "dialogoTerminou",
+								"value": "\"\""
+							}
+						}
+					],
+					"sid": 209845692004265,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 876859054521182,
+									"parameters": {
+										"variable": "rgMarmitas",
+										"comparison": 5,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 781281598952854,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"rg1-primo-sim\""
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 265303811611339,
+									"parameters": {
+										"variable": "venycoins",
+										"value": "10"
+									}
+								}
+							],
+							"sid": 333590007697439
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 283707858756295
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 939915685337178,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"rg1-primo-nao\""
+									}
+								}
+							],
+							"sid": 999048904221216
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-x",
+							"objectClass": "morador",
+							"sid": 670108596614295,
+							"parameters": {
+								"comparison": 4,
+								"x-co-ordinate": "22000"
+							}
+						},
+						{
+							"id": "compare-x",
+							"objectClass": "morador",
+							"sid": 845808323599462,
+							"parameters": {
+								"comparison": 2,
+								"x-co-ordinate": "24000"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 951374931880413,
+							"parameters": {
+								"first-value": "find(rgCenas, \"|rg1-primo|\")",
+								"comparison": 5,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 560986933794815,
+							"parameters": {
+								"variable": "rgMarmitas",
+								"comparison": 5,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "morador",
+							"sid": 767973557459092,
+							"parameters": {
+								"animation": "\"feliz\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 571045118558323
+				}
+			],
+			"sid": 873953976046869
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "FINAL",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 638487765590349,
+							"parameters": {
+								"first-value": "find(rgArenas, \"|3|\")",
+								"comparison": 5,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 949844201044788,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "morador",
+									"sid": 650626760251484,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "25000"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "morador",
+									"sid": 580094630796195,
+									"parameters": {
+										"animation": "\"feliz\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 225021647876883
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 227567530125211,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|rg1-fim|\")",
+										"comparison": 0,
+										"second-value": "-1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 994595775343875,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 659952788859613,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 191348472197433,
+									"parameters": {
+										"variable": "rgCenas",
+										"value": "rgCenas & \"rg1-fim|\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 956298710339449,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"rg1-fim\""
+									}
+								}
+							],
+							"sid": 156957778947533
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 258344187614828,
+							"parameters": {
+								"key": 69
+							}
+						}
+					],
+					"actions": [],
+					"sid": 380429943213915,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 596411906070361,
+									"parameters": {
+										"instance-variable": "interacao",
+										"comparison": 0,
+										"value": "\"porta saida\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 690552047168057,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|rg1-fim|\")",
+										"comparison": 5,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 792967682262045,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 256447812990246,
+									"parameters": {
+										"variable": "dialogoEspera",
+										"comparison": 3,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 169203028632322,
+									"parameters": {
+										"variable": "rg1Saindo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 422491473388226,
+									"parameters": {
+										"variable": "rg1Saindo",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 103317172083472,
+									"parameters": {
+										"variable": "faseLiberada",
+										"value": "max(faseLiberada, 2)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 205038446000766,
+									"parameters": {
+										"variable": "rgFase",
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 951774304087416,
+									"parameters": {
+										"group-name": "\"PLAYER COMANDOS\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "telaPreta",
+									"sid": 292954559792053,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.6",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 320077071143279,
+									"parameters": {
+										"seconds": "0.7"
+									}
+								},
+								{
+									"id": "stop-all",
+									"objectClass": "Audio",
+									"sid": 430875090668592
+								},
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 731367408582335,
+									"parameters": {
+										"layout": "\"mapa\""
+									}
+								}
+							],
+							"sid": 522214415771334
+						}
+					]
+				}
+			],
+			"sid": 819602344513397
+		}
+	],
+	"sid": 529477450406656
+}

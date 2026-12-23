@@ -1,0 +1,81 @@
+{
+	"name": "controlador",
+	"plugin-id": "Sprite",
+	"sid": 882233352185115,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "tempo",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 447899262662479
+		},
+		{
+			"name": "yInicioPlayer",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 785840833609251
+		},
+		{
+			"name": "xInicioPlayer",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 476437107747867
+		},
+		{
+			"name": "xInicioCamera",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 429412370270057
+		},
+		{
+			"name": "yInicioCamera",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 125843902122233
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 742898496138601
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7049697,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 516686880567445,
+				"name": "normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

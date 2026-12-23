@@ -1,0 +1,67 @@
+{
+	"name": "canhao",
+	"plugin-id": "Sprite",
+	"sid": 832205151882332,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "direcao",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 282506861519479
+		},
+		{
+			"name": "selecaodetiro",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 152387714824694
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Interpolação",
+			"sid": 518189260584307
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 64,
+						"height": 64,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3791151,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Ponto de Imagem 1",
+								"x": 0.671875,
+								"y": 0.671875
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 397931267491826,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

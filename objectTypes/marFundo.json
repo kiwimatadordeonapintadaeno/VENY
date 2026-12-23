@@ -1,0 +1,35 @@
+{
+	"name": "marFundo",
+	"plugin-id": "TiledBg",
+	"sid": 281888592895071,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "velocidade",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 825739078702083
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "brightness",
+			"name": "Brightness"
+		}
+	],
+	"image": {
+		"width": 1708,
+		"height": 854,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 1844660,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

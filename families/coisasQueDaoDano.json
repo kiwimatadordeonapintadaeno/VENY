@@ -2,12 +2,33 @@
 	"name": "coisasQueDaoDano",
 	"plugin-id": "Sprite",
 	"sid": 503331177153120,
-	"instanceVariables": [],
+	"instanceVariables": [
+		{
+			"name": "podeDarDano",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 287310843583044
+		},
+		{
+			"name": "knockbackX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 336124197442408
+		},
+		{
+			"name": "knockbackY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 117238698163666
+		}
+	],
 	"behaviorTypes": [],
 	"effectTypes": [],
 	"members": [
 		"bolaRoxa",
-		"espinhoRoxo",
 		"explosaoBomba",
 		"flechaRoxa",
 		"miniBolaCriancaRoxa",
@@ -20,21 +41,31 @@
 		"olhoAmareloMonstro",
 		"bolhaAmareloMonstro",
 		"estrelaQueSobeAmarelo",
-		"abacaxi",
-		"bumerangueAbacaxi",
-		"jatoAbacaxi",
-		"uva",
 		"cabecaVenymarGiratoria",
 		"estrelaAbstrata",
 		"olhoEstrelaAbstrato",
 		"projetilTrianguloAbstrato",
 		"laserDisparadorLaserAbstrato",
-		"abacateParteDoCaroco",
-		"caroco",
-		"maca",
-		"pedacoCarocoAbacate",
-		"abacate",
-		"gotaDeLaranja",
-		"pedacoDaLaranja"
+		"bracoDireitoVampiro",
+		"ratoQueCaminha",
+		"aviaoRato",
+		"explosaoAviaoRato",
+		"flechaBestaVampiro",
+		"raioTeslaVampiro",
+		"balaRatoSniperVampiro",
+		"explosaoShurikenRatoNinja",
+		"shurikenRatoNinja",
+		"caixaoHorizontalVampiro",
+		"ratoAviao",
+		"bolaDaLinguaRoxa",
+		"miniBolaRoxa",
+		"lava",
+		"minerador",
+		"bolaDeDemolicao",
+		"bolaEspinhoRoxa",
+		"lavaa",
+		"hitboxDarDano",
+		"capataz",
+		"tiroInimigo"
 	]
 }

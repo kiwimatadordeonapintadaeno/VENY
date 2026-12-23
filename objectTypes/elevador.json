@@ -1,0 +1,96 @@
+{
+	"name": "elevador",
+	"plugin-id": "Sprite",
+	"sid": 791056625301157,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "tempotween",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 987698086049490
+		},
+		{
+			"name": "intervalotween",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 366389585640155
+		},
+		{
+			"name": "distanciaY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 145173570379725
+		},
+		{
+			"name": "direcao",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 612903527817078
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Interpolação",
+			"sid": 758695117040212
+		},
+		{
+			"behaviorId": "solid",
+			"name": "Sólido",
+			"sid": 856694571571042
+		},
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 110233034739535
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 64,
+						"height": 92,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3618824,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.8695652173913043,
+								1,
+								0.8695652173913043,
+								1,
+								1,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 830355623588771,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

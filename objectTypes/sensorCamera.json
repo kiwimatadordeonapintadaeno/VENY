@@ -1,0 +1,82 @@
+{
+	"name": "sensorCamera",
+	"plugin-id": "Sprite",
+	"sid": 505528071645580,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "escala",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 434514372970152
+		},
+		{
+			"name": "camX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 166091328136746
+		},
+		{
+			"name": "camY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 284466791836485
+		},
+		{
+			"name": "lerp",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 677649186158491
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4240947,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1999299,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 868850937879271,
+				"name": "normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,57 @@
+{
+	"name": "bracoDireitoVampiro",
+	"plugin-id": "Sprite",
+	"sid": 392986236028759,
+	"isGlobal": false,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 641897573683104
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 100,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3632796,
+						"collisionPoly": {
+							"points": [
+								0.043999877929687486,
+								0.40999969482421866,
+								0.2929999389648438,
+								0.4099999237060548,
+								0.30099981689453137,
+								0.494999809265137,
+								0.029000015258789057,
+								0.4925003051757812
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 508506781468498,
+				"name": "reto",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

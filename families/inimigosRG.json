@@ -1,0 +1,78 @@
+{
+	"name": "inimigosRG",
+	"plugin-id": "Sprite",
+	"sid": 156699544678848,
+	"instanceVariables": [
+		{
+			"name": "rgArena",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 263718831330805
+		},
+		{
+			"name": "rgOnda",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 641135309742698
+		},
+		{
+			"name": "rgAtivo",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 932146265835798
+		},
+		{
+			"name": "rgTempo",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 942441790690288
+		},
+		{
+			"name": "rgX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 793581783454238
+		},
+		{
+			"name": "rgY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 911574413520867
+		},
+		{
+			"name": "rgLado",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 241370122546639
+		},
+		{
+			"name": "rgEstado",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 140053831874691
+		},
+		{
+			"name": "rgBatido",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 643770534263913
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"guardaPicareta",
+		"dronePicareta",
+		"capataz",
+		"miniBolaRoxa"
+	]
+}

@@ -663,23 +663,6 @@
 								},
 								{
 									"id": "tween-one-property",
-									"objectClass": "verde",
-									"sid": 718456680688089,
-									"behaviorType": "Tween",
-									"parameters": {
-										"tags": "\"boss entrada\"",
-										"property": "offsetY",
-										"end-value": "730",
-										"time": "tempoPraComecar * 1.8",
-										"ease": "easeoutexpo",
-										"destroy-on-complete": "no",
-										"loop": "no",
-										"ping-pong": "no",
-										"repeat-count": "1"
-									}
-								},
-								{
-									"id": "tween-one-property",
 									"objectClass": "vampiro",
 									"sid": 997540323857164,
 									"behaviorType": "Tween",
@@ -696,8 +679,25 @@
 									}
 								},
 								{
+									"id": "tween-one-property",
+									"objectClass": "chica",
+									"sid": 754194803694138,
+									"behaviorType": "Interpolação",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "480",
+										"time": "2",
+										"ease": "easeinoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
 									"id": "set-x",
-									"objectClass": "abstrato",
+									"objectClass": "abstratoBoss",
 									"sid": 650703941895761,
 									"parameters": {
 										"x": "LayoutWidth/2"
@@ -705,7 +705,7 @@
 								},
 								{
 									"id": "tween-one-property",
-									"objectClass": "abstrato",
+									"objectClass": "abstratoBoss",
 									"sid": 209319188833051,
 									"behaviorType": "Tween",
 									"parameters": {
@@ -2118,10 +2118,10 @@
 										{
 											"id": "add-key",
 											"objectClass": "Dictionary",
-											"sid": 202788568953576,
+											"sid": 972465245430182,
 											"parameters": {
 												"key": "\"fase 1-1\"",
-												"value": "\"''Venymar, o chefe já aplicou aquela agulha rosa em você? Em mim já tá fazendo efeito.''\""
+												"value": "\"''É uma pena... você daria um ótimo soldado''\""
 											}
 										},
 										{
@@ -2154,10 +2154,10 @@
 										{
 											"id": "add-key",
 											"objectClass": "Dictionary",
-											"sid": 989966166366964,
+											"sid": 180814667026606,
 											"parameters": {
 												"key": "\"fase 1-5\"",
-												"value": "\"''Realmente, eu já fui mais bonito antes, mas a vida é muito melhor com o chefe!''\""
+												"value": "\"''Venymar? Você não parece um de nós.''\""
 											}
 										},
 										{
@@ -3120,6 +3120,7 @@
 									"id": "set-animation-frame",
 									"objectClass": "vidas",
 									"sid": 827613069800970,
+									"disabled": true,
 									"parameters": {
 										"frame-number": "0"
 									}
