@@ -289,12 +289,12 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 719181812676713
+							"sid": 758304208921430
 						},
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 605100161207805,
+							"sid": 127702114938661,
 							"parameters": {
 								"variable": "faseLiberada",
 								"comparison": 5,
@@ -306,7 +306,7 @@
 						{
 							"id": "wait",
 							"objectClass": "System",
-							"sid": 516724331076459,
+							"sid": 510818696597068,
 							"parameters": {
 								"seconds": "6"
 							}
@@ -314,7 +314,7 @@
 						{
 							"id": "set-animation",
 							"objectClass": "estatuaFinal",
-							"sid": 710433256287816,
+							"sid": 498283685278157,
 							"parameters": {
 								"animation": "\"troca\"",
 								"from": "beginning"
@@ -323,7 +323,7 @@
 						{
 							"id": "play",
 							"objectClass": "Audio",
-							"sid": 865295709236800,
+							"sid": 639441222133178,
 							"parameters": {
 								"audio-file": "explosao bomba roxa",
 								"loop": "not-looping",
@@ -333,7 +333,7 @@
 							}
 						}
 					],
-					"sid": 676346726338463
+					"sid": 461474502379003
 				},
 				{
 					"eventType": "block",
@@ -341,7 +341,7 @@
 						{
 							"id": "on-animation-finished",
 							"objectClass": "estatuaFinal",
-							"sid": 420012547641854,
+							"sid": 805181741008950,
 							"parameters": {
 								"animation": "\"troca\""
 							}
@@ -351,17 +351,17 @@
 						{
 							"id": "set-animation",
 							"objectClass": "estatuaFinal",
-							"sid": 470443810472101,
+							"sid": 448089554510395,
 							"parameters": {
 								"animation": "\"venymar\"",
 								"from": "beginning"
 							}
 						}
 					],
-					"sid": 652178504016869
+					"sid": 834518162502893
 				}
 			],
-			"sid": 289426694026422
+			"sid": 313379443173965
 		}
 	],
 	"sid": 958150336515336
