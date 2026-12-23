@@ -7,6 +7,16 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "musicaExtra",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "quantos dB a mais a musica toca nesta fase. Volta pra 0 sozinho em cada layout",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 157916609425141
+		},
+		{
+			"eventType": "variable",
 			"name": "mortesDoPlayer",
 			"type": "number",
 			"initialValue": "0",
@@ -458,6 +468,15 @@
 						"variable": "dialogoTravou",
 						"value": "0"
 					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 381182921672929,
+					"parameters": {
+						"variable": "musicaExtra",
+						"value": "0"
+					}
 				}
 			],
 			"sid": 959872958926249
@@ -673,7 +692,7 @@
 							"sid": 980719906661810,
 							"parameters": {
 								"tag": "\"musica\"",
-								"db": "audioMusica"
+								"db": "audioMusica + musicaExtra"
 							}
 						},
 						{
@@ -4297,7 +4316,7 @@
 												{
 													"id": "compare-two-values",
 													"objectClass": "System",
-													"sid": 469840283939083,
+													"sid": 819497935019792,
 													"parameters": {
 														"first-value": "LayoutName",
 														"comparison": 1,
@@ -8896,7 +8915,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 721117639883379,
+									"sid": 312314285860671,
 									"parameters": {
 										"first-value": "LayoutName",
 										"comparison": 1,
