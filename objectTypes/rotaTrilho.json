@@ -1,0 +1,75 @@
+{
+	"name": "rotaTrilho",
+	"plugin-id": "Sprite",
+	"sid": 979714074040058,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "x1",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 872063883200388
+		},
+		{
+			"name": "y1",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 298756633811397
+		},
+		{
+			"name": "x2",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 703106958305859
+		},
+		{
+			"name": "y2",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 533158399615816
+		},
+		{
+			"name": "ang",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 230606301250006
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 16,
+						"height": 16,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000594,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 855956371499543,
+				"name": "r",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

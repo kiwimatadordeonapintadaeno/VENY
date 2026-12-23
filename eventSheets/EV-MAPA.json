@@ -224,7 +224,7 @@
 							"sid": 647660558288926,
 							"parameters": {
 								"variable": "faseLiberada",
-								"value": "clamp(faseLiberada, 1, 6)"
+								"value": "clamp(faseLiberada, 1, 7)"
 							}
 						},
 						{
@@ -388,7 +388,7 @@
 							"objectClass": "textoMapa",
 							"sid": 376095937024130,
 							"parameters": {
-								"text": "tokenat(\"VALE ROXO|CRIANÇA ROXA|DOUTOR DOCTOR|CHICA DELAS FRUTAS|VAMPIRO|???\", noAtual - 1, \"|\") & newline & \"[size=24]CLIQUE no lugar pra ir   A e D andam   ENTER entra   ESC volta pro menu[/size]\""
+								"text": "tokenat(\"VALE ROXO|A MINA|CRIANÇA ROXA|DOUTOR DOCTOR|CHICA DELAS FRUTAS|VAMPIRO|???\", noAtual - 1, \"|\") & newline & \"[size=24]CLIQUE no lugar pra ir   A e D andam   ENTER entra   ESC volta pro menu[/size]\""
 							}
 						},
 						{
@@ -1332,7 +1332,7 @@
 							"objectClass": "System",
 							"sid": 415579495839828,
 							"parameters": {
-								"layout": "tokenat(\"fase 1-1|fase 1|fase 2|fase 3|fase 4|fase 5\", noAtual - 1, \"|\")"
+								"layout": "tokenat(\"fase 1-1|fase 2-1|fase 1|fase 2|fase 3|fase 4|fase 5\", noAtual - 1, \"|\")"
 							}
 						}
 					],

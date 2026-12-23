@@ -1,0 +1,184 @@
+{
+	"name": "carrinhoVenymar",
+	"plugin-id": "Sprite",
+	"sid": 735072354188511,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "viagem",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 985982958736158
+		},
+		{
+			"name": "xi",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 739798151338897
+		},
+		{
+			"name": "yi",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 986245922987162
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 90,
+						"height": 47,
+						"originX": 0.5333333333333333,
+						"originY": 0.9574468085106383,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000000,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 180513570028150,
+				"name": "parado",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			},
+			{
+				"frames": [
+					{
+						"width": 90,
+						"height": 47,
+						"originX": 0.5333333333333333,
+						"originY": 0.9574468085106383,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000001,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 90,
+						"height": 47,
+						"originX": 0.5333333333333333,
+						"originY": 0.9574468085106383,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000002,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 90,
+						"height": 47,
+						"originX": 0.5333333333333333,
+						"originY": 0.9574468085106383,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000003,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 90,
+						"height": 47,
+						"originX": 0.5333333333333333,
+						"originY": 0.9574468085106383,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000004,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 90,
+						"height": 47,
+						"originX": 0.5333333333333333,
+						"originY": 0.9574468085106383,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000005,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 90,
+						"height": 47,
+						"originX": 0.5333333333333333,
+						"originY": 0.9574468085106383,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000006,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 90,
+						"height": 47,
+						"originX": 0.5333333333333333,
+						"originY": 0.9574468085106383,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000007,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 90,
+						"height": 47,
+						"originX": 0.5333333333333333,
+						"originY": 0.9574468085106383,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000008,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 987298514312448,
+				"name": "andando",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 24
+			}
+		],
+		"subfolders": []
+	}
+}

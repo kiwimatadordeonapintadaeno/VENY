@@ -1,0 +1,62 @@
+{
+	"name": "plataformaMovel",
+	"plugin-id": "Sprite",
+	"sid": 461945620988022,
+	"isGlobal": false,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "jumpthru",
+			"name": "Jumpthru",
+			"sid": 835286340851666
+		},
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 798729505663429
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 112,
+						"height": 33,
+						"originX": 0.5,
+						"originY": 0.48484848484848486,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 40000588,
+						"collisionPoly": {
+							"points": [
+								0.01786,
+								0.48485,
+								0.98214,
+								0.48485,
+								0.98214,
+								0.72727,
+								0.01786,
+								0.72727
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 170294906550122,
+				"name": "parada",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1030,6 +1030,178 @@
 							"sid": 357552054705486
 						},
 						{
+							"eventType": "comment",
+							"text": "fase 2-1: TV grande da sala, escavadeira e as bolinhas do carrinhao"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 133753563652126,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"picareta\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 805441136133171,
+									"parameters": {
+										"first-value": "tvSala.Count",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 590771754084847,
+									"parameters": {
+										"first-value": "abs(tvSala.X - player.X)",
+										"comparison": 2,
+										"second-value": "1400"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 496305201196528,
+									"parameters": {
+										"first-value": "abs(tvSala.Y - player.Y)",
+										"comparison": 2,
+										"second-value": "1100"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 184623360480525,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "tvSala.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 707164655858437,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "tvSala.Y + 420"
+									}
+								}
+							],
+							"sid": 192857612916040
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 702213764669550,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"picareta\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 451674920249611,
+									"parameters": {
+										"first-value": "escavadeira.Count",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 943579425205840,
+									"parameters": {
+										"first-value": "abs(escavadeira.X - player.X)",
+										"comparison": 2,
+										"second-value": "1200"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 495305464783572,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "escavadeira.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 243201070325713,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "escavadeira.Y - 480"
+									}
+								}
+							],
+							"sid": 873691829089601
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 398972817452702,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"bolinhas\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 418204491605959,
+									"parameters": {
+										"first-value": "carrinhao.Count",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 363558071176174,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "carrinhao.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 228214333414009,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "carrinhao.Y - 290"
+									}
+								}
+							],
+							"sid": 848919398702277
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{

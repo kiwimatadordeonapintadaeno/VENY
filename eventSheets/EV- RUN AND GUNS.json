@@ -105,6 +105,16 @@
 								"comparison": 1,
 								"second-value": "\"fase 1-1\""
 							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 939526728321568,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-1\""
+							}
 						}
 					],
 					"actions": [],
@@ -3262,6 +3272,16 @@
 								"first-value": "LayoutName",
 								"comparison": 1,
 								"second-value": "\"fase 1-1\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 796143056063973,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-1\""
 							}
 						},
 						{

@@ -19,6 +19,56 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "emCarrinho",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "0 a pe, 1 no carrinho, 2 voando pra fora",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 438071864523346
+		},
+		{
+			"eventType": "variable",
+			"name": "camForca",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 = a fase manda na camera (camFX, camFY, camFZ)",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 423135492511911
+		},
+		{
+			"eventType": "variable",
+			"name": "camFX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 854109525403626
+		},
+		{
+			"eventType": "variable",
+			"name": "camFY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 106275891591881
+		},
+		{
+			"eventType": "variable",
+			"name": "camFZ",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 865357619842832
+		},
+		{
+			"eventType": "variable",
 			"name": "rgQuem",
 			"type": "string",
 			"initialValue": "",
@@ -384,6 +434,24 @@
 						}
 					],
 					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 536810145080856,
+							"parameters": {
+								"variable": "emCarrinho",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 175554576166929,
+							"parameters": {
+								"variable": "camForca",
+								"value": "0"
+							}
+						},
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
@@ -1498,6 +1566,51 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
+							"sid": 915552188207446,
+							"parameters": {
+								"variable": "camForca",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 391266347440283,
+							"parameters": {
+								"variable": "camAX",
+								"value": "camFX"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 156758937856013,
+							"parameters": {
+								"variable": "camAY",
+								"value": "camFY"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 299474540925270,
+							"parameters": {
+								"variable": "camAZ",
+								"value": "camFZ"
+							}
+						}
+					],
+					"sid": 286846769399246
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
 							"sid": 847415606294079,
 							"parameters": {
 								"variable": "camMorte",
@@ -2216,6 +2329,16 @@
 									"sid": 742624817968891,
 									"parameters": {
 										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 700470398367538,
+									"parameters": {
+										"variable": "emCarrinho",
 										"comparison": 0,
 										"value": "0"
 									}
