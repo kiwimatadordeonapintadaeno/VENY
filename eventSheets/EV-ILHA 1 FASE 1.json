@@ -17,7 +17,17 @@
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 587911261500140
+			"sid": 645866300021411
+		},
+		{
+			"eventType": "variable",
+			"name": "rgRevelou",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 162517579659610
 		},
 		{
 			"eventType": "block",
@@ -25,38 +35,260 @@
 				{
 					"id": "on-start-of-layout",
 					"objectClass": "System",
-					"sid": 997427986425895
+					"sid": 879408884848801
 				}
 			],
 			"actions": [
 				{
 					"id": "set-eventvar-value",
 					"objectClass": "System",
-					"sid": 101012315039928,
+					"sid": 737868729298305,
 					"parameters": {
 						"variable": "rg1Saindo",
 						"value": "0"
 					}
 				},
 				{
-					"id": "stop-all",
-					"objectClass": "Audio",
-					"sid": 963940493776577
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 961565083844437,
+					"parameters": {
+						"variable": "rgRevelou",
+						"value": "0"
+					}
 				},
 				{
-					"id": "play",
+					"id": "stop-all",
 					"objectClass": "Audio",
-					"sid": 450705758105643,
-					"parameters": {
-						"audio-file": "run and gun ilha roxa 1",
-						"loop": "looping",
-						"volume": "audioMusica",
-						"stereo-pan": "0",
-						"tag-optional": "\"musica\""
-					}
+					"sid": 629141134675797
 				}
 			],
-			"sid": 678364429384906
+			"sid": 228141171062558
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CHEGADA E MUSICA",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "cai do portal, conversa, e a musica so entra quando da pra se mexer"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 530194438160389,
+							"parameters": {
+								"variable": "rgPronto",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 464211285458960,
+							"parameters": {
+								"variable": "rgPronto",
+								"value": "2"
+							}
+						}
+					],
+					"sid": 568478966967754,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 618784022376426,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|rg1-entrada|\")",
+										"comparison": 0,
+										"second-value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 700092379212903,
+									"parameters": {
+										"variable": "rgCenas",
+										"value": "rgCenas & \"rg1-entrada|\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 517998704961828,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"rg1-entrada\""
+									}
+								}
+							],
+							"sid": 574788799423341
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 455799468011636,
+							"parameters": {
+								"variable": "rgPronto",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 789944640075534,
+							"parameters": {
+								"variable": "rgMusica",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 275347972904525,
+							"parameters": {
+								"variable": "dialogoCena",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 133321081273182,
+							"parameters": {
+								"variable": "rgMusica",
+								"value": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 914006970430107,
+							"parameters": {
+								"audio-file": "run and gun ilha roxa 1",
+								"loop": "looping",
+								"volume": "audioMusica",
+								"stereo-pan": "0",
+								"tag-optional": "\"musica\""
+							}
+						}
+					],
+					"sid": 810650006469868
+				}
+			],
+			"sid": 942958293385943
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "APRESENTACAO DO CAPATAZ",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 409952693260344,
+							"parameters": {
+								"variable": "dialogoCena",
+								"comparison": 0,
+								"value": "\"rg1-capataz\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 701117706558034,
+							"parameters": {
+								"variable": "dialogoQuem",
+								"comparison": 0,
+								"value": "\"capataz\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 529952797918831,
+							"parameters": {
+								"variable": "rgRevelou",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 636167175033451,
+							"parameters": {
+								"variable": "rgRevelou",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 324552271031766,
+							"parameters": {
+								"variable": "rgReveal",
+								"value": "1.6"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 634265693548447,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "24"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 612503433641475,
+							"parameters": {
+								"audio-file": "bola roxa explodindo",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 795224259979988
+				}
+			],
+			"sid": 111942518617118
 		},
 		{
 			"eventType": "group",
@@ -71,7 +303,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 368017433930781,
+							"sid": 522057255539664,
 							"parameters": {
 								"variable": "dialogoTerminou",
 								"comparison": 0,
@@ -83,14 +315,14 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 676082845332754,
+							"sid": 184488230869485,
 							"parameters": {
 								"variable": "dialogoTerminou",
 								"value": "\"\""
 							}
 						}
 					],
-					"sid": 209845692004265,
+					"sid": 657479704668425,
 					"children": [
 						{
 							"eventType": "block",
@@ -98,7 +330,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 876859054521182,
+									"sid": 471402053101545,
 									"parameters": {
 										"variable": "rgMarmitas",
 										"comparison": 5,
@@ -110,7 +342,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 781281598952854,
+									"sid": 107538986941456,
 									"parameters": {
 										"variable": "dialogoCena",
 										"value": "\"rg1-primo-sim\""
@@ -119,14 +351,14 @@
 								{
 									"id": "add-to-eventvar",
 									"objectClass": "System",
-									"sid": 265303811611339,
+									"sid": 366092635769998,
 									"parameters": {
 										"variable": "venycoins",
 										"value": "10"
 									}
 								}
 							],
-							"sid": 333590007697439
+							"sid": 259315103800230
 						},
 						{
 							"eventType": "block",
@@ -134,21 +366,21 @@
 								{
 									"id": "else",
 									"objectClass": "System",
-									"sid": 283707858756295
+									"sid": 708717014359189
 								}
 							],
 							"actions": [
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 939915685337178,
+									"sid": 111294086155530,
 									"parameters": {
 										"variable": "dialogoCena",
 										"value": "\"rg1-primo-nao\""
 									}
 								}
 							],
-							"sid": 999048904221216
+							"sid": 919492667884820
 						}
 					]
 				},
@@ -158,25 +390,25 @@
 						{
 							"id": "compare-x",
 							"objectClass": "morador",
-							"sid": 670108596614295,
+							"sid": 383464233600745,
 							"parameters": {
 								"comparison": 4,
-								"x-co-ordinate": "22000"
+								"x-co-ordinate": "24000"
 							}
 						},
 						{
 							"id": "compare-x",
 							"objectClass": "morador",
-							"sid": 845808323599462,
+							"sid": 379600495815165,
 							"parameters": {
 								"comparison": 2,
-								"x-co-ordinate": "24000"
+								"x-co-ordinate": "25500"
 							}
 						},
 						{
 							"id": "compare-two-values",
 							"objectClass": "System",
-							"sid": 951374931880413,
+							"sid": 374970768092433,
 							"parameters": {
 								"first-value": "find(rgCenas, \"|rg1-primo|\")",
 								"comparison": 5,
@@ -186,7 +418,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 560986933794815,
+							"sid": 743697946330522,
 							"parameters": {
 								"variable": "rgMarmitas",
 								"comparison": 5,
@@ -198,17 +430,17 @@
 						{
 							"id": "set-animation",
 							"objectClass": "morador",
-							"sid": 767973557459092,
+							"sid": 741073093340046,
 							"parameters": {
 								"animation": "\"feliz\"",
 								"from": "beginning"
 							}
 						}
 					],
-					"sid": 571045118558323
+					"sid": 736645118546555
 				}
 			],
-			"sid": 873953976046869
+			"sid": 890326956821507
 		},
 		{
 			"eventType": "group",
@@ -223,7 +455,7 @@
 						{
 							"id": "compare-two-values",
 							"objectClass": "System",
-							"sid": 638487765590349,
+							"sid": 268748012711735,
 							"parameters": {
 								"first-value": "find(rgArenas, \"|3|\")",
 								"comparison": 5,
@@ -232,7 +464,7 @@
 						}
 					],
 					"actions": [],
-					"sid": 949844201044788,
+					"sid": 477805935236201,
 					"children": [
 						{
 							"eventType": "block",
@@ -240,10 +472,10 @@
 								{
 									"id": "compare-x",
 									"objectClass": "morador",
-									"sid": 650626760251484,
+									"sid": 110717229687946,
 									"parameters": {
 										"comparison": 4,
-										"x-co-ordinate": "25000"
+										"x-co-ordinate": "28000"
 									}
 								}
 							],
@@ -251,14 +483,14 @@
 								{
 									"id": "set-animation",
 									"objectClass": "morador",
-									"sid": 580094630796195,
+									"sid": 234719455368935,
 									"parameters": {
 										"animation": "\"feliz\"",
 										"from": "beginning"
 									}
 								}
 							],
-							"sid": 225021647876883
+							"sid": 609913543940920
 						},
 						{
 							"eventType": "block",
@@ -266,7 +498,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 227567530125211,
+									"sid": 830451932436455,
 									"parameters": {
 										"first-value": "find(rgCenas, \"|rg1-fim|\")",
 										"comparison": 0,
@@ -276,7 +508,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 994595775343875,
+									"sid": 627976084496388,
 									"parameters": {
 										"variable": "dialogoCena",
 										"comparison": 0,
@@ -286,7 +518,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 659952788859613,
+									"sid": 866295474813795,
 									"parameters": {
 										"variable": "rgMorrendo",
 										"comparison": 0,
@@ -298,7 +530,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 191348472197433,
+									"sid": 553261867577109,
 									"parameters": {
 										"variable": "rgCenas",
 										"value": "rgCenas & \"rg1-fim|\""
@@ -307,14 +539,14 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 956298710339449,
+									"sid": 334185075374818,
 									"parameters": {
 										"variable": "dialogoCena",
 										"value": "\"rg1-fim\""
 									}
 								}
 							],
-							"sid": 156957778947533
+							"sid": 671105317777447
 						}
 					]
 				},
@@ -324,14 +556,14 @@
 						{
 							"id": "on-key-pressed",
 							"objectClass": "Keyboard",
-							"sid": 258344187614828,
+							"sid": 767665065655650,
 							"parameters": {
 								"key": 69
 							}
 						}
 					],
 					"actions": [],
-					"sid": 380429943213915,
+					"sid": 759498079705413,
 					"children": [
 						{
 							"eventType": "block",
@@ -339,7 +571,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "player",
-									"sid": 596411906070361,
+									"sid": 545125638325107,
 									"parameters": {
 										"instance-variable": "interacao",
 										"comparison": 0,
@@ -349,7 +581,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 690552047168057,
+									"sid": 591023022675196,
 									"parameters": {
 										"first-value": "find(rgCenas, \"|rg1-fim|\")",
 										"comparison": 5,
@@ -359,7 +591,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 792967682262045,
+									"sid": 718701650999009,
 									"parameters": {
 										"variable": "dialogoCena",
 										"comparison": 0,
@@ -369,7 +601,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 256447812990246,
+									"sid": 726661506612694,
 									"parameters": {
 										"variable": "dialogoEspera",
 										"comparison": 3,
@@ -379,7 +611,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 169203028632322,
+									"sid": 309643725633736,
 									"parameters": {
 										"variable": "rg1Saindo",
 										"comparison": 0,
@@ -391,7 +623,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 422491473388226,
+									"sid": 280394405877885,
 									"parameters": {
 										"variable": "rg1Saindo",
 										"value": "1"
@@ -400,7 +632,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 103317172083472,
+									"sid": 704959759718193,
 									"parameters": {
 										"variable": "faseLiberada",
 										"value": "max(faseLiberada, 2)"
@@ -409,7 +641,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 205038446000766,
+									"sid": 283082509311286,
 									"parameters": {
 										"variable": "rgFase",
 										"value": "\"\""
@@ -418,7 +650,7 @@
 								{
 									"id": "set-group-active",
 									"objectClass": "System",
-									"sid": 951774304087416,
+									"sid": 300599153783676,
 									"parameters": {
 										"group-name": "\"PLAYER COMANDOS\"",
 										"state": "deactivated"
@@ -427,7 +659,7 @@
 								{
 									"id": "tween-one-property",
 									"objectClass": "telaPreta",
-									"sid": 292954559792053,
+									"sid": 987867396979755,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"\"",
@@ -444,7 +676,7 @@
 								{
 									"id": "wait",
 									"objectClass": "System",
-									"sid": 320077071143279,
+									"sid": 524186607009393,
 									"parameters": {
 										"seconds": "0.7"
 									}
@@ -452,24 +684,24 @@
 								{
 									"id": "stop-all",
 									"objectClass": "Audio",
-									"sid": 430875090668592
+									"sid": 503420110700651
 								},
 								{
 									"id": "go-to-layout-by-name",
 									"objectClass": "System",
-									"sid": 731367408582335,
+									"sid": 463310299404677,
 									"parameters": {
 										"layout": "\"mapa\""
 									}
 								}
 							],
-							"sid": 522214415771334
+							"sid": 541715343754013
 						}
 					]
 				}
 			],
-			"sid": 819602344513397
+			"sid": 420573610346877
 		}
 	],
-	"sid": 529477450406656
+	"sid": 293900198703642
 }

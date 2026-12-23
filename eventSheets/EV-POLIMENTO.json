@@ -1,0 +1,434 @@
+{
+	"name": "EV-POLIMENTO",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "COMBO e CORPOS: serve pra qualquer run and gun"
+		},
+		{
+			"eventType": "variable",
+			"name": "combo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 207776886980525
+		},
+		{
+			"eventType": "variable",
+			"name": "comboTempo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "segundos ate o combo acabar",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 199072514237589
+		},
+		{
+			"eventType": "variable",
+			"name": "comboPop",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 302235580376175
+		},
+		{
+			"eventType": "variable",
+			"name": "comboMax",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 327936417675451
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 306678502281587
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "corpoInimigo",
+					"sid": 243389855767706
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 454651489010549,
+					"parameters": {
+						"variable": "combo",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 231119724570527,
+					"parameters": {
+						"variable": "comboTempo",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 493447680787767,
+					"parameters": {
+						"variable": "comboPop",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 937815735319761,
+					"parameters": {
+						"variable": "comboMax",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 826691779850184
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CORPOS GIRANDO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 460480767210348
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 717685917208481,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "Self.tempo + dt"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 714063044083584,
+							"parameters": {
+								"instance-variable": "vy",
+								"value": "Self.vy + 2700 * dt"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "corpoInimigo",
+							"sid": 999425792193343,
+							"parameters": {
+								"x": "Self.X + Self.vx * dt",
+								"y": "Self.Y + Self.vy * dt"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "corpoInimigo",
+							"sid": 680510384939063,
+							"parameters": {
+								"angle": "Self.Angle + Self.giro * dt"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "corpoInimigo",
+							"sid": 651264309425109,
+							"parameters": {
+								"frame-number": "((Self.tempo < 0.07) | ((Self.tempo < 0.6) & (int(Self.tempo * 22) % 2 = 0))) ? 0 : 1"
+							}
+						}
+					],
+					"sid": 125972607184972
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "corpoInimigo",
+							"sid": 288297368548153,
+							"parameters": {
+								"instance-variable": "tempo",
+								"comparison": 4,
+								"value": "2.6"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "corpoInimigo",
+							"sid": 858589637955210
+						}
+					],
+					"sid": 360138190232665
+				}
+			],
+			"sid": 468215258916147
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "COMBO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 560824498023201,
+							"parameters": {
+								"variable": "combo",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 146797133895446,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 832299212312084,
+							"parameters": {
+								"variable": "chegada",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 173891079810134,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "comboTempo - dt"
+							}
+						}
+					],
+					"sid": 410005599659291
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 631482597168000,
+							"parameters": {
+								"variable": "combo",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 760309697473680,
+							"parameters": {
+								"variable": "comboTempo",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 409410707729606,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 618927702052457,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 5,
+										"value": "5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 361852627424114,
+									"parameters": {
+										"variable": "venycoins",
+										"value": "int(combo / 5) * 2"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 562115897943774,
+									"parameters": {
+										"object-to-create": "textoColetar",
+										"layer": "\"textos\"",
+										"x": "player.X",
+										"y": "player.Y - 250",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "textoColetar",
+									"sid": 431563047387769,
+									"parameters": {
+										"text": "\"COMBO x\" & combo & \"  +\" & (int(combo / 5) * 2)"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 953376682640640,
+									"parameters": {
+										"audio-file": "placa 1 som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 4",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 592464804209123
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 389477788225166,
+									"parameters": {
+										"variable": "combo",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 195581137438323,
+									"parameters": {
+										"variable": "comboTempo",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 615986188909220
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 756382941641810
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 805075841955602,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "lerp(comboPop, 0, 1 - 0.002 ^ dt)"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoCombo",
+							"sid": 871410464682844,
+							"parameters": {
+								"text": "(combo >= 2) ? (\"x\" & combo & newline & ((combo >= 20) ? \"VENYMARAVILHOSO!\" : ((combo >= 15) ? \"DOIDEIRA!\" : ((combo >= 10) ? \"TOPETUDO!\" : ((combo >= 5) ? \"BOA!\" : \"\"))))) : \"\""
+							}
+						},
+						{
+							"id": "set-font-size",
+							"objectClass": "textoCombo",
+							"sid": 400169366348207,
+							"parameters": {
+								"size-pt": "40 + comboPop * 34"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "textoCombo",
+							"sid": 566610603049806,
+							"parameters": {
+								"angle": "comboPop * 9 - 4"
+							}
+						},
+						{
+							"id": "set-font-color",
+							"objectClass": "textoCombo",
+							"sid": 874538176962898,
+							"parameters": {
+								"color": "rgbEx(255, max(60, 255 - combo * 12), (combo < 5) ? 255 : 60)"
+							}
+						},
+						{
+							"id": "set-width",
+							"objectClass": "barraCombo",
+							"sid": 894167190857993,
+							"parameters": {
+								"width": "max(1, 240 * comboTempo / 4)"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "barraCombo",
+							"sid": 935978654980554,
+							"parameters": {
+								"opacity": "(combo >= 2) ? 100 : 0"
+							}
+						}
+					],
+					"sid": 577372752646835
+				}
+			],
+			"sid": 299646614917024
+		}
+	],
+	"sid": 440804360781013
+}

@@ -35,15 +35,15 @@
 			{
 				"frames": [
 					{
-						"width": 32,
-						"height": 32,
+						"width": 48,
+						"height": 48,
 						"originX": 0.5,
 						"originY": 1,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 4884443,
+						"imageSpriteId": 9530553,
 						"collisionPoly": {
 							"points": [
 								0.375,
@@ -91,15 +91,15 @@
 			{
 				"frames": [
 					{
-						"width": 32,
-						"height": 32,
+						"width": 48,
+						"height": 48,
 						"originX": 0.5,
 						"originY": 1,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 3718972,
+						"imageSpriteId": 6123844,
 						"collisionPoly": {
 							"points": [
 								0.1875,
@@ -132,15 +132,15 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 48,
+						"height": 48,
 						"originX": 0.5,
 						"originY": 1,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 7043331,
+						"imageSpriteId": 6515990,
 						"collisionPoly": {
 							"points": [
 								0.25,
@@ -181,15 +181,15 @@
 						"tag": ""
 					},
 					{
-						"width": 32,
-						"height": 32,
+						"width": 48,
+						"height": 48,
 						"originX": 0.5,
 						"originY": 1,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 6526244,
+						"imageSpriteId": 2285086,
 						"collisionPoly": {
 							"points": [
 								0.34375,
@@ -237,6 +237,62 @@
 				"repeatCount": 1,
 				"repeatTo": 0,
 				"speed": 7
+			},
+			{
+				"frames": [
+					{
+						"width": 48,
+						"height": 48,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2546107,
+						"collisionPoly": {
+							"points": [
+								0.375,
+								0.25,
+								0.625,
+								0.25,
+								0.75,
+								0.375,
+								0.78125,
+								0.46875,
+								0.78125,
+								0.78125,
+								0.75,
+								0.84375,
+								0.625,
+								1,
+								0.375,
+								1,
+								0.25,
+								0.84375,
+								0.25,
+								0.375
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.46875,
+								"y": 0.375
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 933976868651128,
+				"name": "branco",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
 			}
 		],
 		"subfolders": []

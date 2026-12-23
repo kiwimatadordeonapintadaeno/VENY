@@ -48,8 +48,8 @@
 					"world": {
 						"x": -256,
 						"y": 672,
-						"width": 74.66666666666666,
-						"height": -29.53846153846154,
+						"width": 77,
+						"height": -33,
 						"originX": 0.034482758620689655,
 						"originY": 0.75,
 						"color": [
@@ -294,7 +294,9 @@
 						"rgY": 0,
 						"rgLado": 0,
 						"rgEstado": 0,
-						"rgBatido": 0
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
 					},
 					"behaviors": {
 						"Platform": {
@@ -426,10 +428,10 @@
 					"world": {
 						"x": 1280,
 						"y": 800,
-						"width": 128,
-						"height": 128,
-						"originX": 0.5,
-						"originY": 0.5,
+						"width": 129,
+						"height": 129,
+						"originX": 0.49612403100775193,
+						"originY": 0.49612403100775193,
 						"color": [
 							1,
 							1,
@@ -508,10 +510,10 @@
 					"world": {
 						"x": 1440,
 						"y": 800,
-						"width": 128,
-						"height": 128,
-						"originX": 0.5,
-						"originY": 0.5,
+						"width": 129,
+						"height": 129,
+						"originX": 0.49612403100775193,
+						"originY": 0.49612403100775193,
 						"color": [
 							1,
 							1,
@@ -590,10 +592,10 @@
 					"world": {
 						"x": 1600,
 						"y": 800,
-						"width": 128,
-						"height": 128,
-						"originX": 0.5,
-						"originY": 0.5,
+						"width": 129,
+						"height": 129,
+						"originX": 0.49612403100775193,
+						"originY": 0.49612403100775193,
 						"color": [
 							1,
 							1,
@@ -900,10 +902,10 @@
 					"world": {
 						"x": -544,
 						"y": -224,
-						"width": 1376,
-						"height": 160,
-						"originX": 0.006666666666666667,
-						"originY": 0.47540983606557374,
+						"width": 1377.5005452562705,
+						"height": 162.18245526216992,
+						"originX": 0.006659404502541758,
+						"originY": 0.46901234567901234,
 						"color": [
 							1,
 							1,

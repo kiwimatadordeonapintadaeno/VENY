@@ -294,17 +294,17 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 395787041914220
+							"sid": 537151694901802
 						}
 					],
 					"actions": [
 						{
 							"id": "destroy",
 							"objectClass": "textoPular",
-							"sid": 530851797639580
+							"sid": 159160475911711
 						}
 					],
-					"sid": 624191052903252
+					"sid": 511447118483900
 				},
 				{
 					"eventType": "block",
@@ -929,7 +929,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 519730437199977,
+									"sid": 173769125787078,
 									"parameters": {
 										"variable": "dialogoQuem",
 										"comparison": 0,
@@ -939,11 +939,11 @@
 								{
 									"id": "pick-by-highest-lowest-value",
 									"objectClass": "System",
-									"sid": 511583752471648,
+									"sid": 997608434821178,
 									"parameters": {
 										"object": "tvPicareta",
 										"which": "lowest",
-										"expression": "abs(tvPicareta.X - player.X - 150)"
+										"expression": "distance(tvPicareta.X, tvPicareta.Y, player.X + 100, player.Y - 200)"
 									}
 								}
 							],
@@ -951,7 +951,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 681652115245116,
+									"sid": 251216307774148,
 									"parameters": {
 										"variable": "dialogoX",
 										"value": "tvPicareta.X"
@@ -960,14 +960,14 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 310606077675290,
+									"sid": 659410127564055,
 									"parameters": {
 										"variable": "dialogoY",
-										"value": "tvPicareta.Y + 470"
+										"value": "tvPicareta.Y - 118"
 									}
 								}
 							],
-							"sid": 379720584731536
+							"sid": 102180389715022
 						},
 						{
 							"eventType": "block",
@@ -975,7 +975,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 135065214801373,
+									"sid": 720120843451350,
 									"parameters": {
 										"variable": "dialogoQuem",
 										"comparison": 0,
@@ -985,11 +985,11 @@
 								{
 									"id": "pick-by-highest-lowest-value",
 									"objectClass": "System",
-									"sid": 108505527865553,
+									"sid": 406677760462774,
 									"parameters": {
 										"object": "morador",
 										"which": "lowest",
-										"expression": "abs(morador.X - player.X - 150)"
+										"expression": "distance(morador.X, morador.Y, player.X + 100, player.Y - 200)"
 									}
 								}
 							],
@@ -997,7 +997,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 152234520743963,
+									"sid": 884541332533713,
 									"parameters": {
 										"variable": "dialogoX",
 										"value": "morador.X"
@@ -1006,14 +1006,14 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 335644648105990,
+									"sid": 971357279926016,
 									"parameters": {
 										"variable": "dialogoY",
 										"value": "morador.Y - 195"
 									}
 								}
 							],
-							"sid": 124785788419162
+							"sid": 482705550149264
 						},
 						{
 							"eventType": "block",
@@ -1021,7 +1021,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 358619779091493,
+									"sid": 302553841075545,
 									"parameters": {
 										"variable": "dialogoQuem",
 										"comparison": 0,
@@ -1031,11 +1031,11 @@
 								{
 									"id": "pick-by-highest-lowest-value",
 									"objectClass": "System",
-									"sid": 450039346026769,
+									"sid": 786636129316147,
 									"parameters": {
 										"object": "capataz",
 										"which": "lowest",
-										"expression": "abs(capataz.X - player.X - 150)"
+										"expression": "distance(capataz.X, capataz.Y, player.X + 100, player.Y - 200)"
 									}
 								}
 							],
@@ -1043,7 +1043,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 119190259794459,
+									"sid": 182414082938433,
 									"parameters": {
 										"variable": "dialogoX",
 										"value": "capataz.X"
@@ -1052,14 +1052,14 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 263606948211826,
+									"sid": 203325856677445,
 									"parameters": {
 										"variable": "dialogoY",
-										"value": "capataz.Y - 375"
+										"value": "capataz.Y - 450"
 									}
 								}
 							],
-							"sid": 429351713178020
+							"sid": 783453333942371
 						},
 						{
 							"eventType": "block",
@@ -1067,7 +1067,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 120264460799816,
+									"sid": 163452568151819,
 									"parameters": {
 										"variable": "dialogoQuem",
 										"comparison": 0,
@@ -1077,11 +1077,11 @@
 								{
 									"id": "pick-by-highest-lowest-value",
 									"objectClass": "System",
-									"sid": 321037347441189,
+									"sid": 423536800584747,
 									"parameters": {
 										"object": "guardaPicareta",
 										"which": "lowest",
-										"expression": "abs(guardaPicareta.X - player.X - 150)"
+										"expression": "distance(guardaPicareta.X, guardaPicareta.Y, player.X + 100, player.Y - 200)"
 									}
 								}
 							],
@@ -1089,7 +1089,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 199583141589504,
+									"sid": 761705678893643,
 									"parameters": {
 										"variable": "dialogoX",
 										"value": "guardaPicareta.X"
@@ -1098,14 +1098,14 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 831468433450783,
+									"sid": 717960713042557,
 									"parameters": {
 										"variable": "dialogoY",
 										"value": "guardaPicareta.Y - 195"
 									}
 								}
 							],
-							"sid": 730320566510204
+							"sid": 229988133128910
 						},
 						{
 							"eventType": "block",
@@ -1448,14 +1448,14 @@
 						{
 							"id": "on-key-pressed",
 							"objectClass": "Keyboard",
-							"sid": 637528846816136,
+							"sid": 734264245351049,
 							"parameters": {
 								"key": 88
 							}
 						}
 					],
 					"actions": [],
-					"sid": 809624402551777,
+					"sid": 517682877987695,
 					"children": [
 						{
 							"eventType": "block",
@@ -1463,7 +1463,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 238224213800058,
+									"sid": 656305712650726,
 									"parameters": {
 										"variable": "dialogoCena",
 										"comparison": 1,
@@ -1473,7 +1473,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 217479104819448,
+									"sid": 880488378878748,
 									"parameters": {
 										"variable": "dialogoModo",
 										"comparison": 0,
@@ -1483,7 +1483,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 793521593486284,
+									"sid": 614701299611189,
 									"parameters": {
 										"variable": "pause",
 										"comparison": 1,
@@ -1495,7 +1495,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 488039313105813,
+									"sid": 179365208121832,
 									"parameters": {
 										"variable": "dialogoTerminou",
 										"value": "dialogoCena"
@@ -1504,7 +1504,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 870807372943526,
+									"sid": 599183348628382,
 									"parameters": {
 										"variable": "dialogoCena",
 										"value": "\"\""
@@ -1513,7 +1513,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 870586143367667,
+									"sid": 532478080863469,
 									"parameters": {
 										"variable": "dialogoTocando",
 										"value": "\"\""
@@ -1522,7 +1522,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 580463085308575,
+									"sid": 119772917712790,
 									"parameters": {
 										"variable": "dialogoModo",
 										"value": "\"\""
@@ -1531,7 +1531,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 388257432986576,
+									"sid": 407219594426100,
 									"parameters": {
 										"variable": "dialogoNova",
 										"value": "0"
@@ -1540,7 +1540,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 692727684985060,
+									"sid": 201246234760768,
 									"parameters": {
 										"variable": "dialogoDigitar",
 										"value": "0"
@@ -1549,7 +1549,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 449847560470167,
+									"sid": 995193450036608,
 									"parameters": {
 										"variable": "dialogoTempo",
 										"value": "0"
@@ -1558,7 +1558,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 467064985587902,
+									"sid": 643712249357839,
 									"parameters": {
 										"variable": "dialogoEspera",
 										"value": "0.2"
@@ -1567,20 +1567,20 @@
 								{
 									"id": "destroy",
 									"objectClass": "balaoFala",
-									"sid": 817928839047096
+									"sid": 942768477355210
 								},
 								{
 									"id": "destroy",
 									"objectClass": "textoBalao",
-									"sid": 439103292183466
+									"sid": 702412221600614
 								},
 								{
 									"id": "destroy",
 									"objectClass": "setaBalao",
-									"sid": 113743068881588
+									"sid": 155469186805626
 								}
 							],
-							"sid": 187001470674126
+							"sid": 937721927531954
 						}
 					]
 				},
@@ -1590,7 +1590,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 547389734509792,
+							"sid": 119972652497864,
 							"parameters": {
 								"variable": "dialogoCena",
 								"comparison": 1,
@@ -1600,7 +1600,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 339073123041928,
+							"sid": 380855096906297,
 							"parameters": {
 								"variable": "dialogoModo",
 								"comparison": 0,
@@ -1610,7 +1610,7 @@
 						{
 							"id": "compare-two-values",
 							"objectClass": "System",
-							"sid": 781132064153880,
+							"sid": 855079776089114,
 							"parameters": {
 								"first-value": "textoPular.Count",
 								"comparison": 0,
@@ -1622,7 +1622,7 @@
 						{
 							"id": "create-object",
 							"objectClass": "System",
-							"sid": 417695091618700,
+							"sid": 438650879506101,
 							"parameters": {
 								"object-to-create": "textoPular",
 								"layer": "\"outros textos\"",
@@ -1633,7 +1633,7 @@
 							}
 						}
 					],
-					"sid": 595983479111480
+					"sid": 322889159318966
 				},
 				{
 					"eventType": "block",
@@ -1641,7 +1641,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 430502388796778,
+							"sid": 646447919643911,
 							"parameters": {
 								"variable": "dialogoCena",
 								"comparison": 0,
@@ -1651,7 +1651,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 578527047643164,
+							"sid": 193031641211254,
 							"parameters": {
 								"variable": "dialogoModo",
 								"comparison": 1,
@@ -1663,10 +1663,10 @@
 						{
 							"id": "destroy",
 							"objectClass": "textoPular",
-							"sid": 401235301848069
+							"sid": 436857757952064
 						}
 					],
-					"sid": 645693844317627,
+					"sid": 411294508286054,
 					"isOrBlock": true
 				},
 				{
@@ -1675,21 +1675,21 @@
 						{
 							"id": "every-tick",
 							"objectClass": "System",
-							"sid": 142992995311893
+							"sid": 178956623127291
 						}
 					],
 					"actions": [
 						{
 							"id": "set-position",
 							"objectClass": "textoPular",
-							"sid": 686845251981700,
+							"sid": 631644602493489,
 							"parameters": {
 								"x": "ViewportLeft(0) + ViewportWidth(0) - 230",
 								"y": "ViewportTop(0) + ViewportHeight(0) - 36"
 							}
 						}
 					],
-					"sid": 999377226697298
+					"sid": 966653754855805
 				}
 			],
 			"sid": 497773089976233
