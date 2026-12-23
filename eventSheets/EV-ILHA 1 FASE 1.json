@@ -424,6 +424,16 @@
 								"comparison": 5,
 								"value": "3"
 							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "morador",
+							"sid": 708886059318716,
+							"parameters": {
+								"instance-variable": "fala",
+								"comparison": 0,
+								"value": "1"
+							}
 						}
 					],
 					"actions": [
@@ -432,7 +442,7 @@
 							"objectClass": "morador",
 							"sid": 955323080553424,
 							"parameters": {
-								"animation": "\"feliz\"",
+								"animation": "\"feliz-\" & Self.tipo",
 								"from": "beginning"
 							}
 						}
@@ -449,6 +459,485 @@
 			"description": "",
 			"isActiveOnStart": true,
 			"children": [
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "SR PICARETA EM PESSOA",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "estado: 0 escondido, 1 vem andando, 2 conversa, 3 foge correndo pra porta"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 441628703998010
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "srPicareta",
+									"sid": 852074359798630,
+									"parameters": {
+										"x": "-2000",
+										"y": "-900"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "srPicareta",
+									"sid": 139755567722410,
+									"parameters": {
+										"instance-variable": "estado",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 422511442660854
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 412605885084795,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"rg1-fim\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 457394953024483,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"picareta\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "srPicareta",
+									"sid": 864440179141291,
+									"parameters": {
+										"instance-variable": "estado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "srPicareta",
+									"sid": 407149079800827,
+									"parameters": {
+										"instance-variable": "estado",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "srPicareta",
+									"sid": 603725505460180,
+									"parameters": {
+										"instance-variable": "alvo",
+										"value": "clamp(player.X + 420, 26500, 28350)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "srPicareta",
+									"sid": 738670597771320,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "srPicareta",
+									"sid": 524944118604769,
+									"parameters": {
+										"x": "min(player.X + 1050, 28824)",
+										"y": "2211"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "srPicareta",
+									"sid": 174305219718530,
+									"parameters": {
+										"state": "mirrored"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "srPicareta",
+									"sid": 637038858193499,
+									"parameters": {
+										"animation": "\"andar\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 375065337253157
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "srPicareta",
+									"sid": 618474572231759,
+									"parameters": {
+										"instance-variable": "estado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-x",
+									"objectClass": "srPicareta",
+									"sid": 560934654680526,
+									"parameters": {
+										"x": "max(Self.alvo, Self.X - 520 * dt)"
+									}
+								}
+							],
+							"sid": 753326894760239,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 190933326985395,
+											"parameters": {
+												"first-value": "srPicareta.X",
+												"comparison": 3,
+												"second-value": "srPicareta.alvo"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "srPicareta",
+											"sid": 858165785325158,
+											"parameters": {
+												"instance-variable": "estado",
+												"value": "2"
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "srPicareta",
+											"sid": 772277819895291,
+											"parameters": {
+												"animation": "\"apontando\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 108369287987242
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "srPicareta",
+									"sid": 200728927535961,
+									"parameters": {
+										"instance-variable": "estado",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 481222117470317,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 662505259413793,
+											"parameters": {
+												"variable": "dialogoQuem",
+												"comparison": 0,
+												"value": "\"picareta\""
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 322101016335728,
+											"parameters": {
+												"first-value": "dialogoTempo",
+												"comparison": 4,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "srPicareta",
+											"sid": 813881766295448,
+											"parameters": {
+												"animation": "\"falando\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "srPicareta",
+											"sid": 288193950744658,
+											"parameters": {
+												"animation": "\"falando\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 372011367351831
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 979483730836394
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 158363758368969,
+											"parameters": {
+												"variable": "dialogoQuem",
+												"comparison": 0,
+												"value": "\"picareta\""
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 732901481743685,
+											"parameters": {
+												"first-value": "dialogoTempo",
+												"comparison": 3,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "srPicareta",
+											"sid": 369755544201892,
+											"parameters": {
+												"animation": "\"risada\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "srPicareta",
+											"sid": 488936356037733,
+											"parameters": {
+												"animation": "\"risada\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 105321410315861
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 468094030215024,
+											"parameters": {
+												"variable": "dialogoQuem",
+												"comparison": 1,
+												"value": "\"picareta\""
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "srPicareta",
+											"sid": 377989737279651,
+											"parameters": {
+												"animation": "\"parado\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "srPicareta",
+											"sid": 418673198165003,
+											"parameters": {
+												"animation": "\"parado\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 652405831838258
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "srPicareta",
+									"sid": 267297301703593,
+									"parameters": {
+										"instance-variable": "estado",
+										"comparison": 4,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "srPicareta",
+									"sid": 167673562047000,
+									"parameters": {
+										"instance-variable": "estado",
+										"comparison": 2,
+										"value": "3"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 145406922063576,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "srPicareta",
+									"sid": 299894432700548,
+									"parameters": {
+										"instance-variable": "estado",
+										"value": "3"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "srPicareta",
+									"sid": 911462621852792,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "srPicareta",
+									"sid": 360854652059422,
+									"parameters": {
+										"animation": "\"correndo\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 639388071095598,
+									"parameters": {
+										"audio-file": "whoosh amarelo",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 945820573069330
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "srPicareta",
+									"sid": 851025684142206,
+									"parameters": {
+										"instance-variable": "estado",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-x",
+									"objectClass": "srPicareta",
+									"sid": 166298544003921,
+									"parameters": {
+										"x": "Self.X + 760 * dt"
+									}
+								}
+							],
+							"sid": 191641841646934,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 118908045578291,
+											"parameters": {
+												"first-value": "srPicareta.X",
+												"comparison": 4,
+												"second-value": "28824"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "srPicareta",
+											"sid": 993742826097324
+										}
+									],
+									"sid": 309976062547022
+								}
+							]
+						}
+					],
+					"sid": 210539331550800
+				},
 				{
 					"eventType": "block",
 					"conditions": [
@@ -475,7 +964,7 @@
 									"sid": 642124003001134,
 									"parameters": {
 										"comparison": 4,
-										"x-co-ordinate": "28000"
+										"x-co-ordinate": "27600"
 									}
 								}
 							],
@@ -485,7 +974,7 @@
 									"objectClass": "morador",
 									"sid": 612769205818785,
 									"parameters": {
-										"animation": "\"feliz\"",
+										"animation": "\"feliz-\" & Self.tipo",
 										"from": "beginning"
 									}
 								}

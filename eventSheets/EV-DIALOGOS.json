@@ -970,6 +970,66 @@
 							"sid": 210065924790587
 						},
 						{
+							"eventType": "comment",
+							"text": "se ele estiver ali em pessoa, o balao sai dele e nao da TV"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 130517764981500,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"picareta\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 593273782547523,
+									"parameters": {
+										"first-value": "srPicareta.Count",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 267719781678625,
+									"parameters": {
+										"first-value": "srPicareta.X",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 199492975950608,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "srPicareta.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 518172400322002,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "srPicareta.Y - 136"
+									}
+								}
+							],
+							"sid": 357552054705486
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -989,7 +1049,7 @@
 									"parameters": {
 										"object": "morador",
 										"which": "lowest",
-										"expression": "distance(morador.X, morador.Y, player.X + 100, player.Y - 200)"
+										"expression": "distance(morador.X, morador.Y, player.X + 100, player.Y - 200) + (1 - morador.fala) * 99999"
 									}
 								}
 							],
@@ -1009,7 +1069,7 @@
 									"sid": 291133541375009,
 									"parameters": {
 										"variable": "dialogoY",
-										"value": "morador.Y - 130"
+										"value": "morador.Y - morador.Height - 14"
 									}
 								}
 							],
@@ -1147,7 +1207,7 @@
 									"sid": 561724176183675,
 									"parameters": {
 										"variable": "dialogoY",
-										"value": "guardaPicareta.Y - 130"
+										"value": "guardaPicareta.Y - 158"
 									}
 								}
 							],

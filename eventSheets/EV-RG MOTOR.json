@@ -1913,6 +1913,15 @@
 							"parameters": {
 								"text": "\"CHECKPOINT!\""
 							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "checkpoint",
+							"sid": 784887459902972,
+							"parameters": {
+								"animation": "\"ativando\"",
+								"from": "beginning"
+							}
 						}
 					],
 					"sid": 209995559838322
@@ -1928,6 +1937,15 @@
 								"comparison": 3,
 								"x-co-ordinate": "rgCheckpointX"
 							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "checkpoint",
+							"sid": 977806312843853,
+							"parameters": {
+								"animation": "\"ativando\""
+							},
+							"isInverted": true
 						}
 					],
 					"actions": [
@@ -1973,13 +1991,25 @@
 								"comparison": 0,
 								"value": "0"
 							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "cristalCura",
+							"sid": 679989279977842,
+							"parameters": {
+								"animation": "\"brilho\""
+							}
 						}
 					],
 					"actions": [
 						{
-							"id": "destroy",
+							"id": "set-animation",
 							"objectClass": "cristalCura",
-							"sid": 527597904208975
+							"sid": 471634094712065,
+							"parameters": {
+								"animation": "\"pego\"",
+								"from": "beginning"
+							}
 						},
 						{
 							"id": "add-to-instvar",
@@ -2337,6 +2367,52 @@
 						}
 					],
 					"sid": 979380022254092
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "checkpoint",
+							"sid": 678328211554098,
+							"parameters": {
+								"animation": "\"ativando\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "checkpoint",
+							"sid": 424476802933455,
+							"parameters": {
+								"animation": "\"aceso\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 209739782282534
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "cristalCura",
+							"sid": 666317150702095,
+							"parameters": {
+								"animation": "\"pego\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "cristalCura",
+							"sid": 738112597455893
+						}
+					],
+					"sid": 506519289356343
 				}
 			],
 			"sid": 644097650113553
@@ -2890,7 +2966,7 @@
 													"sid": 818494083759101,
 													"parameters": {
 														"instance-variable": "rgTempo",
-														"value": "random(0, 0.6)"
+														"value": "random(0.5, 0.9)"
 													}
 												},
 												{
@@ -3129,7 +3205,7 @@
 							"sid": 631673944241294,
 							"parameters": {
 								"instance-variable": "rgTempo",
-								"value": "random(0, 0.6)"
+								"value": "random(0.5, 0.9)"
 							}
 						},
 						{
@@ -3897,7 +3973,7 @@
 											"objectClass": "guardaPicareta",
 											"sid": 769919155475544,
 											"parameters": {
-												"animation": "(guardaPicareta.rgTempo < 0.2) ? \"atirar\" : ((abs(player.X - guardaPicareta.X) > 420) ? \"andar\" : \"parado\")",
+												"animation": "(guardaPicareta.rgTempo < 0.5) ? \"atirar\" : ((abs(player.X - guardaPicareta.X) > 420) ? \"andar\" : \"parado\")",
 												"from": "beginning"
 											}
 										}
@@ -3976,7 +4052,7 @@
 													"parameters": {
 														"instance-variable": "rgTempo",
 														"comparison": 4,
-														"value": "0.2"
+														"value": "0.5"
 													}
 												},
 												{
@@ -4147,8 +4223,8 @@
 													"parameters": {
 														"object-to-create": "tiroInimigo",
 														"layer": "\"inimigos\"",
-														"x": "guardaPicareta.X + guardaPicareta.rgLado * 60",
-														"y": "guardaPicareta.Y - 75",
+														"x": "guardaPicareta.X + guardaPicareta.rgLado * 74",
+														"y": "guardaPicareta.Y - 98",
 														"create-hierarchy": false,
 														"template-name": "\"\""
 													}
@@ -4167,8 +4243,8 @@
 													"objectClass": "tiroInimigo",
 													"sid": 450294471397367,
 													"parameters": {
-														"width": "40",
-														"height": "24"
+														"width": "44",
+														"height": "28"
 													}
 												},
 												{
@@ -4304,6 +4380,15 @@
 										"x": "lerp(Self.X, player.X + sin(time * 55 + Self.UID * 70) * 330, 1 - 0.35 ^ dt)",
 										"y": "Self.rgY + sin(time * 130 + Self.UID * 40) * 26"
 									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "dronePicareta",
+									"sid": 528173285457636,
+									"parameters": {
+										"animation": "(dronePicareta.rgTempo > 1.6) ? \"mirar\" : ((dronePicareta.rgTempo < 0.45) ? \"atirar\" : \"voando\")",
+										"from": "beginning"
+									}
 								}
 							],
 							"sid": 156944038076789,
@@ -4377,8 +4462,8 @@
 													"objectClass": "tiroInimigo",
 													"sid": 248197544246127,
 													"parameters": {
-														"width": "44",
-														"height": "52"
+														"width": "48",
+														"height": "56"
 													}
 												},
 												{
@@ -4973,8 +5058,8 @@
 															"objectClass": "tiroInimigo",
 															"sid": 869840419274702,
 															"parameters": {
-																"width": "44",
-																"height": "52"
+																"width": "48",
+																"height": "56"
 															}
 														},
 														{
@@ -5343,8 +5428,8 @@
 															"objectClass": "tiroInimigo",
 															"sid": 114161349022181,
 															"parameters": {
-																"width": "66",
-																"height": "78"
+																"width": "70",
+																"height": "82"
 															}
 														},
 														{
@@ -6504,7 +6589,7 @@
 								"object-to-create": "corpoInimigo",
 								"layer": "\"frente\"",
 								"x": "guardaPicareta.X",
-								"y": "guardaPicareta.Y - 60",
+								"y": "guardaPicareta.Y - 74",
 								"create-hierarchy": false,
 								"template-name": "\"\""
 							}
@@ -7583,7 +7668,7 @@
 									"objectClass": "tvPicareta",
 									"sid": 263213610251520,
 									"parameters": {
-										"animation": "\"olhando\"",
+										"animation": "(player.X < Self.X) ? \"olhando-e\" : \"olhando-d\"",
 										"from": "beginning"
 									}
 								}
@@ -7608,7 +7693,7 @@
 							"objectClass": "tvPicareta",
 							"sid": 988773820850024,
 							"parameters": {
-								"animation": "\"olhando\"",
+								"animation": "(player.X < Self.X) ? \"olhando-e\" : \"olhando-d\"",
 								"from": "beginning"
 							}
 						}
@@ -7616,31 +7701,530 @@
 					"sid": 405750567466022
 				},
 				{
+					"eventType": "comment",
+					"text": "se ele saiu do estudio e veio ate a fase, as TVs ficam so no chiado"
+				},
+				{
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "is-animation-playing",
-							"objectClass": "tvPicareta",
-							"sid": 554574793919777,
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 294678410129709,
 							"parameters": {
-								"animation": "\"olhando\""
+								"first-value": "srPicareta.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 254607016647865,
+							"parameters": {
+								"first-value": "srPicareta.X",
+								"comparison": 4,
+								"second-value": "0"
 							}
 						}
 					],
 					"actions": [
 						{
-							"id": "set-animation-frame",
+							"id": "set-animation",
 							"objectClass": "tvPicareta",
-							"sid": 579901735150995,
+							"sid": 888646267497831,
 							"parameters": {
-								"frame-number": "(player.X < Self.X - 230) ? 0 : ((player.X > Self.X + 230) ? 2 : 1)"
+								"animation": "\"chiado\"",
+								"from": "beginning"
 							}
 						}
 					],
-					"sid": 830686389977971
+					"sid": 932639448507316
 				}
 			],
 			"sid": 587491467498266
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENARIO VIVO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "caixas quebram com tiro ou rasteira e dao 1 venycoin"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 719177057232148
+						}
+					],
+					"actions": [],
+					"sid": 102892839636672,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 222820269124419,
+									"parameters": {
+										"object": "caixa"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 481045126317373,
+									"parameters": {
+										"first-value": "find(rgPegos, \"|c\" & round(caixa.X) & \"|\")",
+										"comparison": 5,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "caixa",
+									"sid": 844442564608156
+								}
+							],
+							"sid": 926823258072494
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "balaPlayer",
+							"sid": 988465974547348,
+							"parameters": {
+								"object": "caixa"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixa",
+							"sid": 945954137440360,
+							"parameters": {
+								"instance-variable": "vida",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "caixa",
+							"sid": 336723432397202,
+							"parameters": {
+								"instance-variable": "vida",
+								"value": "1"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "balaPlayer",
+							"sid": 138447505326209
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 454500503508890,
+							"parameters": {
+								"audio-file": "acertar dano no mini boss",
+								"loop": "not-looping",
+								"volume": "audioSfx",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 422261105574211
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 196923247555642,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 481765372402269,
+							"parameters": {
+								"object": "caixa"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixa",
+							"sid": 629692279505999,
+							"parameters": {
+								"instance-variable": "vida",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixa",
+							"sid": 737398788845160,
+							"parameters": {
+								"instance-variable": "vida",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 333884697238798
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 407697613666033,
+							"parameters": {
+								"object": "caixa"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixa",
+							"sid": 759453238690762,
+							"parameters": {
+								"instance-variable": "vida",
+								"comparison": 3,
+								"value": "0"
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "caixa",
+							"sid": 197673281599257,
+							"parameters": {
+								"animation": "\"parada\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "caixa",
+							"sid": 605650707150508,
+							"parameters": {
+								"animation": "\"quebrando\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 753099568031298,
+							"parameters": {
+								"variable": "venycoins",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 358186810949372,
+							"parameters": {
+								"variable": "rgPegos",
+								"value": "rgPegos & \"c\" & round(caixa.X) & \"|\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 423092210569158,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 2",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 412939043727934,
+							"parameters": {
+								"object-to-create": "textoColetar",
+								"layer": "\"textos\"",
+								"x": "caixa.X",
+								"y": "caixa.Y - 120",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoColetar",
+							"sid": 527933839999569,
+							"parameters": {
+								"text": "\"+1\""
+							}
+						}
+					],
+					"sid": 507392286426650
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "caixa",
+							"sid": 663970029158753,
+							"parameters": {
+								"animation": "\"quebrando\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "caixa",
+							"sid": 804113459318965
+						}
+					],
+					"sid": 631371676518356
+				},
+				{
+					"eventType": "comment",
+					"text": "arbusto balanca quando o Venymar passa"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 350719175942603,
+							"parameters": {
+								"object": "arbusto"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 889447840709407,
+							"parameters": {
+								"first-value": "abs(player.Platform.VectorX)",
+								"comparison": 4,
+								"second-value": "60"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "arbusto",
+							"sid": 173840430834974,
+							"parameters": {
+								"animation": "\"mexendo\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 124516243445474
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-animation-playing",
+							"objectClass": "arbusto",
+							"sid": 505754964295866,
+							"parameters": {
+								"animation": "\"mexendo\""
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "arbusto",
+							"sid": 885296797808078,
+							"parameters": {
+								"object": "player"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "arbusto",
+							"sid": 866971923737529,
+							"parameters": {
+								"animation": "\"vento\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 914583217764180
+				},
+				{
+					"eventType": "comment",
+					"text": "moradores que passeiam (variavel anda = distancia)"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "morador",
+							"sid": 910041162166392,
+							"parameters": {
+								"instance-variable": "anda",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "morador",
+							"sid": 940044467554770,
+							"parameters": {
+								"x": "Self.X + Self.lado * 85 * dt"
+							}
+						}
+					],
+					"sid": 797004285716913
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "morador",
+							"sid": 832683154921954,
+							"parameters": {
+								"instance-variable": "anda",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "morador",
+							"sid": 555543545891015,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-x",
+							"objectClass": "morador",
+							"sid": 406243148347398,
+							"parameters": {
+								"comparison": 4,
+								"x-co-ordinate": "morador.x0 + morador.anda"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "morador",
+							"sid": 620460800389075,
+							"parameters": {
+								"instance-variable": "lado",
+								"value": "-1"
+							}
+						},
+						{
+							"id": "set-mirrored",
+							"objectClass": "morador",
+							"sid": 355172656832727,
+							"parameters": {
+								"state": "mirrored"
+							}
+						}
+					],
+					"sid": 179257108025965
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "morador",
+							"sid": 667165863221971,
+							"parameters": {
+								"instance-variable": "anda",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "morador",
+							"sid": 751665538672588,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "-1"
+							}
+						},
+						{
+							"id": "compare-x",
+							"objectClass": "morador",
+							"sid": 178928390093774,
+							"parameters": {
+								"comparison": 2,
+								"x-co-ordinate": "morador.x0 - morador.anda"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "morador",
+							"sid": 194529618598002,
+							"parameters": {
+								"instance-variable": "lado",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-mirrored",
+							"objectClass": "morador",
+							"sid": 731927129285024,
+							"parameters": {
+								"state": "not-mirrored"
+							}
+						}
+					],
+					"sid": 348161082626737
+				}
+			],
+			"sid": 561938454614783
 		}
 	],
 	"sid": 608199411885771

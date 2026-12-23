@@ -9177,26 +9177,17 @@
 									"objectClass": "portalVoador",
 									"sid": 172987147372838,
 									"parameters": {
-										"width": "12",
-										"height": "9"
+										"width": "player.Height * 2.361",
+										"height": "player.Height * 1.806"
 									}
 								},
 								{
-									"id": "tween-two-properties",
+									"id": "set-animation",
 									"objectClass": "portalVoador",
-									"sid": 437707906854620,
-									"behaviorType": "Tween",
+									"sid": 493554535094479,
 									"parameters": {
-										"tags": "\"\"",
-										"property": "size",
-										"end-x": "player.Height * 1.78",
-										"end-y": "player.Height * 1.33",
-										"time": "0.5",
-										"ease": "easeoutback",
-										"destroy-on-complete": "no",
-										"loop": "no",
-										"ping-pong": "no",
-										"repeat-count": "1"
+										"animation": "\"abrindo\"",
+										"from": "beginning"
 									}
 								},
 								{
@@ -9341,21 +9332,12 @@
 									}
 								},
 								{
-									"id": "tween-two-properties",
+									"id": "set-animation",
 									"objectClass": "portalVoador",
-									"sid": 952165075808401,
-									"behaviorType": "Tween",
+									"sid": 343714916668728,
 									"parameters": {
-										"tags": "\"\"",
-										"property": "size",
-										"end-x": "3",
-										"end-y": "3",
-										"time": "0.35",
-										"ease": "easeinback",
-										"destroy-on-complete": "yes",
-										"loop": "no",
-										"ping-pong": "no",
-										"repeat-count": "1"
+										"animation": "\"fechando\"",
+										"from": "beginning"
 									}
 								}
 							],
@@ -9537,21 +9519,12 @@
 									],
 									"actions": [
 										{
-											"id": "tween-two-properties",
+											"id": "set-animation",
 											"objectClass": "portalVoador",
-											"sid": 517739801918794,
-											"behaviorType": "Tween",
+											"sid": 811461507196697,
 											"parameters": {
-												"tags": "\"\"",
-												"property": "size",
-												"end-x": "3",
-												"end-y": "3",
-												"time": "0.35",
-												"ease": "easeinback",
-												"destroy-on-complete": "yes",
-												"loop": "no",
-												"ping-pong": "no",
-												"repeat-count": "1"
+												"animation": "\"fechando\"",
+												"from": "beginning"
 											}
 										}
 									],
@@ -9597,6 +9570,52 @@
 						}
 					],
 					"sid": 334239512140240
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "portalVoador",
+							"sid": 997784220563444,
+							"parameters": {
+								"animation": "\"abrindo\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "portalVoador",
+							"sid": 518008570519642,
+							"parameters": {
+								"animation": "\"girando\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 258870849422300
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "portalVoador",
+							"sid": 202397113976467,
+							"parameters": {
+								"animation": "\"fechando\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "portalVoador",
+							"sid": 328350019081742
+						}
+					],
+					"sid": 465619874538516
 				}
 			],
 			"sid": 392710388605783
