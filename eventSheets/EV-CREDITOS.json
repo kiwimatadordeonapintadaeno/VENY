@@ -271,6 +271,97 @@
 					"sid": 587303693047341
 				}
 			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "ESTATUA DA PRACA",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "quem zerou ve a estatua do Picareta cair e a do Venymar subir"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 719181812676713
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 605100161207805,
+							"parameters": {
+								"variable": "faseLiberada",
+								"comparison": 5,
+								"value": "14"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 516724331076459,
+							"parameters": {
+								"seconds": "6"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "estatuaFinal",
+							"sid": 710433256287816,
+							"parameters": {
+								"animation": "\"troca\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 865295709236800,
+							"parameters": {
+								"audio-file": "explosao bomba roxa",
+								"loop": "not-looping",
+								"volume": "audioSfx",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 676346726338463
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "estatuaFinal",
+							"sid": 420012547641854,
+							"parameters": {
+								"animation": "\"troca\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "estatuaFinal",
+							"sid": 470443810472101,
+							"parameters": {
+								"animation": "\"venymar\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 652178504016869
+				}
+			],
+			"sid": 289426694026422
 		}
 	],
 	"sid": 958150336515336

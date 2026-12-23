@@ -1,0 +1,54 @@
+{
+	"name": "focoFinal",
+	"plugin-id": "Sprite",
+	"sid": 489155911171013,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "y0",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 517589286254004
+		},
+		{
+			"name": "fase",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 396932049660113
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 286,
+						"height": 470,
+						"originX": 0.5,
+						"originY": 0,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 120000320,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 412384471910428,
+				"name": "luz",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			}
+		],
+		"subfolders": []
+	}
+}

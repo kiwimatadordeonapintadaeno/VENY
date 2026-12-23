@@ -1387,6 +1387,157 @@
 						},
 						{
 							"eventType": "comment",
+							"text": "fase final"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 123161414938055,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"picareta\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 671635314565650,
+									"parameters": {
+										"object": "picaretaBoss",
+										"which": "lowest",
+										"expression": "distance(picaretaBoss.X, picaretaBoss.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 912610332506299,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "picaretaBoss.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 891973457333982,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "picaretaBoss.Y - 150"
+									}
+								}
+							],
+							"sid": 760005351006957
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 179552956630496,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"picareta\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 829699724502262,
+									"parameters": {
+										"object": "picaretaCaido",
+										"which": "lowest",
+										"expression": "distance(picaretaCaido.X, picaretaCaido.Y, player.X + 100, player.Y - 200)"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "picaretaCaido",
+									"sid": 921173058246727,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 518392600100914,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "picaretaCaido.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 709893569613599,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "picaretaCaido.Y - 140"
+									}
+								}
+							],
+							"sid": 332581595836648
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 900867707887369,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"povo\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 704804328432613,
+									"parameters": {
+										"object": "plateiaFinal",
+										"which": "lowest",
+										"expression": "distance(plateiaFinal.X, plateiaFinal.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 418824431353385,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "plateiaFinal.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 255443116233653,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "plateiaFinal.Y - 250"
+									}
+								}
+							],
+							"sid": 218553460447407
+						},
+						{
+							"eventType": "comment",
 							"text": "fase 2-4"
 						},
 						{

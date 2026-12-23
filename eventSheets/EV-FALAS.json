@@ -943,33 +943,74 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 883100313761065
+							"sid": 146653163765211
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 725693681320843,
+							"sid": 310362444098152,
 							"parameters": {
 								"key": "\"mapa-13-1\"",
-								"value": "\"abstrato|Esse lugar me lembra alguém...\""
+								"value": "\"abstrato|É aqui. A ilha do Picareta. Todo mundo sorrindo... sorrindo DEMAIS.\""
 							}
 						},
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 351864700761957,
+							"sid": 111308966706521,
 							"parameters": {
 								"key": "\"mapa-13-2\"",
-								"value": "\"abstrato|Que foi? Não é ninguém! Bora logo.\""
+								"value": "\"abstrato|Tem um cartaz: HOJE, O GRANDE SHOW. E a tua foto embaixo.\""
 							}
 						}
 					],
-					"sid": 208034005021862
+					"sid": 625295795216612
 				}
 			],
-			"sid": 304876071126342
+			"sid": 292765923068917
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-14",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 816536196130161
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 398392605457013,
+							"parameters": {
+								"key": "\"mapa-14-1\"",
+								"value": "\"abstrato|CONSEGUIMOS! As ilhas são livres! Bom, a florista ainda cobra. Mas é dela.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 509634247856924,
+							"parameters": {
+								"key": "\"mapa-14-2\"",
+								"value": "\"abstrato|Agora dá pra passear por onde a gente quiser.\""
+							}
+						}
+					],
+					"sid": 672197098651291
+				}
+			],
+			"sid": 826576744036110
 		},
 		{
 			"eventType": "group",
@@ -5346,6 +5387,378 @@
 				}
 			],
 			"sid": 596904832699284
+		},
+		{
+			"eventType": "comment",
+			"text": "FASE FINAL, O GRANDE SHOW"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA fin-entrada",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 928480777415027
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 730714431849391,
+							"parameters": {
+								"key": "\"fin-entrada-1\"",
+								"value": "\"abstrato|Cortina, holofote, um monte de gente olhando... Isso é um PALCO?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 739350001033241,
+							"parameters": {
+								"key": "\"fin-entrada-2\"",
+								"value": "\"picareta|SENHORAS E SENHORES! Ele invadiu quatro ilhas minhas e não pagou UM ingresso!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 289103052717508,
+							"parameters": {
+								"key": "\"fin-entrada-3\"",
+								"value": "\"picareta|Hoje, ao vivo: EU contra o topetudo sem camisa! Quem torcer pra mim ganha um sorriso!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 216893311332258,
+							"parameters": {
+								"key": "\"fin-entrada-4\"",
+								"value": "\"abstrato|Eles nem sabem das outras ilhas. Acham que é só um programa.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 462669468800431,
+							"parameters": {
+								"key": "\"fin-entrada-5\"",
+								"value": "\"picareta|LUZES! CÂMERA! DEMISSÃO!\""
+							}
+						}
+					],
+					"sid": 786542459593950
+				}
+			],
+			"sid": 158960072408676
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA fin-sobe1",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 795452389551150
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 760550879254322,
+							"parameters": {
+								"key": "\"fin-sobe1-1\"",
+								"value": "\"picareta|A audiência tá caindo! SOBE O PALCO! Vamos pro estúdio!|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 636524511693208,
+							"parameters": {
+								"key": "\"fin-sobe1-2\"",
+								"value": "\"abstrato|Pera. O palco é um ELEVADOR?!|auto\""
+							}
+						}
+					],
+					"sid": 581719231527429
+				}
+			],
+			"sid": 753954601680784
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA fin-sobe2",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 120379339774966
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 995513120898357,
+							"parameters": {
+								"key": "\"fin-sobe2-1\"",
+								"value": "\"picareta|Corta! CORTA! Vou buscar reforço no meu cofre!|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 880551699600461,
+							"parameters": {
+								"key": "\"fin-sobe2-2\"",
+								"value": "\"abstrato|Reforço de quê? De moeda?|auto\""
+							}
+						}
+					],
+					"sid": 492580590013248
+				}
+			],
+			"sid": 634221808291275
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA fin-sobe3",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 262800628253642
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 144889418848992,
+							"parameters": {
+								"key": "\"fin-sobe3-1\"",
+								"value": "\"picareta|Meu dinheirinho! Chega! A gente resolve isso no TERRAÇO!|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 645675117132890,
+							"parameters": {
+								"key": "\"fin-sobe3-2\"",
+								"value": "\"abstrato|Último andar. Segura o topete!|auto\""
+							}
+						}
+					],
+					"sid": 548857369056729
+				}
+			],
+			"sid": 494677999413683
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA fin-telao",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 118062000031837
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 747894754563722,
+							"parameters": {
+								"key": "\"fin-telao-1\"",
+								"value": "\"abstrato|Achei o arquivo secreto dele! Vou botar no telão pra ilha INTEIRA ver!|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 154702976816461,
+							"parameters": {
+								"key": "\"fin-telao-2\"",
+								"value": "\"picareta|NÃO! Esse vídeo é CONFIDENCIAL!|auto\""
+							}
+						}
+					],
+					"sid": 347570139129830
+				}
+			],
+			"sid": 596989594889578
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA fin-fim",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 303403062109580
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 799057317006444,
+							"parameters": {
+								"key": "\"fin-fim-1\"",
+								"value": "\"picareta|Eu posso explicar! São... atores! É tudo efeito especial!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 790460599525678,
+							"parameters": {
+								"key": "\"fin-fim-2\"",
+								"value": "\"abstrato|A ilha inteira tá vendo, Picareta. Ao vivo. Do jeito que tu gosta.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 406896353036708,
+							"parameters": {
+								"key": "\"fin-fim-3\"",
+								"value": "\"picareta|Desliga isso! DESLIGA ESSA... que barulho foi esse?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 214937881408606,
+							"parameters": {
+								"key": "\"fin-fim-4\"",
+								"value": "\"abstrato|O prédio. Tu economizou no cimento, né?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 740111730304440,
+							"parameters": {
+								"key": "\"fin-fim-5\"",
+								"value": "\"picareta|...Tava numa promoção muito boa.\""
+							}
+						}
+					],
+					"sid": 697706271786813
+				}
+			],
+			"sid": 643208536280822
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA fin-plateia",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 675465538199488
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 719296798935905,
+							"parameters": {
+								"key": "\"fin-plateia-1\"",
+								"value": "\"povo|Tinha gente presa TRABALHANDO nas outras ilhas? E a gente aqui batendo palma?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 329497133630271,
+							"parameters": {
+								"key": "\"fin-plateia-2\"",
+								"value": "\"povo|FORA PICARETA! FORA PICARETA!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 528297445844379,
+							"parameters": {
+								"key": "\"fin-plateia-3\"",
+								"value": "\"picareta|Vocês não podem me demitir! Eu sou o dono!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 870148885233817,
+							"parameters": {
+								"key": "\"fin-plateia-4\"",
+								"value": "\"povo|Então tu tá de férias. PRA SEMPRE.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 255302000345152,
+							"parameters": {
+								"key": "\"fin-plateia-5\"",
+								"value": "\"abstrato|Escuta, Venymar. Tão batendo palma de novo. Dessa vez é pra ti.\""
+							}
+						}
+					],
+					"sid": 111086637757310
+				}
+			],
+			"sid": 375095765797236
 		}
 	],
 	"sid": 881298854236845

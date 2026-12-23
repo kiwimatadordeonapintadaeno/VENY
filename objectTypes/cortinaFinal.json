@@ -1,0 +1,54 @@
+{
+	"name": "cortinaFinal",
+	"plugin-id": "Sprite",
+	"sid": 751036913952077,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "y0",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 873656233325069
+		},
+		{
+			"name": "lado",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 815370322820562
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 386,
+						"height": 414,
+						"originX": 0.0025906735751295338,
+						"originY": 0.9975845410628019,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 120000319,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 870524318739564,
+				"name": "cortina",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			}
+		],
+		"subfolders": []
+	}
+}
