@@ -13,7 +13,7 @@
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 207776886980525
+			"sid": 174918458780398
 		},
 		{
 			"eventType": "variable",
@@ -23,7 +23,7 @@
 			"comment": "segundos ate o combo acabar",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 199072514237589
+			"sid": 852951435814739
 		},
 		{
 			"eventType": "variable",
@@ -33,7 +33,37 @@
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 302235580376175
+			"sid": 526971704260280
+		},
+		{
+			"eventType": "variable",
+			"name": "partX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 756150409852719
+		},
+		{
+			"eventType": "variable",
+			"name": "partY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 704112048829804
+		},
+		{
+			"eventType": "variable",
+			"name": "partCor",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 575598851226311
 		},
 		{
 			"eventType": "variable",
@@ -43,7 +73,7 @@
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 327936417675451
+			"sid": 904922104428918
 		},
 		{
 			"eventType": "block",
@@ -51,19 +81,34 @@
 				{
 					"id": "on-start-of-layout",
 					"objectClass": "System",
-					"sid": 306678502281587
+					"sid": 262175938233215
 				}
 			],
 			"actions": [
 				{
 					"id": "destroy",
 					"objectClass": "corpoInimigo",
-					"sid": 243389855767706
+					"sid": 899537449679558
+				},
+				{
+					"id": "destroy",
+					"objectClass": "particula",
+					"sid": 521733457617085
+				},
+				{
+					"id": "destroy",
+					"objectClass": "estouro",
+					"sid": 430064250033286
+				},
+				{
+					"id": "destroy",
+					"objectClass": "minibossCaida",
+					"sid": 890527118795822
 				},
 				{
 					"id": "set-eventvar-value",
 					"objectClass": "System",
-					"sid": 454651489010549,
+					"sid": 495544162188348,
 					"parameters": {
 						"variable": "combo",
 						"value": "0"
@@ -72,7 +117,7 @@
 				{
 					"id": "set-eventvar-value",
 					"objectClass": "System",
-					"sid": 231119724570527,
+					"sid": 817750802645542,
 					"parameters": {
 						"variable": "comboTempo",
 						"value": "0"
@@ -81,7 +126,7 @@
 				{
 					"id": "set-eventvar-value",
 					"objectClass": "System",
-					"sid": 493447680787767,
+					"sid": 236338143693396,
 					"parameters": {
 						"variable": "comboPop",
 						"value": "0"
@@ -90,14 +135,14 @@
 				{
 					"id": "set-eventvar-value",
 					"objectClass": "System",
-					"sid": 937815735319761,
+					"sid": 775419515485099,
 					"parameters": {
 						"variable": "comboMax",
 						"value": "0"
 					}
 				}
 			],
-			"sid": 826691779850184
+			"sid": 899398925322427
 		},
 		{
 			"eventType": "group",
@@ -112,14 +157,14 @@
 						{
 							"id": "every-tick",
 							"objectClass": "System",
-							"sid": 460480767210348
+							"sid": 776553952483707
 						}
 					],
 					"actions": [
 						{
 							"id": "set-instvar-value",
 							"objectClass": "corpoInimigo",
-							"sid": 717685917208481,
+							"sid": 927684724908756,
 							"parameters": {
 								"instance-variable": "tempo",
 								"value": "Self.tempo + dt"
@@ -128,7 +173,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "corpoInimigo",
-							"sid": 714063044083584,
+							"sid": 803684818603250,
 							"parameters": {
 								"instance-variable": "vy",
 								"value": "Self.vy + 2700 * dt"
@@ -137,7 +182,7 @@
 						{
 							"id": "set-position",
 							"objectClass": "corpoInimigo",
-							"sid": 999425792193343,
+							"sid": 889242444791474,
 							"parameters": {
 								"x": "Self.X + Self.vx * dt",
 								"y": "Self.Y + Self.vy * dt"
@@ -146,7 +191,7 @@
 						{
 							"id": "set-angle",
 							"objectClass": "corpoInimigo",
-							"sid": 680510384939063,
+							"sid": 356575219616455,
 							"parameters": {
 								"angle": "Self.Angle + Self.giro * dt"
 							}
@@ -154,13 +199,13 @@
 						{
 							"id": "set-animation-frame",
 							"objectClass": "corpoInimigo",
-							"sid": 651264309425109,
+							"sid": 954493344157724,
 							"parameters": {
 								"frame-number": "((Self.tempo < 0.07) | ((Self.tempo < 0.6) & (int(Self.tempo * 22) % 2 = 0))) ? 0 : 1"
 							}
 						}
 					],
-					"sid": 125972607184972
+					"sid": 652254586143375
 				},
 				{
 					"eventType": "block",
@@ -168,7 +213,7 @@
 						{
 							"id": "compare-instance-variable",
 							"objectClass": "corpoInimigo",
-							"sid": 288297368548153,
+							"sid": 395839310259278,
 							"parameters": {
 								"instance-variable": "tempo",
 								"comparison": 4,
@@ -180,13 +225,287 @@
 						{
 							"id": "destroy",
 							"objectClass": "corpoInimigo",
-							"sid": 858589637955210
+							"sid": 210233837817708
 						}
 					],
-					"sid": 360138190232665
+					"sid": 866658760462799
 				}
 			],
-			"sid": 468215258916147
+			"sid": 768928388667326
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "PARTICULAS",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "todo inimigo que morre solta um estouro e pedacinhos da cor dele"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 346890380506249,
+							"parameters": {
+								"object": "corpoInimigo"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "corpoInimigo",
+							"sid": 765295153080886,
+							"parameters": {
+								"instance-variable": "soltou",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 841901605204662,
+							"parameters": {
+								"instance-variable": "soltou",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 452370063681218,
+							"parameters": {
+								"variable": "partX",
+								"value": "corpoInimigo.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 718044160329587,
+							"parameters": {
+								"variable": "partY",
+								"value": "corpoInimigo.Y"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 303332573321000,
+							"parameters": {
+								"variable": "partCor",
+								"value": "((corpoInimigo.AnimationName = \"guarda\") | (corpoInimigo.AnimationName = \"drone\")) ? 4 : 0"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 348809305944087,
+							"parameters": {
+								"object-to-create": "estouro",
+								"layer": "\"frente\"",
+								"x": "partX",
+								"y": "partY",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 811870277934893,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 362523804779410,
+									"parameters": {
+										"count": "16"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 483139758052260,
+									"parameters": {
+										"object-to-create": "particula",
+										"layer": "\"frente\"",
+										"x": "partX + random(-24, 24)",
+										"y": "partY + random(-30, 30)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "particula",
+									"sid": 857380288607768,
+									"parameters": {
+										"animation": "choose(\"bola\", \"caco\")",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "particula",
+									"sid": 130641094419199,
+									"parameters": {
+										"frame-number": "(random(1) < 0.55) ? partCor : choose(partCor + 1, 2, 3)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 664412575676350,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "random(0.45, 0.95)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 992006623824373,
+									"parameters": {
+										"instance-variable": "vx",
+										"value": "random(-520, 520)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 181555278320213,
+									"parameters": {
+										"instance-variable": "vy",
+										"value": "random(-820, -120)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 800316746323007,
+									"parameters": {
+										"instance-variable": "giro",
+										"value": "random(-720, 720)"
+									}
+								}
+							],
+							"sid": 918180417948660
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 603410150004490
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "particula",
+							"sid": 469144613236520,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "Self.tempo - dt"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "particula",
+							"sid": 590912531043303,
+							"parameters": {
+								"instance-variable": "vy",
+								"value": "Self.vy + 1900 * dt"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "particula",
+							"sid": 800076095089466,
+							"parameters": {
+								"x": "Self.X + Self.vx * dt",
+								"y": "Self.Y + Self.vy * dt"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "particula",
+							"sid": 419255730916110,
+							"parameters": {
+								"angle": "Self.Angle + Self.giro * dt"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "particula",
+							"sid": 375998967090496,
+							"parameters": {
+								"width": "16 * clamp(Self.tempo * 4, 0, 1) + 0.1",
+								"height": "16 * clamp(Self.tempo * 4, 0, 1) + 0.1"
+							}
+						}
+					],
+					"sid": 967551695877737
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "particula",
+							"sid": 401258842534589,
+							"parameters": {
+								"instance-variable": "tempo",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "particula",
+							"sid": 332846950542812
+						}
+					],
+					"sid": 781451446251782
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "estouro",
+							"sid": 102403421575017,
+							"parameters": {
+								"animation": "\"morte\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "estouro",
+							"sid": 514647595253278
+						}
+					],
+					"sid": 269621854296113
+				}
+			],
+			"sid": 579778399850136
 		},
 		{
 			"eventType": "group",
@@ -201,7 +520,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 560824498023201,
+							"sid": 134750452582177,
 							"parameters": {
 								"variable": "combo",
 								"comparison": 4,
@@ -211,7 +530,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 146797133895446,
+							"sid": 278516641924445,
 							"parameters": {
 								"variable": "dialogoTravou",
 								"comparison": 0,
@@ -221,7 +540,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 832299212312084,
+							"sid": 935922974999570,
 							"parameters": {
 								"variable": "chegada",
 								"comparison": 0,
@@ -233,14 +552,14 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 173891079810134,
+							"sid": 195226012394903,
 							"parameters": {
 								"variable": "comboTempo",
 								"value": "comboTempo - dt"
 							}
 						}
 					],
-					"sid": 410005599659291
+					"sid": 142371282809250
 				},
 				{
 					"eventType": "block",
@@ -248,7 +567,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 631482597168000,
+							"sid": 735552498826859,
 							"parameters": {
 								"variable": "combo",
 								"comparison": 4,
@@ -258,7 +577,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 760309697473680,
+							"sid": 863993482964479,
 							"parameters": {
 								"variable": "comboTempo",
 								"comparison": 3,
@@ -267,7 +586,7 @@
 						}
 					],
 					"actions": [],
-					"sid": 409410707729606,
+					"sid": 811474695547269,
 					"children": [
 						{
 							"eventType": "block",
@@ -275,7 +594,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 618927702052457,
+									"sid": 434040508009504,
 									"parameters": {
 										"variable": "combo",
 										"comparison": 5,
@@ -287,7 +606,7 @@
 								{
 									"id": "add-to-eventvar",
 									"objectClass": "System",
-									"sid": 361852627424114,
+									"sid": 791179220064078,
 									"parameters": {
 										"variable": "venycoins",
 										"value": "int(combo / 5) * 2"
@@ -296,7 +615,7 @@
 								{
 									"id": "create-object",
 									"objectClass": "System",
-									"sid": 562115897943774,
+									"sid": 920938396593760,
 									"parameters": {
 										"object-to-create": "textoColetar",
 										"layer": "\"textos\"",
@@ -309,7 +628,7 @@
 								{
 									"id": "set-text",
 									"objectClass": "textoColetar",
-									"sid": 431563047387769,
+									"sid": 379761522584385,
 									"parameters": {
 										"text": "\"COMBO x\" & combo & \"  +\" & (int(combo / 5) * 2)"
 									}
@@ -317,7 +636,7 @@
 								{
 									"id": "play",
 									"objectClass": "Audio",
-									"sid": 953376682640640,
+									"sid": 354522959986266,
 									"parameters": {
 										"audio-file": "placa 1 som",
 										"loop": "not-looping",
@@ -327,7 +646,7 @@
 									}
 								}
 							],
-							"sid": 592464804209123
+							"sid": 668909690868934
 						},
 						{
 							"eventType": "block",
@@ -336,7 +655,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 389477788225166,
+									"sid": 815231004030438,
 									"parameters": {
 										"variable": "combo",
 										"value": "0"
@@ -345,14 +664,14 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 195581137438323,
+									"sid": 344487448428169,
 									"parameters": {
 										"variable": "comboTempo",
 										"value": "0"
 									}
 								}
 							],
-							"sid": 615986188909220
+							"sid": 333658256425898
 						}
 					]
 				},
@@ -362,14 +681,14 @@
 						{
 							"id": "every-tick",
 							"objectClass": "System",
-							"sid": 756382941641810
+							"sid": 404304108925247
 						}
 					],
 					"actions": [
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 805075841955602,
+							"sid": 793368126851269,
 							"parameters": {
 								"variable": "comboPop",
 								"value": "lerp(comboPop, 0, 1 - 0.002 ^ dt)"
@@ -378,7 +697,7 @@
 						{
 							"id": "set-text",
 							"objectClass": "textoCombo",
-							"sid": 871410464682844,
+							"sid": 773067755387115,
 							"parameters": {
 								"text": "(combo >= 2) ? (\"x\" & combo & newline & ((combo >= 20) ? \"VENYMARAVILHOSO!\" : ((combo >= 15) ? \"DOIDEIRA!\" : ((combo >= 10) ? \"TOPETUDO!\" : ((combo >= 5) ? \"BOA!\" : \"\"))))) : \"\""
 							}
@@ -386,7 +705,7 @@
 						{
 							"id": "set-font-size",
 							"objectClass": "textoCombo",
-							"sid": 400169366348207,
+							"sid": 532146144177018,
 							"parameters": {
 								"size-pt": "40 + comboPop * 34"
 							}
@@ -394,7 +713,7 @@
 						{
 							"id": "set-angle",
 							"objectClass": "textoCombo",
-							"sid": 566610603049806,
+							"sid": 707038983089246,
 							"parameters": {
 								"angle": "comboPop * 9 - 4"
 							}
@@ -402,7 +721,7 @@
 						{
 							"id": "set-font-color",
 							"objectClass": "textoCombo",
-							"sid": 874538176962898,
+							"sid": 330827001817040,
 							"parameters": {
 								"color": "rgbEx(255, max(60, 255 - combo * 12), (combo < 5) ? 255 : 60)"
 							}
@@ -410,7 +729,7 @@
 						{
 							"id": "set-width",
 							"objectClass": "barraCombo",
-							"sid": 894167190857993,
+							"sid": 513495950288343,
 							"parameters": {
 								"width": "max(1, 240 * comboTempo / 4)"
 							}
@@ -418,17 +737,17 @@
 						{
 							"id": "set-opacity",
 							"objectClass": "barraCombo",
-							"sid": 935978654980554,
+							"sid": 969974361232166,
 							"parameters": {
 								"opacity": "(combo >= 2) ? 100 : 0"
 							}
 						}
 					],
-					"sid": 577372752646835
+					"sid": 805847580527254
 				}
 			],
-			"sid": 299646614917024
+			"sid": 160663648253779
 		}
 	],
-	"sid": 440804360781013
+	"sid": 985554711138489
 }

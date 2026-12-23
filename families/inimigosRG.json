@@ -1,84 +1,84 @@
 {
 	"name": "inimigosRG",
 	"plugin-id": "Sprite",
-	"sid": 793654014401466,
+	"sid": 152649349598028,
 	"instanceVariables": [
 		{
 			"name": "rgArena",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 905357841900840
+			"sid": 321756876415961
 		},
 		{
 			"name": "rgOnda",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 270502132983804
+			"sid": 419316246873152
 		},
 		{
 			"name": "rgAtivo",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 602548589948978
+			"sid": 737601273260925
 		},
 		{
 			"name": "rgTempo",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 571651244061368
+			"sid": 157266557120269
 		},
 		{
 			"name": "rgX",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 475452976795227
+			"sid": 244157742561725
 		},
 		{
 			"name": "rgY",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 798491877165574
+			"sid": 999621462643260
 		},
 		{
 			"name": "rgLado",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 963144876477947
+			"sid": 593541302474689
 		},
 		{
 			"name": "rgEstado",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 559926930150215
+			"sid": 120595981612328
 		},
 		{
 			"name": "rgBatido",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 608383204333582
+			"sid": 890770407955430
 		},
 		{
 			"name": "rgVidaAnt",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 850123393528069
+			"sid": 366356839549328
 		},
 		{
 			"name": "rgFlash",
 			"type": "number",
 			"desc": "",
 			"show": true,
-			"sid": 112230902758113
+			"sid": 303310646618032
 		}
 	],
 	"behaviorTypes": [],
@@ -86,7 +86,7 @@
 	"members": [
 		"guardaPicareta",
 		"dronePicareta",
-		"capataz",
+		"minibossRoxa",
 		"miniBolaRoxa"
 	]
 }

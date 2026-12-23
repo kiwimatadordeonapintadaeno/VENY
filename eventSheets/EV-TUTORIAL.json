@@ -1136,7 +1136,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 986956766867359,
+									"sid": 470821659063385,
 									"parameters": {
 										"variable": "passoTutorial",
 										"comparison": 0,
@@ -1146,7 +1146,7 @@
 								{
 									"id": "is-overlapping-another-object",
 									"objectClass": "raio",
-									"sid": 969187818946785,
+									"sid": 950903420462070,
 									"parameters": {
 										"object": "alvo"
 									}
@@ -1156,7 +1156,7 @@
 								{
 									"id": "subtract-from-instvar",
 									"objectClass": "alvo",
-									"sid": 580066974639203,
+									"sid": 422261331664536,
 									"parameters": {
 										"instance-variable": "vida",
 										"value": "150 * dt"
@@ -1171,7 +1171,7 @@
 										{
 											"id": "every-x-seconds",
 											"objectClass": "System",
-											"sid": 792456645773058,
+											"sid": 109203166346547,
 											"parameters": {
 												"interval-seconds": "0.1"
 											}
@@ -1181,7 +1181,7 @@
 										{
 											"id": "play",
 											"objectClass": "Audio",
-											"sid": 493042233651624,
+											"sid": 205195193533009,
 											"parameters": {
 												"audio-file": "acertar dano no mini boss",
 												"loop": "not-looping",
@@ -1193,7 +1193,7 @@
 										{
 											"id": "spawn-another-object",
 											"objectClass": "alvo",
-											"sid": 177365823418880,
+											"sid": 117383622733767,
 											"parameters": {
 												"object": "textoHit",
 												"layer": "\"textos\"",
@@ -1203,7 +1203,7 @@
 											}
 										}
 									],
-									"sid": 172493718188193
+									"sid": 633085346442863
 								}
 							]
 						},
