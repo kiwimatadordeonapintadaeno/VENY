@@ -1,0 +1,85 @@
+{
+	"name": "pocaChiclete",
+	"plugin-id": "Sprite",
+	"sid": 726455515976813,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "tempo",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 733962294172753
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 120,
+						"height": 14,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 140000054,
+						"collisionPoly": {
+							"points": [
+								0.03333,
+								0.14286,
+								0.96667,
+								0.14286,
+								0.96667,
+								1,
+								0.03333,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 120,
+						"height": 14,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 140000055,
+						"collisionPoly": {
+							"points": [
+								0.03333,
+								0.14286,
+								0.96667,
+								0.14286,
+								0.96667,
+								1,
+								0.03333,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 879152140913842,
+				"name": "poca",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 4
+			}
+		],
+		"subfolders": []
+	}
+}

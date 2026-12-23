@@ -1,0 +1,111 @@
+{
+	"name": "ondaRoxa",
+	"plugin-id": "Sprite",
+	"sid": 638781146744626,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "vx",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 993267241876511
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 59,
+						"height": 50,
+						"originX": 0.5084745762711864,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 140000044,
+						"collisionPoly": {
+							"points": [
+								0.23729,
+								0.28,
+								0.77966,
+								0.28,
+								0.77966,
+								1,
+								0.23729,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 59,
+						"height": 50,
+						"originX": 0.5084745762711864,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 140000045,
+						"collisionPoly": {
+							"points": [
+								0.23729,
+								0.28,
+								0.77966,
+								0.28,
+								0.77966,
+								1,
+								0.23729,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 59,
+						"height": 50,
+						"originX": 0.5084745762711864,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 140000046,
+						"collisionPoly": {
+							"points": [
+								0.23729,
+								0.28,
+								0.77966,
+								0.28,
+								0.77966,
+								1,
+								0.23729,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 332156072998581,
+				"name": "onda",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
+			}
+		],
+		"subfolders": []
+	}
+}

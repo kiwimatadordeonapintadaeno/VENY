@@ -1,0 +1,144 @@
+{
+	"name": "pedraRoxa",
+	"plugin-id": "Sprite",
+	"sid": 153285199318780,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "vx",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 425875939340606
+		},
+		{
+			"name": "tempo",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 186041971058805
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 31,
+						"height": 30,
+						"originX": 0.5161290322580645,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 140000056,
+						"collisionPoly": {
+							"points": [
+								0.16129,
+								0.1,
+								0.87097,
+								0.1,
+								0.87097,
+								0.83333,
+								0.16129,
+								0.83333
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 31,
+						"height": 30,
+						"originX": 0.5161290322580645,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 140000057,
+						"collisionPoly": {
+							"points": [
+								0.16129,
+								0.1,
+								0.87097,
+								0.1,
+								0.87097,
+								0.83333,
+								0.16129,
+								0.83333
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 31,
+						"height": 30,
+						"originX": 0.5161290322580645,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 140000058,
+						"collisionPoly": {
+							"points": [
+								0.16129,
+								0.1,
+								0.87097,
+								0.1,
+								0.87097,
+								0.83333,
+								0.16129,
+								0.83333
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 31,
+						"height": 30,
+						"originX": 0.5161290322580645,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 140000059,
+						"collisionPoly": {
+							"points": [
+								0.16129,
+								0.1,
+								0.87097,
+								0.1,
+								0.87097,
+								0.83333,
+								0.16129,
+								0.83333
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 738077322209917,
+				"name": "voa",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
+			}
+		],
+		"subfolders": []
+	}
+}

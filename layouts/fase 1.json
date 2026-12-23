@@ -362,7 +362,7 @@
 					"instanceVariables": {
 						"xOriginal": 0,
 						"yOriginal": 0,
-						"bossesVida": 3000,
+						"bossesVida": 9000,
 						"bossesAtk": 0,
 						"podeLevarDano": 1,
 						"yInicial": 0,
@@ -442,7 +442,7 @@
 						"podeDarDano": 1,
 						"knockbackX": 450,
 						"knockbackY": 1500,
-						"vidaMiniBosses": 1100,
+						"vidaMiniBosses": 500,
 						"distanciaBarraDeVida": 120,
 						"podeLevarDano": 1,
 						"danoSuperior": 0,
@@ -688,7 +688,7 @@
 					"sid": 229995511544641,
 					"tags": "",
 					"instanceVariables": {
-						"vidaMiniBosses": 1100,
+						"vidaMiniBosses": 1400,
 						"distanciaBarraDeVida": 150,
 						"podeLevarDano": 1,
 						"danoSuperior": 0
@@ -1851,7 +1851,7 @@
 					"sid": 306706004083736,
 					"tags": "",
 					"instanceVariables": {
-						"vidaMiniBosses": 700,
+						"vidaMiniBosses": 900,
 						"distanciaBarraDeVida": 50,
 						"podeLevarDano": 1,
 						"danoSuperior": 0,
@@ -1999,7 +1999,7 @@
 					"sid": 560518762217189,
 					"tags": "",
 					"instanceVariables": {
-						"vidaMiniBosses": 700,
+						"vidaMiniBosses": 900,
 						"distanciaBarraDeVida": 50,
 						"podeLevarDano": 1,
 						"danoSuperior": 0,
@@ -2185,6 +2185,402 @@
 						"height": 84.25074626865671,
 						"originX": 0,
 						"originY": 0.37488095238095237,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "ondaRoxa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "onda",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000001,
+					"sid": 134842901472065,
+					"tags": "",
+					"instanceVariables": {
+						"vx": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 134842901472065,
+						"expanded": true
+					},
+					"world": {
+						"x": -3000,
+						"y": -900,
+						"width": 118,
+						"height": 100,
+						"originX": 0.5084745762711864,
+						"originY": 1,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "espinhoBirra",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "aviso",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000002,
+					"sid": 817893227068063,
+					"tags": "",
+					"instanceVariables": {
+						"tempo": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 817893227068063,
+						"expanded": true
+					},
+					"world": {
+						"x": -3300,
+						"y": -900,
+						"width": 68,
+						"height": 172,
+						"originX": 0.5,
+						"originY": 1,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "chicleteBolha",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "cheia",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000003,
+					"sid": 868075133708945,
+					"tags": "",
+					"instanceVariables": {
+						"tempo": 0,
+						"fase": 0,
+						"vidaMiniBosses": 260,
+						"distanciaBarraDeVida": 150,
+						"podeLevarDano": 1,
+						"danoSuperior": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 868075133708945,
+						"expanded": true
+					},
+					"world": {
+						"x": -3600,
+						"y": -900,
+						"width": 188,
+						"height": 188,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						},
+						"BrightnessFamilia": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						},
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 7.5,
+								"quality": 0.25,
+								"opacity": 1,
+								"hue": 0,
+								"saturation": 0,
+								"brightness": 0,
+								"edgehardness": 1
+							}
+						}
+					}
+				},
+				{
+					"type": "pocaChiclete",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "poca",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000004,
+					"sid": 339134632274567,
+					"tags": "",
+					"instanceVariables": {
+						"tempo": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 339134632274567,
+						"expanded": true
+					},
+					"world": {
+						"x": -3900,
+						"y": -900,
+						"width": 240,
+						"height": 28,
+						"originX": 0.5,
+						"originY": 1,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "pedraRoxa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "voa",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000005,
+					"sid": 128843143980855,
+					"tags": "",
+					"instanceVariables": {
+						"vx": 0,
+						"tempo": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 128843143980855,
+						"expanded": true
+					},
+					"world": {
+						"x": -4200,
+						"y": -900,
+						"width": 62,
+						"height": 60,
+						"originX": 0.5161290322580645,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "sombraRoxa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "sombra",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000006,
+					"sid": 294844941341770,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 294844941341770,
+						"expanded": true
+					},
+					"world": {
+						"x": -4500,
+						"y": -900,
+						"width": 176,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "zonaRoxa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "zona",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000007,
+					"sid": 361284114297652,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 361284114297652,
+						"expanded": true
+					},
+					"world": {
+						"x": -4800,
+						"y": -900,
+						"width": 192,
+						"height": 128,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "raioRoxo",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "aviso",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000008,
+					"sid": 907207326488973,
+					"tags": "",
+					"instanceVariables": {
+						"tempo": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 907207326488973,
+						"expanded": true
+					},
+					"world": {
+						"x": -5100,
+						"y": -900,
+						"width": 96,
+						"height": 920,
+						"originX": 0.5,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "cristalRoxo",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "inteiro",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000009,
+					"sid": 407702907677106,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 407702907677106,
+						"expanded": true
+					},
+					"world": {
+						"x": -5400,
+						"y": -900,
+						"width": 102,
+						"height": 130,
+						"originX": 0.47058823529411764,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "massinhaRoxa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "cai",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16000010,
+					"sid": 983292550695900,
+					"tags": "",
+					"instanceVariables": {
+						"vy": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 983292550695900,
+						"expanded": true
+					},
+					"world": {
+						"x": -5700,
+						"y": -900,
+						"width": 84,
+						"height": 80,
+						"originX": 0.5,
+						"originY": 1,
 						"color": [
 							1,
 							1,
