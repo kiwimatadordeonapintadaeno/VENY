@@ -1039,7 +1039,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 133753563652126,
+									"sid": 203232688718597,
 									"parameters": {
 										"variable": "dialogoQuem",
 										"comparison": 0,
@@ -1049,7 +1049,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 805441136133171,
+									"sid": 911246265262605,
 									"parameters": {
 										"first-value": "tvSala.Count",
 										"comparison": 4,
@@ -1059,7 +1059,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 590771754084847,
+									"sid": 101194546842988,
 									"parameters": {
 										"first-value": "abs(tvSala.X - player.X)",
 										"comparison": 2,
@@ -1069,7 +1069,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 496305201196528,
+									"sid": 408883264458674,
 									"parameters": {
 										"first-value": "abs(tvSala.Y - player.Y)",
 										"comparison": 2,
@@ -1081,7 +1081,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 184623360480525,
+									"sid": 863908851369141,
 									"parameters": {
 										"variable": "dialogoX",
 										"value": "tvSala.X"
@@ -1090,14 +1090,14 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 707164655858437,
+									"sid": 927480621080414,
 									"parameters": {
 										"variable": "dialogoY",
 										"value": "tvSala.Y + 420"
 									}
 								}
 							],
-							"sid": 192857612916040
+							"sid": 588417571816608
 						},
 						{
 							"eventType": "block",
@@ -1105,7 +1105,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 702213764669550,
+									"sid": 445017696922290,
 									"parameters": {
 										"variable": "dialogoQuem",
 										"comparison": 0,
@@ -1115,7 +1115,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 451674920249611,
+									"sid": 921783137763581,
 									"parameters": {
 										"first-value": "escavadeira.Count",
 										"comparison": 4,
@@ -1125,7 +1125,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 943579425205840,
+									"sid": 409235939234245,
 									"parameters": {
 										"first-value": "abs(escavadeira.X - player.X)",
 										"comparison": 2,
@@ -1137,7 +1137,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 495305464783572,
+									"sid": 123533886515066,
 									"parameters": {
 										"variable": "dialogoX",
 										"value": "escavadeira.X"
@@ -1146,14 +1146,14 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 243201070325713,
+									"sid": 208138868758384,
 									"parameters": {
 										"variable": "dialogoY",
 										"value": "escavadeira.Y - 480"
 									}
 								}
 							],
-							"sid": 873691829089601
+							"sid": 589396347734046
 						},
 						{
 							"eventType": "block",
@@ -1161,7 +1161,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 398972817452702,
+									"sid": 274090347067257,
 									"parameters": {
 										"variable": "dialogoQuem",
 										"comparison": 0,
@@ -1171,7 +1171,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 418204491605959,
+									"sid": 976944188857396,
 									"parameters": {
 										"first-value": "carrinhao.Count",
 										"comparison": 4,
@@ -1183,7 +1183,7 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 363558071176174,
+									"sid": 722828939964820,
 									"parameters": {
 										"variable": "dialogoX",
 										"value": "carrinhao.X"
@@ -1192,14 +1192,14 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 228214333414009,
+									"sid": 836853091779637,
 									"parameters": {
 										"variable": "dialogoY",
 										"value": "carrinhao.Y - 290"
 									}
 								}
 							],
-							"sid": 848919398702277
+							"sid": 221416119671651
 						},
 						{
 							"eventType": "block",
@@ -1384,6 +1384,866 @@
 								}
 							],
 							"sid": 112604391700488
+						},
+						{
+							"eventType": "comment",
+							"text": "fase 2-4"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 944301116079951,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"ratao\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 401046389622036,
+									"parameters": {
+										"object": "ratao",
+										"which": "lowest",
+										"expression": "distance(ratao.X, ratao.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 196758731381464,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "ratao.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 965910380879379,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "ratao.Y - 390"
+									}
+								}
+							],
+							"sid": 122108474726331
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 665048346978914,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"ratao\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 960116444765122,
+									"parameters": {
+										"object": "rataoCaido",
+										"which": "lowest",
+										"expression": "distance(rataoCaido.X, rataoCaido.Y, player.X + 100, player.Y - 200)"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "rataoCaido",
+									"sid": 198531120751816,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 768378153169987,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "rataoCaido.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 329985158627559,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "rataoCaido.Y - 330"
+									}
+								}
+							],
+							"sid": 119910464522152
+						},
+						{
+							"eventType": "comment",
+							"text": "fase 1-4"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 529784269058326,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"coveiro\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 785334779943185,
+									"parameters": {
+										"object": "coveiro",
+										"which": "lowest",
+										"expression": "distance(coveiro.X, coveiro.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 859133540474445,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "coveiro.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 270746759420543,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "coveiro.Y - 340"
+									}
+								}
+							],
+							"sid": 213152611341649
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 759358930812433,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"coveiro\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 113982741307805,
+									"parameters": {
+										"object": "coveiroCaido",
+										"which": "lowest",
+										"expression": "distance(coveiroCaido.X, coveiroCaido.Y, player.X + 100, player.Y - 200)"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "coveiroCaido",
+									"sid": 640366621345132,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 434099592429833,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "coveiroCaido.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 987638838814493,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "coveiroCaido.Y - 280"
+									}
+								}
+							],
+							"sid": 162909785253615
+						},
+						{
+							"eventType": "comment",
+							"text": "fase 2-3"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 483719767043568,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"malagueta\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 613683055437319,
+									"parameters": {
+										"object": "malagueta",
+										"which": "lowest",
+										"expression": "distance(malagueta.X, malagueta.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 908852969225765,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "malagueta.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 170418433858440,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "malagueta.Y - 290"
+									}
+								}
+							],
+							"sid": 135325118568383
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 241932867885635,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"malagueta\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 345460980506543,
+									"parameters": {
+										"object": "malaguetaCaida",
+										"which": "lowest",
+										"expression": "distance(malaguetaCaida.X, malaguetaCaida.Y, player.X + 100, player.Y - 200)"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "malaguetaCaida",
+									"sid": 909124579300698,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 538510099218505,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "malaguetaCaida.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 576065786835887,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "malaguetaCaida.Y - 240"
+									}
+								}
+							],
+							"sid": 314857148992958
+						},
+						{
+							"eventType": "comment",
+							"text": "fase 1-3"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 428275566816534,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"bombado\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 484607656706298,
+									"parameters": {
+										"object": "bombado",
+										"which": "lowest",
+										"expression": "distance(bombado.X, bombado.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 218315251109852,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "bombado.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 523610411338743,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "bombado.Y - 260"
+									}
+								}
+							],
+							"sid": 968353332968189
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 281182989647511,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"bombado\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 685454964124690,
+									"parameters": {
+										"object": "bombadoCaido",
+										"which": "lowest",
+										"expression": "distance(bombadoCaido.X, bombadoCaido.Y, player.X + 100, player.Y - 200)"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "bombadoCaido",
+									"sid": 209742075572636,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 277518855172283,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "bombadoCaido.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 459941393484545,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "bombadoCaido.Y - 220"
+									}
+								}
+							],
+							"sid": 846707302530201
+						},
+						{
+							"eventType": "comment",
+							"text": "fase 2-2"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 807144256157150,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"cobrador\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 596025352465166,
+									"parameters": {
+										"object": "cobrador",
+										"which": "lowest",
+										"expression": "distance(cobrador.X, cobrador.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 312944915783093,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "cobrador.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 694018541509845,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "cobrador.Y - 280"
+									}
+								}
+							],
+							"sid": 164992984706053
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 714828297109826,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"cobrador\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 312562972688290,
+									"parameters": {
+										"object": "cobradorCaido",
+										"which": "lowest",
+										"expression": "distance(cobradorCaido.X, cobradorCaido.Y, player.X + 100, player.Y - 200)"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "cobradorCaido",
+									"sid": 228726941025903,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 984312339967510,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "cobradorCaido.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 452362296075993,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "cobradorCaido.Y - 235"
+									}
+								}
+							],
+							"sid": 320178957733971
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 221937027289150,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"marido\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 874759265963688,
+									"parameters": {
+										"object": "maridoLivre",
+										"which": "lowest",
+										"expression": "distance(maridoLivre.X, maridoLivre.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 833927936779196,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "maridoLivre.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 860665446378196,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "maridoLivre.Y - 180"
+									}
+								}
+							],
+							"sid": 168349456574636
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 486448238640033,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"punk\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 282174917669252,
+									"parameters": {
+										"object": "punkNeon",
+										"which": "lowest",
+										"expression": "distance(punkNeon.X, punkNeon.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 372581752453541,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "punkNeon.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 165640459420687,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "punkNeon.Y - 190"
+									}
+								}
+							],
+							"sid": 935261205231395
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 622736940161479,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"robo\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 589079457707519,
+									"parameters": {
+										"object": "roboCana",
+										"which": "lowest",
+										"expression": "distance(roboCana.X, roboCana.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 390746768846954,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "roboCana.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 466461923632686,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "roboCana.Y - 190"
+									}
+								}
+							],
+							"sid": 703664995500442
+						},
+						{
+							"eventType": "comment",
+							"text": "fase 1-2: a gangue do deserto"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 196599844506929,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"bandido\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 886180273555206,
+									"parameters": {
+										"object": "bandido",
+										"which": "lowest",
+										"expression": "distance(bandido.X, bandido.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 435378330550427,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "bandido.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 119516952805380,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "bandido.Y - 190"
+									}
+								}
+							],
+							"sid": 532706679055402
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 217269329626670,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"ladrao\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 557078869393822,
+									"parameters": {
+										"object": "ladrao",
+										"which": "lowest",
+										"expression": "distance(ladrao.X, ladrao.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 230227955845238,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "ladrao.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 870467166492431,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "ladrao.Y - 186"
+									}
+								}
+							],
+							"sid": 482136954721408
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 934353079691666,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"caolho\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 232552692620459,
+									"parameters": {
+										"object": "zeCaolho",
+										"which": "lowest",
+										"expression": "distance(zeCaolho.X, zeCaolho.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 765102912674504,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "zeCaolho.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 964464316958590,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "zeCaolho.Y - 270"
+									}
+								}
+							],
+							"sid": 642407982360368
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 467812964887598,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"caolho\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 725561779995672,
+									"parameters": {
+										"object": "zeCaido",
+										"which": "lowest",
+										"expression": "distance(zeCaido.X, zeCaido.Y, player.X + 100, player.Y - 200)"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "zeCaido",
+									"sid": 765397994693737,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 522867484874492,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "zeCaido.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 548080044108192,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "zeCaido.Y - 225"
+									}
+								}
+							],
+							"sid": 849980919338796
 						},
 						{
 							"eventType": "block",

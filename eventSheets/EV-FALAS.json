@@ -528,14 +528,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 182717239025465
+							"sid": 279536438466913
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 870356588609042,
+							"sid": 388143103713986,
 							"parameters": {
 								"key": "\"mapa-2-1\"",
 								"value": "\"abstrato|A entrada da MINA. É daqui que sai todo o dinheiro do Picareta.\""
@@ -544,17 +544,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 626346434777800,
+							"sid": 725502925157963,
 							"parameters": {
 								"key": "\"mapa-2-2\"",
 								"value": "\"abstrato|Ouvi dizer que quem entra pra trabalhar não volta. Vamos buscar eles.\""
 							}
 						}
 					],
-					"sid": 288840440849631
+					"sid": 269329337115911
 				}
 			],
-			"sid": 791537255532892
+			"sid": 811745222344577
 		},
 		{
 			"eventType": "group",
@@ -601,6 +601,88 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
+							"sid": 701450074222991
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 147138155097403,
+							"parameters": {
+								"key": "\"mapa-4-1\"",
+								"value": "\"abstrato|Ilha nova! Dizem que aqui tem uma cidade do futuro, toda brilhando.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 424003336438952,
+							"parameters": {
+								"key": "\"mapa-4-2\"",
+								"value": "\"abstrato|Só que antes dela tem um deserto. Disso ninguém faz propaganda.\""
+							}
+						}
+					],
+					"sid": 237449528703049
+				}
+			],
+			"sid": 902311653981726
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-5",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 571070839077804
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 840605433882302,
+							"parameters": {
+								"key": "\"mapa-5-1\"",
+								"value": "\"abstrato|Chegamos! A CIDADE DO FUTURO! Olha quanta luz!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 355954743753626,
+							"parameters": {
+								"key": "\"mapa-5-2\"",
+								"value": "\"abstrato|Só não pergunta de onde vem a energia. Todo mundo aqui muda de assunto.\""
+							}
+						}
+					],
+					"sid": 925945543722043
+				}
+			],
+			"sid": 785637896246649
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-6",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
 							"sid": 296405545498505
 						}
 					],
@@ -610,8 +692,8 @@
 							"objectClass": "Dictionary",
 							"sid": 808383833136538,
 							"parameters": {
-								"key": "\"mapa-4-1\"",
-								"value": "\"abstrato|Próxima ilha: a cidade do DOUTOR DOCTOR. Ele fez doutorado em ser chato.\""
+								"key": "\"mapa-6-1\"",
+								"value": "\"abstrato|A torre do DOUTOR DOCTOR. Ele fez doutorado em ser chato.\""
 							}
 						}
 					],
@@ -623,7 +705,89 @@
 		{
 			"eventType": "group",
 			"disabled": false,
-			"title": "CENA mapa-5",
+			"title": "CENA mapa-7",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 316022476185287
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 150032616588122,
+							"parameters": {
+								"key": "\"mapa-7-1\"",
+								"value": "\"abstrato|PRAIA! Sol! Água de coco!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 263243973550279,
+							"parameters": {
+								"key": "\"mapa-7-2\"",
+								"value": "\"abstrato|...Melhor não falar água de coco lá. Os cocos são moradores.\""
+							}
+						}
+					],
+					"sid": 182739734219318
+				}
+			],
+			"sid": 378653993262156
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-8",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 448027386208827
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 771544167599553,
+							"parameters": {
+								"key": "\"mapa-8-1\"",
+								"value": "\"abstrato|Um VULCÃO. Claro. Porque a praia tava muito agradável.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 121710321052603,
+							"parameters": {
+								"key": "\"mapa-8-2\"",
+								"value": "\"abstrato|Eu sou feito de quê mesmo? Tomara que não derreta.\""
+							}
+						}
+					],
+					"sid": 714450750843149
+				}
+			],
+			"sid": 975119004409182
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-9",
 			"description": "",
 			"isActiveOnStart": true,
 			"children": [
@@ -642,7 +806,7 @@
 							"objectClass": "Dictionary",
 							"sid": 919268852795138,
 							"parameters": {
-								"key": "\"mapa-5-1\"",
+								"key": "\"mapa-9-1\"",
 								"value": "\"abstrato|Sente esse cheiro? A CHICA DELAS FRUTAS. Não come nada que ela oferecer.\""
 							}
 						}
@@ -655,7 +819,89 @@
 		{
 			"eventType": "group",
 			"disabled": false,
-			"title": "CENA mapa-6",
+			"title": "CENA mapa-10",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 433662110112327
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 832195999471372,
+							"parameters": {
+								"key": "\"mapa-10-1\"",
+								"value": "\"abstrato|Névoa, trovão, castelo... que lugar simpático.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 763180011324782,
+							"parameters": {
+								"key": "\"mapa-10-2\"",
+								"value": "\"abstrato|Eu não tô com medo. Eu tô tremendo por estilo.\""
+							}
+						}
+					],
+					"sid": 283867289033851
+				}
+			],
+			"sid": 411568919752608
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-11",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 480160403197040
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 363931368528618,
+							"parameters": {
+								"key": "\"mapa-11-1\"",
+								"value": "\"abstrato|Olha o tamanho dessa fábrica! Cadê a escada rolante?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 710621677270073,
+							"parameters": {
+								"key": "\"mapa-11-2\"",
+								"value": "\"abstrato|Não tem. Vai ter que subir na unha.\""
+							}
+						}
+					],
+					"sid": 710957892552449
+				}
+			],
+			"sid": 248077052719451
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA mapa-12",
 			"description": "",
 			"isActiveOnStart": true,
 			"children": [
@@ -674,7 +920,7 @@
 							"objectClass": "Dictionary",
 							"sid": 359292661726707,
 							"parameters": {
-								"key": "\"mapa-6-1\"",
+								"key": "\"mapa-12-1\"",
 								"value": "\"abstrato|A fábrica do VAMPIRO. Ele paga os ratos em queijo. Atrasado.\""
 							}
 						}
@@ -687,7 +933,7 @@
 		{
 			"eventType": "group",
 			"disabled": false,
-			"title": "CENA mapa-7",
+			"title": "CENA mapa-13",
 			"description": "",
 			"isActiveOnStart": true,
 			"children": [
@@ -706,7 +952,7 @@
 							"objectClass": "Dictionary",
 							"sid": 725693681320843,
 							"parameters": {
-								"key": "\"mapa-7-1\"",
+								"key": "\"mapa-13-1\"",
 								"value": "\"abstrato|Esse lugar me lembra alguém...\""
 							}
 						},
@@ -715,7 +961,7 @@
 							"objectClass": "Dictionary",
 							"sid": 351864700761957,
 							"parameters": {
-								"key": "\"mapa-7-2\"",
+								"key": "\"mapa-13-2\"",
 								"value": "\"abstrato|Que foi? Não é ninguém! Bora logo.\""
 							}
 						}
@@ -1271,14 +1517,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 935532038223564
+							"sid": 717824487891525
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 829419661456924,
+							"sid": 143951157190728,
 							"parameters": {
 								"key": "\"rg1-fim-1\"",
 								"value": "\"picareta|Tanto faz. Este vale é só a RECEPÇÃO. O dinheiro de verdade sai da minha MINA!\""
@@ -1287,7 +1533,7 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 498254429570305,
+							"sid": 596549220292042,
 							"parameters": {
 								"key": "\"rg1-fim-2\"",
 								"value": "\"picareta|Ninguém entra lá sem crachá. E ninguém SAI de lá. Nem com crachá!\""
@@ -1296,17 +1542,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 156303717183168,
+							"sid": 695860689076732,
 							"parameters": {
 								"key": "\"rg1-fim-3\"",
 								"value": "\"abstrato|Mina? É pra lá que levaram o resto do povo. Vai pra porta, Venymar!\""
 							}
 						}
 					],
-					"sid": 564745915741319
+					"sid": 857070333318553
 				}
 			],
-			"sid": 210905646231143
+			"sid": 103455596689040
 		},
 		{
 			"eventType": "comment",
@@ -1325,14 +1571,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 182520939144213
+							"sid": 794592490705970
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 435817026281520,
+							"sid": 360519021276414,
 							"parameters": {
 								"key": "\"rg2-entrada-1\"",
 								"value": "\"abstrato|Que lugar abafado. E olha o tamanho disso... tem uma cidade inteira aqui embaixo.\""
@@ -1341,17 +1587,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 842026537439538,
+							"sid": 186235443482253,
 							"parameters": {
 								"key": "\"rg2-entrada-2\"",
 								"value": "\"abstrato|Fica de olho: contorno VERMELHO machuca, contorno AMARELO é pra dar rasteira.\""
 							}
 						}
 					],
-					"sid": 227342664361522
+					"sid": 814707164863858
 				}
 			],
-			"sid": 816205300440960
+			"sid": 797701260611469
 		},
 		{
 			"eventType": "group",
@@ -1366,14 +1612,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 305991059439742
+							"sid": 901586737634518
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 655995582385751,
+							"sid": 933306959786191,
 							"parameters": {
 								"key": "\"rg2-tv1-1\"",
 								"value": "\"picareta|Sejam bem-vindos à MINA PICARETA! Onde o teu sonho vira o MEU sonho!|auto\""
@@ -1382,17 +1628,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 958654747388437,
+							"sid": 625115543568191,
 							"parameters": {
 								"key": "\"rg2-tv1-2\"",
 								"value": "\"picareta|Regra um: não pode cansar. Regra dois: não pode regra três.|auto\""
 							}
 						}
 					],
-					"sid": 478612900479293
+					"sid": 355654665453038
 				}
 			],
-			"sid": 585998472722355
+			"sid": 954297001943113
 		},
 		{
 			"eventType": "group",
@@ -1407,24 +1653,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 383307328535471
+							"sid": 530712315957346
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 508697058548131,
+							"sid": 955628696921711,
 							"parameters": {
 								"key": "\"rg2-gaiola-1\"",
 								"value": "\"abstrato|Eles prendem quem reclama! ATIRA nas gaiolas pra soltar todo mundo.|auto\""
 							}
 						}
 					],
-					"sid": 933712936633316
+					"sid": 497150394400858
 				}
 			],
-			"sid": 974123590438598
+			"sid": 557697189547312
 		},
 		{
 			"eventType": "group",
@@ -1439,14 +1685,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 110252914708278
+							"sid": 334644331982549
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 295780637755848,
+							"sid": 253634885193065,
 							"parameters": {
 								"key": "\"rg2-morador-1\"",
 								"value": "\"morador|Shh! Se o relógio bater 25 horas e eu estiver parado, descontam o meu almoço.\""
@@ -1455,7 +1701,7 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 193437345981241,
+							"sid": 266389041819493,
 							"parameters": {
 								"key": "\"rg2-morador-2\"",
 								"value": "\"morador|Eu já devo dois mil almoços. Comecei ontem.\""
@@ -1464,7 +1710,7 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 150807168978051,
+							"sid": 663148627199568,
 							"parameters": {
 								"key": "\"rg2-morador-3\"",
 								"value": "\"abstrato|A gente vai tirar vocês daqui.\""
@@ -1473,17 +1719,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 585941053866560,
+							"sid": 211184282981420,
 							"parameters": {
 								"key": "\"rg2-morador-4\"",
 								"value": "\"morador|Todo mundo fala isso. Ninguém nunca falou de topete, então vou acreditar.\""
 							}
 						}
 					],
-					"sid": 320617671708142
+					"sid": 349352363885164
 				}
 			],
-			"sid": 166440854552646
+			"sid": 624762692131500
 		},
 		{
 			"eventType": "group",
@@ -1498,24 +1744,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 306907651520970
+							"sid": 673641728823417
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 629360958381171,
+							"sid": 745835644784495,
 							"parameters": {
 								"key": "\"rg2-linha-1\"",
 								"value": "\"picareta|O funcionário do mês sou EU. De novo! Que disputa acirrada.|auto\""
 							}
 						}
 					],
-					"sid": 159431822699090
+					"sid": 390293687138461
 				}
 			],
-			"sid": 356558743260368
+			"sid": 968093951889418
 		},
 		{
 			"eventType": "group",
@@ -1530,24 +1776,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 932691220706437
+							"sid": 109816418418377
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 314195160532202,
+							"sid": 950456812431050,
 							"parameters": {
 								"key": "\"rg2-cama-1\"",
 								"value": "\"abstrato|Oito moradores por cama. E a placa ainda diz que o descanso não existe.|auto\""
 							}
 						}
 					],
-					"sid": 217006748797981
+					"sid": 724574605696141
 				}
 			],
-			"sid": 720584059792890
+			"sid": 989961858492592
 		},
 		{
 			"eventType": "group",
@@ -1562,14 +1808,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 376585195699543
+							"sid": 273732631520903
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 228425975894541,
+							"sid": 227678074365150,
 							"parameters": {
 								"key": "\"rg2-carrinho-1\"",
 								"value": "\"abstrato|Só dá pra seguir de carrinho. ESPAÇO pula os buracos. Segura S pra abaixar das vigas!\""
@@ -1578,17 +1824,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 878107302798674,
+							"sid": 180508436392505,
 							"parameters": {
 								"key": "\"rg2-carrinho-2\"",
 								"value": "\"abstrato|Pedra dá pra pular ou quebrar no tiro. Entra aí, e segura esse topete.\""
 							}
 						}
 					],
-					"sid": 973664248542248
+					"sid": 570900278607683
 				}
 			],
-			"sid": 370337852220996
+			"sid": 323636544537761
 		},
 		{
 			"eventType": "group",
@@ -1603,24 +1849,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 211763537353265
+							"sid": 697533198465374
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 445327886647582,
+							"sid": 472459053826788,
 							"parameters": {
 								"key": "\"rg2-arena-1\"",
 								"value": "\"guarda|Ei! Passageiro sem bilhete! A multa é apanhar.\""
 							}
 						}
 					],
-					"sid": 890770858808676
+					"sid": 465011380915959
 				}
 			],
-			"sid": 421514340066000
+			"sid": 370527843822505
 		},
 		{
 			"eventType": "group",
@@ -1635,24 +1881,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 827559007745864
+							"sid": 323130401553640
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 672661303845000,
+							"sid": 750086333175844,
 							"parameters": {
 								"key": "\"rg2-elevador-1\"",
 								"value": "\"abstrato|Essas tábuas não param quietas. Espera a hora certa e pula.|auto\""
 							}
 						}
 					],
-					"sid": 428609785282304
+					"sid": 521103375551641
 				}
 			],
-			"sid": 471234634803410
+			"sid": 997513505236027
 		},
 		{
 			"eventType": "group",
@@ -1667,14 +1913,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 606484172330284
+							"sid": 330195523504593
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 581064641305265,
+							"sid": 441725430969004,
 							"parameters": {
 								"key": "\"rg2-acampamento-1\"",
 								"value": "\"morador|Pode sentar. A gente chama de quarto, sala, cozinha e enfermaria. É o mesmo tapete.\""
@@ -1683,7 +1929,7 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 420189587886849,
+							"sid": 489343807412136,
 							"parameters": {
 								"key": "\"rg2-acampamento-2\"",
 								"value": "\"morador|Os que ficam fracos viram bolinha. Aí o chefe junta tudo num carrinhão e joga no penhasco.\""
@@ -1692,7 +1938,7 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 428737068196086,
+							"sid": 317917916456433,
 							"parameters": {
 								"key": "\"rg2-acampamento-3\"",
 								"value": "\"abstrato|...Ele joga eles no PENHASCO?\""
@@ -1701,17 +1947,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 339345339998194,
+							"sid": 829929453309380,
 							"parameters": {
 								"key": "\"rg2-acampamento-4\"",
 								"value": "\"morador|Hoje tem um carrinhão cheio saindo. Meus filhos estão nele. Por favor, corre.\""
 							}
 						}
 					],
-					"sid": 160167959928044
+					"sid": 317383042602996
 				}
 			],
-			"sid": 561785394369939
+			"sid": 893388851875968
 		},
 		{
 			"eventType": "group",
@@ -1726,24 +1972,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 651557344373606
+							"sid": 728326069040840
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 200455166238490,
+							"sid": 952906807420901,
 							"parameters": {
 								"key": "\"rg2-carrinho2-1\"",
 								"value": "\"abstrato|Esse trilho é mais rápido e tem guarda. Abaixa dos tiros e atira nos ALVOS das barreiras!\""
 							}
 						}
 					],
-					"sid": 757321477626604
+					"sid": 265461229197643
 				}
 			],
-			"sid": 114801677566490
+			"sid": 963662092818890
 		},
 		{
 			"eventType": "group",
@@ -1758,24 +2004,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 411520649159693
+							"sid": 689755373135125
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 455890536595357,
+							"sid": 728660105471376,
 							"parameters": {
 								"key": "\"rg2-penhasco-1\"",
 								"value": "\"abstrato|OLHA! O carrinhão! Tá rolando pro penhasco! Puxa as TRÊS ALAVANCAS, rápido!\""
 							}
 						}
 					],
-					"sid": 297185387613374
+					"sid": 555904569972431
 				}
 			],
-			"sid": 548486712231333
+			"sid": 502014449719275
 		},
 		{
 			"eventType": "group",
@@ -1790,14 +2036,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 829827413386386
+							"sid": 145344030466804
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 803182020433568,
+							"sid": 981134470043209,
 							"parameters": {
 								"key": "\"rg2-salvou-1\"",
 								"value": "\"bolinhas|A GENTE TÁ VIVO! ELE SALVOU A GENTE!\""
@@ -1806,7 +2052,7 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 489613434102405,
+							"sid": 292822262905067,
 							"parameters": {
 								"key": "\"rg2-salvou-2\"",
 								"value": "\"bolinhas|Moço do topete, tu é o nosso herói! A gente vai pra casa?\""
@@ -1815,17 +2061,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 441684115263085,
+							"sid": 282209861145681,
 							"parameters": {
 								"key": "\"rg2-salvou-3\"",
 								"value": "\"abstrato|Vão sim. Todo mundo. Eu promet...\""
 							}
 						}
 					],
-					"sid": 103900903786747
+					"sid": 704431475975232
 				}
 			],
-			"sid": 993233925860614
+			"sid": 593412848905738
 		},
 		{
 			"eventType": "group",
@@ -1840,24 +2086,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 535329874407940
+							"sid": 817834762132756
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 150470434524180,
+							"sid": 695768072503877,
 							"parameters": {
 								"key": "\"rg2-sala-1\"",
 								"value": "\"picareta|Não tem como escapar de um lugar que eu mesmo projetei.|auto\""
 							}
 						}
 					],
-					"sid": 326982389290908
+					"sid": 953250340709409
 				}
 			],
-			"sid": 361543061312980
+			"sid": 793497652689280
 		},
 		{
 			"eventType": "group",
@@ -1872,24 +2118,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 445065053524453
+							"sid": 282109011997273
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 511926189470895,
+							"sid": 648306975943326,
 							"parameters": {
 								"key": "\"rg2-vez-1\"",
 								"value": "\"picareta|Sua vez agora.|auto\""
 							}
 						}
 					],
-					"sid": 964927207371075
+					"sid": 699483371933257
 				}
 			],
-			"sid": 631382521447447
+			"sid": 437586615845483
 		},
 		{
 			"eventType": "group",
@@ -1904,14 +2150,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 839821234988784
+							"sid": 206647509129564
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 880921464747806,
+							"sid": 812758712301603,
 							"parameters": {
 								"key": "\"rg2-bravo-1\"",
 								"value": "\"picareta|MAS COMO ASSIM?!|auto\""
@@ -1920,17 +2166,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 782599964844048,
+							"sid": 847509336667639,
 							"parameters": {
 								"key": "\"rg2-bravo-2\"",
 								"value": "\"picareta|COMO PODE SER TÃO RÁPIDO?|auto\""
 							}
 						}
 					],
-					"sid": 645657393388156
+					"sid": 972338152962454
 				}
 			],
-			"sid": 835446319430811
+			"sid": 424944841463047
 		},
 		{
 			"eventType": "group",
@@ -1945,14 +2191,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 650106460341271
+							"sid": 969383155332583
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 141674691213005,
+							"sid": 832963232241072,
 							"parameters": {
 								"key": "\"rg2-fuga-1\"",
 								"value": "\"abstrato|CORRE! NÃO OLHA PRA TRÁS!|auto\""
@@ -1961,17 +2207,17 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 263180095333059,
+							"sid": 508444570557028,
 							"parameters": {
 								"key": "\"rg2-fuga-2\"",
 								"value": "\"picareta|VOLTA AQUI! ESSE CARRINHO É FINANCIADO!|auto\""
 							}
 						}
 					],
-					"sid": 175283833951366
+					"sid": 353015983151175
 				}
 			],
-			"sid": 974220727430760
+			"sid": 595805558066891
 		},
 		{
 			"eventType": "group",
@@ -1986,24 +2232,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 737433983249180
+							"sid": 591569009917512
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 169900799783936,
+							"sid": 543196460872862,
 							"parameters": {
 								"key": "\"rg2-fuga2-1\"",
 								"value": "\"picareta|GUARDAS! CERQUEM ELE! QUEM ERRAR PAGA A BALA!|auto\""
 							}
 						}
 					],
-					"sid": 106144304463189
+					"sid": 794964059293436
 				}
 			],
-			"sid": 181041982016447
+			"sid": 461540946773933
 		},
 		{
 			"eventType": "group",
@@ -2018,24 +2264,24 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 476910393395388
+							"sid": 386127323045155
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 460398780582529,
+							"sid": 272139886085548,
 							"parameters": {
 								"key": "\"rg2-fuga3-1\"",
 								"value": "\"picareta|A SAÍDA NÃO! ALGUÉM TAMPA AQUELE BURACO!|auto\""
 							}
 						}
 					],
-					"sid": 320278582539064
+					"sid": 368065567081108
 				}
 			],
-			"sid": 228083257305189
+			"sid": 403931635644478
 		},
 		{
 			"eventType": "group",
@@ -2050,14 +2296,14 @@
 						{
 							"id": "on-start-of-layout",
 							"objectClass": "System",
-							"sid": 884289586000986
+							"sid": 731764471251429
 						}
 					],
 					"actions": [
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 474962152579905,
+							"sid": 727168203368021,
 							"parameters": {
 								"key": "\"rg2-fim-1\"",
 								"value": "\"abstrato|...|auto\""
@@ -2066,7 +2312,7 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 602525294818710,
+							"sid": 563059193893901,
 							"parameters": {
 								"key": "\"rg2-fim-2\"",
 								"value": "\"abstrato|Eles confiaram na gente, Venymar.|auto\""
@@ -2075,17 +2321,3031 @@
 						{
 							"id": "add-key",
 							"objectClass": "Dictionary",
-							"sid": 477968264301696,
+							"sid": 493910638273306,
 							"parameters": {
 								"key": "\"rg2-fim-3\"",
 								"value": "\"abstrato|Isso não vai ficar assim.|auto\""
 							}
 						}
 					],
-					"sid": 551178390458037
+					"sid": 703875149613481
 				}
 			],
-			"sid": 438147865782071
+			"sid": 901348161428631
+		},
+		{
+			"eventType": "comment",
+			"text": "FASE 1-2, TERRA SEM LEI"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-entrada",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 794164278790943
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 319138313437352,
+							"parameters": {
+								"key": "\"rg3-entrada-1\"",
+								"value": "\"abstrato|Cadê a cidade do futuro? Aqui só tem areia e osso.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 736081287919541,
+							"parameters": {
+								"key": "\"rg3-entrada-2\"",
+								"value": "\"abstrato|Olha lá no fundo, tá brilhando. É pra lá. Só não encosta em nada com contorno VERMELHO.\""
+							}
+						}
+					],
+					"sid": 533527153789261
+				}
+			],
+			"sid": 202320139472746
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-tv1",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 379472356422133
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 174200982017097,
+							"parameters": {
+								"key": "\"rg3-tv1-1\"",
+								"value": "\"picareta|Cidadão do deserto! Mude-se já pra CIDADE DO FUTURO! Entrada: só um rim!|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 164024359497197,
+							"parameters": {
+								"key": "\"rg3-tv1-2\"",
+								"value": "\"picareta|Não tem rim? Aceitamos o do vizinho!|auto\""
+							}
+						}
+					],
+					"sid": 159305153393744
+				}
+			],
+			"sid": 898496722432494
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-vila",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 403778372066962
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 329470057248944,
+							"parameters": {
+								"key": "\"rg3-vila-1\"",
+								"value": "\"abstrato|Vila Poeira. Quarenta e três habitantes. Riscaram. Quarenta e dois.|auto\""
+							}
+						}
+					],
+					"sid": 660131130202093
+				}
+			],
+			"sid": 410377773333353
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-poco",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 799093533296640
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 921422591100704,
+							"parameters": {
+								"key": "\"rg3-poco-1\"",
+								"value": "\"morador|Não adianta olhar, forasteiro. O poço secou no dia que ligaram aquele cano.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 603178401442136,
+							"parameters": {
+								"key": "\"rg3-poco-2\"",
+								"value": "\"morador|A água passa por cima da gente e vai toda pra cidade do Doutor.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 810794688105259,
+							"parameters": {
+								"key": "\"rg3-poco-3\"",
+								"value": "\"abstrato|E por que todo mundo aqui usa tapa-olho?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 624748639143482,
+							"parameters": {
+								"key": "\"rg3-poco-4\"",
+								"value": "\"morador|A consulta do Doutor custa os olhos da cara. Eu parcelei. Só paguei um.\""
+							}
+						}
+					],
+					"sid": 647408579830241
+				}
+			],
+			"sid": 896195069748654
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-assalto",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 672864791248206
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 157848845096040,
+							"parameters": {
+								"key": "\"rg3-assalto-1\"",
+								"value": "\"ladrao|PARADO AÍ, TOPETE! Isso é um assalto! Passa as moedas!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 572198520393939,
+							"parameters": {
+								"key": "\"rg3-assalto-2\"",
+								"value": "\"abstrato|Venymar... ele tá tremendo mais que a gente.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 541571954343632,
+							"parameters": {
+								"key": "\"rg3-assalto-3\"",
+								"value": "\"ladrao|É O VENTO! Passa logo que eu tenho mais dois assaltos antes do almoço!\""
+							}
+						}
+					],
+					"sid": 875352828264872
+				}
+			],
+			"sid": 465805543306926
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-foge",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 799914551529623
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 555953450687458,
+							"parameters": {
+								"key": "\"rg3-foge-1\"",
+								"value": "\"ladrao|OBRIGADO PELA PREFERÊNCIA!|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 233798711279276,
+							"parameters": {
+								"key": "\"rg3-foge-2\"",
+								"value": "\"abstrato|AS NOSSAS MOEDAS! Atrás dele!|auto\""
+							}
+						}
+					],
+					"sid": 338602972376843
+				}
+			],
+			"sid": 934727213471355
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-dinamite",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 709120334849726
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 673802280237503,
+							"parameters": {
+								"key": "\"rg3-dinamite-1\"",
+								"value": "\"abstrato|Aquele ali joga DINAMITE! Atira nela no ar, ou sai de perto. Barril também explode!|auto\""
+							}
+						}
+					],
+					"sid": 706698044861882
+				}
+			],
+			"sid": 291677546601602
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-devolve",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 511752014203647
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 346449413224608,
+							"parameters": {
+								"key": "\"rg3-devolve-1\"",
+								"value": "\"ladrao|Tá bom, tá bom! Toma! E mais dez, pelo susto!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 423504601751077,
+							"parameters": {
+								"key": "\"rg3-devolve-2\"",
+								"value": "\"ladrao|Não era pra mim. A gente junta pra comprar água. Um copo tá cinquenta moedas.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 289952988035459,
+							"parameters": {
+								"key": "\"rg3-devolve-3\"",
+								"value": "\"abstrato|Cinquenta?! Quem cobra isso?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 240676633363165,
+							"parameters": {
+								"key": "\"rg3-devolve-4\"",
+								"value": "\"ladrao|O Doutor. O chefe quer resolver do jeito dele. Hoje tem trem...\""
+							}
+						}
+					],
+					"sid": 472533719069698
+				}
+			],
+			"sid": 550576479368797
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-fogueira",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 457402586201863
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 867137017724948,
+							"parameters": {
+								"key": "\"rg3-fogueira-1\"",
+								"value": "\"morador|Senta, a areia é de graça. Por enquanto.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 708910806857732,
+							"parameters": {
+								"key": "\"rg3-fogueira-2\"",
+								"value": "\"morador|Meu marido foi pra cidade buscar água pro bebê. Disseram que ele virou 'bateria'.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 902064993055438,
+							"parameters": {
+								"key": "\"rg3-fogueira-3\"",
+								"value": "\"abstrato|...Bateria?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 906313515397281,
+							"parameters": {
+								"key": "\"rg3-fogueira-4\"",
+								"value": "\"morador|Eu não sei o que é. Mas de noite, quando a torre acende, eu dou boa noite pra ela.\""
+							}
+						}
+					],
+					"sid": 159913153397567
+				}
+			],
+			"sid": 163011837924174
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-tempestade",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 441592019064479
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 924015229189891,
+							"parameters": {
+								"key": "\"rg3-tempestade-1\"",
+								"value": "\"abstrato|TEMPESTADE! Quando o vento apertar, se ESCONDE ATRÁS DAS PEDRAS! Do lado de cá!\""
+							}
+						}
+					],
+					"sid": 428546125068980
+				}
+			],
+			"sid": 854321973656677
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-estacao",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 507588907723410
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 436317680102093,
+							"parameters": {
+								"key": "\"rg3-estacao-1\"",
+								"value": "\"morador|O trem da água sai agora! O Zé Caolho subiu lá em cima com a gangue inteira!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 983678097279194,
+							"parameters": {
+								"key": "\"rg3-estacao-2\"",
+								"value": "\"abstrato|Esse trem vai direto pra cidade. É a nossa carona. SOBE!\""
+							}
+						}
+					],
+					"sid": 358990124992970
+				}
+			],
+			"sid": 620287944818503
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-trem",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 461576767309504
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 220743806076769,
+							"parameters": {
+								"key": "\"rg3-trem-1\"",
+								"value": "\"abstrato|Quando vier PLACA, abaixa com S! E não cai no vão dos vagões!|auto\""
+							}
+						}
+					],
+					"sid": 727428873566510
+				}
+			],
+			"sid": 586317335736958
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-caolho",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 853721539699661
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 145727513485134,
+							"parameters": {
+								"key": "\"rg3-caolho-1\"",
+								"value": "\"caolho|Alto lá. Tem espaço pra um só em cima deste trem.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 621383592877867,
+							"parameters": {
+								"key": "\"rg3-caolho-2\"",
+								"value": "\"abstrato|Tem uns quinze vagões, moço.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 406533447020121,
+							"parameters": {
+								"key": "\"rg3-caolho-3\"",
+								"value": "\"caolho|NÃO ESTRAGA A MINHA FRASE! Duelo. Quando eu disser JÁ, tu atira. Antes disso é feio.\""
+							}
+						}
+					],
+					"sid": 392372215679082
+				}
+			],
+			"sid": 821381700898646
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg3-fim",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 229281265371368
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 124001686665401,
+							"parameters": {
+								"key": "\"rg3-fim-1\"",
+								"value": "\"caolho|Tá... tu ganhou. Pode me levar pro xerife. Ah, é. Ele fugiu.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 759147565290176,
+							"parameters": {
+								"key": "\"rg3-fim-2\"",
+								"value": "\"caolho|Eu só queria virar este trem de volta. Tem água aqui pra vila inteira, por um ano.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 229571573674910,
+							"parameters": {
+								"key": "\"rg3-fim-3\"",
+								"value": "\"abstrato|...Venymar. A gente pode soltar os vagões, né?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 287736034429044,
+							"parameters": {
+								"key": "\"rg3-fim-4\"",
+								"value": "\"caolho|Tu faria isso? Então fica com a locomotiva. Ela vai até a cidade.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 401722686361250,
+							"parameters": {
+								"key": "\"rg3-fim-5\"",
+								"value": "\"caolho|Cuidado lá dentro. Lá ninguém rouba de arma na mão. Lá eles usam contrato.\""
+							}
+						}
+					],
+					"sid": 869000453236590
+				}
+			],
+			"sid": 106665992871248
+		},
+		{
+			"eventType": "comment",
+			"text": "FASE 2-2, CIDADE DO FUTURO"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-entrada",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 930313547550938
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 188557354543857,
+							"parameters": {
+								"key": "\"rg4-entrada-1\"",
+								"value": "\"abstrato|Uau. É igualzinho na propaganda!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 735326722962437,
+							"parameters": {
+								"key": "\"rg4-entrada-2\"",
+								"value": "\"abstrato|...Tirando o cheiro. E o incêndio. E aquele cara levando uma televisão.\""
+							}
+						}
+					],
+					"sid": 983597684530254
+				}
+			],
+			"sid": 274342887948551
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-holo",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 344457877129952
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 655775049065497,
+							"parameters": {
+								"key": "\"rg4-holo-1\"",
+								"value": "\"picareta|Bem-vindo à CIDADE DO FUTURO! Respirar aqui dentro custa só 2 moedas por minuto!|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 883075215585169,
+							"parameters": {
+								"key": "\"rg4-holo-2\"",
+								"value": "\"picareta|Prender a respiração também é cobrado. Boa tentativa.|auto\""
+							}
+						}
+					],
+					"sid": 420501136386527
+				}
+			],
+			"sid": 369619918724625
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-rua",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 832114720569413
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 363792986597983,
+							"parameters": {
+								"key": "\"rg4-rua-1\"",
+								"value": "\"morador|Oi? Quem falou? Eu tô de óculos. Aqui dentro é uma praia.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 528870296158741,
+							"parameters": {
+								"key": "\"rg4-rua-2\"",
+								"value": "\"abstrato|Moço, atrás de ti tem uma loja pegando fogo.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 236314282201479,
+							"parameters": {
+								"key": "\"rg4-rua-3\"",
+								"value": "\"morador|Na minha praia não tem loja nenhuma. Paguei caro pra não ver.\""
+							}
+						}
+					],
+					"sid": 886179974355872
+				}
+			],
+			"sid": 116938148895863
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-anuncio",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 889042295012743
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 878799152485021,
+							"parameters": {
+								"key": "\"rg4-anuncio-1\"",
+								"value": "\"abstrato|ANÚNCIO! Se encostar machuca. Atira nele que ele fecha!|auto\""
+							}
+						}
+					],
+					"sid": 272489648503292
+				}
+			],
+			"sid": 789121847466386
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-placas",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 569332229522446
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 464662746937273,
+							"parameters": {
+								"key": "\"rg4-placas-1\"",
+								"value": "\"abstrato|Placa azul e placa rosa se revezam! Se piscar, pula FORA!|auto\""
+							}
+						}
+					],
+					"sid": 218731818866819
+				}
+			],
+			"sid": 122045210097655
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-carros",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 268453565787557
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 449459464899201,
+							"parameters": {
+								"key": "\"rg4-carros-1\"",
+								"value": "\"abstrato|Dá pra subir nos carros voadores. Ninguém aqui olha pra cima mesmo.|auto\""
+							}
+						}
+					],
+					"sid": 626786692637683
+				}
+			],
+			"sid": 713056351213553
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-catadora",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 637071225001328
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 943972170183619,
+							"parameters": {
+								"key": "\"rg4-catadora-1\"",
+								"value": "\"morador|Esquenta a mão aí. Fogo de verdade, sem propaganda.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 179876344734902,
+							"parameters": {
+								"key": "\"rg4-catadora-2\"",
+								"value": "\"abstrato|Moça, o que é uma 'bateria'?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 937818352166748,
+							"parameters": {
+								"key": "\"rg4-catadora-3\"",
+								"value": "\"morador|Quem não paga a dívida assina um contrato. Aí levam a pessoa pra usina.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 968852800790636,
+							"parameters": {
+								"key": "\"rg4-catadora-4\"",
+								"value": "\"morador|Quanto mais gente lá dentro, mais brilha a torre do Doutor. Bonita, né?\""
+							}
+						}
+					],
+					"sid": 722844301683734
+				}
+			],
+			"sid": 100240891746133
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-laser",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 149498960034594
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 134657147844037,
+							"parameters": {
+								"key": "\"rg4-laser-1\"",
+								"value": "\"abstrato|LASER! Eles apagam por um tempinho. Espera a hora certa e passa!|auto\""
+							}
+						}
+					],
+					"sid": 221910921505817
+				}
+			],
+			"sid": 608016796207975
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-usina",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 181123266331732
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 880655576594394,
+							"parameters": {
+								"key": "\"rg4-usina-1\"",
+								"value": "\"abstrato|Venymar... os tubos. Tem GENTE dentro dos tubos.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 963568438714221,
+							"parameters": {
+								"key": "\"rg4-usina-2\"",
+								"value": "\"abstrato|ATIRA NO VIDRO! Solta todo mundo!\""
+							}
+						}
+					],
+					"sid": 711840792877909
+				}
+			],
+			"sid": 257052507217790
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-apagao",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 165569985661598
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 805085476238725,
+							"parameters": {
+								"key": "\"rg4-apagao-1\"",
+								"value": "\"marido|Ai, meus joelhos... Que dia é hoje? Eu só vim buscar um copo de água.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 141303209882710,
+							"parameters": {
+								"key": "\"rg4-apagao-2\"",
+								"value": "\"abstrato|A cidade... apagou inteira.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 707920037893404,
+							"parameters": {
+								"key": "\"rg4-apagao-3\"",
+								"value": "\"marido|Aquilo ali em cima são estrelas? Achei que era tudo invenção.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 926628419018054,
+							"parameters": {
+								"key": "\"rg4-apagao-4\"",
+								"value": "\"marido|Todo mundo lá da vila dá boa noite pra torre. Hoje eu vou dar pessoalmente. Obrigado!\""
+							}
+						}
+					],
+					"sid": 776496193039008
+				}
+			],
+			"sid": 354184084899131
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-cobrador",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 861904571456845
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 142423814722651,
+							"parameters": {
+								"key": "\"rg4-cobrador-1\"",
+								"value": "\"cobrador|Cinco baterias soltas. Uma cidade apagada. Sabe quanto isso custa?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 739317756005009,
+							"parameters": {
+								"key": "\"rg4-cobrador-2\"",
+								"value": "\"abstrato|A gente não assinou nada!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 343538568958839,
+							"parameters": {
+								"key": "\"rg4-cobrador-3\"",
+								"value": "\"cobrador|Ao pisar na calçada, o senhor aceitou os TERMOS DE USO. Página 9 mil.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 806893527787319,
+							"parameters": {
+								"key": "\"rg4-cobrador-4\"",
+								"value": "\"cobrador|Eu sou o COBRADOR. E eu vim cobrar.\""
+							}
+						}
+					],
+					"sid": 523705871189148
+				}
+			],
+			"sid": 421261254077769
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg4-fim",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 876276349671741
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 232028373478707,
+							"parameters": {
+								"key": "\"rg4-fim-1\"",
+								"value": "\"cobrador|Meu... meu contrato venceu. Eu também sou uma pilha, sabia?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 951962928650916,
+							"parameters": {
+								"key": "\"rg4-fim-2\"",
+								"value": "\"cobrador|Eu devia três reais. Três. Isso faz vinte anos.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 366932648320973,
+							"parameters": {
+								"key": "\"rg4-fim-3\"",
+								"value": "\"abstrato|...Venymar, dá três reais pro homem.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 665646885535947,
+							"parameters": {
+								"key": "\"rg4-fim-4\"",
+								"value": "\"cobrador|...Quitado. Que sensação esquisita. A torre é por ali. O DOUTOR não gosta do escuro.\""
+							}
+						}
+					],
+					"sid": 268784209497487
+				}
+			],
+			"sid": 731298139652783
+		},
+		{
+			"eventType": "comment",
+			"text": "FASE 1-3, PRAIA DAS FRUTAS"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-entrada",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 412346127716079
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 288279026877638,
+							"parameters": {
+								"key": "\"rg5-entrada-1\"",
+								"value": "\"abstrato|Areia, mar, coqueiro... finalmente umas férias!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 435513040610148,
+							"parameters": {
+								"key": "\"rg5-entrada-2\"",
+								"value": "\"abstrato|Espera. Por que as frutas tão carregando caixa?\""
+							}
+						}
+					],
+					"sid": 769660347393896
+				}
+			],
+			"sid": 363249874656237
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-caixas",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 265417930126164
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 574276447082827,
+							"parameters": {
+								"key": "\"rg5-caixas-1\"",
+								"value": "\"morador|Licença, licença! Frete urgente! Se atrasar, viro suco!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 315424576125247,
+							"parameters": {
+								"key": "\"rg5-caixas-2\"",
+								"value": "\"abstrato|Suco?!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 815184473585250,
+							"parameters": {
+								"key": "\"rg5-caixas-3\"",
+								"value": "\"morador|É a placa do quiosque: 100% MORADOR. Não é modo de dizer.\""
+							}
+						}
+					],
+					"sid": 255826350221930
+				}
+			],
+			"sid": 205027470830578
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-gaiola",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 561145726212329
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 933366037346147,
+							"parameters": {
+								"key": "\"rg5-gaiola-1\"",
+								"value": "\"abstrato|Tem fruta presa ali! Atira na gaiola que ela abre!|auto\""
+							}
+						}
+					],
+					"sid": 696410393886423
+				}
+			],
+			"sid": 138698837774026
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-pula",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 668112791940626
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 477142057608071,
+							"parameters": {
+								"key": "\"rg5-pula-1\"",
+								"value": "\"abstrato|Água-viva! Cai em cima que ela te joga pra cima. Ela até gosta.|auto\""
+							}
+						}
+					],
+					"sid": 954797721365049
+				}
+			],
+			"sid": 234436579857403
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-jangada",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 701058846683523
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 357434641828045,
+							"parameters": {
+								"key": "\"rg5-jangada-1\"",
+								"value": "\"picareta|O mar é uma benção da natureza. Por isso eu cobro pedágio.|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 136038365494705,
+							"parameters": {
+								"key": "\"rg5-jangada-2\"",
+								"value": "\"picareta|Quem não tiver barco pode ir nadando. As ondas são por minha conta.|auto\""
+							}
+						}
+					],
+					"sid": 403701922202273
+				}
+			],
+			"sid": 291181143949525
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-vila",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 186621668824508
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 798760714010826,
+							"parameters": {
+								"key": "\"rg5-vila-1\"",
+								"value": "\"morador|Shhh! Aqui é o luau clandestino. Música baixa, alegria baixa.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 752405543977399,
+							"parameters": {
+								"key": "\"rg5-vila-2\"",
+								"value": "\"abstrato|Por que vocês carregam essas caixas?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 756548523255226,
+							"parameters": {
+								"key": "\"rg5-vila-3\"",
+								"value": "\"morador|É a energia da ilha dos cientistas. Vai de barco pra fábrica dos ratos.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 577888806658428,
+							"parameters": {
+								"key": "\"rg5-vila-4\"",
+								"value": "\"morador|A Chica Delas Frutas manda na fronteira. Era a melhor cantora daqui.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 115986848190225,
+							"parameters": {
+								"key": "\"rg5-vila-5\"",
+								"value": "\"morador|Aí o Picareta comprou o palco, o microfone e ela junto.\""
+							}
+						}
+					],
+					"sid": 488697890822408
+				}
+			],
+			"sid": 895080623488381
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-mare",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 497451554769291
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 517854035923397,
+							"parameters": {
+								"key": "\"rg5-mare-1\"",
+								"value": "\"abstrato|A maré sobe e desce! Quando subir, fica em cima da pedra!|auto\""
+							}
+						}
+					],
+					"sid": 925578776983847
+				}
+			],
+			"sid": 762068976615507
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-coco",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 594488712174934
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 826727794872988,
+							"parameters": {
+								"key": "\"rg5-coco-1\"",
+								"value": "\"abstrato|Tá chovendo coco! Esses não falam. Esses só caem.|auto\""
+							}
+						}
+					],
+					"sid": 271284091843280
+				}
+			],
+			"sid": 217471621675722
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-bombado",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 868873860240685
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 500835595683606,
+							"parameters": {
+								"key": "\"rg5-bombado-1\"",
+								"value": "\"bombado|PAROU! Praia particular! Só entra quem tem shape!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 780685790750117,
+							"parameters": {
+								"key": "\"rg5-bombado-2\"",
+								"value": "\"abstrato|Moço, tu é um coco.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 393201910371696,
+							"parameters": {
+								"key": "\"rg5-bombado-3\"",
+								"value": "\"bombado|EU SOU O COCO BOMBADO! O Picareta me dá vitamina e eu dou porrada!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 815659429350955,
+							"parameters": {
+								"key": "\"rg5-bombado-4\"",
+								"value": "\"bombado|Hoje é dia de braço. Amanhã também. EU NUNCA TREINO PERNA!\""
+							}
+						}
+					],
+					"sid": 461481093581957
+				}
+			],
+			"sid": 461221327442348
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg5-fim",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 767705329207743
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 635000948582168,
+							"parameters": {
+								"key": "\"rg5-fim-1\"",
+								"value": "\"bombado|Ai... furou. Tá vazando minha água.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 952538080034092,
+							"parameters": {
+								"key": "\"rg5-fim-2\"",
+								"value": "\"abstrato|Tu bate nos teus vizinhos em troca de vitamina?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 626910841337646,
+							"parameters": {
+								"key": "\"rg5-fim-3\"",
+								"value": "\"bombado|Eu era o menor coco do coqueiro. Ninguém me escolhia pra nada.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 862286886277641,
+							"parameters": {
+								"key": "\"rg5-fim-4\"",
+								"value": "\"abstrato|Olha pra trás, grandão. A fila tá te chamando pra dançar.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 951482030342204,
+							"parameters": {
+								"key": "\"rg5-fim-5\"",
+								"value": "\"bombado|...Snif. A Chica guarda a fronteira lá depois do VULCÃO. Cuidado: ele tá acordado.\""
+							}
+						}
+					],
+					"sid": 782849635917398
+				}
+			],
+			"sid": 584919435209411
+		},
+		{
+			"eventType": "comment",
+			"text": "FASE 2-3, VULCÃO DA PIMENTA"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-entrada",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 177707744383143
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 543755745850695,
+							"parameters": {
+								"key": "\"rg6-entrada-1\"",
+								"value": "\"abstrato|Que calorzinho gostoso! ...Por que tem um ovo frito no chão?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 396059574035923,
+							"parameters": {
+								"key": "\"rg6-entrada-2\"",
+								"value": "\"abstrato|E por que o spa tá pegando fogo?\""
+							}
+						}
+					],
+					"sid": 590754838956686
+				}
+			],
+			"sid": 807350346964518
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-geo",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 429477311284299
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 947418660765016,
+							"parameters": {
+								"key": "\"rg6-geo-1\"",
+								"value": "\"picareta|O calor do vulcão agora tem dono: EU. Quem suar, paga.|auto\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 162211771566173,
+							"parameters": {
+								"key": "\"rg6-geo-2\"",
+								"value": "\"picareta|Transpirar sem licença é furto de umidade.|auto\""
+							}
+						}
+					],
+					"sid": 474717853761464
+				}
+			],
+			"sid": 262936723296473
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-geiser",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 274009217471090
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 522724230586134,
+							"parameters": {
+								"key": "\"rg6-geiser-1\"",
+								"value": "\"abstrato|Gêiser! Quando borbulhar, fica em cima que ele te joga lá no alto!|auto\""
+							}
+						}
+					],
+					"sid": 238678191589674
+				}
+			],
+			"sid": 475856576993338
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-crosta",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 157535675725925
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 101575473740852,
+							"parameters": {
+								"key": "\"rg6-crosta-1\"",
+								"value": "\"abstrato|Essas pedras afundam! Pisou, pulou! Não para pra pensar!|auto\""
+							}
+						}
+					],
+					"sid": 390628747209272
+				}
+			],
+			"sid": 152596333511281
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-vila",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 910260338119804
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 607729664451196,
+							"parameters": {
+								"key": "\"rg6-vila-1\"",
+								"value": "\"morador|Psiu! Não olha pro espetinho. É o meu primo.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 775121419453778,
+							"parameters": {
+								"key": "\"rg6-vila-2\"",
+								"value": "\"abstrato|Pra que esquentar tanto esse vulcão?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 215972220413882,
+							"parameters": {
+								"key": "\"rg6-vila-3\"",
+								"value": "\"morador|Pra secar as caixas de energia antes do barco. Umidade estraga a alegria.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 817809469422189,
+							"parameters": {
+								"key": "\"rg6-vila-4\"",
+								"value": "\"morador|Quem manda aqui é a Malagueta. Era dublê de incêndio. Agora é o incêndio.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 308971531161506,
+							"parameters": {
+								"key": "\"rg6-vila-5\"",
+								"value": "\"morador|O caminho é por dentro. Sobe a chaminé e não olha pra baixo.\""
+							}
+						}
+					],
+					"sid": 129497432391206
+				}
+			],
+			"sid": 118142806368312
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-sobe",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 748961512966680
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 614847250943765,
+							"parameters": {
+								"key": "\"rg6-sobe-1\"",
+								"value": "\"abstrato|A LAVA TÁ SUBINDO! SOBE! SOBE! SOBE!|auto\""
+							}
+						}
+					],
+					"sid": 257184531950288
+				}
+			],
+			"sid": 981487529369793
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-cratera",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 285858404330717
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 797934392834375,
+							"parameters": {
+								"key": "\"rg6-cratera-1\"",
+								"value": "\"abstrato|Ufa. Eu olhei pra baixo. Não recomendo.|auto\""
+							}
+						}
+					],
+					"sid": 189134839318691
+				}
+			],
+			"sid": 178841901908384
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-chuva",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 708448132283469
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 758750534104051,
+							"parameters": {
+								"key": "\"rg6-chuva-1\"",
+								"value": "\"abstrato|Agora chove PEDRA. O clima dessa ilha é uma ofensa pessoal.|auto\""
+							}
+						}
+					],
+					"sid": 625909681762829
+				}
+			],
+			"sid": 211266740963975
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-horda",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 467688679317631
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 346146663781888,
+							"parameters": {
+								"key": "\"rg6-horda-1\"",
+								"value": "\"abstrato|Pimentinhas! São pequenas, mas ardem! Dá rasteira nelas!|auto\""
+							}
+						}
+					],
+					"sid": 575494897017336
+				}
+			],
+			"sid": 462573252313130
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-malagueta",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 939393884117271
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 649484107045877,
+							"parameters": {
+								"key": "\"rg6-malagueta-1\"",
+								"value": "\"malagueta|Olha só. Um magrelo sem camisa e uma mancha falante.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 759655702978443,
+							"parameters": {
+								"key": "\"rg6-malagueta-2\"",
+								"value": "\"abstrato|Eu sou um ABSTRATO, com licença.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 219370856459466,
+							"parameters": {
+								"key": "\"rg6-malagueta-3\"",
+								"value": "\"malagueta|A Chica me pediu uma coisa só: ninguém chega no porto. NINGUÉM.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 187944216933078,
+							"parameters": {
+								"key": "\"rg6-malagueta-4\"",
+								"value": "\"malagueta|Eu sou a MALAGUETA! Gente grande já chorou só de me ver no prato!\""
+							}
+						}
+					],
+					"sid": 978209707656496
+				}
+			],
+			"sid": 921944717369096
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg6-fim",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 601750607253454
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 202045551596170,
+							"parameters": {
+								"key": "\"rg6-fim-1\"",
+								"value": "\"malagueta|Apagou. Meu foguinho... apagou.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 490179227638876,
+							"parameters": {
+								"key": "\"rg6-fim-2\"",
+								"value": "\"abstrato|Por que tu defende a Chica assim?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 102888036363734,
+							"parameters": {
+								"key": "\"rg6-fim-3\"",
+								"value": "\"malagueta|Todo mundo que me prova sai correndo. Ela foi a única que ficou.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 392825688817309,
+							"parameters": {
+								"key": "\"rg6-fim-4\"",
+								"value": "\"malagueta|Mas ela não canta mais. O Picareta trocou a voz dela por um carimbo de aprovado.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 917109735105102,
+							"parameters": {
+								"key": "\"rg6-fim-5\"",
+								"value": "\"abstrato|A gente vai buscar essa voz. E o teu foguinho já tá voltando, olha.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 616322678041326,
+							"parameters": {
+								"key": "\"rg6-fim-6\"",
+								"value": "\"malagueta|...Vão pro porto. E se ela gritar, não é raiva. É saudade do palco.\""
+							}
+						}
+					],
+					"sid": 722428788690108
+				}
+			],
+			"sid": 857910723536512
+		},
+		{
+			"eventType": "comment",
+			"text": "FASE 1-4, CEMITÉRIO DA HORA EXTRA"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg7-entrada",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 592558222156794
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 707842227536425,
+							"parameters": {
+								"key": "\"rg7-entrada-1\"",
+								"value": "\"abstrato|A Chica falou que as caixas vêm pra cá. Que ilha... acolhedora.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 956796245911381,
+							"parameters": {
+								"key": "\"rg7-entrada-2\"",
+								"value": "\"abstrato|Olha a placa: DEIXE O PESCOÇO. Eu nem tenho pescoço!\""
+							}
+						}
+					],
+					"sid": 690591630251905
+				}
+			],
+			"sid": 427460388318711
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg7-zumbi",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 365847328096269
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 751473023723222,
+							"parameters": {
+								"key": "\"rg7-zumbi-1\"",
+								"value": "\"abstrato|A terra tá mexendo... SÃO ZUMBIS! E de GRAVATA!|auto\""
+							}
+						}
+					],
+					"sid": 540403438185879
+				}
+			],
+			"sid": 158553784808885
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg7-brejo",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 979893259182783
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 680620179232150,
+							"parameters": {
+								"key": "\"rg7-brejo-1\"",
+								"value": "\"abstrato|Os caixões boiam! Pula neles. E pede desculpa pra quem tá dentro.|auto\""
+							}
+						}
+					],
+					"sid": 911709696314544
+				}
+			],
+			"sid": 959389394030387
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg7-raio",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 763865901549629
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 925561794177178,
+							"parameters": {
+								"key": "\"rg7-raio-1\"",
+								"value": "\"abstrato|Raio! Quando o chão brilhar, SAI de cima!|auto\""
+							}
+						}
+					],
+					"sid": 434061840973329
+				}
+			],
+			"sid": 546323634879689
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg7-vila",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 827400164668696
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 176597199806362,
+							"parameters": {
+								"key": "\"rg7-vila-1\"",
+								"value": "\"morador|Boa noite! Eu morri em 1987 e ainda bato ponto.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 399227941027364,
+							"parameters": {
+								"key": "\"rg7-vila-2\"",
+								"value": "\"abstrato|Mas... por que tu ainda trabalha?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 153377494951678,
+							"parameters": {
+								"key": "\"rg7-vila-3\"",
+								"value": "\"morador|O contrato diz ATÉ QUE A MORTE NOS SEPARE. A gente morreu. Ninguém separou.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 311413473943627,
+							"parameters": {
+								"key": "\"rg7-vila-4\"",
+								"value": "\"morador|Os ratos encaixotam a alegria na fábrica. O dono é o Vampiro. Só sai de noite.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 544321474102263,
+							"parameters": {
+								"key": "\"rg7-vila-5\"",
+								"value": "\"morador|Cuidado com o Coveiro. Quem ele enterra, ele desenterra segunda às seis.\""
+							}
+						}
+					],
+					"sid": 416089224486493
+				}
+			],
+			"sid": 935987342720712
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg7-fantasma",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 349614519449259
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 432273549893718,
+							"parameters": {
+								"key": "\"rg7-fantasma-1\"",
+								"value": "\"abstrato|Fantasmas! Eles só chegam perto quando tu NÃO tá olhando!|auto\""
+							}
+						}
+					],
+					"sid": 629491937537752
+				}
+			],
+			"sid": 510474188804130
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg7-ratos",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 903859546725075
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 831446579269866,
+							"parameters": {
+								"key": "\"rg7-ratos-1\"",
+								"value": "\"abstrato|Tá ouvindo esse barulhinho? É uma BOIADA DE RATO! Sobe ou dá rasteira!|auto\""
+							}
+						}
+					],
+					"sid": 711145143465708
+				}
+			],
+			"sid": 812016599734523
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg7-coveiro",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 870360870601653
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 855370545453554,
+							"parameters": {
+								"key": "\"rg7-coveiro-1\"",
+								"value": "\"coveiro|Horário de visita: nunca. Horário de entrada: já.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 801184667657480,
+							"parameters": {
+								"key": "\"rg7-coveiro-2\"",
+								"value": "\"abstrato|A gente só quer passar pra fábrica.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 970302570948988,
+							"parameters": {
+								"key": "\"rg7-coveiro-3\"",
+								"value": "\"coveiro|Passar, passa. Sair, ninguém sai. Aqui NINGUÉM se aposenta.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 913156385222723,
+							"parameters": {
+								"key": "\"rg7-coveiro-4\"",
+								"value": "\"coveiro|Sou O COVEIRO. Vou te fazer uma cova com vista pro escritório.\""
+							}
+						}
+					],
+					"sid": 885389081243033
+				}
+			],
+			"sid": 974028143585687
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg7-fim",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 900262998381036
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 242543659424629,
+							"parameters": {
+								"key": "\"rg7-fim-1\"",
+								"value": "\"coveiro|Minhas costas... quatrocentos anos cavando...\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 368362042469271,
+							"parameters": {
+								"key": "\"rg7-fim-2\"",
+								"value": "\"abstrato|E tu? Quando é que TU se aposenta?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 512417323799294,
+							"parameters": {
+								"key": "\"rg7-fim-3\"",
+								"value": "\"coveiro|...Ninguém nunca me perguntou isso.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 539347904406808,
+							"parameters": {
+								"key": "\"rg7-fim-4\"",
+								"value": "\"coveiro|O Vampiro prometeu minhas férias em 1622. Diz que tá processando.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 875045842110396,
+							"parameters": {
+								"key": "\"rg7-fim-5\"",
+								"value": "\"abstrato|Larga a pá, moço. Deita um pouco. Tem bastante lugar.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 606599243973344,
+							"parameters": {
+								"key": "\"rg7-fim-6\"",
+								"value": "\"coveiro|A porta da fábrica fica aberta. Mas cuidado com a cozinha. O chefe de lá... COZINHA.\""
+							}
+						}
+					],
+					"sid": 260405796029540
+				}
+			],
+			"sid": 495895853187133
+		},
+		{
+			"eventType": "comment",
+			"text": "FASE 2-4, FÁBRICA DE ALEGRIA ENLATADA"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-entrada",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 435222279670300
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 821575442989550,
+							"parameters": {
+								"key": "\"rg8-entrada-1\"",
+								"value": "\"abstrato|Então é aqui que encaixotam a alegria do povo.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 962259753064464,
+							"parameters": {
+								"key": "\"rg8-entrada-2\"",
+								"value": "\"morador|GREVE! GREVE! A gente encaixota sorriso o dia todo e recebe em farelo!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 421802145410366,
+							"parameters": {
+								"key": "\"rg8-entrada-3\"",
+								"value": "\"morador|O Chefe fica na cozinha, lá no topo. Só tem um caminho: PRA CIMA.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 186362164152268,
+							"parameters": {
+								"key": "\"rg8-entrada-4\"",
+								"value": "\"abstrato|Escada: segura W (ou seta pra cima). Espaço pula fora dela.\""
+							}
+						}
+					],
+					"sid": 845962838127202
+				}
+			],
+			"sid": 902490561495674
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-caixas",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 478846397675594
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 430726759051810,
+							"parameters": {
+								"key": "\"rg8-caixas-1\"",
+								"value": "\"abstrato|Caixa no caminho? Atira ou dá rasteira que ela vira palito.|auto\""
+							}
+						}
+					],
+					"sid": 581304033424182
+				}
+			],
+			"sid": 962250176138849
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-vapor",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 294549127041124
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 960901998664141,
+							"parameters": {
+								"key": "\"rg8-vapor-1\"",
+								"value": "\"abstrato|Esse vapor sobe forte. Entra nele que a gente vai junto!|auto\""
+							}
+						}
+					],
+					"sid": 496798352095690
+				}
+			],
+			"sid": 337982940856662
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-prensa",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 948202746151488
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 784406567104569,
+							"parameters": {
+								"key": "\"rg8-prensa-1\"",
+								"value": "\"abstrato|Máquina de carimbar. Espera ela subir e CORRE!|auto\""
+							}
+						}
+					],
+					"sid": 865017715004012
+				}
+			],
+			"sid": 452906340085223
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-queijo",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 974602513722098
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 192160114419190,
+							"parameters": {
+								"key": "\"rg8-queijo-1\"",
+								"value": "\"abstrato|Rampa... queijo rolando... eu já vi isso num fliperama. PULA!|auto\""
+							}
+						}
+					],
+					"sid": 875569345884440
+				}
+			],
+			"sid": 775157931253495
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-garra",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 482232319632364
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 552861399178968,
+							"parameters": {
+								"key": "\"rg8-garra-1\"",
+								"value": "\"abstrato|As garras aguentam a gente. Eu acho. Sobe!|auto\""
+							}
+						}
+					],
+					"sid": 954272640651126
+				}
+			],
+			"sid": 924439017389484
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-refeitorio",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 876462685025930
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 312012211731381,
+							"parameters": {
+								"key": "\"rg8-refeitorio-1\"",
+								"value": "\"morador|Shhh. Aqui é o refeitório. Hoje tem sopa de alegria. De novo.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 885593512613936,
+							"parameters": {
+								"key": "\"rg8-refeitorio-2\"",
+								"value": "\"abstrato|Vocês COMEM a alegria das pessoas?\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 985255800216579,
+							"parameters": {
+								"key": "\"rg8-refeitorio-3\"",
+								"value": "\"morador|A gente não! Só o Chefe prova. E o Vampiro toma o resto num canudinho.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 520710634234086,
+							"parameters": {
+								"key": "\"rg8-refeitorio-4\"",
+								"value": "\"morador|O que sobra vai pra ilha 5, num carimbo escrito PICARETA.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 159768373172502,
+							"parameters": {
+								"key": "\"rg8-refeitorio-5\"",
+								"value": "\"abstrato|Eu sabia! Bora desligar esse fogão.\""
+							}
+						}
+					],
+					"sid": 160610678247154
+				}
+			],
+			"sid": 409338558734451
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-chuva",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 390358790340101
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 530106752792425,
+							"parameters": {
+								"key": "\"rg8-chuva-1\"",
+								"value": "\"abstrato|Tão jogando caixa lá de cima! Olho no teto!|auto\""
+							}
+						}
+					],
+					"sid": 306844349334261
+				}
+			],
+			"sid": 737452502755083
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-muralha",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 571028201211050
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 642334044082423,
+							"parameters": {
+								"key": "\"rg8-muralha-1\"",
+								"value": "\"abstrato|Isso é uma parede de CAIXAS? Tá. Quebra TUDO.|auto\""
+							}
+						}
+					],
+					"sid": 769369896539988
+				}
+			],
+			"sid": 724155572198682
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-ratao",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 275677850043420
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 699648505537764,
+							"parameters": {
+								"key": "\"rg8-ratao-1\"",
+								"value": "\"ratao|QUEM ENTROU NA MINHA COZINHA SEM TOUCA?!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 895423618074123,
+							"parameters": {
+								"key": "\"rg8-ratao-2\"",
+								"value": "\"abstrato|Eu nem tenho cabelo!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 414164681637590,
+							"parameters": {
+								"key": "\"rg8-ratao-3\"",
+								"value": "\"ratao|A sopa do patrão leva três xícaras de riso e uma pitada de infância.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 608992952608017,
+							"parameters": {
+								"key": "\"rg8-ratao-4\"",
+								"value": "\"ratao|Só falta uma coisa... CARNE DE VENYMAR!\""
+							}
+						}
+					],
+					"sid": 118396606372834
+				}
+			],
+			"sid": 691325940764101
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA rg8-fim",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 205418398631639
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 987475831420860,
+							"parameters": {
+								"key": "\"rg8-fim-1\"",
+								"value": "\"ratao|Minha sopa... minha panela de estimação...\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 987100625625529,
+							"parameters": {
+								"key": "\"rg8-fim-2\"",
+								"value": "\"abstrato|Por que tu cozinha pra ele? Ninguém nem te elogia!\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 991555332190694,
+							"parameters": {
+								"key": "\"rg8-fim-3\"",
+								"value": "\"ratao|...Uma vez ele disse que tava COMÍVEL. Eu chorei três dias.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 754684920404841,
+							"parameters": {
+								"key": "\"rg8-fim-4\"",
+								"value": "\"ratao|Leva a chave do castelo. O Vampiro acorda quando a sopa atrasa.\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Dictionary",
+							"sid": 192635277554094,
+							"parameters": {
+								"key": "\"rg8-fim-5\"",
+								"value": "\"abstrato|E a sopa atrasou. Ótimo. Ele vai tá de MAU humor.\""
+							}
+						}
+					],
+					"sid": 259252142469260
+				}
+			],
+			"sid": 596904832699284
 		}
 	],
 	"sid": 881298854236845

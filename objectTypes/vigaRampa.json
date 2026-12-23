@@ -1,0 +1,94 @@
+{
+	"name": "vigaRampa",
+	"plugin-id": "Sprite",
+	"sid": 885180624901012,
+	"isGlobal": false,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "solid",
+			"name": "Solid",
+			"sid": 722369546577153
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 292,
+						"height": 60,
+						"originX": 0.00684931506849315,
+						"originY": 0.6333333333333333,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 100000590,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": "",
+						"collisionPoly": {
+							"points": [
+								0.00685,
+								0.63333,
+								0.99315,
+								0.03333,
+								0.99315,
+								0.36667,
+								0.00685,
+								0.96667
+							]
+						}
+					}
+				],
+				"sid": 271542931664065,
+				"name": "sobe",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			},
+			{
+				"frames": [
+					{
+						"width": 292,
+						"height": 60,
+						"originX": 0.00684931506849315,
+						"originY": 0.03333333333333333,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 100000591,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": "",
+						"collisionPoly": {
+							"points": [
+								0.00685,
+								0.03333,
+								0.99315,
+								0.63333,
+								0.99315,
+								0.96667,
+								0.00685,
+								0.36667
+							]
+						}
+					}
+				],
+				"sid": 997441526647594,
+				"name": "desce",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			}
+		],
+		"subfolders": []
+	}
+}

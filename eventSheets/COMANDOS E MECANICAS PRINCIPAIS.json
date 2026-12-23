@@ -4287,11 +4287,71 @@
 												{
 													"id": "compare-two-values",
 													"objectClass": "System",
-													"sid": 182992257088458,
+													"sid": 264457271086733,
 													"parameters": {
 														"first-value": "LayoutName",
 														"comparison": 1,
 														"second-value": "\"fase 2-1\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 788664460649413,
+													"parameters": {
+														"first-value": "LayoutName",
+														"comparison": 1,
+														"second-value": "\"fase 2-4\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 739608001141713,
+													"parameters": {
+														"first-value": "LayoutName",
+														"comparison": 1,
+														"second-value": "\"fase 1-4\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 159478975485704,
+													"parameters": {
+														"first-value": "LayoutName",
+														"comparison": 1,
+														"second-value": "\"fase 2-3\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 111437352978689,
+													"parameters": {
+														"first-value": "LayoutName",
+														"comparison": 1,
+														"second-value": "\"fase 1-3\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 462318285725021,
+													"parameters": {
+														"first-value": "LayoutName",
+														"comparison": 1,
+														"second-value": "\"fase 2-2\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 497518604233825,
+													"parameters": {
+														"first-value": "LayoutName",
+														"comparison": 1,
+														"second-value": "\"fase 1-2\""
 													}
 												},
 												{
@@ -8816,11 +8876,71 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 747179321148856,
+									"sid": 224380810961786,
 									"parameters": {
 										"first-value": "LayoutName",
 										"comparison": 1,
 										"second-value": "\"fase 2-1\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 732926014827890,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"fase 2-4\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 818773370317910,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"fase 1-4\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 343690661574439,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"fase 2-3\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 575222741901064,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"fase 1-3\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 763699132334243,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"fase 2-2\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 631164436769682,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"fase 1-2\""
 									}
 								}
 							],
@@ -8831,7 +8951,7 @@
 									"sid": 409567028133329,
 									"parameters": {
 										"variable": "faseLiberada",
-										"value": "min(7, max(faseLiberada, int(right(LayoutName, 1)) + 3))"
+										"value": "max(faseLiberada, int(tokenat(\"4|7|10|13|13\", int(right(LayoutName, 1)) - 1, \"|\")))"
 									}
 								}
 							],

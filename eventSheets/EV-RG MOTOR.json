@@ -25,7 +25,7 @@
 			"comment": "0 a pe, 1 no carrinho, 2 voando pra fora",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 438071864523346
+			"sid": 504966092250428
 		},
 		{
 			"eventType": "variable",
@@ -35,7 +35,7 @@
 			"comment": "1 = a fase manda na camera (camFX, camFY, camFZ)",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 423135492511911
+			"sid": 597471188288042
 		},
 		{
 			"eventType": "variable",
@@ -45,7 +45,7 @@
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 854109525403626
+			"sid": 143861846417867
 		},
 		{
 			"eventType": "variable",
@@ -55,7 +55,7 @@
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 106275891591881
+			"sid": 573260548829371
 		},
 		{
 			"eventType": "variable",
@@ -65,7 +65,7 @@
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
-			"sid": 865357619842832
+			"sid": 279430312354184
 		},
 		{
 			"eventType": "variable",
@@ -437,7 +437,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 536810145080856,
+							"sid": 562818836035878,
 							"parameters": {
 								"variable": "emCarrinho",
 								"value": "0"
@@ -446,7 +446,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 175554576166929,
+							"sid": 858082862173833,
 							"parameters": {
 								"variable": "camForca",
 								"value": "0"
@@ -1036,6 +1036,16 @@
 										"comparison": 2,
 										"x-co-ordinate": "rgCheckpointX - 300"
 									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 350700058135343,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"fase 2-4\""
+									}
 								}
 							],
 							"actions": [
@@ -1566,7 +1576,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 915552188207446,
+							"sid": 781742217342007,
 							"parameters": {
 								"variable": "camForca",
 								"comparison": 0,
@@ -1578,7 +1588,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 391266347440283,
+							"sid": 654774842140221,
 							"parameters": {
 								"variable": "camAX",
 								"value": "camFX"
@@ -1587,7 +1597,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 156758937856013,
+							"sid": 248844089079783,
 							"parameters": {
 								"variable": "camAY",
 								"value": "camFY"
@@ -1596,14 +1606,14 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 299474540925270,
+							"sid": 749598306895802,
 							"parameters": {
 								"variable": "camAZ",
 								"value": "camFZ"
 							}
 						}
 					],
-					"sid": 286846769399246
+					"sid": 776512049648132
 				},
 				{
 					"eventType": "block",
@@ -1993,6 +2003,16 @@
 								"comparison": 4,
 								"x-co-ordinate": "rgCheckpointX"
 							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 322288925861889,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-4\""
+							}
 						}
 					],
 					"actions": [
@@ -2079,6 +2099,16 @@
 								"animation": "\"ativando\""
 							},
 							"isInverted": true
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 971742344443961,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-4\""
+							}
 						}
 					],
 					"actions": [
@@ -2336,7 +2366,7 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 700470398367538,
+									"sid": 168520814332267,
 									"parameters": {
 										"variable": "emCarrinho",
 										"comparison": 0,
@@ -7616,9 +7646,60 @@
 					],
 					"actions": [
 						{
+							"id": "set-instvar-value",
+							"objectClass": "miniRoxo",
+							"sid": 874229441060155,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "0"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "miniRoxo",
+							"sid": 618679437158402
+						}
+					],
+					"sid": 493179393003630
+				},
+				{
+					"eventType": "comment",
+					"text": "o bichinho da rasteira voa girando tanto na rasteira quanto no tiro, no especial e no raio"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "miniRoxo",
+							"sid": 946660407450794
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "miniRoxo",
+							"sid": 284530157876984,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 3,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 566665449769749,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
 							"id": "create-object",
 							"objectClass": "System",
-							"sid": 774422549774397,
+							"sid": 398193353743486,
 							"parameters": {
 								"object-to-create": "corpoInimigo",
 								"layer": "\"frente\"",
@@ -7631,7 +7712,7 @@
 						{
 							"id": "set-animation",
 							"objectClass": "corpoInimigo",
-							"sid": 127327592566309,
+							"sid": 263756207727987,
 							"parameters": {
 								"animation": "\"roxo\"",
 								"from": "beginning"
@@ -7640,7 +7721,7 @@
 						{
 							"id": "set-animation-frame",
 							"objectClass": "corpoInimigo",
-							"sid": 267525366946062,
+							"sid": 983184534917323,
 							"parameters": {
 								"frame-number": "0"
 							}
@@ -7648,7 +7729,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "corpoInimigo",
-							"sid": 633975967558333,
+							"sid": 376108484923910,
 							"parameters": {
 								"instance-variable": "vx",
 								"value": "((miniRoxo.X < player.X) ? -1 : 1) * random(420, 640)"
@@ -7657,7 +7738,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "corpoInimigo",
-							"sid": 159775888333894,
+							"sid": 566936883186140,
 							"parameters": {
 								"instance-variable": "vy",
 								"value": "random(-1150, -900)"
@@ -7666,7 +7747,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "corpoInimigo",
-							"sid": 938082858014266,
+							"sid": 463498831874042,
 							"parameters": {
 								"instance-variable": "giro",
 								"value": "sign(Self.vx) * random(380, 700)"
@@ -7675,7 +7756,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "corpoInimigo",
-							"sid": 816585205237278,
+							"sid": 921606652171526,
 							"parameters": {
 								"instance-variable": "tempo",
 								"value": "0"
@@ -7684,7 +7765,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "corpoInimigo",
-							"sid": 642166468291908,
+							"sid": 756732676408940,
 							"parameters": {
 								"instance-variable": "soltou",
 								"value": "0"
@@ -7693,7 +7774,7 @@
 						{
 							"id": "add-to-eventvar",
 							"objectClass": "System",
-							"sid": 581156845541435,
+							"sid": 412186925545388,
 							"parameters": {
 								"variable": "combo",
 								"value": "1"
@@ -7702,7 +7783,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 530540617439191,
+							"sid": 590143057179444,
 							"parameters": {
 								"variable": "comboTempo",
 								"value": "4"
@@ -7711,7 +7792,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 407278333055063,
+							"sid": 950376572666048,
 							"parameters": {
 								"variable": "comboPop",
 								"value": "1"
@@ -7720,7 +7801,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 456006199631235,
+							"sid": 724864556121245,
 							"parameters": {
 								"variable": "comboMax",
 								"value": "max(comboMax, combo)"
@@ -7729,7 +7810,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 469585587976776,
+							"sid": 990179975739612,
 							"parameters": {
 								"variable": "camTremor",
 								"value": "max(camTremor, 9)"
@@ -7738,7 +7819,7 @@
 						{
 							"id": "play",
 							"objectClass": "Audio",
-							"sid": 307185863468890,
+							"sid": 410042556865060,
 							"parameters": {
 								"audio-file": "hit mini roxos",
 								"loop": "not-looping",
@@ -7748,20 +7829,15 @@
 							}
 						},
 						{
-							"id": "destroy",
-							"objectClass": "miniRoxo",
-							"sid": 618679437158402
-						},
-						{
 							"callFunction": "hit stop",
-							"sid": 504121979709345,
+							"sid": 549901763384382,
 							"parameters": [
 								"0.05",
 								"0.05"
 							]
 						}
 					],
-					"sid": 493179393003630
+					"sid": 405492815070322
 				}
 			],
 			"sid": 990977464740319
@@ -7926,9 +8002,279 @@
 								"animation": "\"chiado\"",
 								"from": "beginning"
 							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "tvPicareta",
+							"sid": 941096943130989,
+							"parameters": {
+								"frame-number": "int(time * 20) % 16"
+							}
 						}
 					],
 					"sid": 932639448507316
+				},
+				{
+					"eventType": "comment",
+					"text": "tiro na TV: chia e solta faisca. A bala atravessa, pra TV nao virar escudo de guarda"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "balaPlayer",
+							"sid": 795817388721558,
+							"parameters": {
+								"object": "tvPicareta"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tvPicareta",
+							"sid": 570338149397056,
+							"parameters": {
+								"instance-variable": "chiando",
+								"value": "0.6"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 473394196983050,
+							"parameters": {
+								"audio-file": "acertar dano no mini boss",
+								"loop": "not-looping",
+								"volume": "audioSfx - 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 882164463294728,
+							"parameters": {
+								"variable": "faiscaX",
+								"value": "tvPicareta.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 114432826031365,
+							"parameters": {
+								"variable": "faiscaY",
+								"value": "balaPlayer.Y"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 998510960746720,
+							"parameters": {
+								"variable": "faiscaN",
+								"value": "5"
+							}
+						}
+					],
+					"sid": 257393295395942
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "balaPlayer",
+							"sid": 714642195849411,
+							"parameters": {
+								"object": "tvQuebrada"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 584632902314902,
+							"parameters": {
+								"audio-file": "acertar dano no mini boss",
+								"loop": "not-looping",
+								"volume": "audioSfx - 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 665166279966195,
+							"parameters": {
+								"variable": "faiscaX",
+								"value": "tvQuebrada.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 265018836002928,
+							"parameters": {
+								"variable": "faiscaY",
+								"value": "balaPlayer.Y"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 778701588941618,
+							"parameters": {
+								"variable": "faiscaN",
+								"value": "5"
+							}
+						}
+					],
+					"sid": 608367067325974
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tvPicareta",
+							"sid": 905360690905200,
+							"parameters": {
+								"instance-variable": "chiando",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "tvPicareta",
+							"sid": 935812978153418,
+							"parameters": {
+								"instance-variable": "chiando",
+								"value": "dt"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "tvPicareta",
+							"sid": 631353933923599,
+							"parameters": {
+								"animation": "\"chiado\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "tvPicareta",
+							"sid": 689584395597639,
+							"parameters": {
+								"frame-number": "int(time * 20) % 16"
+							}
+						}
+					],
+					"sid": 676837971464120
+				},
+				{
+					"eventType": "comment",
+					"text": "ferro grande segura a bala"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "balaPlayer",
+							"sid": 569007047872955,
+							"parameters": {
+								"object": "bolaDeDemolicao"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "balaPlayer",
+							"sid": 100349023033277
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 479958286344323,
+							"parameters": {
+								"audio-file": "acertar dano no mini boss",
+								"loop": "not-looping",
+								"volume": "audioSfx - 2",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 521041810237463
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "balaPlayer",
+							"sid": 565857071890124,
+							"parameters": {
+								"object": "escavadeira"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "balaPlayer",
+							"sid": 289607477009419
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 141695553818259,
+							"parameters": {
+								"audio-file": "acertar dano no mini boss",
+								"loop": "not-looping",
+								"volume": "audioSfx - 2",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 388893911851038
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "balaPlayer",
+							"sid": 228885560117375,
+							"parameters": {
+								"object": "arbusto"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "arbusto",
+							"sid": 217850721581212,
+							"parameters": {
+								"animation": "\"mexendo\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 122028769491137
 				}
 			],
 			"sid": 587491467498266
@@ -8244,6 +8590,14 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 361558875363223,
+							"parameters": {
+								"object": "arbusto"
+							}
+						},
+						{
 							"id": "is-animation-playing",
 							"objectClass": "arbusto",
 							"sid": 505754964295866,
@@ -8259,6 +8613,16 @@
 								"object": "player"
 							},
 							"isInverted": true
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 735604705895300,
+							"parameters": {
+								"first-value": "arbusto.AnimationFrame",
+								"comparison": 5,
+								"second-value": "15"
+							}
 						}
 					],
 					"actions": [

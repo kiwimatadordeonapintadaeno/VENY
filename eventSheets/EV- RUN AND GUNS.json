@@ -109,11 +109,71 @@
 						{
 							"id": "compare-two-values",
 							"objectClass": "System",
-							"sid": 939526728321568,
+							"sid": 178819727628239,
 							"parameters": {
 								"first-value": "LayoutName",
 								"comparison": 1,
 								"second-value": "\"fase 2-1\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 786207417944108,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-4\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 392058461858613,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 1-4\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 652044726099428,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-3\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 653516970670306,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 1-3\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 684713142101429,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-2\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 406965377739449,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 1-2\""
 							}
 						}
 					],
@@ -1058,18 +1118,6 @@
 								"variable": "rgPegos",
 								"value": "rgPegos & \"m\" & round(moedaSimples.X) & \"|\""
 							}
-						},
-						{
-							"id": "play",
-							"objectClass": "Audio",
-							"sid": 240129516232736,
-							"parameters": {
-								"audio-file": "placa 1 som",
-								"loop": "not-looping",
-								"volume": "audioSfx - 4",
-								"stereo-pan": "0",
-								"tag-optional": "\"sfx\""
-							}
 						}
 					],
 					"sid": 702603267809682
@@ -1177,18 +1225,6 @@
 							"parameters": {
 								"variable": "rgPegos",
 								"value": "rgPegos & \"m\" & round(moedaGrande.X) & \"|\""
-							}
-						},
-						{
-							"id": "play",
-							"objectClass": "Audio",
-							"sid": 259540690426920,
-							"parameters": {
-								"audio-file": "placa 1 som",
-								"loop": "not-looping",
-								"volume": "audioSfx - 4",
-								"stereo-pan": "0",
-								"tag-optional": "\"sfx\""
 							}
 						}
 					],
@@ -3277,11 +3313,71 @@
 						{
 							"id": "compare-two-values",
 							"objectClass": "System",
-							"sid": 796143056063973,
+							"sid": 941757746671311,
 							"parameters": {
 								"first-value": "LayoutName",
 								"comparison": 1,
 								"second-value": "\"fase 2-1\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 248597637256214,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-4\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 386760738794228,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 1-4\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 691858326666689,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-3\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 713917271648813,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 1-3\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 381282325063006,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 2-2\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 390561081930310,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 1,
+								"second-value": "\"fase 1-2\""
 							}
 						},
 						{

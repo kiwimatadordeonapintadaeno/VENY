@@ -1,0 +1,190 @@
+{
+	"name": "caixoteFabrica",
+	"plugin-id": "Sprite",
+	"sid": 568197261417216,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "vida",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 480302469939995
+		},
+		{
+			"name": "cai",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 206630602863030
+		},
+		{
+			"name": "moeda",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 712010774008812
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "solid",
+			"name": "Solid",
+			"sid": 879755290812885
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 52,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.9615384615384616,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 100000480,
+						"collisionPoly": {
+							"points": [
+								0.05769,
+								0.05769,
+								0.94231,
+								0.05769,
+								0.94231,
+								0.96154,
+								0.05769,
+								0.96154
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 116952097354869,
+				"name": "orbe",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			},
+			{
+				"frames": [
+					{
+						"width": 52,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.9615384615384616,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 100000481,
+						"collisionPoly": {
+							"points": [
+								0.05769,
+								0.05769,
+								0.94231,
+								0.05769,
+								0.94231,
+								0.96154,
+								0.05769,
+								0.96154
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 391549193525174,
+				"name": "xis",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			},
+			{
+				"frames": [
+					{
+						"width": 52,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.9615384615384616,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 100000482,
+						"collisionPoly": {
+							"points": [
+								0.05769,
+								0.05769,
+								0.94231,
+								0.05769,
+								0.94231,
+								0.96154,
+								0.05769,
+								0.96154
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 725130321430444,
+				"name": "texto",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			},
+			{
+				"frames": [
+					{
+						"width": 52,
+						"height": 52,
+						"originX": 0.5,
+						"originY": 0.9615384615384616,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 100000483,
+						"collisionPoly": {
+							"points": [
+								0.05769,
+								0.05769,
+								0.94231,
+								0.05769,
+								0.94231,
+								0.96154,
+								0.05769,
+								0.96154
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 277798573634905,
+				"name": "quebrado",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			}
+		],
+		"subfolders": []
+	}
+}

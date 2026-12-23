@@ -7,6 +7,36 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "faiscaX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 397716129519494
+		},
+		{
+			"eventType": "variable",
+			"name": "faiscaY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 417069188492220
+		},
+		{
+			"eventType": "variable",
+			"name": "faiscaN",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 490357582938618
+		},
+		{
+			"eventType": "variable",
 			"name": "combo",
 			"type": "number",
 			"initialValue": "0",
@@ -300,7 +330,7 @@
 							"sid": 303332573321000,
 							"parameters": {
 								"variable": "partCor",
-								"value": "((corpoInimigo.AnimationName = \"guarda\") | (corpoInimigo.AnimationName = \"drone\")) ? 4 : 0"
+								"value": "((corpoInimigo.AnimationName = \"guarda\") | (corpoInimigo.AnimationName = \"estivador\") | (corpoInimigo.AnimationName = \"chaveiro\") | (corpoInimigo.AnimationName = \"helice\") | (corpoInimigo.AnimationName = \"zumbi\") | (corpoInimigo.AnimationName = \"vigia\") | (corpoInimigo.AnimationName = \"fantasma\") | (corpoInimigo.AnimationName = \"morcego\") | (corpoInimigo.AnimationName = \"amianto\") | (corpoInimigo.AnimationName = \"milho\") | (corpoInimigo.AnimationName = \"pimentinha\") | (corpoInimigo.AnimationName = \"brasinha\") | (corpoInimigo.AnimationName = \"praia\") | (corpoInimigo.AnimationName = \"surfista\") | (corpoInimigo.AnimationName = \"abacaxi\") | (corpoInimigo.AnimationName = \"gaivota\") | (corpoInimigo.AnimationName = \"punk\") | (corpoInimigo.AnimationName = \"cana\") | (corpoInimigo.AnimationName = \"entrega\") | (corpoInimigo.AnimationName = \"bandido\") | (corpoInimigo.AnimationName = \"dinamiteiro\") | (corpoInimigo.AnimationName = \"urubu\") | (corpoInimigo.AnimationName = \"drone\")) ? 4 : 0"
 							}
 						},
 						{
@@ -482,6 +512,272 @@
 						}
 					],
 					"sid": 781451446251782
+				},
+				{
+					"eventType": "comment",
+					"text": "toda bala que bate em alguma coisa solta faisca (as que so sairam da tela nao)"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "balaPlayer",
+							"sid": 839562359655672
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 208109323752856,
+							"parameters": {
+								"variable": "rgPronto",
+								"comparison": 5,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 444797398289360,
+							"parameters": {
+								"first-value": "abs(balaPlayer.X - scrollx)",
+								"comparison": 2,
+								"second-value": "1000"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 343452120261395,
+							"parameters": {
+								"first-value": "abs(balaPlayer.Y - scrolly)",
+								"comparison": 2,
+								"second-value": "700"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 899869786664887,
+							"parameters": {
+								"variable": "faiscaX",
+								"value": "balaPlayer.X - cos(balaPlayer.Angle) * 16"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 190227660146165,
+							"parameters": {
+								"variable": "faiscaY",
+								"value": "balaPlayer.Y - sin(balaPlayer.Angle) * 16"
+							}
+						}
+					],
+					"sid": 524422820967358,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 546184047585029,
+									"parameters": {
+										"count": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 816450336763277,
+									"parameters": {
+										"object-to-create": "particula",
+										"layer": "\"frente\"",
+										"x": "faiscaX",
+										"y": "faiscaY",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "particula",
+									"sid": 908869019054584,
+									"parameters": {
+										"animation": "\"caco\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "particula",
+									"sid": 958509214656911,
+									"parameters": {
+										"frame-number": "choose(2, 2, 3)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 324152226608733,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "random(0.12, 0.3)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 556016547813983,
+									"parameters": {
+										"instance-variable": "vx",
+										"value": "random(-420, 420)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 717964334752693,
+									"parameters": {
+										"instance-variable": "vy",
+										"value": "random(-520, 60)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 493578044214805,
+									"parameters": {
+										"instance-variable": "giro",
+										"value": "random(-720, 720)"
+									}
+								}
+							],
+							"sid": 506396136777715
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 292423304550910,
+							"parameters": {
+								"variable": "faiscaN",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 889127120472024,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 222941513878260,
+									"parameters": {
+										"count": "faiscaN"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 957584989216250,
+									"parameters": {
+										"object-to-create": "particula",
+										"layer": "\"frente\"",
+										"x": "faiscaX",
+										"y": "faiscaY",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "particula",
+									"sid": 788721751105872,
+									"parameters": {
+										"animation": "\"caco\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "particula",
+									"sid": 328703212421805,
+									"parameters": {
+										"frame-number": "choose(2, 2, 3)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 738084458757329,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "random(0.12, 0.3)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 324563958129568,
+									"parameters": {
+										"instance-variable": "vx",
+										"value": "random(-420, 420)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 924333634842266,
+									"parameters": {
+										"instance-variable": "vy",
+										"value": "random(-520, 60)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 318191172444846,
+									"parameters": {
+										"instance-variable": "giro",
+										"value": "random(-720, 720)"
+									}
+								}
+							],
+							"sid": 369157258023573
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 622256012962226,
+									"parameters": {
+										"variable": "faiscaN",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 691823629914803
+						}
+					]
 				},
 				{
 					"eventType": "block",

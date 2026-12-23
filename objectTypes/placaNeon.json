@@ -1,0 +1,207 @@
+{
+	"name": "placaNeon",
+	"plugin-id": "Sprite",
+	"sid": 403950527367922,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "grupo",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 957438971257029
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "jumpthru",
+			"name": "Jumpthru",
+			"sid": 822124974978470
+		},
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 498457160424054
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 101,
+						"height": 18,
+						"originX": 0.009900990099009901,
+						"originY": 0.1111111111111111,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 60000941,
+						"collisionPoly": {
+							"points": [
+								0.0297,
+								0.11111,
+								0.9802,
+								0.11111,
+								0.9802,
+								0.77778,
+								0.0297,
+								0.77778
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 293732811468785,
+				"name": "ciano",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			},
+			{
+				"frames": [
+					{
+						"width": 101,
+						"height": 18,
+						"originX": 0.009900990099009901,
+						"originY": 0.1111111111111111,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 60000942,
+						"collisionPoly": {
+							"points": [
+								0.0297,
+								0.11111,
+								0.9802,
+								0.11111,
+								0.9802,
+								0.77778,
+								0.0297,
+								0.77778
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 276648454050057,
+				"name": "rosa",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			},
+			{
+				"frames": [
+					{
+						"width": 101,
+						"height": 18,
+						"originX": 0.009900990099009901,
+						"originY": 0.1111111111111111,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 60000943,
+						"collisionPoly": {
+							"points": [
+								0.0297,
+								0.11111,
+								0.9802,
+								0.11111,
+								0.9802,
+								0.77778,
+								0.0297,
+								0.77778
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 837944024562355,
+				"name": "apagada",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			},
+			{
+				"frames": [
+					{
+						"width": 101,
+						"height": 18,
+						"originX": 0.009900990099009901,
+						"originY": 0.1111111111111111,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 60000944,
+						"collisionPoly": {
+							"points": [
+								0.0297,
+								0.11111,
+								0.9802,
+								0.11111,
+								0.9802,
+								0.77778,
+								0.0297,
+								0.77778
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 101,
+						"height": 18,
+						"originX": 0.009900990099009901,
+						"originY": 0.1111111111111111,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 60000945,
+						"collisionPoly": {
+							"points": [
+								0.0297,
+								0.11111,
+								0.9802,
+								0.11111,
+								0.9802,
+								0.77778,
+								0.0297,
+								0.77778
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 408277944832296,
+				"name": "pisca",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
+			}
+		],
+		"subfolders": []
+	}
+}

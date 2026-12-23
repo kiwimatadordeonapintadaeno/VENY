@@ -163,7 +163,7 @@
 					"sid": 943369611190547,
 					"tags": "",
 					"instanceVariables": {
-						"numero": 4
+						"numero": 6
 					},
 					"behaviors": {},
 					"instanceFolderItem": {
@@ -171,8 +171,8 @@
 						"expanded": true
 					},
 					"world": {
-						"x": 568,
-						"y": 472,
+						"x": 640,
+						"y": 372,
 						"width": 104,
 						"height": 104,
 						"originX": 0.5,
@@ -200,7 +200,7 @@
 					"sid": 585972398647966,
 					"tags": "",
 					"instanceVariables": {
-						"numero": 5
+						"numero": 9
 					},
 					"behaviors": {},
 					"instanceFolderItem": {
@@ -208,8 +208,8 @@
 						"expanded": true
 					},
 					"world": {
-						"x": 888,
-						"y": 704,
+						"x": 985,
+						"y": 690,
 						"width": 104,
 						"height": 104,
 						"originX": 0.5,
@@ -237,7 +237,7 @@
 					"sid": 582256666783741,
 					"tags": "",
 					"instanceVariables": {
-						"numero": 6
+						"numero": 12
 					},
 					"behaviors": {},
 					"instanceFolderItem": {
@@ -245,8 +245,8 @@
 						"expanded": true
 					},
 					"world": {
-						"x": 1200,
-						"y": 472,
+						"x": 1290,
+						"y": 420,
 						"width": 104,
 						"height": 104,
 						"originX": 0.5,
@@ -274,7 +274,7 @@
 					"sid": 255427594865035,
 					"tags": "",
 					"instanceVariables": {
-						"numero": 7
+						"numero": 13
 					},
 					"behaviors": {},
 					"instanceFolderItem": {
@@ -308,19 +308,241 @@
 						"live-preview": false
 					},
 					"uid": 6001574,
-					"sid": 215322974700719,
+					"sid": 869116798125632,
 					"tags": "",
 					"instanceVariables": {
 						"numero": 2
 					},
 					"behaviors": {},
 					"instanceFolderItem": {
-						"sid": 215322974700719,
+						"sid": 869116798125632,
 						"expanded": true
 					},
 					"world": {
 						"x": 248,
 						"y": 584,
+						"width": 104,
+						"height": 104,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "noFase",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bloqueada",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 7000557,
+					"sid": 574373824701409,
+					"tags": "",
+					"instanceVariables": {
+						"numero": 4
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 574373824701409,
+						"expanded": true
+					},
+					"world": {
+						"x": 442,
+						"y": 522,
+						"width": 104,
+						"height": 104,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "noFase",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bloqueada",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 8000434,
+					"sid": 668067873548252,
+					"tags": "",
+					"instanceVariables": {
+						"numero": 5
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 668067873548252,
+						"expanded": true
+					},
+					"world": {
+						"x": 568,
+						"y": 472,
+						"width": 104,
+						"height": 104,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "noFase",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bloqueada",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 9000527,
+					"sid": 979277337721261,
+					"tags": "",
+					"instanceVariables": {
+						"numero": 7
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 979277337721261,
+						"expanded": true
+					},
+					"world": {
+						"x": 796,
+						"y": 676,
+						"width": 104,
+						"height": 104,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "noFase",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bloqueada",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 10000532,
+					"sid": 617807279099055,
+					"tags": "",
+					"instanceVariables": {
+						"numero": 8
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 617807279099055,
+						"expanded": true
+					},
+					"world": {
+						"x": 900,
+						"y": 742,
+						"width": 104,
+						"height": 104,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "noFase",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bloqueada",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 11000480,
+					"sid": 358390100854488,
+					"tags": "",
+					"instanceVariables": {
+						"numero": 10
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 358390100854488,
+						"expanded": true
+					},
+					"world": {
+						"x": 1130,
+						"y": 535,
+						"width": 104,
+						"height": 104,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "noFase",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bloqueada",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 12000644,
+					"sid": 552164694350232,
+					"tags": "",
+					"instanceVariables": {
+						"numero": 11
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 552164694350232,
+						"expanded": true
+					},
+					"world": {
+						"x": 1200,
+						"y": 472,
 						"width": 104,
 						"height": 104,
 						"originX": 0.5,
