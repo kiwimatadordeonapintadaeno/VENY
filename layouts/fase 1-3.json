@@ -11297,7 +11297,10 @@
 					"uid": 9000227,
 					"sid": 976870238514199,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"y0": 2328,
+						"afunda": 0
+					},
 					"behaviors": {
 						"Jumpthru": {
 							"properties": {
@@ -11352,7 +11355,10 @@
 					"uid": 9000228,
 					"sid": 486773706678006,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"y0": 2304,
+						"afunda": 0
+					},
 					"behaviors": {
 						"Jumpthru": {
 							"properties": {
@@ -11442,7 +11448,10 @@
 					"uid": 9000230,
 					"sid": 611538610170696,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"y0": 2160,
+						"afunda": 0
+					},
 					"behaviors": {
 						"Jumpthru": {
 							"properties": {
@@ -11497,7 +11506,10 @@
 					"uid": 9000233,
 					"sid": 437406632667624,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"y0": 2256,
+						"afunda": 0
+					},
 					"behaviors": {
 						"Jumpthru": {
 							"properties": {
@@ -11587,7 +11599,10 @@
 					"uid": 9000235,
 					"sid": 335105880606904,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"y0": 2112,
+						"afunda": 0
+					},
 					"behaviors": {
 						"Jumpthru": {
 							"properties": {
@@ -11642,7 +11657,10 @@
 					"uid": 9000236,
 					"sid": 918155029953848,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"y0": 2256,
+						"afunda": 0
+					},
 					"behaviors": {
 						"Jumpthru": {
 							"properties": {
@@ -30812,6 +30830,118 @@
 							1,
 							1,
 							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "tubaraoImposto",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "barbatana",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000004,
+					"sid": 898880196608212,
+					"tags": "",
+					"instanceVariables": {
+						"podeDarDano": 0,
+						"knockbackX": 350,
+						"knockbackY": 700,
+						"vidaMiniBosses": 1700,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 99,
+						"rgOnda": 99,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 13000,
+						"rgY": 2440,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 380,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 898880196608212,
+						"expanded": true
+					},
+					"world": {
+						"x": 13000,
+						"y": 2440,
+						"width": 88,
+						"height": 90,
+						"originX": 0.5227272727272727,
+						"originY": 0.9555555555555556,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "chefeMeioCaido",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "tub",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000009,
+					"sid": 713334362127418,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 713334362127418,
+						"expanded": true
+					},
+					"world": {
+						"x": -4600,
+						"y": -900,
+						"width": 304,
+						"height": 206,
+						"originX": 0.5263157894736842,
+						"originY": 0.6310679611650486,
+						"color": [
+							1,
+							1,
+							1,
+							1
 						],
 						"angle": 0,
 						"zElevation": 0

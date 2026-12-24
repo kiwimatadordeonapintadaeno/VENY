@@ -11,6 +11,46 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "tubVy",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 639322053579697
+		},
+		{
+			"eventType": "variable",
+			"name": "tubVx",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 833529111033871
+		},
+		{
+			"eventType": "variable",
+			"name": "tubPulos",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 877021851905788
+		},
+		{
+			"eventType": "variable",
+			"name": "tubTa",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 = o player esta no trecho das jangadas",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 337596866483246
+		},
+		{
+			"eventType": "variable",
 			"name": "c13Livres",
 			"type": "number",
 			"initialValue": "0",
@@ -10971,6 +11011,1840 @@
 				}
 			],
 			"sid": 566463009142523
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "TUBARAO DO IMPOSTO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 633692006222682
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 129206129758013,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (Self.rgEstado >= 2)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 814861631185082
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tubaraoImposto",
+							"sid": 644515873981210,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "tubaraoImposto.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 385511205537469,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.06"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 822389486252167,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 647138962366318
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 802905314288178
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 139737962267976,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 259575545080480,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "tubaraoImposto",
+							"sid": 184786798796393,
+							"parameters": {
+								"effect": "\"Brightness\"",
+								"parameter-index": "0",
+								"value": "(tubaraoImposto.rgFlash > 0) ? 9999 : 100"
+							}
+						}
+					],
+					"sid": 479517980931798
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "tubaraoImposto",
+							"sid": 351575331193668
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tubaraoImposto",
+							"sid": 882792487028833,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 540978968449713,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 223157972435306,
+							"parameters": {
+								"object-to-create": "chefeMeioCaido",
+								"layer": "\"inimigos\"",
+								"x": "tubaraoImposto.X",
+								"y": "2440",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "chefeMeioCaido",
+							"sid": 755348193857705,
+							"parameters": {
+								"animation": "\"tub\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 930475153036595,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 603449113879776,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 638675436928756,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 702989786820790,
+							"parameters": {
+								"object-to-create": "estouro",
+								"layer": "\"frente\"",
+								"x": "tubaraoImposto.X",
+								"y": "tubaraoImposto.Y - 130",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "estouro",
+							"sid": 910878589918227,
+							"parameters": {
+								"width": "420",
+								"height": "420"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 201121459944270,
+							"parameters": {
+								"audio-file": "bola roxa explodindo",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 576871602787393,
+							"parameters": {
+								"variable": "camMorte",
+								"value": "1.8"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 118846876179131,
+							"parameters": {
+								"variable": "camMorteX",
+								"value": "tubaraoImposto.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 311466726186085,
+							"parameters": {
+								"variable": "camMorteY",
+								"value": "tubaraoImposto.Y - 120"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 300338161631521,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "26"
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 361768934325328,
+							"parameters": [
+								"0.6",
+								"0.3"
+							]
+						}
+					],
+					"sid": 401028757161103
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 967710222439816,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 347329333688308,
+							"parameters": {
+								"object": "tubaraoImposto"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 693972299821285,
+							"parameters": {
+								"object": "tubaraoImposto"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tubaraoImposto",
+							"sid": 241310226706711,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tubaraoImposto",
+							"sid": 821398493529433,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 215351592944547,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "tubaraoImposto",
+							"sid": 244272243073651,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 443024535988000,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "tubaraoImposto",
+							"sid": 952816051736298,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 806832320599813
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 705559800956678
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "chefeMeioCaido",
+							"sid": 586243824210990
+						}
+					],
+					"sid": 780404236815393
+				},
+				{
+					"eventType": "comment",
+					"text": "encostar machuca, menos na rasteira"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 311948349897794
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 980682089984983,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "((Self.podeLevarDano = 1) & (player.rasteira = 0)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 660838891742734
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 534631062478802,
+							"parameters": {
+								"object": "tubaraoImposto"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 296281569616786,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"TUBARÃO FISCAL\""
+							}
+						}
+					],
+					"sid": 241155153834556
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 387188443556749
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 220495918129851,
+							"parameters": {
+								"variable": "tubVy",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 531613246482290,
+							"parameters": {
+								"variable": "tubPulos",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 444271207082602,
+							"parameters": {
+								"variable": "tubTa",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 841967869237114
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 534185780045598
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 496942348569657,
+							"parameters": {
+								"variable": "tubTa",
+								"value": "((player.X > 11930) & (player.X < 15340) & (player.Y > 1500)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 761775498929849
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 254872452076855,
+							"parameters": {
+								"variable": "tubTa",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tubaraoImposto",
+							"sid": 936143629862503,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 467551467934001,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 333942897486055,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 800727966188864,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "tubaraoImposto",
+							"sid": 934122026243543,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 208442912769522,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 322385146642093,
+							"parameters": {
+								"instance-variable": "rgTempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-x",
+							"objectClass": "tubaraoImposto",
+							"sid": 186186266036107,
+							"parameters": {
+								"x": "min(player.X + 700, 15200)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 601958214546531,
+							"parameters": {
+								"variable": "avisoTexto",
+								"value": "\"TUBARÃO DO IMPOSTO!\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 103489509810098,
+							"parameters": {
+								"variable": "avisoT",
+								"value": "1.6"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 994076442146246,
+							"parameters": {
+								"audio-file": "alarme",
+								"loop": "not-looping",
+								"volume": "audioSfx - 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 829467424766495
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 422009107494788,
+							"parameters": {
+								"variable": "tubTa",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tubaraoImposto",
+							"sid": 744726458185013,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tubaraoImposto",
+							"sid": 821711649729906,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 2,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tubaraoImposto",
+							"sid": 712252276596856,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "tubaraoImposto",
+							"sid": 215444879305357,
+							"parameters": {
+								"opacity": "0"
+							}
+						}
+					],
+					"sid": 497942399876585
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "CHEFE TUBARÃO FISCAL",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 388372337871317
+								}
+							],
+							"actions": [],
+							"sid": 672724126082963
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "tubaraoImposto",
+									"sid": 586661986196675,
+									"parameters": {
+										"instance-variable": "rgAtivo",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 984412161928039,
+									"parameters": {
+										"variable": "dialogoTravou",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 547324311330888,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "tubaraoImposto",
+									"sid": 214357164879500,
+									"parameters": {
+										"instance-variable": "rgTempo",
+										"value": "Self.rgTempo + dt"
+									}
+								}
+							],
+							"sid": 749466987188873,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "tubaraoImposto",
+											"sid": 703298113421657,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 2,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "tubaraoImposto",
+											"sid": 276617016518178,
+											"parameters": {
+												"instance-variable": "rgX",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										}
+									],
+									"sid": 514295283725484
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "tubaraoImposto",
+											"sid": 384829471161878,
+											"parameters": {
+												"instance-variable": "rgX",
+												"comparison": 0,
+												"value": "-1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "tubaraoImposto",
+											"sid": 160731564576119,
+											"parameters": {
+												"state": "mirrored"
+											}
+										}
+									],
+									"sid": 525517571143312
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "tubaraoImposto",
+											"sid": 480308057715192,
+											"parameters": {
+												"instance-variable": "rgX",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "tubaraoImposto",
+											"sid": 197278577231259,
+											"parameters": {
+												"state": "not-mirrored"
+											}
+										}
+									],
+									"sid": 276895576183834
+								},
+								{
+									"eventType": "comment",
+									"text": "embaixo da agua: so a barbatana"
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "tubaraoImposto",
+											"sid": 286277305789376,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "tubaraoImposto",
+											"sid": 460196778736791,
+											"parameters": {
+												"x": "clamp(Self.X + clamp((player.X + player.Platform.VectorX * 0.5 - Self.X) * 3, -470, 470) * dt, 12000, 15260)",
+												"y": "2440 + sin(time * 200) * 5"
+											}
+										}
+									],
+									"sid": 145382454618066,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "tubaraoImposto",
+													"sid": 878693828928064,
+													"parameters": {
+														"animation": "\"barbatana\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "tubaraoImposto",
+													"sid": 731179252854204,
+													"parameters": {
+														"animation": "\"barbatana\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 439190119642563
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "tubaraoImposto",
+													"sid": 532000612830578,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "1.5"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 194026439631301,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 612010232585082,
+															"parameters": {
+																"first-value": "abs(player.X - tubaraoImposto.X)",
+																"comparison": 2,
+																"second-value": "260"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tubaraoImposto",
+															"sid": 418370878978713,
+															"parameters": {
+																"instance-variable": "rgEstado",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tubaraoImposto",
+															"sid": 508171352413775,
+															"parameters": {
+																"instance-variable": "rgTempo",
+																"value": "0"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 522064507537404,
+															"parameters": {
+																"audio-file": "placa 1 som",
+																"loop": "not-looping",
+																"volume": "audioSfx",
+																"stereo-pan": "0",
+																"tag-optional": "\"sfx\""
+															}
+														}
+													],
+													"sid": 604978795412291
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "tubaraoImposto",
+											"sid": 947337095852683,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "tubaraoImposto",
+											"sid": 697062791872711,
+											"parameters": {
+												"y": "2440 + sin(time * 1400) * 9"
+											}
+										}
+									],
+									"sid": 270734239502176,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 455151590798873,
+													"parameters": {
+														"interval-seconds": "0.12"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 662878616316399,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 771215880110984,
+															"parameters": {
+																"count": "3"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 530348595115777,
+															"parameters": {
+																"object-to-create": "particula",
+																"layer": "\"frente\"",
+																"x": "tubaraoImposto.X + random(-60, 60)",
+																"y": "2440",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "particula",
+															"sid": 793780399132716,
+															"parameters": {
+																"animation": "\"bola\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-animation-frame",
+															"objectClass": "particula",
+															"sid": 864243574125941,
+															"parameters": {
+																"frame-number": "1"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 735059832655633,
+															"parameters": {
+																"instance-variable": "tempo",
+																"value": "random(0.4, 0.8)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 432123801928205,
+															"parameters": {
+																"instance-variable": "vx",
+																"value": "random(-360, 360)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 342618002679827,
+															"parameters": {
+																"instance-variable": "vy",
+																"value": "random(-900, -300)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 663855666847604,
+															"parameters": {
+																"instance-variable": "giro",
+																"value": "0"
+															}
+														}
+													],
+													"sid": 146376494731693
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "tubaraoImposto",
+													"sid": 477377026431078,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "0.6"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "tubaraoImposto",
+													"sid": 139163814327508,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "2"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "tubaraoImposto",
+													"sid": 496845364782612,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "tubaraoImposto",
+													"sid": 661803612585153,
+													"parameters": {
+														"animation": "\"morder\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 399464150067735,
+													"parameters": {
+														"variable": "tubVy",
+														"value": "-1390"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 691165363656990,
+													"parameters": {
+														"variable": "tubVx",
+														"value": "clamp((player.X - tubaraoImposto.X) / 0.75, -420, 420)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "tubaraoImposto",
+													"sid": 723299165737239,
+													"parameters": {
+														"instance-variable": "rgLado",
+														"value": "Self.rgLado + 1"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 197166455969737,
+													"parameters": {
+														"variable": "camTremor",
+														"value": "max(camTremor, 10)"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 729607592986749,
+													"parameters": {
+														"audio-file": "amarelo monstro pulando",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 726801271076604,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 913299129111017,
+															"parameters": {
+																"count": "14"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 190639814445030,
+															"parameters": {
+																"object-to-create": "particula",
+																"layer": "\"frente\"",
+																"x": "tubaraoImposto.X + random(-60, 60)",
+																"y": "2440",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "particula",
+															"sid": 617566178500093,
+															"parameters": {
+																"animation": "\"bola\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-animation-frame",
+															"objectClass": "particula",
+															"sid": 100961683709856,
+															"parameters": {
+																"frame-number": "1"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 295979425812513,
+															"parameters": {
+																"instance-variable": "tempo",
+																"value": "random(0.4, 0.8)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 326494469689396,
+															"parameters": {
+																"instance-variable": "vx",
+																"value": "random(-360, 360)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 774476945792064,
+															"parameters": {
+																"instance-variable": "vy",
+																"value": "random(-900, -300)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 240832156946426,
+															"parameters": {
+																"instance-variable": "giro",
+																"value": "0"
+															}
+														}
+													],
+													"sid": 606393876986700
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "tubaraoImposto",
+											"sid": 566208433639905,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 257376353072686,
+											"parameters": {
+												"variable": "tubVy",
+												"value": "tubVy + 1900 * dt"
+											}
+										},
+										{
+											"id": "set-position",
+											"objectClass": "tubaraoImposto",
+											"sid": 870238351887796,
+											"parameters": {
+												"x": "Self.X + tubVx * dt",
+												"y": "Self.Y + tubVy * dt"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "tubaraoImposto",
+											"sid": 105337484591408,
+											"parameters": {
+												"angle": "(Self.rgX > 0) ? clamp(tubVy / 22, -55, 55) : -clamp(tubVy / 22, -55, 55)"
+											}
+										}
+									],
+									"sid": 120120104971017,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-another-object",
+													"objectClass": "tubaraoImposto",
+													"sid": 883173276813106,
+													"parameters": {
+														"object": "jangada"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "jangada",
+													"sid": 272672133207956,
+													"parameters": {
+														"instance-variable": "afunda",
+														"comparison": 3,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "jangada",
+													"sid": 739307345918747,
+													"parameters": {
+														"instance-variable": "afunda",
+														"value": "2.4"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 439889407515793,
+													"parameters": {
+														"variable": "camTremor",
+														"value": "max(camTremor, 12)"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 184966781377797,
+													"parameters": {
+														"audio-file": "explosao bomba roxa",
+														"loop": "not-looping",
+														"volume": "audioSfx - 4",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 107492272094420,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 769799923436867,
+															"parameters": {
+																"count": "10"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 342483055082088,
+															"parameters": {
+																"object-to-create": "particula",
+																"layer": "\"frente\"",
+																"x": "jangada.X + random(-40, 40)",
+																"y": "jangada.Y + random(-40, 40)",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "particula",
+															"sid": 199629033706662,
+															"parameters": {
+																"animation": "\"caco\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-animation-frame",
+															"objectClass": "particula",
+															"sid": 363205392938397,
+															"parameters": {
+																"frame-number": "choose(1, 2, 3)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 262827733140354,
+															"parameters": {
+																"instance-variable": "tempo",
+																"value": "random(0.5, 1.1)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 133550403509659,
+															"parameters": {
+																"instance-variable": "vx",
+																"value": "0 + random(-560, 560)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 357644568530964,
+															"parameters": {
+																"instance-variable": "vy",
+																"value": "random(-820, -120)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 969480722592553,
+															"parameters": {
+																"instance-variable": "giro",
+																"value": "random(-720, 720)"
+															}
+														}
+													],
+													"sid": 989025823526025
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 955283182567981,
+													"parameters": {
+														"first-value": "tubVy",
+														"comparison": 4,
+														"second-value": "0"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 630168266828733,
+													"parameters": {
+														"first-value": "tubaraoImposto.Y",
+														"comparison": 4,
+														"second-value": "2440"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle",
+													"objectClass": "tubaraoImposto",
+													"sid": 973059315083077,
+													"parameters": {
+														"angle": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "tubaraoImposto",
+													"sid": 523189306091344,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "tubaraoImposto",
+													"sid": 341139443713236,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "tubaraoImposto",
+													"sid": 748476905301341,
+													"parameters": {
+														"animation": "\"barbatana\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-y",
+													"objectClass": "tubaraoImposto",
+													"sid": 960112095434857,
+													"parameters": {
+														"y": "2440"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 459105283335964,
+													"parameters": {
+														"audio-file": "amarelo monstro cair",
+														"loop": "not-looping",
+														"volume": "audioSfx - 4",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 526529730380615,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 620274198682600,
+															"parameters": {
+																"count": "14"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 886405998359496,
+															"parameters": {
+																"object-to-create": "particula",
+																"layer": "\"frente\"",
+																"x": "tubaraoImposto.X + random(-60, 60)",
+																"y": "2440",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "particula",
+															"sid": 819642848194773,
+															"parameters": {
+																"animation": "\"bola\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-animation-frame",
+															"objectClass": "particula",
+															"sid": 112824613874828,
+															"parameters": {
+																"frame-number": "1"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 903902477475227,
+															"parameters": {
+																"instance-variable": "tempo",
+																"value": "random(0.4, 0.8)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 339775392278754,
+															"parameters": {
+																"instance-variable": "vx",
+																"value": "random(-360, 360)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 295182696730963,
+															"parameters": {
+																"instance-variable": "vy",
+																"value": "random(-900, -300)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 372019364972808,
+															"parameters": {
+																"instance-variable": "giro",
+																"value": "0"
+															}
+														}
+													],
+													"sid": 657340169275735
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 567973518983709,
+															"parameters": {
+																"first-value": "tubaraoImposto.rgLado % 3",
+																"comparison": 0,
+																"second-value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tubaraoImposto",
+															"sid": 690942756069250,
+															"parameters": {
+																"instance-variable": "rgEstado",
+																"value": "3"
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "tubaraoImposto",
+															"sid": 642763953781503,
+															"parameters": {
+																"animation": "\"tonto\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 243330072622124,
+															"parameters": {
+																"variable": "avisoTexto",
+																"value": "\"ENGASGOU! ATIRA!\""
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 841218309293735,
+															"parameters": {
+																"variable": "avisoT",
+																"value": "1.4"
+															}
+														}
+													],
+													"sid": 268955005477862
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "tubaraoImposto",
+											"sid": 444069417041365,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "tubaraoImposto",
+											"sid": 710505444584234,
+											"parameters": {
+												"y": "2414 + sin(time * 160) * 10"
+											}
+										}
+									],
+									"sid": 282712026358460,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "tubaraoImposto",
+													"sid": 834194792984762,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "2.3"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "tubaraoImposto",
+													"sid": 743662633107160,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "tubaraoImposto",
+													"sid": 163307983924940,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "tubaraoImposto",
+													"sid": 580635883189492,
+													"parameters": {
+														"animation": "\"barbatana\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 854695412162050
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 810950647391071
+				},
+				{
+					"eventType": "comment",
+					"text": "jangada mordida afunda e volta depois"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 657003287424221,
+							"parameters": {
+								"object": "jangada"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "jangada",
+							"sid": 415840631421743,
+							"parameters": {
+								"instance-variable": "afunda",
+								"value": "max(0, Self.afunda - dt)"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "jangada",
+							"sid": 463145096996878,
+							"parameters": {
+								"y": "lerp(Self.Y, Self.y0 + ((Self.afunda > 0) ? 330 : 0), 1 - ((Self.afunda > 0) ? 0.12 : 0.03) ^ dt)"
+							}
+						}
+					],
+					"sid": 216062845130629
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 781250982410510,
+							"parameters": {
+								"first-value": "tubaraoImposto.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tubaraoImposto",
+							"sid": 854485288793953,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 556247806736276,
+							"parameters": {
+								"variable": "tubTa",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 157496586405368,
+							"parameters": {
+								"variable": "miniOn",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 438804803582217,
+							"parameters": {
+								"variable": "miniNome",
+								"value": "\"TUBARÃO DO IMPOSTO\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 476646422799068,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "clamp(tubaraoImposto.vidaMiniBosses / (1700 * ((dificuldade = 0) ? 0.7 : ((dificuldade = 2) ? 1.35 : 1))), 0, 1)"
+							}
+						}
+					],
+					"sid": 419496725429887
+				}
+			],
+			"sid": 448631631312547
 		}
 	],
 	"sid": 800839001958707

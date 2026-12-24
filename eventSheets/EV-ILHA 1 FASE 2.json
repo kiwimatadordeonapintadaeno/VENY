@@ -11,6 +11,46 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "escFuria",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 535242560997369
+		},
+		{
+			"eventType": "variable",
+			"name": "escAlvo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 449125641378786
+		},
+		{
+			"eventType": "variable",
+			"name": "escBuracos",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 316141966998490
+		},
+		{
+			"eventType": "variable",
+			"name": "escPedras",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 568376013054565
+		},
+		{
+			"eventType": "variable",
 			"name": "gaiolasLivres",
 			"type": "number",
 			"initialValue": "0",
@@ -12463,6 +12503,2328 @@
 				}
 			],
 			"sid": 177995220665120
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "ESCAVADEIRA VIVA",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 275402430881946
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "escavadeiraViva",
+							"sid": 304269649894578,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 867121769683007
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "escavadeiraViva",
+							"sid": 195306660462972,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "escavadeiraViva.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "escavadeiraViva",
+							"sid": 199761337668806,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.06"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 132306891712516,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 101605686464637
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 970216214138442
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "escavadeiraViva",
+							"sid": 252574226319072,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "escavadeiraViva",
+							"sid": 673574572708548,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "escavadeiraViva",
+							"sid": 646779152098933,
+							"parameters": {
+								"effect": "\"Brightness\"",
+								"parameter-index": "0",
+								"value": "(escavadeiraViva.rgFlash > 0) ? 9999 : 100"
+							}
+						}
+					],
+					"sid": 611319338918085
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "escavadeiraViva",
+							"sid": 394937991247638
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "escavadeiraViva",
+							"sid": 808036666151587,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 500594452351840,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 660376243644198,
+							"parameters": {
+								"object-to-create": "chefeMeioCaido",
+								"layer": "\"inimigos\"",
+								"x": "escavadeiraViva.X",
+								"y": "arenaChao",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "chefeMeioCaido",
+							"sid": 525654081425390,
+							"parameters": {
+								"animation": "\"esc\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 559082538447930,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 166860057999886,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 839320044343825,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 640759445615837,
+							"parameters": {
+								"object-to-create": "estouro",
+								"layer": "\"frente\"",
+								"x": "escavadeiraViva.X",
+								"y": "escavadeiraViva.Y - 130",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "estouro",
+							"sid": 508933260950078,
+							"parameters": {
+								"width": "420",
+								"height": "420"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 268042514693152,
+							"parameters": {
+								"audio-file": "bola roxa explodindo",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 231043236968971,
+							"parameters": {
+								"variable": "camMorte",
+								"value": "1.8"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 528587330061956,
+							"parameters": {
+								"variable": "camMorteX",
+								"value": "escavadeiraViva.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 409695150448886,
+							"parameters": {
+								"variable": "camMorteY",
+								"value": "escavadeiraViva.Y - 120"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 690829978579997,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "26"
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 628236539341565,
+							"parameters": [
+								"0.6",
+								"0.3"
+							]
+						}
+					],
+					"sid": 697193364245977
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 101724361592880,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 856846897672846,
+							"parameters": {
+								"object": "escavadeiraViva"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 497054766403817,
+							"parameters": {
+								"object": "escavadeiraViva"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "escavadeiraViva",
+							"sid": 530498180348630,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "escavadeiraViva",
+							"sid": 878431112653824,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "escavadeiraViva",
+							"sid": 617007933036671,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "escavadeiraViva",
+							"sid": 129341464868051,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 128661289017484,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "escavadeiraViva",
+							"sid": 919279983133967,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 646710423387873
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 597280500772012
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "chefeMeioCaido",
+							"sid": 212874989720884
+						}
+					],
+					"sid": 779025504677706
+				},
+				{
+					"eventType": "comment",
+					"text": "encostar machuca, menos na rasteira"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 981386339285874
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "escavadeiraViva",
+							"sid": 258602354440234,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "((Self.podeLevarDano = 1) & (player.rasteira = 0)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 277961552838714
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 930852753788216,
+							"parameters": {
+								"object": "escavadeiraViva"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 457245750263372,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"ESCAVADEIRA\""
+							}
+						}
+					],
+					"sid": 735607923804653
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "CHEFE ESCAVADEIRA",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 580109576851977
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 416103195425612,
+									"parameters": {
+										"variable": "escFuria",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 871094004603099,
+									"parameters": {
+										"variable": "escAlvo",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 561813951325575,
+									"parameters": {
+										"variable": "escBuracos",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 111406507573882,
+									"parameters": {
+										"variable": "escPedras",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 445203613717912
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "escavadeiraViva",
+									"sid": 564954913396620,
+									"parameters": {
+										"instance-variable": "rgAtivo",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 674671663354453,
+									"parameters": {
+										"variable": "dialogoTravou",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 402066345836542,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "escavadeiraViva",
+									"sid": 378604625346580,
+									"parameters": {
+										"instance-variable": "rgTempo",
+										"value": "Self.rgTempo + dt"
+									}
+								}
+							],
+							"sid": 922842783974601,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 699088172111464,
+											"parameters": {
+												"variable": "escFuria",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 997919558740503,
+											"parameters": {
+												"instance-variable": "vidaMiniBosses",
+												"comparison": 2,
+												"value": "1700"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 440564821887143,
+											"parameters": {
+												"variable": "escFuria",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 984871202902920,
+											"parameters": {
+												"variable": "camTremor",
+												"value": "18"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 535051821517221,
+											"parameters": {
+												"variable": "avisoTexto",
+												"value": "\"ELA QUER A SOBREMESA!\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 105691272681660,
+											"parameters": {
+												"variable": "avisoT",
+												"value": "1.6"
+											}
+										}
+									],
+									"sid": 545792796291087
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 169607768282386,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "escavadeiraViva",
+											"sid": 903571854074623,
+											"parameters": {
+												"instance-variable": "rgX",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										}
+									],
+									"sid": 854481592026132
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 550122351676193,
+											"parameters": {
+												"instance-variable": "rgX",
+												"comparison": 0,
+												"value": "-1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "escavadeiraViva",
+											"sid": 758836337581738,
+											"parameters": {
+												"state": "mirrored"
+											}
+										}
+									],
+									"sid": 454513613763335
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 902398945016010,
+											"parameters": {
+												"instance-variable": "rgX",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "escavadeiraViva",
+											"sid": 761226023965313,
+											"parameters": {
+												"state": "not-mirrored"
+											}
+										}
+									],
+									"sid": 551043362703827
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "escavadeiraViva",
+											"sid": 279699963768097,
+											"parameters": {
+												"y": "2690"
+											}
+										}
+									],
+									"sid": 127744953068023
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 459157513517538,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 635161852639810,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "escavadeiraViva",
+													"sid": 223357441008738,
+													"parameters": {
+														"animation": "\"andar\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "escavadeiraViva",
+													"sid": 746512059326094,
+													"parameters": {
+														"animation": "\"andar\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 223382013629488
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 181127758481277,
+													"parameters": {
+														"first-value": "abs(player.X - escavadeiraViva.X)",
+														"comparison": 4,
+														"second-value": "150"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-x",
+													"objectClass": "escavadeiraViva",
+													"sid": 589551397863377,
+													"parameters": {
+														"x": "clamp(Self.X + Self.rgX * (270 + escFuria * 90) * dt, 16240, 17840)"
+													}
+												}
+											],
+											"sid": 988036637340650
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "escavadeiraViva",
+													"sid": 829831114440452,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "1.1 - escFuria * 0.3"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 105599416359897,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 736640737636384,
+															"parameters": {
+																"first-value": "abs(player.X - escavadeiraViva.X)",
+																"comparison": 2,
+																"second-value": "420"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "escavadeiraViva",
+															"sid": 688980572569316,
+															"parameters": {
+																"instance-variable": "rgEstado",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "escavadeiraViva",
+															"sid": 868498988628192,
+															"parameters": {
+																"instance-variable": "rgTempo",
+																"value": "0"
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "escavadeiraViva",
+															"sid": 781357643486856,
+															"parameters": {
+																"animation": "\"erguer\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 639715481234618,
+															"parameters": {
+																"variable": "escAlvo",
+																"value": "clamp(escavadeiraViva.X + escavadeiraViva.rgX * 210, 16260, 17820)"
+															}
+														},
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 499413451856333,
+															"parameters": {
+																"object-to-create": "chaoComido",
+																"layer": "\"chao\"",
+																"x": "escAlvo",
+																"y": "2688",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "chaoComido",
+															"sid": 761289870182408,
+															"parameters": {
+																"animation": "\"racha\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "move-to-top",
+															"objectClass": "chaoComido",
+															"sid": 527331010453051
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 386119451962933,
+															"parameters": {
+																"audio-file": "placa 1 som",
+																"loop": "not-looping",
+																"volume": "audioSfx",
+																"stereo-pan": "0",
+																"tag-optional": "\"sfx\""
+															}
+														}
+													],
+													"sid": 640807547937054
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 351633385446198,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 328211323848810,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 280474558074951,
+													"parameters": {
+														"variable": "camTremor",
+														"value": "max(camTremor, 4)"
+													}
+												}
+											],
+											"sid": 396945106607050
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "escavadeiraViva",
+													"sid": 834000859595362,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "0.62 - escFuria * 0.12"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 540275138886034,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "2"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 505532152386269,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "escavadeiraViva",
+													"sid": 608961495342635,
+													"parameters": {
+														"animation": "\"morder\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 726899845887489
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 679352070324505,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 848540507000612,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "escavadeiraViva",
+													"sid": 375151403370860,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "0.14"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 272213935280684,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "3"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 824673946940431,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 139161856749916,
+													"parameters": {
+														"variable": "camTremor",
+														"value": "22"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 527933330955096,
+													"parameters": {
+														"audio-file": "explosao bomba roxa",
+														"loop": "not-looping",
+														"volume": "audioSfx + 2",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 740195738179980,
+													"parameters": {
+														"variable": "escBuracos",
+														"value": "escBuracos + 1"
+													}
+												}
+											],
+											"sid": 341162157544411,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-animation-playing",
+															"objectClass": "chaoComido",
+															"sid": 507534916635708,
+															"parameters": {
+																"animation": "\"racha\""
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-animation",
+															"objectClass": "chaoComido",
+															"sid": 815104180733843,
+															"parameters": {
+																"animation": "\"buraco\"",
+																"from": "beginning"
+															}
+														}
+													],
+													"sid": 207985053577423
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 760040615565793,
+															"parameters": {
+																"count": "12"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 996546961854632,
+															"parameters": {
+																"object-to-create": "particula",
+																"layer": "\"frente\"",
+																"x": "escAlvo + random(-40, 40)",
+																"y": "2678 + random(-40, 40)",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "particula",
+															"sid": 654338665391872,
+															"parameters": {
+																"animation": "\"caco\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-animation-frame",
+															"objectClass": "particula",
+															"sid": 674229595901809,
+															"parameters": {
+																"frame-number": "choose(1, 2, 3)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 804619522920002,
+															"parameters": {
+																"instance-variable": "tempo",
+																"value": "random(0.5, 1.1)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 311807859651597,
+															"parameters": {
+																"instance-variable": "vx",
+																"value": "0 + random(-560, 560)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 123301524414886,
+															"parameters": {
+																"instance-variable": "vy",
+																"value": "random(-820, -120)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 333846833974509,
+															"parameters": {
+																"instance-variable": "giro",
+																"value": "random(-720, 720)"
+															}
+														}
+													],
+													"sid": 413671160022951
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 393873793331010,
+															"parameters": {
+																"first-value": "abs(player.X - escAlvo)",
+																"comparison": 2,
+																"second-value": "140"
+															}
+														},
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 349703928592765,
+															"parameters": {
+																"first-value": "player.Y",
+																"comparison": 4,
+																"second-value": "2598"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "player",
+															"sid": 218885932829203,
+															"parameters": {
+																"instance-variable": "levandoDano",
+																"comparison": 0,
+																"value": "0"
+															}
+														},
+														{
+															"id": "compare-eventvar",
+															"objectClass": "System",
+															"sid": 784016523163086,
+															"parameters": {
+																"variable": "rgMorrendo",
+																"comparison": 0,
+																"value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 458141208966818,
+															"parameters": {
+																"variable": "rgQuem",
+																"value": "\"MORDIDA DA ESCAVADEIRA\""
+															}
+														},
+														{
+															"callFunction": "player levar dano",
+															"sid": 287465858285685
+														},
+														{
+															"id": "set-vector-y",
+															"objectClass": "player",
+															"sid": 927849407294474,
+															"behaviorType": "Platform",
+															"parameters": {
+																"vector-y": "-1100"
+															}
+														}
+													],
+													"sid": 244001039014153
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 305961777164336,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 308496665052108,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "escavadeiraViva",
+													"sid": 189215943422085,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "0.5"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 485721409801624,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 189358933359772,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												}
+											],
+											"sid": 793220022596043,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 518606890845227,
+															"parameters": {
+																"first-value": "escBuracos",
+																"comparison": 5,
+																"second-value": "(3 + escFuria)"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "escavadeiraViva",
+															"sid": 718052063109227,
+															"parameters": {
+																"instance-variable": "rgEstado",
+																"value": "4"
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "escavadeiraViva",
+															"sid": 594080209315006,
+															"parameters": {
+																"animation": "\"jogar\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 354547903139432,
+															"parameters": {
+																"variable": "escPedras",
+																"value": "0"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "escavadeiraViva",
+															"sid": 952799903340090,
+															"parameters": {
+																"instance-variable": "rgX",
+																"value": "(player.X < Self.X) ? -1 : 1"
+															}
+														}
+													],
+													"sid": 293757581581263
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 258015580424917,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "4"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 863770833888478,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 548113279980501,
+													"parameters": {
+														"first-value": "escavadeiraViva.rgTempo",
+														"comparison": 5,
+														"second-value": "0.38"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 887337630717105,
+													"parameters": {
+														"first-value": "escPedras",
+														"comparison": 0,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 245389090133595,
+													"parameters": {
+														"variable": "escPedras",
+														"value": "1"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 580451279053288,
+													"parameters": {
+														"audio-file": "whoosh amarelo",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 896506586689667,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 486868933577130,
+															"parameters": {
+																"count": "3 + escFuria"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 706909151099571,
+															"parameters": {
+																"object-to-create": "rochaMina",
+																"layer": "\"frente\"",
+																"x": "escavadeiraViva.X + escavadeiraViva.rgX * 110",
+																"y": "escavadeiraViva.Y - 300",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "rochaMina",
+															"sid": 286704167220425,
+															"parameters": {
+																"instance-variable": "vx",
+																"value": "(player.X - escavadeiraViva.X) / 1.1 + (loopindex - 1) * 260"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "rochaMina",
+															"sid": 703997120549660,
+															"parameters": {
+																"instance-variable": "vy",
+																"value": "-820"
+															}
+														}
+													],
+													"sid": 274643637768470
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "escavadeiraViva",
+													"sid": 129030263254188,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "1.1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 482758451936408,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "5"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 732246128890510,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "escavadeiraViva",
+													"sid": 855606606056878,
+													"parameters": {
+														"animation": "\"tonto\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 836596945243655,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 841010349816463,
+															"parameters": {
+																"variable": "avisoTexto",
+																"value": "\"CANSOU! ATIRA!\""
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 435871067055723,
+															"parameters": {
+																"variable": "avisoT",
+																"value": "1.4"
+															}
+														}
+													],
+													"sid": 991350245054407
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "escavadeiraViva",
+											"sid": 615565116602375,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "5"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 560205044057493,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "escavadeiraViva",
+													"sid": 354960821106849,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "2.6 - escFuria * 0.5"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 787480019415392,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "escavadeiraViva",
+													"sid": 591405535927845,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 590518282457653,
+													"parameters": {
+														"variable": "escBuracos",
+														"value": "0"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 882282874963229,
+													"parameters": {
+														"audio-file": "bola roxa explodindo",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 971334444929812,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each",
+															"objectClass": "System",
+															"sid": 946655867452618,
+															"parameters": {
+																"object": "chaoComido"
+															}
+														}
+													],
+													"actions": [],
+													"sid": 582712929451773,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "repeat",
+																	"objectClass": "System",
+																	"sid": 207200833478318,
+																	"parameters": {
+																		"count": "6"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "create-object",
+																	"objectClass": "System",
+																	"sid": 689677137966074,
+																	"parameters": {
+																		"object-to-create": "particula",
+																		"layer": "\"frente\"",
+																		"x": "chaoComido.X + random(-40, 40)",
+																		"y": "2678 + random(-40, 40)",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-animation",
+																	"objectClass": "particula",
+																	"sid": 558941222252204,
+																	"parameters": {
+																		"animation": "\"caco\"",
+																		"from": "beginning"
+																	}
+																},
+																{
+																	"id": "set-animation-frame",
+																	"objectClass": "particula",
+																	"sid": 558554707576634,
+																	"parameters": {
+																		"frame-number": "choose(1, 2, 3)"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "particula",
+																	"sid": 688019035984682,
+																	"parameters": {
+																		"instance-variable": "tempo",
+																		"value": "random(0.5, 1.1)"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "particula",
+																	"sid": 991135282583971,
+																	"parameters": {
+																		"instance-variable": "vx",
+																		"value": "0 + random(-560, 560)"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "particula",
+																	"sid": 479102906646790,
+																	"parameters": {
+																		"instance-variable": "vy",
+																		"value": "random(-820, -120)"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "particula",
+																	"sid": 671600435210276,
+																	"parameters": {
+																		"instance-variable": "giro",
+																		"value": "random(-720, 720)"
+																	}
+																}
+															],
+															"sid": 725082853297241
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "destroy",
+															"objectClass": "chaoComido",
+															"sid": 357702398312249
+														}
+													],
+													"sid": 177365619227979
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 729593965754806
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "CHAO COMIDO E PEDRAS",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 904923709357478
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "chaoComido",
+									"sid": 215450372591398
+								},
+								{
+									"id": "destroy",
+									"objectClass": "rochaMina",
+									"sid": 688400739402350
+								}
+							],
+							"sid": 851091407405133
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 376646174425723,
+									"parameters": {
+										"first-value": "escavadeiraViva.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 717193375222654,
+									"parameters": {
+										"first-value": "chaoComido.Count",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "chaoComido",
+									"sid": 336140140273782
+								},
+								{
+									"id": "destroy",
+									"objectClass": "rochaMina",
+									"sid": 934543693806409
+								}
+							],
+							"sid": 172637087945207
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 675606813190330,
+									"parameters": {
+										"object": "chaoComido"
+									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "chaoComido",
+									"sid": 818341816117760,
+									"parameters": {
+										"animation": "\"buraco\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 118543902272049,
+									"parameters": {
+										"first-value": "abs(player.X - chaoComido.X)",
+										"comparison": 2,
+										"second-value": "128"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 275429514791613,
+									"parameters": {
+										"first-value": "player.Y",
+										"comparison": 4,
+										"second-value": "2672"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 611555049485037,
+									"parameters": {
+										"first-value": "player.Y",
+										"comparison": 2,
+										"second-value": "2728"
+									}
+								},
+								{
+									"id": "is-on-floor",
+									"objectClass": "player",
+									"sid": 461859154461041,
+									"behaviorType": "Platform"
+								}
+							],
+							"actions": [
+								{
+									"id": "set-vector-y",
+									"objectClass": "player",
+									"sid": 354866370167857,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-y": "-1150"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 821275389267322,
+									"parameters": {
+										"audio-file": "whoosh amarelo",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 917744377525681,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "player",
+											"sid": 228259547547067,
+											"parameters": {
+												"instance-variable": "levandoDano",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 536952445486818,
+											"parameters": {
+												"variable": "rgMorrendo",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 927527464354496,
+											"parameters": {
+												"variable": "rgQuem",
+												"value": "\"BURACO DA ESCAVADEIRA\""
+											}
+										},
+										{
+											"callFunction": "player levar dano",
+											"sid": 543073752247098
+										}
+									],
+									"sid": 611029161793016
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 204583448557413,
+									"parameters": {
+										"object": "rochaMina"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "rochaMina",
+									"sid": 509531099168200,
+									"parameters": {
+										"instance-variable": "vy",
+										"value": "Self.vy + 1700 * dt"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "rochaMina",
+									"sid": 788915800860202,
+									"parameters": {
+										"x": "Self.X + Self.vx * dt",
+										"y": "Self.Y + Self.vy * dt"
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "rochaMina",
+									"sid": 705887746571094,
+									"parameters": {
+										"angle": "Self.Angle + 300 * dt"
+									}
+								}
+							],
+							"sid": 589393449562354,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 561690775513787,
+											"parameters": {
+												"object": "rochaMina"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "player",
+											"sid": 369721371011562,
+											"parameters": {
+												"instance-variable": "levandoDano",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 846363970603030,
+											"parameters": {
+												"variable": "rgMorrendo",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 515275663584868,
+											"parameters": {
+												"variable": "rgQuem",
+												"value": "\"PEDRA\""
+											}
+										},
+										{
+											"callFunction": "player levar dano",
+											"sid": 708084312492863
+										}
+									],
+									"sid": 930515145391857
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "rochaMina",
+											"sid": 237504454264086,
+											"parameters": {
+												"instance-variable": "vy",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 278154143967107,
+											"parameters": {
+												"first-value": "rochaMina.Y",
+												"comparison": 4,
+												"second-value": "2664"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 947886276688750,
+											"parameters": {
+												"audio-file": "hit mini roxos",
+												"loop": "not-looping",
+												"volume": "audioSfx - 4",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 639958622992245,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "repeat",
+													"objectClass": "System",
+													"sid": 649152724322988,
+													"parameters": {
+														"count": "5"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 883148244892529,
+													"parameters": {
+														"object-to-create": "particula",
+														"layer": "\"frente\"",
+														"x": "rochaMina.X + random(-40, 40)",
+														"y": "rochaMina.Y + random(-40, 40)",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "particula",
+													"sid": 663700651732948,
+													"parameters": {
+														"animation": "\"caco\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-animation-frame",
+													"objectClass": "particula",
+													"sid": 717374650833568,
+													"parameters": {
+														"frame-number": "choose(1, 2, 3)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 568415032441106,
+													"parameters": {
+														"instance-variable": "tempo",
+														"value": "random(0.5, 1.1)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 164325296891383,
+													"parameters": {
+														"instance-variable": "vx",
+														"value": "0 + random(-560, 560)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 123290325767049,
+													"parameters": {
+														"instance-variable": "vy",
+														"value": "random(-820, -120)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 853140018611550,
+													"parameters": {
+														"instance-variable": "giro",
+														"value": "random(-720, 720)"
+													}
+												}
+											],
+											"sid": 762264702608243
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "destroy",
+													"objectClass": "rochaMina",
+													"sid": 683455220473229
+												}
+											],
+											"sid": 209132972155237
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "rochaMina",
+											"sid": 550264253981187,
+											"parameters": {
+												"object": "balaPlayer"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "balaPlayer",
+											"sid": 379720533207935
+										}
+									],
+									"sid": 691510835659148,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "repeat",
+													"objectClass": "System",
+													"sid": 594282440653322,
+													"parameters": {
+														"count": "5"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 628886056003121,
+													"parameters": {
+														"object-to-create": "particula",
+														"layer": "\"frente\"",
+														"x": "rochaMina.X + random(-40, 40)",
+														"y": "rochaMina.Y + random(-40, 40)",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "particula",
+													"sid": 550143294873056,
+													"parameters": {
+														"animation": "\"caco\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-animation-frame",
+													"objectClass": "particula",
+													"sid": 409136632747138,
+													"parameters": {
+														"frame-number": "choose(1, 2, 3)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 759063754285422,
+													"parameters": {
+														"instance-variable": "tempo",
+														"value": "random(0.5, 1.1)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 402666658862626,
+													"parameters": {
+														"instance-variable": "vx",
+														"value": "0 + random(-560, 560)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 592200844566947,
+													"parameters": {
+														"instance-variable": "vy",
+														"value": "random(-820, -120)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 720400676033800,
+													"parameters": {
+														"instance-variable": "giro",
+														"value": "random(-720, 720)"
+													}
+												}
+											],
+											"sid": 209165707190710
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "destroy",
+													"objectClass": "rochaMina",
+													"sid": 616717507412740
+												}
+											],
+											"sid": 706616773332083
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 271703334931909
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 342172898517855,
+							"parameters": {
+								"first-value": "escavadeiraViva.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "escavadeiraViva",
+							"sid": 130849534892390,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 821995619155604,
+							"parameters": {
+								"variable": "arenaAtual",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 912473690752184,
+							"parameters": {
+								"variable": "miniOn",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 170664296761478,
+							"parameters": {
+								"variable": "miniNome",
+								"value": "\"ESCAVADEIRA VIVA\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 146340631674194,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "clamp(escavadeiraViva.vidaMiniBosses / (3400 * ((dificuldade = 0) ? 0.7 : ((dificuldade = 2) ? 1.35 : 1))), 0, 1)"
+							}
+						}
+					],
+					"sid": 849951841663175
+				}
+			],
+			"sid": 981530323288234
 		}
 	],
 	"sid": 979222948326539

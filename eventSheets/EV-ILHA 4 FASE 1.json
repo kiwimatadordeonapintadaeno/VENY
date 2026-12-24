@@ -11,6 +11,56 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "caxFuria",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 267725405584153
+		},
+		{
+			"eventType": "variable",
+			"name": "caxVy",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 794774053292667
+		},
+		{
+			"eventType": "variable",
+			"name": "caxVx",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 375253615129457
+		},
+		{
+			"eventType": "variable",
+			"name": "caxN",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 823949592932620
+		},
+		{
+			"eventType": "variable",
+			"name": "caxDentro",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 = o Venymar foi engolido",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 356764842576050
+		},
+		{
+			"eventType": "variable",
 			"name": "n14Lado",
 			"type": "number",
 			"initialValue": "1",
@@ -10169,6 +10219,2394 @@
 				}
 			],
 			"sid": 951524065322481
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CAIXAO GIGANTE",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 948844529797238
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaoVivo",
+							"sid": 464791570487413,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (caxDentro = 0)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 454520648978992
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaoVivo",
+							"sid": 982842610936479,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "caixaoVivo.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaoVivo",
+							"sid": 348032525582939,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.06"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 303210647745224,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 153391681964642
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 972564306487464
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaoVivo",
+							"sid": 676363731294425,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaoVivo",
+							"sid": 398579758807676,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "caixaoVivo",
+							"sid": 175979780709634,
+							"parameters": {
+								"effect": "\"Brightness\"",
+								"parameter-index": "0",
+								"value": "(caixaoVivo.rgFlash > 0) ? 9999 : 100"
+							}
+						}
+					],
+					"sid": 144483519491646
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "caixaoVivo",
+							"sid": 657925701526418
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaoVivo",
+							"sid": 377133255908577,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 990425283747746,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 332841485688372,
+							"parameters": {
+								"object-to-create": "chefeMeioCaido",
+								"layer": "\"inimigos\"",
+								"x": "caixaoVivo.X",
+								"y": "arenaChao",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "chefeMeioCaido",
+							"sid": 857824405308816,
+							"parameters": {
+								"animation": "\"cax\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 816097275083161,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 311593474474329,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 140009759596533,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 493335796807235,
+							"parameters": {
+								"object-to-create": "estouro",
+								"layer": "\"frente\"",
+								"x": "caixaoVivo.X",
+								"y": "caixaoVivo.Y - 130",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "estouro",
+							"sid": 836645071082414,
+							"parameters": {
+								"width": "420",
+								"height": "420"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 548829779768213,
+							"parameters": {
+								"audio-file": "bola roxa explodindo",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 770738191543828,
+							"parameters": {
+								"variable": "camMorte",
+								"value": "1.8"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 319414889410248,
+							"parameters": {
+								"variable": "camMorteX",
+								"value": "caixaoVivo.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 199773842227510,
+							"parameters": {
+								"variable": "camMorteY",
+								"value": "caixaoVivo.Y - 120"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 658815153168998,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "26"
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 166897036054644,
+							"parameters": [
+								"0.6",
+								"0.3"
+							]
+						}
+					],
+					"sid": 977538186327221
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 205172923630490,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 488873830898263,
+							"parameters": {
+								"object": "caixaoVivo"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 602161668737289,
+							"parameters": {
+								"object": "caixaoVivo"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaoVivo",
+							"sid": 455089446138697,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaoVivo",
+							"sid": 783629005715260,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaoVivo",
+							"sid": 280503180121661,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "caixaoVivo",
+							"sid": 891006083821871,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 698309794336561,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "caixaoVivo",
+							"sid": 367217758177336,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 761445102110709
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 163793451838970
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "chefeMeioCaido",
+							"sid": 554125555922339
+						}
+					],
+					"sid": 332792119457446
+				},
+				{
+					"eventType": "comment",
+					"text": "encostar machuca, menos na rasteira"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 107000647210950
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaoVivo",
+							"sid": 451997356419171,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "((Self.podeLevarDano = 1) & (player.rasteira = 0)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 964752937152875
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 552836818732736,
+							"parameters": {
+								"object": "caixaoVivo"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 539615884894122,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"CAIXÃO\""
+							}
+						}
+					],
+					"sid": 831548495419859
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "CHEFE CAIXÃO",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 609179829419401
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 269987675792216,
+									"parameters": {
+										"variable": "caxFuria",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 766044331243569,
+									"parameters": {
+										"variable": "caxN",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 699693672623234,
+									"parameters": {
+										"variable": "caxDentro",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 196421556960680
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "caixaoVivo",
+									"sid": 463116795392808,
+									"parameters": {
+										"instance-variable": "rgAtivo",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 966976113171282,
+									"parameters": {
+										"variable": "dialogoTravou",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 928586219015040,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "caixaoVivo",
+									"sid": 725953105065743,
+									"parameters": {
+										"instance-variable": "rgTempo",
+										"value": "Self.rgTempo + dt"
+									}
+								}
+							],
+							"sid": 828138863161252,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 629298998046365,
+											"parameters": {
+												"variable": "caxFuria",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 500519918798681,
+											"parameters": {
+												"instance-variable": "vidaMiniBosses",
+												"comparison": 2,
+												"value": "1500"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 961531444164086,
+											"parameters": {
+												"variable": "caxDentro",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 948629416597226,
+											"parameters": {
+												"variable": "caxFuria",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 657765858672978,
+											"parameters": {
+												"variable": "camTremor",
+												"value": "18"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 872619501688119,
+											"parameters": {
+												"variable": "avisoTexto",
+												"value": "\"CABE MAIS UM AQUI DENTRO!\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 786915394199273,
+											"parameters": {
+												"variable": "avisoT",
+												"value": "1.6"
+											}
+										}
+									],
+									"sid": 882127725977503
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 565261833541029,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 2,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaoVivo",
+											"sid": 722616127361779,
+											"parameters": {
+												"instance-variable": "rgX",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										}
+									],
+									"sid": 150731111511455
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 656699683267125,
+											"parameters": {
+												"instance-variable": "rgX",
+												"comparison": 0,
+												"value": "-1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "caixaoVivo",
+											"sid": 648939507299908,
+											"parameters": {
+												"state": "mirrored"
+											}
+										}
+									],
+									"sid": 196974097619255
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 521520941847820,
+											"parameters": {
+												"instance-variable": "rgX",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "caixaoVivo",
+											"sid": 762999026107864,
+											"parameters": {
+												"state": "not-mirrored"
+											}
+										}
+									],
+									"sid": 182182869155181
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 398332031572460,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "caixaoVivo",
+											"sid": 411391694030906,
+											"parameters": {
+												"y": "2882"
+											}
+										}
+									],
+									"sid": 869918753189590,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "caixaoVivo",
+													"sid": 226746527803152,
+													"parameters": {
+														"animation": "\"parado\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "caixaoVivo",
+													"sid": 377277042914085,
+													"parameters": {
+														"animation": "\"parado\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 942217656195835
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "caixaoVivo",
+													"sid": 265554453930782,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "0.55 - caxFuria * 0.2"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 447196512374575,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "1"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 183585567179354,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "caixaoVivo",
+													"sid": 574388806739673,
+													"parameters": {
+														"animation": "\"agacha\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 469878910529348
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 337323253705113,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 317761679062777,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "caixaoVivo",
+													"sid": 789938597915357,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "0.42"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 116489983505877,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "2"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 369801084283508,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "caixaoVivo",
+													"sid": 181049876029952,
+													"parameters": {
+														"animation": "\"pulo\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 918560906113896,
+													"parameters": {
+														"variable": "caxVy",
+														"value": "-1260"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 185322005937850,
+													"parameters": {
+														"variable": "caxVx",
+														"value": "clamp((player.X - caixaoVivo.X) / 0.95, -640, 640)"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 154358720738514,
+													"parameters": {
+														"audio-file": "amarelo monstro pulando",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 588868561504492
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 331431370494284,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 967161235941566,
+											"parameters": {
+												"variable": "caxVy",
+												"value": "caxVy + 2650 * dt"
+											}
+										},
+										{
+											"id": "set-position",
+											"objectClass": "caixaoVivo",
+											"sid": 380501826532438,
+											"parameters": {
+												"x": "clamp(Self.X + caxVx * dt, 16308, 17868)",
+												"y": "min(2882, Self.Y + caxVy * dt)"
+											}
+										}
+									],
+									"sid": 102230742660705,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 166247737850422,
+													"parameters": {
+														"first-value": "caxVy",
+														"comparison": 4,
+														"second-value": "0"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 552544758233136,
+													"parameters": {
+														"first-value": "caixaoVivo.Y",
+														"comparison": 5,
+														"second-value": "2880"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 553671450062219,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 918378132236464,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "caixaoVivo",
+													"sid": 453851600597573,
+													"parameters": {
+														"animation": "\"parado\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 122211956053491,
+													"parameters": {
+														"variable": "caxN",
+														"value": "caxN + 1"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 499753601502493,
+													"parameters": {
+														"variable": "camTremor",
+														"value": "max(camTremor, 20)"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 180937199664285,
+													"parameters": {
+														"audio-file": "amarelo monstro cair",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 346638982625219,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 915442342093238,
+															"parameters": {
+																"count": "2"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 627663083275759,
+															"parameters": {
+																"object-to-create": "tiroInimigo",
+																"layer": "\"inimigos\"",
+																"x": "caixaoVivo.X + (loopindex * 2 - 1) * 90",
+																"y": "caixaoVivo.Y - 38",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "tiroInimigo",
+															"sid": 562497264416428,
+															"parameters": {
+																"animation": "\"onda\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-size",
+															"objectClass": "tiroInimigo",
+															"sid": 870228377125761,
+															"parameters": {
+																"width": "74",
+																"height": "86"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tiroInimigo",
+															"sid": 509682018150337,
+															"parameters": {
+																"instance-variable": "podeDarDano",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-speed",
+															"objectClass": "tiroInimigo",
+															"sid": 444155398118653,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"speed": "600"
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "tiroInimigo",
+															"sid": 144468461355265,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "loopindex * 180 + 180"
+															}
+														},
+														{
+															"id": "set-gravity",
+															"objectClass": "tiroInimigo",
+															"sid": 664183762249143,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"gravity": "0"
+															}
+														},
+														{
+															"id": "set-angle",
+															"objectClass": "tiroInimigo",
+															"sid": 970470419034398,
+															"parameters": {
+																"angle": "0"
+															}
+														}
+													],
+													"sid": 412571233856111
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 886605476927794,
+															"parameters": {
+																"first-value": "caxN",
+																"comparison": 5,
+																"second-value": "3 + caxFuria"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "caixaoVivo",
+															"sid": 193460673647037,
+															"parameters": {
+																"instance-variable": "rgEstado",
+																"value": "5"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 129459860529956,
+															"parameters": {
+																"variable": "caxN",
+																"value": "0"
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "caixaoVivo",
+															"sid": 694289941897000,
+															"parameters": {
+																"animation": "\"aberto\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 154215134587849,
+															"parameters": {
+																"variable": "avisoTexto",
+																"value": "\"FOGE! ELE TÁ SUGANDO!\""
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 827397104199858,
+															"parameters": {
+																"variable": "avisoT",
+																"value": "1.4"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 190784175476067,
+															"parameters": {
+																"audio-file": "risada abstrato inicio",
+																"loop": "not-looping",
+																"volume": "audioSfx + 2",
+																"stereo-pan": "0",
+																"tag-optional": "\"sfx\""
+															}
+														}
+													],
+													"sid": 719812519999805
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "abre a tampa e suga. Quem encosta vai pra dentro"
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 628127244191042,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaoVivo",
+											"sid": 960314433451573,
+											"parameters": {
+												"instance-variable": "podeDarDano",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 678794018799344,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 195022075235990,
+													"parameters": {
+														"variable": "caxDentro",
+														"comparison": 0,
+														"value": "0"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "caixaoVivo",
+													"sid": 567123267377531,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 4,
+														"value": "0.35"
+													}
+												},
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 553879612573336,
+													"parameters": {
+														"variable": "rgMorrendo",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-x",
+													"objectClass": "player",
+													"sid": 828442726668062,
+													"parameters": {
+														"x": "Self.X + ((caixaoVivo.X > Self.X) ? 1 : -1) * (300 + caxFuria * 60) * dt"
+													}
+												}
+											],
+											"sid": 528196236638549
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 997477359672158,
+													"parameters": {
+														"interval-seconds": "0.06"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 555283418259357,
+													"parameters": {
+														"object-to-create": "particula",
+														"layer": "\"frente\"",
+														"x": "caixaoVivo.X + choose(-1, 1) * random(260, 560)",
+														"y": "2880 - random(40, 330)",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "particula",
+													"sid": 350088119936632,
+													"parameters": {
+														"animation": "\"bola\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 250653342168152,
+													"parameters": {
+														"instance-variable": "tempo",
+														"value": "0.4"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 121267602387612,
+													"parameters": {
+														"instance-variable": "vx",
+														"value": "(caixaoVivo.X - particula.X) * 2.2"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 212455818638524,
+													"parameters": {
+														"instance-variable": "vy",
+														"value": "-200"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "particula",
+													"sid": 278631812578520,
+													"parameters": {
+														"instance-variable": "giro",
+														"value": "0"
+													}
+												}
+											],
+											"sid": 496639207606971
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "caixaoVivo",
+													"sid": 439882494243174,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 4,
+														"value": "0.35"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 797488326671922,
+													"parameters": {
+														"first-value": "abs(player.X - caixaoVivo.X)",
+														"comparison": 2,
+														"second-value": "80"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 328120471142835,
+													"parameters": {
+														"first-value": "player.Y",
+														"comparison": 4,
+														"second-value": "2550"
+													}
+												},
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 445055893677230,
+													"parameters": {
+														"variable": "rgMorrendo",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 176719183822453,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "6"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 990597799077904,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "caixaoVivo",
+													"sid": 810990234583131,
+													"parameters": {
+														"animation": "\"cheio\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 780503910109926,
+													"parameters": {
+														"variable": "caxDentro",
+														"value": "1"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 910371180453864,
+													"parameters": {
+														"variable": "camTremor",
+														"value": "20"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 544387354198046,
+													"parameters": {
+														"instance-variable": "podeDarDano",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-opacity",
+													"objectClass": "caixaoVivo",
+													"sid": 289490414643916,
+													"parameters": {
+														"opacity": "0"
+													}
+												},
+												{
+													"id": "set-collisions-enabled",
+													"objectClass": "caixaoVivo",
+													"sid": 796529721961118,
+													"parameters": {
+														"collisions": "disabled"
+													}
+												},
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 818508246373527,
+													"parameters": {
+														"object-to-create": "caixaoDentro",
+														"layer": "\"chao\"",
+														"x": "17088",
+														"y": "2880",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "move-to-top",
+													"objectClass": "caixaoDentro",
+													"sid": 567378413818004
+												},
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 698904108682590,
+													"parameters": {
+														"object-to-create": "coracaoCaixao",
+														"layer": "\"inimigos\"",
+														"x": "17348",
+														"y": "2460",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "coracaoCaixao",
+													"sid": 116075140052044,
+													"parameters": {
+														"instance-variable": "vida",
+														"value": "14 + caxFuria * 5"
+													}
+												},
+												{
+													"id": "set-position",
+													"objectClass": "player",
+													"sid": 294526307588406,
+													"parameters": {
+														"x": "16668",
+														"y": "2860"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 814449498102200,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "0"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 997973860568142,
+													"parameters": {
+														"audio-file": "bola roxa explodindo",
+														"loop": "not-looping",
+														"volume": "audioSfx + 2",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 278529229551390,
+													"parameters": {
+														"variable": "avisoTexto",
+														"value": "\"ACERTA O CORAÇÃO PRA SAIR!\""
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 218827215567257,
+													"parameters": {
+														"variable": "avisoT",
+														"value": "2"
+													}
+												}
+											],
+											"sid": 133466254850483
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "caixaoVivo",
+													"sid": 402650307866719,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "2.5"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 500272228618830,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-eventvar",
+															"objectClass": "System",
+															"sid": 152715186608282,
+															"parameters": {
+																"variable": "caxDentro",
+																"comparison": 0,
+																"value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "caixaoVivo",
+															"sid": 654496070908814,
+															"parameters": {
+																"instance-variable": "rgEstado",
+																"value": "7"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "caixaoVivo",
+															"sid": 725695234199938,
+															"parameters": {
+																"instance-variable": "rgTempo",
+																"value": "0"
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "caixaoVivo",
+															"sid": 472856603242137,
+															"parameters": {
+																"animation": "\"tonto\"",
+																"from": "beginning"
+															}
+														}
+													],
+													"sid": 734131137707417
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 166381828500390,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "6"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 102267352075754,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "every-tick",
+													"objectClass": "System",
+													"sid": 674317659438929
+												}
+											],
+											"actions": [
+												{
+													"id": "set-position",
+													"objectClass": "coracaoCaixao",
+													"sid": 671954534191634,
+													"parameters": {
+														"x": "17088 + sin(time * 75) * 480",
+														"y": "2450 + sin(time * 190) * 70"
+													}
+												}
+											],
+											"sid": 759488541554048
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-collision-with-another-object",
+													"objectClass": "balaPlayer",
+													"sid": 563426237679445,
+													"parameters": {
+														"object": "coracaoCaixao"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "destroy",
+													"objectClass": "balaPlayer",
+													"sid": 837687399525639
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "coracaoCaixao",
+													"sid": 743977988437569,
+													"parameters": {
+														"instance-variable": "vida",
+														"value": "Self.vida + -1"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 732376998565307,
+													"parameters": {
+														"audio-file": "acertar dano no boss",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 719010679231283,
+													"parameters": {
+														"variable": "camTremor",
+														"value": "max(camTremor, 4)"
+													}
+												}
+											],
+											"sid": 544685887958631,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 285873352762221,
+															"parameters": {
+																"count": "3"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 628812642761493,
+															"parameters": {
+																"object-to-create": "particula",
+																"layer": "\"frente\"",
+																"x": "coracaoCaixao.X + random(-40, 40)",
+																"y": "coracaoCaixao.Y + random(-40, 40)",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "particula",
+															"sid": 857852949123649,
+															"parameters": {
+																"animation": "\"caco\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-animation-frame",
+															"objectClass": "particula",
+															"sid": 341752114099169,
+															"parameters": {
+																"frame-number": "choose(1, 2, 3)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 538610153462155,
+															"parameters": {
+																"instance-variable": "tempo",
+																"value": "random(0.5, 1.1)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 199106565385772,
+															"parameters": {
+																"instance-variable": "vx",
+																"value": "0 + random(-560, 560)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 755887206525128,
+															"parameters": {
+																"instance-variable": "vy",
+																"value": "random(-820, -120)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 769564889347454,
+															"parameters": {
+																"instance-variable": "giro",
+																"value": "random(-720, 720)"
+															}
+														}
+													],
+													"sid": 222318295745686
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-another-object",
+													"objectClass": "especialPlayer",
+													"sid": 712655908361768,
+													"parameters": {
+														"object": "coracaoCaixao"
+													}
+												},
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 148624465491788,
+													"parameters": {
+														"interval-seconds": "0.08"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "coracaoCaixao",
+													"sid": 622580706369989,
+													"parameters": {
+														"instance-variable": "vida",
+														"value": "Self.vida + -1"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 769966154121735,
+													"parameters": {
+														"audio-file": "acertar dano no boss",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 548873293511774
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-another-object",
+													"objectClass": "raio",
+													"sid": 353569016699167,
+													"parameters": {
+														"object": "coracaoCaixao"
+													}
+												},
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 604538613209606,
+													"parameters": {
+														"interval-seconds": "0.08"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "coracaoCaixao",
+													"sid": 213017977948381,
+													"parameters": {
+														"instance-variable": "vida",
+														"value": "Self.vida + -1"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 364109063638165,
+													"parameters": {
+														"audio-file": "acertar dano no boss",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 747472148183905
+										},
+										{
+											"eventType": "comment",
+											"text": "os dentes do teto caem em cima dele"
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 563121306386286,
+													"parameters": {
+														"interval-seconds": "0.85 - caxFuria * 0.25"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 507178670648142,
+													"parameters": {
+														"object-to-create": "tiroInimigo",
+														"layer": "\"inimigos\"",
+														"x": "clamp(player.X + random(-160, 160), 16248, 17928)",
+														"y": "2080",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "tiroInimigo",
+													"sid": 858184652303978,
+													"parameters": {
+														"animation": "\"cristal\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-size",
+													"objectClass": "tiroInimigo",
+													"sid": 268685363588191,
+													"parameters": {
+														"width": "52",
+														"height": "60"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "tiroInimigo",
+													"sid": 404273511741098,
+													"parameters": {
+														"instance-variable": "podeDarDano",
+														"value": "1"
+													}
+												},
+												{
+													"id": "set-speed",
+													"objectClass": "tiroInimigo",
+													"sid": 275573999283356,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"speed": "160"
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "tiroInimigo",
+													"sid": 497194857835696,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "90"
+													}
+												},
+												{
+													"id": "set-gravity",
+													"objectClass": "tiroInimigo",
+													"sid": 416318454688490,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"gravity": "900"
+													}
+												}
+											],
+											"sid": 817781758979374
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "caixaoVivo",
+													"sid": 858762196547760,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 4,
+														"value": "0.3"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 677328297417132,
+													"parameters": {
+														"first-value": "((coracaoCaixao.vida <= 0) | (caixaoVivo.rgTempo > 14)) ? 1 : 0",
+														"comparison": 0,
+														"second-value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 625439378481709,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "7"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 703793247753481,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "caixaoVivo",
+													"sid": 809458739099347,
+													"parameters": {
+														"animation": "\"tonto\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 657859952914306,
+													"parameters": {
+														"variable": "caxDentro",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 448180592380979,
+													"parameters": {
+														"variable": "caxVx",
+														"value": "coracaoCaixao.vida"
+													}
+												},
+												{
+													"id": "destroy",
+													"objectClass": "caixaoDentro",
+													"sid": 102826081622830
+												},
+												{
+													"id": "destroy",
+													"objectClass": "coracaoCaixao",
+													"sid": 103335207557276
+												},
+												{
+													"id": "destroy",
+													"objectClass": "tiroInimigo",
+													"sid": 479526719923591
+												},
+												{
+													"id": "set-opacity",
+													"objectClass": "caixaoVivo",
+													"sid": 816292245987973,
+													"parameters": {
+														"opacity": "100"
+													}
+												},
+												{
+													"id": "set-collisions-enabled",
+													"objectClass": "caixaoVivo",
+													"sid": 234718080933702,
+													"parameters": {
+														"collisions": "enabled"
+													}
+												},
+												{
+													"id": "set-position",
+													"objectClass": "caixaoVivo",
+													"sid": 137268962113783,
+													"parameters": {
+														"x": "17088",
+														"y": "2882"
+													}
+												},
+												{
+													"id": "set-position",
+													"objectClass": "player",
+													"sid": 508598209939810,
+													"parameters": {
+														"x": "16788",
+														"y": "2760"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 962363945473278,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "-900"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 171650019180275,
+													"parameters": {
+														"variable": "camTremor",
+														"value": "26"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 807226972655759,
+													"parameters": {
+														"audio-file": "explosao bomba roxa",
+														"loop": "not-looping",
+														"volume": "audioSfx + 4",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 783694661817463,
+													"parameters": {
+														"variable": "avisoTexto",
+														"value": "\"CUSPIU!\""
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 557249102939136,
+													"parameters": {
+														"variable": "avisoT",
+														"value": "1.2"
+													}
+												}
+											],
+											"sid": 390230127143292,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 521692633053964,
+															"parameters": {
+																"count": "16"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 756803927226990,
+															"parameters": {
+																"object-to-create": "particula",
+																"layer": "\"frente\"",
+																"x": "17088 + random(-40, 40)",
+																"y": "2680 + random(-40, 40)",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "particula",
+															"sid": 265046823138224,
+															"parameters": {
+																"animation": "\"caco\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-animation-frame",
+															"objectClass": "particula",
+															"sid": 395413002434487,
+															"parameters": {
+																"frame-number": "choose(1, 2, 3)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 427469735142551,
+															"parameters": {
+																"instance-variable": "tempo",
+																"value": "random(0.5, 1.1)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 675515544372552,
+															"parameters": {
+																"instance-variable": "vx",
+																"value": "0 + random(-560, 560)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 455784147643070,
+															"parameters": {
+																"instance-variable": "vy",
+																"value": "random(-820, -120)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "particula",
+															"sid": 132185307745093,
+															"parameters": {
+																"instance-variable": "giro",
+																"value": "random(-720, 720)"
+															}
+														}
+													],
+													"sid": 403164315766648
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 379834873446501,
+															"parameters": {
+																"first-value": "caxVx",
+																"comparison": 3,
+																"second-value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "caixaoVivo",
+															"sid": 744739927585349,
+															"parameters": {
+																"instance-variable": "vidaMiniBosses",
+																"value": "max(1, Self.vidaMiniBosses - 600)"
+															}
+														}
+													],
+													"sid": 311240994009639
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaoVivo",
+											"sid": 284324456167527,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "7"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "caixaoVivo",
+											"sid": 334392700735805,
+											"parameters": {
+												"y": "2882"
+											}
+										}
+									],
+									"sid": 416294166033845,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "caixaoVivo",
+													"sid": 462906070923781,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "2.3 - caxFuria * 0.6"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 896439884261065,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "caixaoVivo",
+													"sid": 308160097349313,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "caixaoVivo",
+													"sid": 446677460016282,
+													"parameters": {
+														"animation": "\"parado\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 214759866987601
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 647650851196423
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 636454441337368
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "caixaoDentro",
+							"sid": 391041277273759
+						},
+						{
+							"id": "destroy",
+							"objectClass": "coracaoCaixao",
+							"sid": 849996186391725
+						}
+					],
+					"sid": 666414861125995
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 873184027684619,
+							"parameters": {
+								"first-value": "caixaoVivo.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaoVivo",
+							"sid": 921011438930390,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 147674063221477,
+							"parameters": {
+								"variable": "arenaAtual",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 849766995021779,
+							"parameters": {
+								"variable": "miniOn",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 857107451944347,
+							"parameters": {
+								"variable": "miniNome",
+								"value": "\"CAIXÃO GIGANTE\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 786498174640971,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "clamp(caixaoVivo.vidaMiniBosses / (3000 * ((dificuldade = 0) ? 0.7 : ((dificuldade = 2) ? 1.35 : 1))), 0, 1)"
+							}
+						}
+					],
+					"sid": 607168433654733
+				}
+			],
+			"sid": 341184111546919
 		}
 	],
 	"sid": 628130972910016

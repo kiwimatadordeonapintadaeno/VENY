@@ -3,7 +3,22 @@
 	"plugin-id": "Sprite",
 	"sid": 733754665441945,
 	"isGlobal": false,
-	"instanceVariables": [],
+	"instanceVariables": [
+		{
+			"name": "y0",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 286397799644519
+		},
+		{
+			"name": "afunda",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 219845108123777
+		}
+	],
 	"behaviorTypes": [
 		{
 			"behaviorId": "jumpthru",

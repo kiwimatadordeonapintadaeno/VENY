@@ -3057,7 +3057,7 @@
 					"tags": "",
 					"instanceVariables": {
 						"numero": 1,
-						"ondas": 4,
+						"ondas": 5,
 						"feita": 0,
 						"chao": 1776
 					},
@@ -31101,6 +31101,118 @@
 							1,
 							1,
 							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "heliCobrador",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "voando",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000002,
+					"sid": 558377743841528,
+					"tags": "",
+					"instanceVariables": {
+						"podeDarDano": 0,
+						"knockbackX": 350,
+						"knockbackY": 700,
+						"vidaMiniBosses": 2600,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 5,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 17492,
+						"rgY": 1306,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 380,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 558377743841528,
+						"expanded": true
+					},
+					"world": {
+						"x": 17492,
+						"y": 1306,
+						"width": 390,
+						"height": 188,
+						"originX": 0.3384615384615385,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "chefeMeioCaido",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "heli",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000008,
+					"sid": 721467167304633,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 721467167304633,
+						"expanded": true
+					},
+					"world": {
+						"x": -4600,
+						"y": -900,
+						"width": 388,
+						"height": 184,
+						"originX": 0.3402061855670103,
+						"originY": 1.0108695652173914,
+						"color": [
+							1,
+							1,
+							1,
+							1
 						],
 						"angle": 0,
 						"zElevation": 0

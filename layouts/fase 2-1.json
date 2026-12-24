@@ -4127,7 +4127,7 @@
 					"tags": "",
 					"instanceVariables": {
 						"numero": 1,
-						"ondas": 3,
+						"ondas": 4,
 						"feita": 0,
 						"chao": 2688
 					},
@@ -81404,6 +81404,191 @@
 						"height": 140,
 						"originX": 0.5051546391752577,
 						"originY": 0.9285714285714286,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "escavadeiraViva",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000001,
+					"sid": 645021282729605,
+					"tags": "",
+					"instanceVariables": {
+						"podeDarDano": 0,
+						"knockbackX": 350,
+						"knockbackY": 700,
+						"vidaMiniBosses": 3400,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 4,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 17680,
+						"rgY": 2688,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 380,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 645021282729605,
+						"expanded": true
+					},
+					"world": {
+						"x": 17680,
+						"y": 2688,
+						"width": 448,
+						"height": 350,
+						"originX": 0.3392857142857143,
+						"originY": 0.9771428571428571,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "chaoComido",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "buraco",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000005,
+					"sid": 328765914389336,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 328765914389336,
+						"expanded": true
+					},
+					"world": {
+						"x": -4600,
+						"y": -900,
+						"width": 294,
+						"height": 200,
+						"originX": 0.5034013605442177,
+						"originY": 0.02,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "rochaMina",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "r",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000006,
+					"sid": 899779180243775,
+					"tags": "",
+					"instanceVariables": {
+						"vx": 0,
+						"vy": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 899779180243775,
+						"expanded": true
+					},
+					"world": {
+						"x": -4900,
+						"y": -900,
+						"width": 80,
+						"height": 80,
+						"originX": 0.475,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "chefeMeioCaido",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "esc",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000007,
+					"sid": 571117154130066,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 571117154130066,
+						"expanded": true
+					},
+					"world": {
+						"x": -5200,
+						"y": -900,
+						"width": 386,
+						"height": 316,
+						"originX": 0.39378238341968913,
+						"originY": 0.9873417721518988,
 						"color": [
 							1,
 							1,

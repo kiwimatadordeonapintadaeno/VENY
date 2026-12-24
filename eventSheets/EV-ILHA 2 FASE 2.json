@@ -11,6 +11,36 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "heliFuria",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 439942667369816
+		},
+		{
+			"eventType": "variable",
+			"name": "heliN",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 363706402174312
+		},
+		{
+			"eventType": "variable",
+			"name": "heliAnt",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 901843146089300
+		},
+		{
+			"eventType": "variable",
 			"name": "c22Luz",
 			"type": "number",
 			"initialValue": "1",
@@ -10729,6 +10759,1362 @@
 				}
 			],
 			"sid": 319965503313807
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "HELICOPTERO COBRADOR",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 656825110615726
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "heliCobrador",
+							"sid": 395335963545087,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 522973934700413
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "heliCobrador",
+							"sid": 276035861122020,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "heliCobrador.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "heliCobrador",
+							"sid": 279499677979997,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.06"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 586701582689979,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 338597891836110
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 237138026466889
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "heliCobrador",
+							"sid": 579545504193385,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "heliCobrador",
+							"sid": 301034096287048,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "heliCobrador",
+							"sid": 384924934913167,
+							"parameters": {
+								"effect": "\"Brightness\"",
+								"parameter-index": "0",
+								"value": "(heliCobrador.rgFlash > 0) ? 9999 : 100"
+							}
+						}
+					],
+					"sid": 663853989634799
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "heliCobrador",
+							"sid": 274297537825140
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "heliCobrador",
+							"sid": 237966150897661,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 979304067149630,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 314321469537606,
+							"parameters": {
+								"object-to-create": "chefeMeioCaido",
+								"layer": "\"inimigos\"",
+								"x": "heliCobrador.X",
+								"y": "arenaChao",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "chefeMeioCaido",
+							"sid": 265231897344086,
+							"parameters": {
+								"animation": "\"heli\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 683102124487337,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 757522209794151,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 802344139013235,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 774988816549622,
+							"parameters": {
+								"object-to-create": "estouro",
+								"layer": "\"frente\"",
+								"x": "heliCobrador.X",
+								"y": "heliCobrador.Y - 130",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "estouro",
+							"sid": 585265785653263,
+							"parameters": {
+								"width": "420",
+								"height": "420"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 641652228645821,
+							"parameters": {
+								"audio-file": "bola roxa explodindo",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 135838400358143,
+							"parameters": {
+								"variable": "camMorte",
+								"value": "1.8"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 485822247461429,
+							"parameters": {
+								"variable": "camMorteX",
+								"value": "heliCobrador.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 497034964821248,
+							"parameters": {
+								"variable": "camMorteY",
+								"value": "heliCobrador.Y - 120"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 608146273937083,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "26"
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 537645488832184,
+							"parameters": [
+								"0.6",
+								"0.3"
+							]
+						}
+					],
+					"sid": 705593847089189
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 708772845416372,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 504478206860737,
+							"parameters": {
+								"object": "heliCobrador"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 964445835817635,
+							"parameters": {
+								"object": "heliCobrador"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "heliCobrador",
+							"sid": 648897027283830,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "heliCobrador",
+							"sid": 812201020030567,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "heliCobrador",
+							"sid": 219455983572905,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "heliCobrador",
+							"sid": 822345725768134,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 986835081464557,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "heliCobrador",
+							"sid": 985851432443175,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 987807757613778
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 971273685937732
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "chefeMeioCaido",
+							"sid": 355164375434709
+						}
+					],
+					"sid": 538227974022289
+				},
+				{
+					"eventType": "comment",
+					"text": "encostar machuca, menos na rasteira"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 890167170597766
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "heliCobrador",
+							"sid": 248541777175550,
+							"parameters": {
+								"instance-variable": "podeDarDano",
+								"value": "((Self.podeLevarDano = 1) & (player.rasteira = 0)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 626092914881311
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "player",
+							"sid": 592061887152288,
+							"parameters": {
+								"object": "heliCobrador"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 359445823196863,
+							"parameters": {
+								"variable": "rgQuem",
+								"value": "\"HELICÓPTERO\""
+							}
+						}
+					],
+					"sid": 892923334296347
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "CHEFE HELICÓPTERO",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 748950087560761
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 513825666169067,
+									"parameters": {
+										"variable": "heliFuria",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 138998007395654,
+									"parameters": {
+										"variable": "heliN",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 765735410338510,
+									"parameters": {
+										"variable": "heliAnt",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 912041387997933
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "heliCobrador",
+									"sid": 821549049554441,
+									"parameters": {
+										"instance-variable": "rgAtivo",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 612231925428033,
+									"parameters": {
+										"variable": "dialogoTravou",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 812224193278407,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "heliCobrador",
+									"sid": 313333258903111,
+									"parameters": {
+										"instance-variable": "rgTempo",
+										"value": "Self.rgTempo + dt"
+									}
+								}
+							],
+							"sid": 299604071117675,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 448310675007139,
+											"parameters": {
+												"variable": "heliFuria",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "heliCobrador",
+											"sid": 396548659209024,
+											"parameters": {
+												"instance-variable": "vidaMiniBosses",
+												"comparison": 2,
+												"value": "1300"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 759356343138907,
+											"parameters": {
+												"variable": "heliFuria",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 480690164892619,
+											"parameters": {
+												"variable": "camTremor",
+												"value": "14"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 582865790440812,
+											"parameters": {
+												"variable": "avisoTexto",
+												"value": "\"MULTA POR DANO AO PATRIMÔNIO!\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 658658914068730,
+											"parameters": {
+												"variable": "avisoT",
+												"value": "1.6"
+											}
+										}
+									],
+									"sid": 907548219063037
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "heliCobrador",
+											"sid": 846710755359239,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 2,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "heliCobrador",
+											"sid": 434518610242326,
+											"parameters": {
+												"instance-variable": "rgX",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										}
+									],
+									"sid": 949025849293380
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "heliCobrador",
+											"sid": 182893854509252,
+											"parameters": {
+												"instance-variable": "rgX",
+												"comparison": 0,
+												"value": "-1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "heliCobrador",
+											"sid": 581588851202515,
+											"parameters": {
+												"state": "not-mirrored"
+											}
+										}
+									],
+									"sid": 248914603834324
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "heliCobrador",
+											"sid": 637608481044789,
+											"parameters": {
+												"instance-variable": "rgX",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "heliCobrador",
+											"sid": 273064978415007,
+											"parameters": {
+												"state": "mirrored"
+											}
+										}
+									],
+									"sid": 233266793843774
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "heliCobrador",
+											"sid": 435389481092464,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "heliCobrador",
+											"sid": 261053264235968,
+											"parameters": {
+												"x": "lerp(Self.X, clamp(player.X + sin(time * 60) * 420, 16272, 17712), 1 - 0.25 ^ dt)",
+												"y": "lerp(Self.Y, 1296 + sin(time * 150) * 24, 1 - 0.05 ^ dt)"
+											}
+										}
+									],
+									"sid": 515565699214256,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "heliCobrador",
+													"sid": 141644300706361,
+													"parameters": {
+														"animation": "\"voando\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "heliCobrador",
+													"sid": 651739592204892,
+													"parameters": {
+														"animation": "\"voando\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 422831621246772
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "heliCobrador",
+													"sid": 952134788778690,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "1.4 - heliFuria * 0.4"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "heliCobrador",
+													"sid": 681075733423860,
+													"parameters": {
+														"instance-variable": "rgLado",
+														"value": "Self.rgLado + 1"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "heliCobrador",
+													"sid": 917027375795853,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 885295822005898,
+													"parameters": {
+														"variable": "heliN",
+														"value": "0"
+													}
+												}
+											],
+											"sid": 229175215859931,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 438941670296025,
+															"parameters": {
+																"first-value": "heliCobrador.rgLado % 3",
+																"comparison": 0,
+																"second-value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "heliCobrador",
+															"sid": 612812848679493,
+															"parameters": {
+																"instance-variable": "rgEstado",
+																"value": "2"
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "heliCobrador",
+															"sid": 242494805304033,
+															"parameters": {
+																"animation": "\"jogar\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "heliCobrador",
+															"sid": 523367998516629,
+															"parameters": {
+																"instance-variable": "rgX",
+																"value": "(Self.X < 16992) ? 1 : -1"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 291190476470351,
+															"parameters": {
+																"audio-file": "alarme",
+																"loop": "not-looping",
+																"volume": "audioSfx - 4",
+																"stereo-pan": "0",
+																"tag-optional": "\"sfx\""
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 981550876574814,
+															"parameters": {
+																"variable": "avisoTexto",
+																"value": "\"ABAIXA! RASTEIRA!\""
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 702390607064661,
+															"parameters": {
+																"variable": "avisoT",
+																"value": "1"
+															}
+														}
+													],
+													"sid": 208830449489197
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "else",
+															"objectClass": "System",
+															"sid": 217883470154921
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "heliCobrador",
+															"sid": 233510719923324,
+															"parameters": {
+																"instance-variable": "rgEstado",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "heliCobrador",
+															"sid": 575300259766216,
+															"parameters": {
+																"animation": "\"jogar\"",
+																"from": "beginning"
+															}
+														}
+													],
+													"sid": 606296691719930
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "heliCobrador",
+											"sid": 610535629859744,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "heliCobrador",
+											"sid": 976734820837172,
+											"parameters": {
+												"x": "Self.X + Self.rgX * 120 * dt",
+												"y": "1296 + sin(time * 150) * 24"
+											}
+										}
+									],
+									"sid": 352823618835691,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "heliCobrador",
+													"sid": 795979066796478,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "0.3 - heliFuria * 0.06"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "heliCobrador",
+													"sid": 424234633842066,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 123254928085617,
+													"parameters": {
+														"variable": "heliN",
+														"value": "heliN + 1"
+													}
+												},
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 238405793055808,
+													"parameters": {
+														"object-to-create": "contrato",
+														"layer": "\"frente\"",
+														"x": "heliCobrador.X",
+														"y": "heliCobrador.Y + 60",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "contrato",
+													"sid": 305067121625447,
+													"parameters": {
+														"instance-variable": "vx",
+														"value": "clamp((player.X - heliCobrador.X) / 0.9 + choose(-150, 0, 0, 150), -760, 760)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "contrato",
+													"sid": 560728127967300,
+													"parameters": {
+														"instance-variable": "vy",
+														"value": "40"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "contrato",
+													"sid": 475759060215484,
+													"parameters": {
+														"instance-variable": "tempo",
+														"value": "2.4"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 761398446756054,
+													"parameters": {
+														"audio-file": "whoosh amarelo",
+														"loop": "not-looping",
+														"volume": "audioSfx - 4",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 456415379161396
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 748037908916736,
+													"parameters": {
+														"first-value": "heliN",
+														"comparison": 5,
+														"second-value": "5 + heliFuria * 2"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "heliCobrador",
+													"sid": 933131477250332,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "heliCobrador",
+													"sid": 424382177751743,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												}
+											],
+											"sid": 305082295941930
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "vai pro canto, para, e passa voando baixo. Passa por baixo na rasteira"
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "heliCobrador",
+											"sid": 924470918361527,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "heliCobrador",
+											"sid": 947921602796721,
+											"parameters": {
+												"x": "lerp(Self.X, 16992 - Self.rgX * 780, 1 - 0.02 ^ dt)",
+												"y": "lerp(Self.Y, 1626, 1 - 0.05 ^ dt)"
+											}
+										}
+									],
+									"sid": 983728078917789,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "heliCobrador",
+													"sid": 690439661647471,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "1.05"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "heliCobrador",
+													"sid": 338122755581606,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "3"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "heliCobrador",
+													"sid": 441867964978573,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 328265102553072,
+													"parameters": {
+														"audio-file": "laser disparador de laser abstrato",
+														"loop": "not-looping",
+														"volume": "audioSfx - 6",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 670081574285701
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "heliCobrador",
+											"sid": 292246106293231,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "heliCobrador",
+											"sid": 839805041318301,
+											"parameters": {
+												"x": "Self.X + Self.rgX * (1250 + heliFuria * 250) * dt"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "heliCobrador",
+											"sid": 277765345232496,
+											"parameters": {
+												"y": "1626"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 182483609943036,
+											"parameters": {
+												"variable": "camTremor",
+												"value": "max(camTremor, 5)"
+											}
+										}
+									],
+									"sid": 970420867882750,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "heliCobrador",
+													"sid": 899545226937395,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "0.4"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 327293109650272,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 173180231216060,
+															"parameters": {
+																"first-value": "(heliCobrador.X - 16992) * heliCobrador.rgX",
+																"comparison": 4,
+																"second-value": "760"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "heliCobrador",
+															"sid": 350836919782805,
+															"parameters": {
+																"instance-variable": "rgEstado",
+																"value": "4"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "heliCobrador",
+															"sid": 727948815916818,
+															"parameters": {
+																"instance-variable": "rgTempo",
+																"value": "0"
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "heliCobrador",
+															"sid": 861031517144573,
+															"parameters": {
+																"animation": "\"tonto\"",
+																"from": "beginning"
+															}
+														}
+													],
+													"sid": 968516875491595
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "heliCobrador",
+											"sid": 575137953890762,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "heliCobrador",
+											"sid": 125132917942202,
+											"parameters": {
+												"y": "1586 + sin(time * 260) * 16"
+											}
+										}
+									],
+									"sid": 129795330477324,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "heliCobrador",
+													"sid": 233250023224224,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "1.7 - heliFuria * 0.4"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "heliCobrador",
+													"sid": 983924882615483,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "heliCobrador",
+													"sid": 906792603571039,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												}
+											],
+											"sid": 172465651679310
+										}
+									]
+								}
+							]
+						}
+					],
+					"sid": 583352148054088
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 537579650846905,
+							"parameters": {
+								"first-value": "heliCobrador.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "heliCobrador",
+							"sid": 723326148956651,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 105284347481008,
+							"parameters": {
+								"variable": "arenaAtual",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 163631103572220,
+							"parameters": {
+								"variable": "miniOn",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 599492890738319,
+							"parameters": {
+								"variable": "miniNome",
+								"value": "\"HELICÓPTERO DE COBRANÇA\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 139370385602708,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "clamp(heliCobrador.vidaMiniBosses / (2600 * ((dificuldade = 0) ? 0.7 : ((dificuldade = 2) ? 1.35 : 1))), 0, 1)"
+							}
+						}
+					],
+					"sid": 928876446470236
+				}
+			],
+			"sid": 616981137722348
 		}
 	],
 	"sid": 610733791376982

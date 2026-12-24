@@ -3748,7 +3748,7 @@
 						{
 							"id": "every-tick",
 							"objectClass": "System",
-							"sid": 275402430881946
+							"sid": 151172537439222
 						}
 					],
 					"actions": [
@@ -3773,7 +3773,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "minibossRoxa",
-							"sid": 304269649894578,
+							"sid": 686180401992988,
 							"parameters": {
 								"instance-variable": "podeLevarDano",
 								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
@@ -3789,7 +3789,7 @@
 							}
 						}
 					],
-					"sid": 867121769683007
+					"sid": 953464324864904
 				},
 				{
 					"eventType": "block",
@@ -4123,7 +4123,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "player",
-									"sid": 101724361592880,
+									"sid": 162088313229786,
 									"parameters": {
 										"instance-variable": "rasteira",
 										"comparison": 0,
@@ -4133,7 +4133,7 @@
 								{
 									"id": "for-each",
 									"objectClass": "System",
-									"sid": 856846897672846,
+									"sid": 906163590705282,
 									"parameters": {
 										"object": "minibossRoxa"
 									}
@@ -4141,7 +4141,7 @@
 								{
 									"id": "is-overlapping-another-object",
 									"objectClass": "player",
-									"sid": 497054766403817,
+									"sid": 346987000474864,
 									"parameters": {
 										"object": "minibossRoxa"
 									}
@@ -4149,7 +4149,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "minibossRoxa",
-									"sid": 530498180348630,
+									"sid": 700324086480525,
 									"parameters": {
 										"instance-variable": "podeLevarDano",
 										"comparison": 0,
@@ -4159,7 +4159,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "minibossRoxa",
-									"sid": 878431112653824,
+									"sid": 543957259176172,
 									"parameters": {
 										"instance-variable": "rgBatido",
 										"comparison": 1,
@@ -4171,7 +4171,7 @@
 								{
 									"id": "set-instvar-value",
 									"objectClass": "minibossRoxa",
-									"sid": 617007933036671,
+									"sid": 621038976601780,
 									"parameters": {
 										"instance-variable": "rgBatido",
 										"value": "rgDeslize"
@@ -4180,7 +4180,7 @@
 								{
 									"id": "subtract-from-instvar",
 									"objectClass": "minibossRoxa",
-									"sid": 129341464868051,
+									"sid": 314908654330857,
 									"parameters": {
 										"instance-variable": "vidaMiniBosses",
 										"value": "200"
@@ -4189,7 +4189,7 @@
 								{
 									"id": "play",
 									"objectClass": "Audio",
-									"sid": 128661289017484,
+									"sid": 947023942035587,
 									"parameters": {
 										"audio-file": "hit mini roxos",
 										"loop": "not-looping",
@@ -4201,7 +4201,7 @@
 								{
 									"id": "spawn-another-object",
 									"objectClass": "minibossRoxa",
-									"sid": 919279983133967,
+									"sid": 653922651068259,
 									"parameters": {
 										"object": "textoHit",
 										"layer": "\"textos\"",
@@ -4211,7 +4211,7 @@
 									}
 								}
 							],
-							"sid": 646710423387873
+							"sid": 728974711877864
 						},
 						{
 							"eventType": "block",
@@ -7053,7 +7053,7 @@
 						{
 							"id": "compare-instance-variable",
 							"objectClass": "minibossRoxa",
-							"sid": 195306660462972,
+							"sid": 357593667191397,
 							"parameters": {
 								"instance-variable": "vidaMiniBosses",
 								"comparison": 2,
@@ -7065,7 +7065,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "minibossRoxa",
-							"sid": 199761337668806,
+							"sid": 515658291843587,
 							"parameters": {
 								"instance-variable": "rgFlash",
 								"value": "0.06"
@@ -7074,14 +7074,14 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 132306891712516,
+							"sid": 787240205527748,
 							"parameters": {
 								"variable": "comboTempo",
 								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
 							}
 						}
 					],
-					"sid": 101605686464637
+					"sid": 254540329948942
 				},
 				{
 					"eventType": "block",
@@ -7089,14 +7089,14 @@
 						{
 							"id": "every-tick",
 							"objectClass": "System",
-							"sid": 970216214138442
+							"sid": 739282986552288
 						}
 					],
 					"actions": [
 						{
 							"id": "set-instvar-value",
 							"objectClass": "minibossRoxa",
-							"sid": 252574226319072,
+							"sid": 174371282422194,
 							"parameters": {
 								"instance-variable": "rgVidaAnt",
 								"value": "Self.vidaMiniBosses"
@@ -7105,7 +7105,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "minibossRoxa",
-							"sid": 673574572708548,
+							"sid": 511043685161292,
 							"parameters": {
 								"instance-variable": "rgFlash",
 								"value": "max(0, Self.rgFlash - dt)"
@@ -7114,7 +7114,7 @@
 						{
 							"id": "set-effect-parameter",
 							"objectClass": "minibossRoxa",
-							"sid": 646779152098933,
+							"sid": 649921511610017,
 							"parameters": {
 								"effect": "\"Brightness\"",
 								"parameter-index": "0",
@@ -7122,7 +7122,7 @@
 							}
 						}
 					],
-					"sid": 611319338918085
+					"sid": 300055300951934
 				},
 				{
 					"eventType": "block",
@@ -8018,12 +8018,12 @@
 						{
 							"id": "on-destroyed",
 							"objectClass": "minibossRoxa",
-							"sid": 394937991247638
+							"sid": 186973580396867
 						},
 						{
 							"id": "compare-instance-variable",
 							"objectClass": "minibossRoxa",
-							"sid": 808036666151587,
+							"sid": 216775358613502,
 							"parameters": {
 								"instance-variable": "rgEstado",
 								"comparison": 1,
@@ -8033,7 +8033,7 @@
 						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
-							"sid": 500594452351840,
+							"sid": 819661994240796,
 							"parameters": {
 								"variable": "rgMorrendo",
 								"comparison": 0,
@@ -8045,7 +8045,7 @@
 						{
 							"id": "create-object",
 							"objectClass": "System",
-							"sid": 660376243644198,
+							"sid": 583457702596609,
 							"parameters": {
 								"object-to-create": "minibossCaida",
 								"layer": "\"inimigos\"",
@@ -8058,7 +8058,7 @@
 						{
 							"id": "set-animation",
 							"objectClass": "minibossCaida",
-							"sid": 525654081425390,
+							"sid": 548763311619983,
 							"parameters": {
 								"animation": "\"derrota\"",
 								"from": "beginning"
@@ -8067,7 +8067,7 @@
 						{
 							"id": "add-to-eventvar",
 							"objectClass": "System",
-							"sid": 559082538447930,
+							"sid": 471114690468239,
 							"parameters": {
 								"variable": "combo",
 								"value": "1"
@@ -8076,7 +8076,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 166860057999886,
+							"sid": 836893022303079,
 							"parameters": {
 								"variable": "comboTempo",
 								"value": "4"
@@ -8085,7 +8085,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 839320044343825,
+							"sid": 211905907365045,
 							"parameters": {
 								"variable": "comboPop",
 								"value": "1"
@@ -8094,7 +8094,7 @@
 						{
 							"id": "create-object",
 							"objectClass": "System",
-							"sid": 640759445615837,
+							"sid": 939918746327921,
 							"parameters": {
 								"object-to-create": "estouro",
 								"layer": "\"frente\"",
@@ -8107,7 +8107,7 @@
 						{
 							"id": "set-size",
 							"objectClass": "estouro",
-							"sid": 508933260950078,
+							"sid": 219950728688418,
 							"parameters": {
 								"width": "420",
 								"height": "420"
@@ -8116,7 +8116,7 @@
 						{
 							"id": "play",
 							"objectClass": "Audio",
-							"sid": 268042514693152,
+							"sid": 907122629344546,
 							"parameters": {
 								"audio-file": "bola roxa explodindo",
 								"loop": "not-looping",
@@ -8128,7 +8128,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 231043236968971,
+							"sid": 322687181820684,
 							"parameters": {
 								"variable": "camMorte",
 								"value": "1.8"
@@ -8137,7 +8137,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 528587330061956,
+							"sid": 409979946650812,
 							"parameters": {
 								"variable": "camMorteX",
 								"value": "minibossRoxa.X"
@@ -8146,7 +8146,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 409695150448886,
+							"sid": 969625652646312,
 							"parameters": {
 								"variable": "camMorteY",
 								"value": "minibossRoxa.Y - 120"
@@ -8155,7 +8155,7 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 690829978579997,
+							"sid": 975198937374361,
 							"parameters": {
 								"variable": "camTremor",
 								"value": "26"
@@ -8163,14 +8163,14 @@
 						},
 						{
 							"callFunction": "hit stop",
-							"sid": 628236539341565,
+							"sid": 898978773707676,
 							"parameters": [
 								"0.6",
 								"0.3"
 							]
 						}
 					],
-					"sid": 697193364245977
+					"sid": 108915868145113
 				},
 				{
 					"eventType": "block",

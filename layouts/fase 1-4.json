@@ -2848,7 +2848,7 @@
 					"tags": "",
 					"instanceVariables": {
 						"numero": 1,
-						"ondas": 4,
+						"ondas": 5,
 						"feita": 0,
 						"chao": 2880
 					},
@@ -27587,6 +27587,190 @@
 							1,
 							1,
 							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "caixaoVivo",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "parado",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000003,
+					"sid": 548462493653448,
+					"tags": "",
+					"instanceVariables": {
+						"podeDarDano": 0,
+						"knockbackX": 350,
+						"knockbackY": 700,
+						"vidaMiniBosses": 3000,
+						"distanciaBarraDeVida": 0,
+						"podeLevarDano": 0,
+						"danoSuperior": 0,
+						"rgArena": 1,
+						"rgOnda": 5,
+						"rgAtivo": 0,
+						"rgTempo": 0,
+						"rgX": 17648,
+						"rgY": 2880,
+						"rgLado": 0,
+						"rgEstado": 0,
+						"rgBatido": 0,
+						"rgVidaAnt": 0,
+						"rgFlash": 0
+					},
+					"behaviors": {
+						"Platform": {
+							"properties": {
+								"max-speed": 380,
+								"acceleration": 99999,
+								"deceleration": 99999,
+								"jump-strength": 1000,
+								"gravity": 2600,
+								"max-fall-speed": 1100,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": false
+							}
+						}
+					},
+					"effects": {
+						"Brightness": {
+							"isEnabled": true,
+							"parameters": {
+								"brightness": 1
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 548462493653448,
+						"expanded": true
+					},
+					"world": {
+						"x": 17648,
+						"y": 2880,
+						"width": 262,
+						"height": 336,
+						"originX": 0.5725190839694656,
+						"originY": 0.9880952380952381,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "coracaoCaixao",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bate",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000010,
+					"sid": 771190364807645,
+					"tags": "",
+					"instanceVariables": {
+						"vida": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 771190364807645,
+						"expanded": true
+					},
+					"world": {
+						"x": -4600,
+						"y": -900,
+						"width": 136,
+						"height": 150,
+						"originX": 0.5,
+						"originY": 0.52,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "caixaoDentro",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "d",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000011,
+					"sid": 805605275627872,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 805605275627872,
+						"expanded": true
+					},
+					"world": {
+						"x": -4900,
+						"y": -900,
+						"width": 2080,
+						"height": 1240,
+						"originX": 0.5,
+						"originY": 0.7258064516129032,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "chefeMeioCaido",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "cax",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 35000012,
+					"sid": 119038582446210,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 119038582446210,
+						"expanded": true
+					},
+					"world": {
+						"x": -5200,
+						"y": -900,
+						"width": 228,
+						"height": 300,
+						"originX": 0.543859649122807,
+						"originY": 0.9933333333333333,
+						"color": [
+							1,
+							1,
+							1,
+							1
 						],
 						"angle": 0,
 						"zElevation": 0
