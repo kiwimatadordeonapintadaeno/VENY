@@ -6873,7 +6873,11 @@
 								},
 								{
 									"callFunction": "hit stop",
-									"sid": 957477711188733
+									"sid": 957477711188733,
+									"parameters": [
+										"0.09",
+										"0"
+									]
 								},
 								{
 									"id": "set-eventvar-value",
@@ -6907,6 +6911,62 @@
 								}
 							],
 							"sid": 538892241289275
+						},
+						{
+							"eventType": "comment",
+							"text": "quem vence o miniboss da fase nao morre mais"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-destroyed",
+									"objectClass": "inimigosRG",
+									"sid": 876019338116272
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "inimigosRG",
+									"sid": 776999231996374,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 1,
+										"value": "-9"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 506795453110633,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 531091262008040,
+									"parameters": {
+										"first-value": "find(\"|minibossRoxa|zeCaolho|cobrador|bombado|malagueta|coveiro|ratao|picaretaBoss|\", \"|\" & inimigosRG.ObjectTypeName & \"|\")",
+										"comparison": 5,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 792608251303283,
+									"parameters": {
+										"variable": "imuneFim",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 747375718015452
 						}
 					],
 					"sid": 526256302502729
@@ -9765,6 +9825,224 @@
 					"sid": 130841165498976
 				}
 			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "QUADRO PRETO E BRANCO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 184929508599254,
+							"parameters": {
+								"variable": "flashPB",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 476901521022342,
+							"parameters": {
+								"variable": "flashPB",
+								"value": "2"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 395536534463175,
+							"parameters": {
+								"variable": "flashAte",
+								"value": "wallclocktime + 0.04"
+							}
+						}
+					],
+					"sid": 954165431627977,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 120293618082248,
+									"parameters": {
+										"variable": "tremorLigado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 668600731516518,
+									"parameters": {
+										"object-to-create": "quadroBranco",
+										"layer": "\"bolas\"",
+										"x": "ViewportLeft(\"bolas\") + ViewportWidth(\"bolas\") / 2",
+										"y": "ViewportTop(\"bolas\") + ViewportHeight(\"bolas\") / 2",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "quadroBranco",
+									"sid": 119076689040811,
+									"parameters": {
+										"width": "ViewportWidth(\"bolas\") * 1.3",
+										"height": "ViewportHeight(\"bolas\") * 1.3"
+									}
+								},
+								{
+									"id": "move-to-top",
+									"objectClass": "quadroBranco",
+									"sid": 717944269054949
+								},
+								{
+									"id": "set-layer-effect-enabled",
+									"objectClass": "System",
+									"sid": 600994923964670,
+									"parameters": {
+										"layer": "\"chao\"",
+										"mode": "enable",
+										"effect": "\"Brightness\""
+									}
+								},
+								{
+									"id": "set-layer-effect-enabled",
+									"objectClass": "System",
+									"sid": 603100194098849,
+									"parameters": {
+										"layer": "\"player\"",
+										"mode": "enable",
+										"effect": "\"Brightness\""
+									}
+								},
+								{
+									"id": "set-layer-effect-enabled",
+									"objectClass": "System",
+									"sid": 448663502579379,
+									"parameters": {
+										"layer": "\"inimigos\"",
+										"mode": "enable",
+										"effect": "\"Brightness\""
+									}
+								},
+								{
+									"id": "set-layer-visible",
+									"objectClass": "System",
+									"sid": 392671247913380,
+									"parameters": {
+										"layer": "\"frente\"",
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 529510636451971
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 399806473149110
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 751438737982221,
+							"parameters": {
+								"variable": "flashPB",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 213553979178839,
+							"parameters": {
+								"first-value": "wallclocktime",
+								"comparison": 4,
+								"second-value": "flashAte"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 734515936364555,
+							"parameters": {
+								"variable": "flashPB",
+								"value": "0"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "quadroBranco",
+							"sid": 584823990453286
+						},
+						{
+							"id": "set-layer-effect-enabled",
+							"objectClass": "System",
+							"sid": 200347783117972,
+							"parameters": {
+								"layer": "\"chao\"",
+								"mode": "disable",
+								"effect": "\"Brightness\""
+							}
+						},
+						{
+							"id": "set-layer-effect-enabled",
+							"objectClass": "System",
+							"sid": 807890251181631,
+							"parameters": {
+								"layer": "\"player\"",
+								"mode": "disable",
+								"effect": "\"Brightness\""
+							}
+						},
+						{
+							"id": "set-layer-effect-enabled",
+							"objectClass": "System",
+							"sid": 478186830150106,
+							"parameters": {
+								"layer": "\"inimigos\"",
+								"mode": "disable",
+								"effect": "\"Brightness\""
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 770653116535482,
+							"parameters": {
+								"layer": "\"frente\"",
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 236219198414385
+				}
+			],
+			"sid": 930428160289316
 		}
 	],
 	"sid": 608199411885771

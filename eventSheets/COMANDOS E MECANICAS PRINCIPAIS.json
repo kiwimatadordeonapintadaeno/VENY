@@ -61,6 +61,116 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "congelando",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 = jogo travado por uma pancada",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 436347521513785
+		},
+		{
+			"eventType": "variable",
+			"name": "congelaAte",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 760984327591267
+		},
+		{
+			"eventType": "variable",
+			"name": "lentoAte",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 110959600201937
+		},
+		{
+			"eventType": "variable",
+			"name": "lentoEsc",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 376944404873459
+		},
+		{
+			"eventType": "variable",
+			"name": "congelaEsc",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 779520332120109
+		},
+		{
+			"eventType": "variable",
+			"name": "escalaAgora",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 506055222290176
+		},
+		{
+			"eventType": "variable",
+			"name": "imuneFim",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 = ja venceu o miniboss, nao morre mais",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 400238956752187
+		},
+		{
+			"eventType": "variable",
+			"name": "flashPB",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 pede o quadro preto e branco, 2 mostrando",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 360472045301022
+		},
+		{
+			"eventType": "variable",
+			"name": "flashAte",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 776114497714448
+		},
+		{
+			"eventType": "variable",
+			"name": "pCorN",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "cor do texto do pause",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 106699465617321
+		},
+		{
+			"eventType": "variable",
+			"name": "pCorS",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 996835448786259
+		},
+		{
+			"eventType": "variable",
 			"name": "impactoT",
 			"type": "number",
 			"initialValue": "0",
@@ -826,44 +936,286 @@
 			"conditions": [],
 			"actions": [
 				{
-					"id": "stop-timer",
-					"objectClass": "controlador",
-					"sid": 125567888648438,
-					"behaviorType": "Timer",
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 110544083829440,
 					"parameters": {
-						"tag": "\"tempo hit stop\""
+						"variable": "congelando",
+						"value": "1"
 					}
 				},
 				{
 					"id": "set-time-scale",
 					"objectClass": "System",
-					"sid": 271585365747360,
+					"sid": 809702334832319,
 					"parameters": {
 						"time-scale": "efeito"
 					}
 				},
 				{
-					"id": "set-object-time-scale",
+					"id": "set-eventvar-value",
 					"objectClass": "System",
-					"sid": 304017488051517,
+					"sid": 801987426771693,
 					"parameters": {
-						"object": "controlador",
-						"time-scale": "1.0"
-					}
-				},
-				{
-					"id": "start-timer",
-					"objectClass": "controlador",
-					"sid": 462918691325936,
-					"behaviorType": "Timer",
-					"parameters": {
-						"duration": "tempoCongelado",
-						"type": "once",
-						"tag": "\"tempo hit stop\""
+						"variable": "escalaAgora",
+						"value": "efeito"
 					}
 				}
 			],
-			"sid": 752531715971917
+			"sid": 752531715971917,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 678251933786608,
+							"parameters": {
+								"first-value": "tempoCongelado",
+								"comparison": 5,
+								"second-value": "0.3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 611182791377844,
+							"parameters": {
+								"variable": "lentoAte",
+								"value": "wallclocktime + tempoCongelado"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 897864682571390,
+							"parameters": {
+								"variable": "lentoEsc",
+								"value": "efeito"
+							}
+						}
+					],
+					"sid": 441138370685689
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 405603259700354
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 759225343894999,
+							"parameters": {
+								"variable": "congelaAte",
+								"value": "max(congelaAte, wallclocktime + max(tempoCongelado, 0.04))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 958941076841234,
+							"parameters": {
+								"variable": "congelaEsc",
+								"value": "efeito"
+							}
+						}
+					],
+					"sid": 571499921018235
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "solta o tempo pelo relogio real. Primeiro a travada, depois a camera lenta"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 405145493551304
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 539393008383450,
+					"parameters": {
+						"variable": "congelando",
+						"comparison": 0,
+						"value": "1"
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 468050173984336,
+					"parameters": {
+						"variable": "pause",
+						"comparison": 1,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 117438227995770,
+					"parameters": {
+						"variable": "escalaAgora",
+						"value": "(wallclocktime < congelaAte) ? congelaEsc : ((wallclocktime < lentoAte) ? lentoEsc : 1)"
+					}
+				}
+			],
+			"sid": 871563147335119,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 529052922539691,
+							"parameters": {
+								"first-value": "wallclocktime",
+								"comparison": 5,
+								"second-value": "max(congelaAte, lentoAte)"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 121636357885813,
+							"parameters": {
+								"variable": "congelando",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 919068696889439,
+							"parameters": {
+								"variable": "escalaAgora",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 276112541692863,
+							"parameters": {
+								"variable": "congelaAte",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 113182826539425,
+							"parameters": {
+								"variable": "lentoAte",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 968992352245716
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 527830636041786,
+							"parameters": {
+								"time-scale": "escalaAgora"
+							}
+						}
+					],
+					"sid": 460625030492647
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 252981141658512
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 331358626255916,
+					"parameters": {
+						"variable": "congelando",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 615560695538641,
+					"parameters": {
+						"variable": "escalaAgora",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 284080264747108,
+					"parameters": {
+						"variable": "congelaAte",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 163954789063494,
+					"parameters": {
+						"variable": "lentoAte",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 852643185306204,
+					"parameters": {
+						"variable": "imuneFim",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 121282658886881,
+					"parameters": {
+						"variable": "flashPB",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 981785351088878
 		},
 		{
 			"eventType": "block",
@@ -5002,6 +5354,28 @@
 													}
 												},
 												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 119864278879529,
+													"parameters": {
+														"object-to-create": "claraoGolpe",
+														"layer": "\"player\"",
+														"x": "armaVenymar.ImagePointX(1)",
+														"y": "armaVenymar.ImagePointY(1)",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "claraoGolpe",
+													"sid": 808773534807427,
+													"parameters": {
+														"animation": "\"arma\"",
+														"from": "beginning"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "armaVenymar",
 													"sid": 337141311679561,
@@ -5024,6 +5398,32 @@
 													"sid": 415795406238931,
 													"parameters": {
 														"seconds": "0.1"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 354346533472500,
+													"parameters": {
+														"variable": "flashPB",
+														"value": "1"
+													}
+												},
+												{
+													"callFunction": "hit stop",
+													"sid": 511157853841049,
+													"parameters": [
+														"0.13",
+														"0"
+													]
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 408443460046386,
+													"parameters": {
+														"variable": "camTremor",
+														"value": "max(camTremor, 18)"
 													}
 												}
 											],
@@ -5411,7 +5811,7 @@
 									"disabled": true,
 									"parameters": {
 										"object": "aGrandeFamilia",
-										"time-scale": "1"
+										"time-scale": "(congelando = 1) ? escalaAgora : 1"
 									}
 								}
 							],
@@ -5461,6 +5861,16 @@
 												"instance-variable": "vidas",
 												"comparison": 4,
 												"value": "1"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 659666448987863,
+											"parameters": {
+												"variable": "imuneFim",
+												"comparison": 0,
+												"value": "0"
 											}
 										}
 									],
@@ -5720,6 +6130,16 @@
 												"instance-variable": "vidas",
 												"comparison": 3,
 												"value": "1"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 905804843058921,
+											"parameters": {
+												"variable": "imuneFim",
+												"comparison": 0,
+												"value": "0"
 											}
 										}
 									],
@@ -6408,6 +6828,62 @@
 										"volume": "audioSfx",
 										"stereo-pan": "0",
 										"tag-optional": "\"sfx\""
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 186951662394149,
+									"parameters": {
+										"object-to-create": "claraoGolpe",
+										"layer": "\"player\"",
+										"x": "mascoteAbstrato.ImagePointX(1)",
+										"y": "mascoteAbstrato.ImagePointY(1)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "claraoGolpe",
+									"sid": 210574636798888,
+									"parameters": {
+										"animation": "\"abstrato\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 509157944515452,
+									"parameters": {
+										"seconds": "0.08"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 393317603896623,
+									"parameters": {
+										"variable": "flashPB",
+										"value": "1"
+									}
+								},
+								{
+									"callFunction": "hit stop",
+									"sid": 779664672597733,
+									"parameters": [
+										"0.13",
+										"0"
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 568725583837173,
+									"parameters": {
+										"variable": "camTremor",
+										"value": "max(camTremor, 18)"
 									}
 								}
 							],
@@ -7947,22 +8423,6 @@
 							],
 							"actions": [
 								{
-									"type": "comment",
-									"text": "PAUSE",
-									"text-color": [
-										0,
-										0,
-										0,
-										1
-									],
-									"background-color": [
-										0.984313725490196,
-										1,
-										0,
-										1
-									]
-								},
-								{
 									"id": "set-position",
 									"objectClass": "fundoPausa",
 									"sid": 754254096471344,
@@ -7972,213 +8432,124 @@
 									}
 								},
 								{
-									"type": "comment",
-									"text": "JOGAR",
-									"text-color": [
-										0,
-										0,
-										0,
-										1
-									],
-									"background-color": [
-										0.984313725490196,
-										1,
-										0,
-										1
-									]
+									"id": "set-position",
+									"objectClass": "escuroPausa",
+									"sid": 837151473182500,
+									"parameters": {
+										"x": "fundoPausa.X",
+										"y": "fundoPausa.Y"
+									}
 								},
 								{
 									"id": "set-position",
 									"objectClass": "jogarTexto",
-									"sid": 280890013425187,
+									"sid": 831639963145983,
 									"parameters": {
 										"x": "fundoPausa.X",
-										"y": "fundoPausa.Y - 173 * (Self.posicao)"
+										"y": "fundoPausa.Y - 86 + (Self.posicao - 1) * ((recomecarTexto.Count > 0) ? 70 : 84)"
 									}
 								},
 								{
 									"id": "set-font-size",
 									"objectClass": "jogarTexto",
-									"sid": 687393169371960,
+									"sid": 277565691466158,
 									"parameters": {
-										"size-pt": "lerp(Self.FaceSize, tamanhoDoTextoPause, 0.3)"
+										"size-pt": "lerp(Self.FaceSize, (Self.posicao = opcaoDoMenu) ? 40 : 32, 0.3)"
 									}
-								},
-								{
-									"type": "comment",
-									"text": "REPETIR",
-									"text-color": [
-										0,
-										0,
-										0,
-										1
-									],
-									"background-color": [
-										0.984313725490196,
-										1,
-										0,
-										1
-									]
 								},
 								{
 									"id": "set-position",
 									"objectClass": "repetirTexto",
-									"sid": 453244217157342,
+									"sid": 819262154325159,
 									"parameters": {
 										"x": "fundoPausa.X",
-										"y": "jogarTexto.Y + (distanciaEntreTextosPause - ((recomecarTexto.Count > 0) ? 26 : 0)) * (Self.posicao-1)"
+										"y": "fundoPausa.Y - 86 + (Self.posicao - 1) * ((recomecarTexto.Count > 0) ? 70 : 84)"
 									}
 								},
 								{
 									"id": "set-font-size",
 									"objectClass": "repetirTexto",
-									"sid": 390039150271350,
+									"sid": 408765995126859,
 									"parameters": {
-										"size-pt": "lerp(Self.FaceSize, tamanhoDoTextoPause, 0.3)"
+										"size-pt": "lerp(Self.FaceSize, (Self.posicao = opcaoDoMenu) ? 40 : 32, 0.3)"
 									}
 								},
 								{
-									"type": "comment",
-									"text": "OPCOES",
-									"text-color": [
-										0,
-										0,
-										0,
-										1
-									],
-									"background-color": [
-										0.984313725490196,
-										1,
-										0,
-										1
-									]
+									"id": "set-position",
+									"objectClass": "recomecarTexto",
+									"sid": 648501768766990,
+									"parameters": {
+										"x": "fundoPausa.X",
+										"y": "fundoPausa.Y - 86 + (Self.posicao - 1) * ((recomecarTexto.Count > 0) ? 70 : 84)"
+									}
+								},
+								{
+									"id": "set-font-size",
+									"objectClass": "recomecarTexto",
+									"sid": 240068057738431,
+									"parameters": {
+										"size-pt": "lerp(Self.FaceSize, (Self.posicao = opcaoDoMenu) ? 40 : 32, 0.3)"
+									}
 								},
 								{
 									"id": "set-position",
 									"objectClass": "opcoesTexto",
-									"sid": 187041856958100,
+									"sid": 620623763554325,
 									"parameters": {
 										"x": "fundoPausa.X",
-										"y": "jogarTexto.Y + (distanciaEntreTextosPause - ((recomecarTexto.Count > 0) ? 26 : 0)) * (Self.posicao-1)"
+										"y": "fundoPausa.Y - 86 + (Self.posicao - 1) * ((recomecarTexto.Count > 0) ? 70 : 84)"
 									}
 								},
 								{
 									"id": "set-font-size",
 									"objectClass": "opcoesTexto",
-									"sid": 668251843138597,
+									"sid": 938527348978771,
 									"parameters": {
-										"size-pt": "lerp(Self.FaceSize, tamanhoDoTextoPause, 0.3)"
+										"size-pt": "lerp(Self.FaceSize, (Self.posicao = opcaoDoMenu) ? 40 : 32, 0.3)"
 									}
-								},
-								{
-									"type": "comment",
-									"text": "SAIR",
-									"text-color": [
-										0,
-										0,
-										0,
-										1
-									],
-									"background-color": [
-										0.984313725490196,
-										1,
-										0,
-										1
-									]
 								},
 								{
 									"id": "set-position",
 									"objectClass": "sairTexto",
-									"sid": 780897299902357,
+									"sid": 396574981756050,
 									"parameters": {
 										"x": "fundoPausa.X",
-										"y": "jogarTexto.Y + (distanciaEntreTextosPause - ((recomecarTexto.Count > 0) ? 26 : 0)) * (Self.posicao-1)"
+										"y": "fundoPausa.Y - 86 + (Self.posicao - 1) * ((recomecarTexto.Count > 0) ? 70 : 84)"
 									}
 								},
 								{
 									"id": "set-font-size",
 									"objectClass": "sairTexto",
-									"sid": 604053037459405,
+									"sid": 807682657996142,
 									"parameters": {
-										"size-pt": "lerp(Self.FaceSize, tamanhoDoTextoPause, 0.3)"
-									}
-								},
-								{
-									"type": "comment",
-									"text": "CONFIRMACAO SAIR",
-									"text-color": [
-										0,
-										0,
-										0,
-										1
-									],
-									"background-color": [
-										0.984313725490196,
-										1,
-										0,
-										1
-									]
-								},
-								{
-									"id": "set-effect-parameter",
-									"objectClass": "temCertezaQueDesejaSairTexto",
-									"sid": 339557908872664,
-									"parameters": {
-										"effect": "\"Outline\"",
-										"parameter-index": "0",
-										"value": "4"
+										"size-pt": "lerp(Self.FaceSize, (Self.posicao = opcaoDoMenu) ? 40 : 32, 0.3)"
 									}
 								},
 								{
 									"id": "set-position",
 									"objectClass": "temCertezaQueDesejaSairTexto",
-									"sid": 243985103589791,
+									"sid": 839477226580864,
 									"parameters": {
 										"x": "fundoPausa.X",
-										"y": "fundoPausa.Y - 160"
-									}
-								},
-								{
-									"id": "set-position",
-									"objectClass": "sairSimTexto",
-									"sid": 924289380569049,
-									"parameters": {
-										"x": "temCertezaQueDesejaSairTexto.X - 200",
-										"y": "temCertezaQueDesejaSairTexto.Y + 300"
+										"y": "fundoPausa.Y - 30"
 									}
 								},
 								{
 									"id": "set-position",
 									"objectClass": "sairNaoTexto",
-									"sid": 909548029464540,
+									"sid": 130910965172976,
 									"parameters": {
-										"x": "temCertezaQueDesejaSairTexto.X + 200",
-										"y": "temCertezaQueDesejaSairTexto.Y + 300"
-									}
-								},
-								{
-									"id": "set-text",
-									"objectClass": "temCertezaQueDesejaSairTexto",
-									"sid": 284754610072603,
-									"parameters": {
-										"text": "(veioDoMapa = 1) ? \"DESEJA VOLTAR PRO MAPA?\" : \"DESEJA RETORNAR AO MENU PRINCIPAL?\""
+										"x": "fundoPausa.X - 100",
+										"y": "fundoPausa.Y + 130"
 									}
 								},
 								{
 									"id": "set-position",
-									"objectClass": "recomecarTexto",
-									"sid": 896899085648617,
+									"objectClass": "sairSimTexto",
+									"sid": 799704659472265,
 									"parameters": {
-										"x": "fundoPausa.X",
-										"y": "jogarTexto.Y + (distanciaEntreTextosPause - ((recomecarTexto.Count > 0) ? 26 : 0)) * (Self.posicao-1)"
-									}
-								},
-								{
-									"id": "set-font-size",
-									"objectClass": "recomecarTexto",
-									"sid": 564060057257877,
-									"parameters": {
-										"size-pt": "lerp(Self.FaceSize, tamanhoDoTextoPause, 0.3)"
+										"x": "fundoPausa.X + 100",
+										"y": "fundoPausa.Y + 130"
 									}
 								}
 							],
@@ -8634,7 +9005,7 @@
 																			"objectClass": "jogarTexto",
 																			"sid": 694491287694148,
 																			"parameters": {
-																				"color": "rgbEx(200, 255, 0)"
+																				"color": "pCorS"
 																			}
 																		}
 																	],
@@ -8711,7 +9082,7 @@
 																			"objectClass": "jogarTexto",
 																			"sid": 495380684381623,
 																			"parameters": {
-																				"color": "rgbEx(255, 255, 255)"
+																				"color": "pCorN"
 																			}
 																		}
 																	],
@@ -8747,7 +9118,7 @@
 																			"objectClass": "repetirTexto",
 																			"sid": 924941477687236,
 																			"parameters": {
-																				"color": "rgbEx(200, 255, 0)"
+																				"color": "pCorS"
 																			}
 																		}
 																	],
@@ -8829,7 +9200,7 @@
 																			"objectClass": "repetirTexto",
 																			"sid": 786081342071214,
 																			"parameters": {
-																				"color": "rgbEx(255, 255, 255)"
+																				"color": "pCorN"
 																			}
 																		}
 																	],
@@ -8865,7 +9236,7 @@
 																			"objectClass": "recomecarTexto",
 																			"sid": 243580455490482,
 																			"parameters": {
-																				"color": "rgbEx(200, 255, 0)"
+																				"color": "pCorS"
 																			}
 																		}
 																	],
@@ -8956,7 +9327,7 @@
 																			"objectClass": "recomecarTexto",
 																			"sid": 492400278740507,
 																			"parameters": {
-																				"color": "rgbEx(255, 255, 255)"
+																				"color": "pCorN"
 																			}
 																		}
 																	],
@@ -8992,7 +9363,7 @@
 																			"objectClass": "opcoesTexto",
 																			"sid": 959057093339383,
 																			"parameters": {
-																				"color": "rgbEx(200, 255, 0)"
+																				"color": "pCorS"
 																			}
 																		},
 																		{
@@ -9000,7 +9371,7 @@
 																			"objectClass": "opcoesTexto",
 																			"sid": 185256505938598,
 																			"parameters": {
-																				"text": "\"VOLUME: \" & VolGeral"
+																				"text": "\"<  VOLUME \" & VolGeral & \"  >\""
 																			}
 																		}
 																	],
@@ -9153,7 +9524,7 @@
 																			"objectClass": "opcoesTexto",
 																			"sid": 668880036838797,
 																			"parameters": {
-																				"color": "rgbEx(255, 255, 255)"
+																				"color": "pCorN"
 																			}
 																		},
 																		{
@@ -9161,7 +9532,7 @@
 																			"objectClass": "opcoesTexto",
 																			"sid": 424181700387437,
 																			"parameters": {
-																				"text": "\"OPÇÕES\""
+																				"text": "\"VOLUME \" & VolGeral"
 																			}
 																		}
 																	],
@@ -9293,7 +9664,7 @@
 																					"objectClass": "sairNaoTexto",
 																					"sid": 210982574517020,
 																					"parameters": {
-																						"color": "rgbEx(200, 255, 0)"
+																						"color": "pCorS"
 																					}
 																				},
 																				{
@@ -9301,7 +9672,7 @@
 																					"objectClass": "sairSimTexto",
 																					"sid": 551261936371892,
 																					"parameters": {
-																						"color": "rgbEx(255, 255, 255)"
+																						"color": "pCorN"
 																					}
 																				}
 																			],
@@ -9376,7 +9747,7 @@
 																					"objectClass": "sairSimTexto",
 																					"sid": 259941075056394,
 																					"parameters": {
-																						"color": "rgbEx(200, 255, 0)"
+																						"color": "pCorS"
 																					}
 																				},
 																				{
@@ -9384,7 +9755,7 @@
 																					"objectClass": "sairNaoTexto",
 																					"sid": 788090878997619,
 																					"parameters": {
-																						"color": "rgbEx(255, 255, 255)"
+																						"color": "pCorN"
 																					}
 																				}
 																			],
@@ -9514,7 +9885,7 @@
 																			"objectClass": "sairTexto",
 																			"sid": 413418469527180,
 																			"parameters": {
-																				"color": "rgbEx(200, 255, 0)"
+																				"color": "pCorS"
 																			}
 																		}
 																	],
@@ -9610,7 +9981,7 @@
 																			"objectClass": "sairTexto",
 																			"sid": 948268315591028,
 																			"parameters": {
-																				"color": "rgbEx(255, 255, 255)"
+																				"color": "pCorN"
 																			}
 																		}
 																	],
@@ -11859,6 +12230,1040 @@
 				}
 			],
 			"sid": 417066176489491
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "GOLPES: MIRA, FAISCAS E CLARAO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 624480602521089
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "miraEspecial",
+							"sid": 485731516694528
+						},
+						{
+							"id": "destroy",
+							"objectClass": "claraoGolpe",
+							"sid": 753765515072744
+						},
+						{
+							"id": "destroy",
+							"objectClass": "quadroBranco",
+							"sid": 511320467585939
+						}
+					],
+					"sid": 152697228067793
+				},
+				{
+					"eventType": "comment",
+					"text": "segurando o botao direito com o especial carregado, mostra onde ele vai pegar"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 195329288767806,
+							"parameters": {
+								"variable": "iniciarFase",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 265585389551241,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 403922324915257,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 974878592009489,
+							"parameters": {
+								"first-value": "armaVenymar.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "mouse-button-is-down",
+							"objectClass": "Mouse",
+							"sid": 733386932991557,
+							"parameters": {
+								"mouse-button": "right"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 694200266417401,
+							"parameters": {
+								"variable": "especialRecarga",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 479726974824019,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 538495471909551,
+									"parameters": {
+										"first-value": "miraEspecial.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 234988319371867,
+									"parameters": {
+										"object-to-create": "miraEspecial",
+										"layer": "\"player\"",
+										"x": "armaVenymar.X",
+										"y": "armaVenymar.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 949660158483217
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "miraEspecial",
+									"sid": 742768578701593,
+									"parameters": {
+										"x": "armaVenymar.ImagePointX(1)",
+										"y": "armaVenymar.ImagePointY(1)"
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "miraEspecial",
+									"sid": 396577759662584,
+									"parameters": {
+										"angle": "armaVenymar.Angle"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "miraEspecial",
+									"sid": 886887516464466,
+									"parameters": {
+										"opacity": "80 + 20 * sin(time * 500)"
+									}
+								}
+							],
+							"sid": 427951318631879
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 839043092699574
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "miraEspecial",
+							"sid": 225795025281880
+						}
+					],
+					"sid": 929191838731018
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 425671842425471,
+							"parameters": {
+								"object": "miniBosses"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "especialPlayer",
+							"sid": 195483923651293,
+							"parameters": {
+								"object": "miniBosses"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "miniBosses",
+							"sid": 944876282970008,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 403135402843546,
+							"parameters": {
+								"interval-seconds": "0.07"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 815540240566002,
+							"parameters": {
+								"object-to-create": "claraoGolpe",
+								"layer": "\"player\"",
+								"x": "miniBosses.X + random(-0.35, 0.35) * abs(miniBosses.Width)",
+								"y": "(miniBosses.BBoxTop + miniBosses.BBoxBottom) / 2 + random(-0.3, 0.3) * (miniBosses.BBoxBottom - miniBosses.BBoxTop)",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "claraoGolpe",
+							"sid": 151037671271882,
+							"parameters": {
+								"animation": "\"acerto\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "claraoGolpe",
+							"sid": 588165507398875,
+							"parameters": {
+								"angle": "random(360)"
+							}
+						}
+					],
+					"sid": 149156151282549
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 817165538101488,
+							"parameters": {
+								"object": "miniBosses"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "raio",
+							"sid": 733537066157333,
+							"parameters": {
+								"object": "miniBosses"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "miniBosses",
+							"sid": 398188489861006,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 212637731825568,
+							"parameters": {
+								"interval-seconds": "0.07"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 797347918455506,
+							"parameters": {
+								"object-to-create": "claraoGolpe",
+								"layer": "\"player\"",
+								"x": "miniBosses.X + random(-0.35, 0.35) * abs(miniBosses.Width)",
+								"y": "(miniBosses.BBoxTop + miniBosses.BBoxBottom) / 2 + random(-0.3, 0.3) * (miniBosses.BBoxBottom - miniBosses.BBoxTop)",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "claraoGolpe",
+							"sid": 396066597367145,
+							"parameters": {
+								"animation": "\"acerto\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "claraoGolpe",
+							"sid": 962662513528567,
+							"parameters": {
+								"angle": "random(360)"
+							}
+						}
+					],
+					"sid": 669327724252916
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "claraoGolpe",
+							"sid": 481304788593343,
+							"parameters": {
+								"animation": "\"arma\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "claraoGolpe",
+							"sid": 171092363056673
+						}
+					],
+					"sid": 850414241440150
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "claraoGolpe",
+							"sid": 939210220424236,
+							"parameters": {
+								"animation": "\"abstrato\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "claraoGolpe",
+							"sid": 533690479650590
+						}
+					],
+					"sid": 258990377155850
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "claraoGolpe",
+							"sid": 674996729436676,
+							"parameters": {
+								"animation": "\"acerto\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "claraoGolpe",
+							"sid": 926540774997518
+						}
+					],
+					"sid": 753084388031831
+				}
+			],
+			"sid": 814678153271042
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "PAUSE: QUADRO DE CADA FASE",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 389029814610452
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "fundoPausa",
+							"sid": 700850782557936,
+							"parameters": {
+								"animation": "\"geral\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 303207990977812,
+							"parameters": {
+								"variable": "pCorN",
+								"value": "rgbEx(74, 44, 56)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 439983720337210,
+							"parameters": {
+								"variable": "pCorS",
+								"value": "rgbEx(206, 44, 52)"
+							}
+						}
+					],
+					"sid": 579876540755751,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 551546223523384,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 1-1\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 102139316656367,
+									"parameters": {
+										"animation": "\"caverna\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 371572890713004,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(236, 220, 255)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 313804614408586,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(255, 214, 70)"
+									}
+								}
+							],
+							"sid": 187926932439866
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 198076071588516,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 1\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 916707852481409,
+									"parameters": {
+										"animation": "\"caverna\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 825595929300737,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(236, 220, 255)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 997809477319782,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(255, 214, 70)"
+									}
+								}
+							],
+							"sid": 364303961930914
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 426467849926630,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 2-1\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 201031308143941,
+									"parameters": {
+										"animation": "\"mina\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 616028134893677,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(255, 240, 206)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 449528412059838,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(255, 214, 60)"
+									}
+								}
+							],
+							"sid": 919403384542727
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 595032146408034,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 1-2\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 363650437081453,
+									"parameters": {
+										"animation": "\"deserto\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 469237257954987,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(90, 44, 26)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 363147171686741,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(196, 36, 30)"
+									}
+								}
+							],
+							"sid": 612215844067850
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 142672640902602,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 2-2\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 854581924006913,
+									"parameters": {
+										"animation": "\"cidade\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 485422461486330,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(196, 244, 255)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 762716129589622,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(255, 90, 205)"
+									}
+								}
+							],
+							"sid": 163766596983648
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 308534303566504,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 2\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 676528225795091,
+									"parameters": {
+										"animation": "\"cidade\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 866061774436704,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(196, 244, 255)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 921849718075587,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(255, 90, 205)"
+									}
+								}
+							],
+							"sid": 837605428013454
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 627869965117825,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 1-3\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 879608576533991,
+									"parameters": {
+										"animation": "\"praia\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 249600248632465,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(24, 74, 140)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 952526082788397,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(236, 70, 50)"
+									}
+								}
+							],
+							"sid": 362328578802931
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 566830457627756,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 3\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 575945896791240,
+									"parameters": {
+										"animation": "\"praia\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 706123842939743,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(24, 74, 140)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 486997084973378,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(236, 70, 50)"
+									}
+								}
+							],
+							"sid": 697674747390051
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 380531870333133,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 2-3\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 739033756430665,
+									"parameters": {
+										"animation": "\"vulcao\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 290545608763306,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(255, 226, 196)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 830814119278328,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(255, 200, 40)"
+									}
+								}
+							],
+							"sid": 843342703569465
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 630053160945376,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 1-4\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 924669696781082,
+									"parameters": {
+										"animation": "\"noite\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 381395823475240,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(250, 246, 255)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 868971340414880,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(206, 255, 110)"
+									}
+								}
+							],
+							"sid": 522762054691818
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 490390565874236,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 4\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 934989152154638,
+									"parameters": {
+										"animation": "\"noite\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 164761460943858,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(250, 246, 255)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 546966690156799,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(206, 255, 110)"
+									}
+								}
+							],
+							"sid": 688092757507424
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 517599310169826,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 2-4\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 692340806572027,
+									"parameters": {
+										"animation": "\"fabrica\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 945995028261919,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(40, 42, 66)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 601415550800869,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(206, 36, 40)"
+									}
+								}
+							],
+							"sid": 955704929683181
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 969888614084434,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase final\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fundoPausa",
+									"sid": 953114660625941,
+									"parameters": {
+										"animation": "\"palco\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 423436144740124,
+									"parameters": {
+										"variable": "pCorN",
+										"value": "rgbEx(255, 236, 206)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 553367262647718,
+									"parameters": {
+										"variable": "pCorS",
+										"value": "rgbEx(255, 220, 60)"
+									}
+								}
+							],
+							"sid": 562355471999293
+						}
+					]
+				}
+			],
+			"sid": 259834889829357
 		}
 	],
 	"sid": 181787515875972

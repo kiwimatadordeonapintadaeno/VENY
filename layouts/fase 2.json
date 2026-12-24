@@ -1754,10 +1754,10 @@
 					"world": {
 						"x": -560,
 						"y": -1364,
-						"width": 2629.9188000365284,
-						"height": 84.25074626865671,
-						"originX": 0,
-						"originY": 0.37488095238095237,
+						"width": 2202,
+						"height": 130,
+						"originX": 0.0009082652134423251,
+						"originY": 0.49230769230769234,
 						"color": [
 							1,
 							1,
@@ -2968,7 +2968,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 15,
 								"quality": 0.25,
@@ -2987,8 +2987,8 @@
 					"world": {
 						"x": 835,
 						"y": 484,
-						"width": 778,
-						"height": 590,
+						"width": 528,
+						"height": 600,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3039,17 +3039,17 @@
 				{
 					"type": "opcoesTexto",
 					"properties": {
-						"text": "OPÇÕES",
+						"text": "VOLUME",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 80,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3119,7 +3119,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 5,
 								"cl": [
@@ -3139,8 +3139,8 @@
 					"world": {
 						"x": 822,
 						"y": 581,
-						"width": 864,
-						"height": 313,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3156,17 +3156,17 @@
 				{
 					"type": "sairTexto",
 					"properties": {
-						"text": "VOLTAR",
+						"text": "SAIR",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 100,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3221,7 +3221,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 5,
 								"cl": [
@@ -3241,8 +3241,8 @@
 					"world": {
 						"x": 825,
 						"y": 689,
-						"width": 696,
-						"height": 313,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3258,17 +3258,17 @@
 				{
 					"type": "repetirTexto",
 					"properties": {
-						"text": "REPETIR",
+						"text": "TENTAR DE NOVO",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 100,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3324,7 +3324,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 5,
 								"cl": [
@@ -3344,8 +3344,8 @@
 					"world": {
 						"x": 809,
 						"y": 461,
-						"width": 783,
-						"height": 313,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3361,17 +3361,17 @@
 				{
 					"type": "jogarTexto",
 					"properties": {
-						"text": "JOGAR",
+						"text": "CONTINUAR",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 100,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3427,7 +3427,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 5,
 								"cl": [
@@ -3447,8 +3447,8 @@
 					"world": {
 						"x": 823,
 						"y": 323,
-						"width": 783,
-						"height": 313,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3535,15 +3535,15 @@
 					"properties": {
 						"text": "SIM",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 70,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3606,8 +3606,8 @@
 					"world": {
 						"x": 1019,
 						"y": 600,
-						"width": 405,
-						"height": 149,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3625,15 +3625,15 @@
 					"properties": {
 						"text": "NÃO",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 70,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3696,8 +3696,8 @@
 					"world": {
 						"x": 652,
 						"y": 600,
-						"width": 405,
-						"height": 149,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3713,17 +3713,17 @@
 				{
 					"type": "temCertezaQueDesejaSairTexto",
 					"properties": {
-						"text": "DESEJA RETORNAR AO MENU PRINCIPAL?",
+						"text": "QUER MESMO SAIR DA FASE?",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 45,
+						"font": "Impact",
+						"size": 32,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							0,
-							0,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3781,7 +3781,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 4,
 								"cl": [
@@ -3801,8 +3801,8 @@
 					"world": {
 						"x": 829,
 						"y": 339,
-						"width": 663,
-						"height": 215,
+						"width": 400,
+						"height": 150,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

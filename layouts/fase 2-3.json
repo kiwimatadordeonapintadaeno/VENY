@@ -25381,7 +25381,18 @@
 				}
 			],
 			"sid": 786263694412858,
-			"effectTypes": [],
+			"effectTypes": [
+				{
+					"effectId": "brightness",
+					"name": "Brightness",
+					"instance": {
+						"isEnabled": false,
+						"parameters": {
+							"brightness": 0
+						}
+					}
+				}
+			],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
 			"isHTMLElementsLayer": false,
@@ -25703,7 +25714,18 @@
 				}
 			],
 			"sid": 289631388200467,
-			"effectTypes": [],
+			"effectTypes": [
+				{
+					"effectId": "brightness",
+					"name": "Brightness",
+					"instance": {
+						"isEnabled": false,
+						"parameters": {
+							"brightness": 0
+						}
+					}
+				}
+			],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
 			"isHTMLElementsLayer": false,
@@ -25841,10 +25863,10 @@
 					"world": {
 						"x": -900,
 						"y": -900,
-						"width": 1753.2792000243521,
-						"height": 56.167164179104475,
-						"originX": 0,
-						"originY": 0.37488095238095237,
+						"width": 2202,
+						"height": 130,
+						"originX": 0.0009082652134423251,
+						"originY": 0.49230769230769234,
 						"color": [
 							1,
 							1,
@@ -26054,10 +26076,10 @@
 					"world": {
 						"x": -3000,
 						"y": -900,
-						"width": 918.3336968375136,
-						"height": 108.12163684144663,
-						"originX": 0.006659404502541758,
-						"originY": 0.46901234567901234,
+						"width": 940,
+						"height": 166,
+						"originX": 0.00851063829787234,
+						"originY": 0.4939759036144578,
 						"color": [
 							1,
 							1,
@@ -31894,7 +31916,18 @@
 				}
 			],
 			"sid": 680765047588762,
-			"effectTypes": [],
+			"effectTypes": [
+				{
+					"effectId": "brightness",
+					"name": "Brightness",
+					"instance": {
+						"isEnabled": false,
+						"parameters": {
+							"brightness": 0
+						}
+					}
+				}
+			],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
 			"isHTMLElementsLayer": false,
@@ -36532,6 +36565,41 @@
 			"subLayers": [],
 			"instances": [
 				{
+					"type": "escuroPausa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "e",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 34500007,
+					"sid": 312085631577047,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 312085631577047,
+						"expanded": true
+					},
+					"world": {
+						"x": 854,
+						"y": 480,
+						"width": 5000,
+						"height": 3200,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.6
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
 					"type": "fundoPausa",
 					"properties": {
 						"initially-visible": true,
@@ -36559,7 +36627,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 15,
 								"quality": 0.25,
@@ -36578,8 +36646,8 @@
 					"world": {
 						"x": 814,
 						"y": 444,
-						"width": 778,
-						"height": 590,
+						"width": 528,
+						"height": 600,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -36630,17 +36698,17 @@
 				{
 					"type": "opcoesTexto",
 					"properties": {
-						"text": "OPÇÕES",
+						"text": "VOLUME",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 80,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -36710,7 +36778,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 5,
 								"cl": [
@@ -36730,8 +36798,8 @@
 					"world": {
 						"x": 815,
 						"y": 514,
-						"width": 864,
-						"height": 313,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -36747,17 +36815,17 @@
 				{
 					"type": "sairTexto",
 					"properties": {
-						"text": "VOLTAR",
+						"text": "SAIR",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 100,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -36812,7 +36880,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 5,
 								"cl": [
@@ -36832,8 +36900,8 @@
 					"world": {
 						"x": 818,
 						"y": 622,
-						"width": 696,
-						"height": 313,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -36851,15 +36919,15 @@
 					"properties": {
 						"text": "CHECKPOINT",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 100,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -36915,7 +36983,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 5,
 								"cl": [
@@ -36935,8 +37003,8 @@
 					"world": {
 						"x": 802,
 						"y": 394,
-						"width": 783,
-						"height": 313,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -36952,17 +37020,17 @@
 				{
 					"type": "jogarTexto",
 					"properties": {
-						"text": "JOGAR",
+						"text": "CONTINUAR",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 100,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -37018,7 +37086,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 5,
 								"cl": [
@@ -37038,8 +37106,8 @@
 					"world": {
 						"x": 816,
 						"y": 256,
-						"width": 783,
-						"height": 313,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -37057,15 +37125,15 @@
 					"properties": {
 						"text": "RECOMEÇAR",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 100,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -37121,7 +37189,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 5,
 								"cl": [
@@ -37141,8 +37209,8 @@
 					"world": {
 						"x": 802,
 						"y": 394,
-						"width": 783,
-						"height": 313,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -37229,15 +37297,15 @@
 					"properties": {
 						"text": "SIM",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 70,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -37300,8 +37368,8 @@
 					"world": {
 						"x": 996,
 						"y": 559,
-						"width": 405,
-						"height": 149,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -37319,15 +37387,15 @@
 					"properties": {
 						"text": "NÃO",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 70,
+						"font": "Impact",
+						"size": 36,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -37390,8 +37458,8 @@
 					"world": {
 						"x": 629,
 						"y": 559,
-						"width": 405,
-						"height": 149,
+						"width": 440,
+						"height": 80,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -37407,17 +37475,17 @@
 				{
 					"type": "temCertezaQueDesejaSairTexto",
 					"properties": {
-						"text": "DESEJA RETORNAR AO MENU PRINCIPAL?",
+						"text": "QUER MESMO SAIR DA FASE?",
 						"enable-bbcode": true,
-						"font": "Arial",
-						"size": 45,
+						"font": "Impact",
+						"size": 32,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							0,
-							0,
+							0.29,
+							0.17,
+							0.22,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -37475,7 +37543,7 @@
 							}
 						},
 						"Outline": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"width": 2,
 								"cl": [
@@ -37495,8 +37563,8 @@
 					"world": {
 						"x": 806,
 						"y": 298,
-						"width": 663,
-						"height": 215,
+						"width": 400,
+						"height": 150,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
