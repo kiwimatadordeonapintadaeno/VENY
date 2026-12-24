@@ -1,0 +1,1404 @@
+{
+	"name": "EV-NOTA",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-SISTEMAS"
+		},
+		{
+			"eventType": "variable",
+			"name": "ntT",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 131910625393104
+		},
+		{
+			"eventType": "variable",
+			"name": "ntPts",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 827045078111815
+		},
+		{
+			"eventType": "variable",
+			"name": "ntRank",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 262648501551931
+		},
+		{
+			"eventType": "variable",
+			"name": "ntRec",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 548919565660309
+		},
+		{
+			"eventType": "variable",
+			"name": "ntN",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 885399353656208
+		},
+		{
+			"eventType": "variable",
+			"name": "ntSai",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 486467030229812
+		},
+		{
+			"eventType": "variable",
+			"name": "ntPop",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 737263253623315
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "NOTA DA FASE",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "100 pontos, menos 15 por morte, 4 por dano e o tempo que passar de 7 minutos. Combo e cristal somam. 104 = S+, 92 S, 76 A, 60 B, 45 C"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 315883375137089
+						}
+					],
+					"actions": [
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 485765374559237,
+							"parameters": {
+								"time-scale": "1"
+							}
+						},
+						{
+							"id": "stop-all",
+							"objectClass": "Audio",
+							"sid": 198674424872085
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 823557396210915,
+							"parameters": {
+								"variable": "ntT",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 638929635903346,
+							"parameters": {
+								"variable": "ntSai",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 108701980809182,
+							"parameters": {
+								"variable": "ntRec",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 241953412346387,
+							"parameters": {
+								"variable": "ntPop",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 732546918542936,
+							"parameters": {
+								"variable": "ntN",
+								"value": "int(find(\"fase 1-1|fase 2-1|fase 1-2|fase 2-2|fase 1-3|fase 2-3|fase 1-4|fase 2-4|fase 1-5|fase 2-5\", notaFase) / 9)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 756628598813678,
+							"parameters": {
+								"variable": "ntPts",
+								"value": "100 - min(45, 15 * stMortes) - min(24, 4 * stDano) - clamp((stTempo - 420) / 12, 0, 20) + min(10, stCombo / 3) + 2 * (Salvo.Get(\"c\" & notaFase & 1) + Salvo.Get(\"c\" & notaFase & 2) + Salvo.Get(\"c\" & notaFase & 3))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 525591944962435,
+							"parameters": {
+								"variable": "ntRank",
+								"value": "(ntPts >= 104) ? 6 : ((ntPts >= 92) ? 5 : ((ntPts >= 76) ? 4 : ((ntPts >= 60) ? 3 : ((ntPts >= 45) ? 2 : 1))))"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "notaCombo",
+							"sid": 630542480858440,
+							"parameters": {
+								"animation": "str(ntRank)",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 993010576147105,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 164447366226827,
+									"parameters": {
+										"first-value": "Salvo.Get(\"n\" & notaFase)",
+										"comparison": 2,
+										"second-value": "ntRank"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 233832105625696,
+									"parameters": {
+										"key": "\"n\" & notaFase",
+										"value": "ntRank"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 507240897612433,
+									"parameters": {
+										"variable": "ntRec",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 373789821257830
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 777376865757271,
+									"parameters": {
+										"first-value": "Salvo.Get(\"t\" & notaFase)",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 113144329870420,
+									"parameters": {
+										"key": "\"t\" & notaFase",
+										"value": "int(stTempo)"
+									}
+								}
+							],
+							"sid": 671927365683941
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 840736914458251,
+									"parameters": {
+										"first-value": "Salvo.Get(\"t\" & notaFase)",
+										"comparison": 4,
+										"second-value": "int(stTempo)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 103436171641041,
+									"parameters": {
+										"key": "\"t\" & notaFase",
+										"value": "int(stTempo)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 347569778061657,
+									"parameters": {
+										"variable": "ntRec",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 864500231995628
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 167629598696606,
+									"parameters": {
+										"variable": "venycoins",
+										"value": "ntRank * 3"
+									}
+								}
+							],
+							"sid": 112402511773382
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 380555455162103,
+									"parameters": {
+										"variable": "stDano",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 921463351929595,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 104662891752533,
+											"parameters": {
+												"first-value": "Salvo.Get(\"q6\")",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Salvo",
+											"sid": 870933667038262,
+											"parameters": {
+												"key": "\"q6\"",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 372745133398685,
+											"parameters": {
+												"variable": "avFila",
+												"value": "avFila & \"CONQUISTA: NEM UM ARRANHÃO|\""
+											}
+										}
+									],
+									"sid": 797529494671103
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 922339617807947,
+									"parameters": {
+										"variable": "stMortes",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 897915315621706,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 851324707529579,
+											"parameters": {
+												"first-value": "Salvo.Get(\"q7\")",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Salvo",
+											"sid": 302690997245343,
+											"parameters": {
+												"key": "\"q7\"",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 625264552482963,
+											"parameters": {
+												"variable": "avFila",
+												"value": "avFila & \"CONQUISTA: DE PRIMEIRA|\""
+											}
+										}
+									],
+									"sid": 720596229963689
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 997610438903254,
+									"parameters": {
+										"variable": "dificuldade",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 159385620976786,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 778219923737441,
+											"parameters": {
+												"first-value": "Salvo.Get(\"q8\")",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Salvo",
+											"sid": 384655486498351,
+											"parameters": {
+												"key": "\"q8\"",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 499718975236900,
+											"parameters": {
+												"variable": "avFila",
+												"value": "avFila & \"CONQUISTA: CASCA GROSSA|\""
+											}
+										}
+									],
+									"sid": 529840018750878
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 888376925855557,
+									"parameters": {
+										"variable": "ntRank",
+										"comparison": 0,
+										"value": "6"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 992864378237107,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 173692500852699,
+											"parameters": {
+												"first-value": "Salvo.Get(\"q9\")",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Salvo",
+											"sid": 975651448811780,
+											"parameters": {
+												"key": "\"q9\"",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 504844863194546,
+											"parameters": {
+												"variable": "avFila",
+												"value": "avFila & \"CONQUISTA: NOTA MÁXIMA|\""
+											}
+										}
+									],
+									"sid": 668131798932409
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"callFunction": "salvar jogo",
+									"sid": 834307777259664
+								}
+							],
+							"sid": 971198531341273
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 519520502695228
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 867983745611495,
+							"parameters": {
+								"variable": "ntT",
+								"value": "ntT + dt"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 418545361872383,
+							"parameters": {
+								"variable": "ntPop",
+								"value": "max(0, ntPop - dt * 3)"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoNota",
+							"sid": 478862980217661,
+							"parameters": {
+								"text": "Self.Text"
+							}
+						}
+					],
+					"sid": 344508277678482,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 228507217974998,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "50"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoNota",
+									"sid": 971022885900609,
+									"parameters": {
+										"text": "tokenat(\"VALE ROXO|A MINA|TERRA SEM LEI|CIDADE DO FUTURO|PRAIA DAS FRUTAS|VULCÃO DA PIMENTA|CEMITÉRIO DA HORA EXTRA|FÁBRICA DE ALEGRIA|A UTOPIA|OS BASTIDORES\", ntN, \"|\")"
+									}
+								}
+							],
+							"sid": 491518802783240
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 164213536766821,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoNota",
+									"sid": 561927353698745,
+									"parameters": {
+										"text": "(ntT > 0.40) ? (int(stTempo / 60) & \":\" & zeropad(int(stTempo) % 60, 2)) : \"\""
+									}
+								}
+							],
+							"sid": 587421118823446
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 860665015808188,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "11"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoNota",
+									"sid": 507563604867595,
+									"parameters": {
+										"text": "(ntT > 0.72) ? (stMortes) : \"\""
+									}
+								}
+							],
+							"sid": 207434670591356
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 931782037848842,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "12"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoNota",
+									"sid": 830739547880789,
+									"parameters": {
+										"text": "(ntT > 1.04) ? (stDano) : \"\""
+									}
+								}
+							],
+							"sid": 639437050176223
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 168801694321223,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "13"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoNota",
+									"sid": 998678042062158,
+									"parameters": {
+										"text": "(ntT > 1.36) ? (\"x\" & stCombo) : \"\""
+									}
+								}
+							],
+							"sid": 365392850481770
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 139311608587235,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "14"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoNota",
+									"sid": 568102847837938,
+									"parameters": {
+										"text": "(ntT > 1.68) ? ((Salvo.Get(\"c\" & notaFase & 1) + Salvo.Get(\"c\" & notaFase & 2) + Salvo.Get(\"c\" & notaFase & 3)) & \" de 3\") : \"\""
+									}
+								}
+							],
+							"sid": 676221234976728
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 254520242977268,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "15"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoNota",
+									"sid": 264311335791035,
+									"parameters": {
+										"text": "(ntT > 2.00) ? ((Salvo.Get(\"m\" & notaFase) = 1) ? \"FEITA\" : \"NÃO FEZ\") : \"\""
+									}
+								}
+							],
+							"sid": 808197035556200
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 753634206167928,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "16"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoNota",
+									"sid": 701750036768757,
+									"parameters": {
+										"text": "(ntT > 2.32) ? (tokenat(\"FÁCIL|MÉDIO|DIFÍCIL\", dificuldade, \"|\")) : \"\""
+									}
+								}
+							],
+							"sid": 385111121965620
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 837178022065944,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "51"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoNota",
+									"sid": 873639562841721,
+									"parameters": {
+										"text": "(ntT > 3.3) ? (((ntRec = 1) ? \"RECORDE NOVO!   \" : \"\") & \"+\" & (ntRank * 3) & \" VENYCOINS\") : \"\""
+									}
+								}
+							],
+							"sid": 480979936661467
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoNota",
+									"sid": 110407045847066,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "52"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "textoNota",
+									"sid": 594883965976757,
+									"parameters": {
+										"opacity": "(ntT > 3.6) ? (60 + 40 * sin(time * 220)) : 0"
+									}
+								}
+							],
+							"sid": 644566651973464
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 301998008374017,
+							"parameters": {
+								"variable": "ntT",
+								"comparison": 4,
+								"value": "0.40"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 314654425610136
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 665252873111417,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 229442133287849
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 874456071213214,
+							"parameters": {
+								"variable": "ntT",
+								"comparison": 4,
+								"value": "0.72"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 782407212933461
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 887865347533193,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 753977007774180
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 838792424620508,
+							"parameters": {
+								"variable": "ntT",
+								"comparison": 4,
+								"value": "1.04"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 664122283972093
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 416997098307199,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 811729174534946
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 756413988315438,
+							"parameters": {
+								"variable": "ntT",
+								"comparison": 4,
+								"value": "1.36"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 556398778863642
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 821652569766590,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 418035357148721
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 279123380219865,
+							"parameters": {
+								"variable": "ntT",
+								"comparison": 4,
+								"value": "1.68"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 838775820270548
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 557961127097340,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 308372649184229
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 423910181194582,
+							"parameters": {
+								"variable": "ntT",
+								"comparison": 4,
+								"value": "2.00"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 446412768465492
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 393972130418031,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 727162861233106
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 897112843628284,
+							"parameters": {
+								"variable": "ntT",
+								"comparison": 4,
+								"value": "2.32"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 354729722348609
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 535778620217560,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 585028806190557
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 755264894427147,
+							"parameters": {
+								"variable": "ntT",
+								"comparison": 4,
+								"value": "3"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 399265904487614
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 955366444481017,
+							"parameters": {
+								"variable": "ntPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 537776085063014,
+							"parameters": {
+								"audio-file": "explosao bomba roxa",
+								"loop": "not-looping",
+								"volume": "audioSfx",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 579464712970387
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 701012483918017
+						}
+					],
+					"actions": [
+						{
+							"id": "set-opacity",
+							"objectClass": "notaCombo",
+							"sid": 497581087779529,
+							"parameters": {
+								"opacity": "(ntT > 3) ? 100 : 0"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "notaCombo",
+							"sid": 523947021322343,
+							"parameters": {
+								"width": "Self.ImageWidth * 4 * (1 + ntPop * 1.6)",
+								"height": "Self.ImageHeight * 4 * (1 + ntPop * 1.6)"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "notaCombo",
+							"sid": 637219275337520,
+							"parameters": {
+								"angle": "sin(time * 130) * 5"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "fogoCombo",
+							"sid": 562742680403185,
+							"parameters": {
+								"opacity": "((ntT > 3.1) & (ntRank >= 5)) ? 100 : 0"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "fogoCombo",
+							"sid": 585684706138824,
+							"parameters": {
+								"width": "420",
+								"height": "440"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "fogoCombo",
+							"sid": 667893027222203,
+							"parameters": {
+								"x": "1220",
+								"y": "640"
+							}
+						}
+					],
+					"sid": 586684855064636
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 841622322560688,
+							"parameters": {
+								"key": 13
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 428622798963289,
+							"parameters": {
+								"key": 32
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 571430210309859,
+							"parameters": {
+								"key": 69
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 846628719996746,
+							"parameters": {
+								"key": 27
+							}
+						}
+					],
+					"actions": [],
+					"sid": 567903994458252,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 260229375683321,
+									"parameters": {
+										"variable": "ntT",
+										"comparison": 2,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 953537738268897,
+									"parameters": {
+										"variable": "ntT",
+										"value": "3"
+									}
+								}
+							],
+							"sid": 112640534380480
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 829068411790565,
+							"parameters": {
+								"key": 13
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 896039139622197,
+							"parameters": {
+								"key": 32
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 723503798202280,
+							"parameters": {
+								"key": 69
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 302168759723361,
+							"parameters": {
+								"key": 27
+							}
+						}
+					],
+					"actions": [],
+					"sid": 676186164411892,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 714267616435029,
+									"parameters": {
+										"variable": "ntT",
+										"comparison": 4,
+										"value": "3.4"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 327992853858218,
+									"parameters": {
+										"variable": "ntSai",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 498609478355613,
+									"parameters": {
+										"variable": "ntSai",
+										"value": "1"
+									}
+								},
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 668732977864693,
+									"parameters": {
+										"layout": "\"mapa\""
+									}
+								}
+							],
+							"sid": 852930549834688
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-click",
+							"objectClass": "Mouse",
+							"sid": 809465499042021,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 730561895906633,
+							"parameters": {
+								"variable": "ntT",
+								"comparison": 4,
+								"value": "3.4"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 872432597464881,
+							"parameters": {
+								"variable": "ntSai",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 717875361465915,
+							"parameters": {
+								"variable": "ntSai",
+								"value": "1"
+							}
+						},
+						{
+							"id": "go-to-layout-by-name",
+							"objectClass": "System",
+							"sid": 652659394752869,
+							"parameters": {
+								"layout": "\"mapa\""
+							}
+						}
+					],
+					"sid": 291624309496395
+				}
+			],
+			"sid": 995728993476565
+		}
+	],
+	"sid": 600598829593159
+}

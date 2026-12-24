@@ -1,0 +1,44 @@
+{
+	"name": "recomecarTexto",
+	"plugin-id": "Text",
+	"sid": 213414600930848,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "distancia",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 953680339670000
+		},
+		{
+			"name": "posicao",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 795022699994147
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 287824583914668
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 628928012964901
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "water",
+			"name": "Water"
+		},
+		{
+			"effectId": "outline",
+			"name": "Outline"
+		}
+	]
+}

@@ -734,11 +734,11 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "key-is-down",
+									"id": "key-code-is-down",
 									"objectClass": "Keyboard",
 									"sid": 970583296925277,
 									"parameters": {
-										"key": 68
+										"keycode": "tDir"
 									}
 								}
 							],
@@ -758,11 +758,11 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "key-is-down",
+									"id": "key-code-is-down",
 									"objectClass": "Keyboard",
 									"sid": 353160325336768,
 									"parameters": {
-										"key": 65
+										"keycode": "tEsq"
 									}
 								}
 							],
@@ -1117,7 +1117,7 @@
 							"sid": 298044997281154,
 							"parameters": {
 								"variable": "venycoins",
-								"value": "1"
+								"value": "1 * ((comboRank >= 5) ? 3 : ((comboRank >= 4) ? 2 : 1))"
 							}
 						},
 						{
@@ -1127,6 +1127,15 @@
 							"parameters": {
 								"variable": "rgPegos",
 								"value": "rgPegos & \"m\" & round(moedaSimples.X) & \"|\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Salvo",
+							"sid": 336579697141034,
+							"parameters": {
+								"key": "\"k6\"",
+								"value": "Salvo.Get(\"k6\") + 1"
 							}
 						}
 					],
@@ -1225,7 +1234,7 @@
 							"sid": 288374950730827,
 							"parameters": {
 								"variable": "venycoins",
-								"value": "5"
+								"value": "5 * ((comboRank >= 5) ? 3 : ((comboRank >= 4) ? 2 : 1))"
 							}
 						},
 						{
@@ -1235,6 +1244,15 @@
 							"parameters": {
 								"variable": "rgPegos",
 								"value": "rgPegos & \"m\" & round(moedaGrande.X) & \"|\""
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Salvo",
+							"sid": 719701869195263,
+							"parameters": {
+								"key": "\"k6\"",
+								"value": "Salvo.Get(\"k6\") + 1"
 							}
 						}
 					],
@@ -1323,19 +1341,19 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "key-is-down",
+													"id": "key-code-is-down",
 													"objectClass": "Keyboard",
 													"sid": 301124448916142,
 													"parameters": {
-														"key": 32
+														"keycode": "tPulo"
 													}
 												},
 												{
-													"id": "key-is-down",
+													"id": "key-code-is-down",
 													"objectClass": "Keyboard",
 													"sid": 961952859450553,
 													"parameters": {
-														"key": 87
+														"keycode": "tPulo2"
 													}
 												}
 											],

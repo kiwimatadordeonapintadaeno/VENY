@@ -43,6 +43,13 @@
 		},
 		{
 			"type": "plugin",
+			"id": "LocalStorage",
+			"name": "Local storage",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
 			"id": "Mouse",
 			"name": "Mouse",
 			"author": "Scirra",
@@ -354,14 +361,6 @@
 			"estrelaQueSobeAmarelo",
 			"venymarSelecaoSkins",
 			"textoCreditos",
-			"abstratoBoss",
-			"estrelaAbstrata",
-			"olhoEstrelaAbstrato",
-			"cabecaVenymarGiratoria",
-			"disparadorDeLaserAbstrato",
-			"laserDisparadorDeLaserAbstrato",
-			"projetilTrianguloAbstrato",
-			"laserDisparadorLaserAbstrato",
 			"portaSaida",
 			"textoE",
 			"vampiro",
@@ -708,7 +707,101 @@
 			"zonaRoxa",
 			"raioRoxo",
 			"cristalRoxo",
-			"massinhaRoxa"
+			"massinhaRoxa",
+			"detalheMina",
+			"vivoMina",
+			"detalheSeco",
+			"vivoSeco",
+			"detalheNeon",
+			"vivoNeon",
+			"detalhePraia",
+			"vivoPraia",
+			"detalheVulcao",
+			"vivoVulcao",
+			"detalheNoite",
+			"vivoNoite",
+			"detalheFabrica",
+			"vivoFabrica",
+			"guardaCristal",
+			"lacador",
+			"caramujoLava",
+			"hacker",
+			"fantasmaRH",
+			"lodoRoxo",
+			"baiacu",
+			"caixaMordida",
+			"tiroEx",
+			"lacoCorda",
+			"fogoRastro",
+			"lapideRH",
+			"cordaLaco",
+			"Salvo",
+			"LocalStorage",
+			"cartaoSave",
+			"textoSave",
+			"notaCombo",
+			"fogoCombo",
+			"auraAbstrato",
+			"medEspecial",
+			"medAbstrato",
+			"barraCombo2",
+			"barraMini",
+			"fraseCombo",
+			"nomeMini",
+			"sapoLingua",
+			"linguaSapo",
+			"linguaPonta",
+			"escora",
+			"coracaoExtra",
+			"quadroImpacto",
+			"cartaoDif",
+			"textoDif",
+			"recomecarTexto",
+			"fundoAjustes",
+			"textoAjuste",
+			"ajustesTexto",
+			"nerd",
+			"florista",
+			"reporter",
+			"guardaBom",
+			"guardaLivre",
+			"pedinte",
+			"iconeFlor",
+			"cristalSecreto",
+			"moitaSecreta",
+			"itemMissao",
+			"fundoLoja",
+			"cartaFlor",
+			"vagaFlor",
+			"fundoCaderno",
+			"fundoNota",
+			"balaoLivro",
+			"molduraLivro",
+			"abaCaderno",
+			"iconeMapa",
+			"caixaAviso",
+			"textoNota",
+			"textoLoja",
+			"textoCad",
+			"textoCarta",
+			"textoDica",
+			"cronoTexto",
+			"avisoTexto2",
+			"treinoTexto",
+			"bonecoTreino",
+			"retratoLivro",
+			"balaoNerd",
+			"propNerd",
+			"heliPicareta",
+			"cofreCaindo",
+			"barcoFuga",
+			"janelaVampiro",
+			"portaChefe",
+			"salaPicareta",
+			"escuroCena",
+			"valdir",
+			"textoNerd",
+			"portaDica"
 		],
 		"subfolders": [
 			{
@@ -754,7 +847,6 @@
 							"fase2Capa",
 							"fase3Capa",
 							"fase4Capa",
-							"fase5Capa",
 							"fase1Capa"
 						],
 						"subfolders": [
@@ -764,8 +856,7 @@
 									"fase1CapaTexto",
 									"fase2CapaTexto",
 									"fase3CapaTexto",
-									"fase4CapaTexto",
-									"fase5CapaTexto"
+									"fase4CapaTexto"
 								],
 								"subfolders": [],
 								"name": "textos selecao de fase"
@@ -827,7 +918,6 @@
 			"fase 2",
 			"fase 3",
 			"fase 4",
-			"fase 5",
 			"SOFTLOCK",
 			"creditos",
 			"mapa",
@@ -840,7 +930,12 @@
 			"fase 2-3",
 			"fase 1-4",
 			"fase 2-4",
-			"fase final"
+			"fase final",
+			"ajustes",
+			"nota",
+			"florista",
+			"caderno",
+			"treino"
 		],
 		"subfolders": []
 	},
@@ -868,7 +963,16 @@
 			"EV-ILHA 3 FASE 2",
 			"EV-ILHA 4 FASE 1",
 			"EV-ILHA 4 FASE 2",
-			"EV-FASE FINAL"
+			"EV-FASE FINAL",
+			"EV-SALVAR",
+			"EV-AJUSTES",
+			"EV-SISTEMAS",
+			"EV-SISTEMAS RG",
+			"EV-NOTA",
+			"EV-FLORISTA",
+			"EV-CADERNO",
+			"EV-TREINO",
+			"EV-PERSONAGENS"
 		],
 		"subfolders": []
 	},
@@ -1040,49 +1144,9 @@
 					}
 				},
 				{
-					"name": "estrela abstrato soltando olho.webm",
-					"type": "audio/webm; codecs=opus",
-					"sid": 401656090852716,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "olho estrela abstrato batendo.webm",
-					"type": "audio/webm; codecs=opus",
-					"sid": 789873364588618,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "estrela abstrato encaixando olho.webm",
-					"type": "audio/webm; codecs=opus",
-					"sid": 690761934699114,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "estrela abstrato indo.webm",
-					"type": "audio/webm; codecs=opus",
-					"sid": 984432621723997,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
 					"name": "cabeca venymar batendo na parede.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 569390001091825,
-					"file-info": {
-						"purpose": "none"
-					}
-				},
-				{
-					"name": "preparacao disparador de laser abstrato.webm",
-					"type": "audio/webm; codecs=opus",
-					"sid": 954001908868114,
 					"file-info": {
 						"purpose": "none"
 					}

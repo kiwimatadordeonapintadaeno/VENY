@@ -1,0 +1,1447 @@
+{
+	"name": "EV-SISTEMAS",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-SALVAR"
+		},
+		{
+			"eventType": "variable",
+			"name": "avFila",
+			"type": "string",
+			"initialValue": "",
+			"comment": "avisos esperando pra aparecer, separados por |",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 925316628336258
+		},
+		{
+			"eventType": "variable",
+			"name": "avT",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 712584944872023
+		},
+		{
+			"eventType": "variable",
+			"name": "avAgora",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 771192226312585
+		},
+		{
+			"eventType": "variable",
+			"name": "corrida",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "corrida de chefes: 0 nao, 1 a 5 qual chefe",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 765015067062557
+		},
+		{
+			"eventType": "variable",
+			"name": "corridaT",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 157563968773666
+		},
+		{
+			"eventType": "variable",
+			"name": "corridaVenceu",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 627867449347603
+		},
+		{
+			"eventType": "variable",
+			"name": "notaFase",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 445043969492222
+		},
+		{
+			"eventType": "variable",
+			"name": "stTempo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 111441548975456
+		},
+		{
+			"eventType": "variable",
+			"name": "stMortes",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 580452075238062
+		},
+		{
+			"eventType": "variable",
+			"name": "stDano",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 675235359938560
+		},
+		{
+			"eventType": "variable",
+			"name": "stCombo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 641339376997704
+		},
+		{
+			"eventType": "variable",
+			"name": "lojaIlha",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 481628597443884
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "AVISO DE CONQUISTA",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "guardado no save (Salvo): q1..q20 conquista, f1..f11 flor (1 tem, 2 usando), vs vasos a mais, c+fase+1..3 cristal, m+fase missao, n+fase nota, t+fase tempo, k1 mortos k2 pisoes k3 rasteiras k4 mortes k5 nerd k6 moedas k7 maior combo, p1..p4 pedidos"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 248381612885243
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 954925768180584,
+							"parameters": {
+								"variable": "avT",
+								"value": "max(0, avT - dt)"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "caixaAviso",
+							"sid": 193241606676646,
+							"parameters": {
+								"y": "lerp(Self.Y, ((avT > 0.3) ? 24 : -130), 1 - 0.0004 ^ dt)"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "avisoTexto2",
+							"sid": 209953614249178,
+							"parameters": {
+								"x": "caixaAviso.X + 40",
+								"y": "caixaAviso.Y + 46"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "avisoTexto2",
+							"sid": 945094104238209,
+							"parameters": {
+								"text": "avAgora"
+							}
+						}
+					],
+					"sid": 764292227590165
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 346353499533544,
+							"parameters": {
+								"variable": "avT",
+								"comparison": 3,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 671922422692076,
+							"parameters": {
+								"variable": "avFila",
+								"comparison": 1,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 235686919991775,
+							"parameters": {
+								"first-value": "caixaAviso.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 522041509954475,
+							"parameters": {
+								"variable": "avAgora",
+								"value": "tokenat(avFila, 0, \"|\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 957569993719959,
+							"parameters": {
+								"variable": "avFila",
+								"value": "mid(avFila, len(avAgora) + 1, 9999)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 944271473308550,
+							"parameters": {
+								"variable": "avT",
+								"value": "3.4"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 857146280690899,
+							"parameters": {
+								"audio-file": "placa 1 som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 885765573418999
+				}
+			],
+			"sid": 483594662871569
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CONQUISTAS",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 718198013660702,
+							"parameters": {
+								"interval-seconds": "0.4"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 239574619620332,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 437065548008641,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q1\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 136608008724680,
+									"parameters": {
+										"variable": "faseLiberada",
+										"comparison": 5,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 395871541141661,
+									"parameters": {
+										"key": "\"q1\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 651073638498176,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: PRIMEIROS PASSOS|\""
+									}
+								}
+							],
+							"sid": 684978996523534
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 384073981400290,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q2\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 140470804458743,
+									"parameters": {
+										"first-value": "Salvo.Get(\"k2\")",
+										"comparison": 5,
+										"second-value": "25"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 136073778769433,
+									"parameters": {
+										"key": "\"q2\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 894385309111946,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: PISOTEADOR|\""
+									}
+								}
+							],
+							"sid": 916703142401207
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 125420695661018,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q3\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 207757223851021,
+									"parameters": {
+										"first-value": "Salvo.Get(\"k3\")",
+										"comparison": 5,
+										"second-value": "150"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 295886321330340,
+									"parameters": {
+										"key": "\"q3\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 129468703268777,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: ENCERADEIRA|\""
+									}
+								}
+							],
+							"sid": 759269114180902
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 133579296513102,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q4\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 714081640159449,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 5,
+										"value": "20"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 767775101204973,
+									"parameters": {
+										"key": "\"q4\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 494111107644451,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: EMBALADO|\""
+									}
+								}
+							],
+							"sid": 867100952129890
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 933834546766775,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q5\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 810926631642046,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 5,
+										"value": "50"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 160265282917634,
+									"parameters": {
+										"key": "\"q5\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 353935102643294,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: IMPARÁVEL|\""
+									}
+								}
+							],
+							"sid": 107409586905708
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 537900578052514,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q11\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 564676200018946,
+									"parameters": {
+										"first-value": "(Salvo.Get(\"cfase 1-11\") + Salvo.Get(\"cfase 1-12\") + Salvo.Get(\"cfase 1-13\") + Salvo.Get(\"cfase 2-11\") + Salvo.Get(\"cfase 2-12\") + Salvo.Get(\"cfase 2-13\") + Salvo.Get(\"cfase 1-21\") + Salvo.Get(\"cfase 1-22\") + Salvo.Get(\"cfase 1-23\") + Salvo.Get(\"cfase 2-21\") + Salvo.Get(\"cfase 2-22\") + Salvo.Get(\"cfase 2-23\") + Salvo.Get(\"cfase 1-31\") + Salvo.Get(\"cfase 1-32\") + Salvo.Get(\"cfase 1-33\") + Salvo.Get(\"cfase 2-31\") + Salvo.Get(\"cfase 2-32\") + Salvo.Get(\"cfase 2-33\") + Salvo.Get(\"cfase 1-41\") + Salvo.Get(\"cfase 1-42\") + Salvo.Get(\"cfase 1-43\") + Salvo.Get(\"cfase 2-41\") + Salvo.Get(\"cfase 2-42\") + Salvo.Get(\"cfase 2-43\"))",
+										"comparison": 5,
+										"second-value": "24"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 619596986115315,
+									"parameters": {
+										"key": "\"q11\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 540750305359953,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: ARCO-ÍRIS|\""
+									}
+								}
+							],
+							"sid": 990638974505976
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 956933964139121,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q12\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 998231334261373,
+									"parameters": {
+										"first-value": "(Salvo.Get(\"mfase 1-1\") + Salvo.Get(\"mfase 2-1\") + Salvo.Get(\"mfase 1-2\") + Salvo.Get(\"mfase 2-2\") + Salvo.Get(\"mfase 1-3\") + Salvo.Get(\"mfase 2-3\") + Salvo.Get(\"mfase 1-4\") + Salvo.Get(\"mfase 2-4\"))",
+										"comparison": 5,
+										"second-value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 621117656681738,
+									"parameters": {
+										"key": "\"q12\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 565124321051907,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: GENTE BOA|\""
+									}
+								}
+							],
+							"sid": 311350578801888
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 751497626729487,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q13\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 542518999937731,
+									"parameters": {
+										"first-value": "(Salvo.Get(\"mfase 1-1\") + Salvo.Get(\"mfase 2-1\") + Salvo.Get(\"mfase 1-2\") + Salvo.Get(\"mfase 2-2\") + Salvo.Get(\"mfase 1-3\") + Salvo.Get(\"mfase 2-3\") + Salvo.Get(\"mfase 1-4\") + Salvo.Get(\"mfase 2-4\"))",
+										"comparison": 5,
+										"second-value": "8"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 851279697980272,
+									"parameters": {
+										"key": "\"q13\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 328976340399953,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: AMIGO DO POVO|\""
+									}
+								}
+							],
+							"sid": 174517721621147
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 579413625539822,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q14\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 351462113036137,
+									"parameters": {
+										"first-value": "((Salvo.Get(\"f1\") = 2) + (Salvo.Get(\"f2\") = 2) + (Salvo.Get(\"f3\") = 2) + (Salvo.Get(\"f4\") = 2) + (Salvo.Get(\"f5\") = 2) + (Salvo.Get(\"f6\") = 2) + (Salvo.Get(\"f7\") = 2) + (Salvo.Get(\"f8\") = 2) + (Salvo.Get(\"f9\") = 2) + (Salvo.Get(\"f10\") = 2))",
+										"comparison": 5,
+										"second-value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 732996838748069,
+									"parameters": {
+										"key": "\"q14\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 689958375348652,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: JARDINEIRO|\""
+									}
+								}
+							],
+							"sid": 903135343883570
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 644094987466620,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q15\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 110195100248993,
+									"parameters": {
+										"variable": "venycoins",
+										"comparison": 5,
+										"value": "200"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 892341561540135,
+									"parameters": {
+										"key": "\"q15\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 795652123651619,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: PÉ-DE-MEIA|\""
+									}
+								}
+							],
+							"sid": 967136053876082
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 842224513161314,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q17\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 475303073815437,
+									"parameters": {
+										"variable": "faseLiberada",
+										"comparison": 5,
+										"value": "14"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 371210857365477,
+									"parameters": {
+										"key": "\"q17\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 607416015952795,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: O SHOW ACABOU|\""
+									}
+								}
+							],
+							"sid": 446909269633772
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 163387237905145,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q19\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 714348149085442,
+									"parameters": {
+										"first-value": "Salvo.Get(\"k4\")",
+										"comparison": 5,
+										"second-value": "50"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 991975855362719,
+									"parameters": {
+										"key": "\"q19\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 816124072861928,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: TEIMOSO|\""
+									}
+								}
+							],
+							"sid": 138026668292534
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 255664889062582,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q20\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 780359163404197,
+									"parameters": {
+										"first-value": "Salvo.Get(\"k5\")",
+										"comparison": 5,
+										"second-value": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 292212791092007,
+									"parameters": {
+										"key": "\"q20\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 989054323282444,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"CONQUISTA: CHEGA DE AULA|\""
+									}
+								}
+							],
+							"sid": 664273199498606
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 603135829393968,
+									"parameters": {
+										"first-value": "Salvo.Get(\"q10\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 721555636897179,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 495249256340565,
+											"parameters": {
+												"first-value": "(Salvo.Get(\"cfase 1-11\") + Salvo.Get(\"cfase 1-12\") + Salvo.Get(\"cfase 1-13\"))",
+												"comparison": 5,
+												"second-value": "3"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 812941717617948,
+											"parameters": {
+												"first-value": "(Salvo.Get(\"cfase 2-11\") + Salvo.Get(\"cfase 2-12\") + Salvo.Get(\"cfase 2-13\"))",
+												"comparison": 5,
+												"second-value": "3"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 528214536547992,
+											"parameters": {
+												"first-value": "(Salvo.Get(\"cfase 1-21\") + Salvo.Get(\"cfase 1-22\") + Salvo.Get(\"cfase 1-23\"))",
+												"comparison": 5,
+												"second-value": "3"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 787509922915405,
+											"parameters": {
+												"first-value": "(Salvo.Get(\"cfase 2-21\") + Salvo.Get(\"cfase 2-22\") + Salvo.Get(\"cfase 2-23\"))",
+												"comparison": 5,
+												"second-value": "3"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 815249355594065,
+											"parameters": {
+												"first-value": "(Salvo.Get(\"cfase 1-31\") + Salvo.Get(\"cfase 1-32\") + Salvo.Get(\"cfase 1-33\"))",
+												"comparison": 5,
+												"second-value": "3"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 818556152731539,
+											"parameters": {
+												"first-value": "(Salvo.Get(\"cfase 2-31\") + Salvo.Get(\"cfase 2-32\") + Salvo.Get(\"cfase 2-33\"))",
+												"comparison": 5,
+												"second-value": "3"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 447384626643229,
+											"parameters": {
+												"first-value": "(Salvo.Get(\"cfase 1-41\") + Salvo.Get(\"cfase 1-42\") + Salvo.Get(\"cfase 1-43\"))",
+												"comparison": 5,
+												"second-value": "3"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 272680361441306,
+											"parameters": {
+												"first-value": "(Salvo.Get(\"cfase 2-41\") + Salvo.Get(\"cfase 2-42\") + Salvo.Get(\"cfase 2-43\"))",
+												"comparison": 5,
+												"second-value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Salvo",
+											"sid": 376584284505955,
+											"parameters": {
+												"key": "\"q10\"",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 606338654432856,
+											"parameters": {
+												"variable": "avFila",
+												"value": "avFila & \"CONQUISTA: GARIMPEIRO|\""
+											}
+										}
+									],
+									"sid": 706368493895861,
+									"isOrBlock": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 349260301495567,
+									"parameters": {
+										"first-value": "Salvo.Get(\"f11\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 227988986890956,
+									"parameters": {
+										"first-value": "(Salvo.Get(\"cfase 1-11\") + Salvo.Get(\"cfase 1-12\") + Salvo.Get(\"cfase 1-13\") + Salvo.Get(\"cfase 2-11\") + Salvo.Get(\"cfase 2-12\") + Salvo.Get(\"cfase 2-13\") + Salvo.Get(\"cfase 1-21\") + Salvo.Get(\"cfase 1-22\") + Salvo.Get(\"cfase 1-23\") + Salvo.Get(\"cfase 2-21\") + Salvo.Get(\"cfase 2-22\") + Salvo.Get(\"cfase 2-23\") + Salvo.Get(\"cfase 1-31\") + Salvo.Get(\"cfase 1-32\") + Salvo.Get(\"cfase 1-33\") + Salvo.Get(\"cfase 2-31\") + Salvo.Get(\"cfase 2-32\") + Salvo.Get(\"cfase 2-33\") + Salvo.Get(\"cfase 1-41\") + Salvo.Get(\"cfase 1-42\") + Salvo.Get(\"cfase 1-43\") + Salvo.Get(\"cfase 2-41\") + Salvo.Get(\"cfase 2-42\") + Salvo.Get(\"cfase 2-43\"))",
+										"comparison": 5,
+										"second-value": "24"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 555411290908354,
+									"parameters": {
+										"key": "\"f11\"",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 373469008938262,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"GANHOU: FLOR ARCO-ÍRIS|\""
+									}
+								}
+							],
+							"sid": 520834596254439
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 696917631544594,
+									"parameters": {
+										"first-value": "Salvo.Get(\"p1\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 376364041490322,
+									"parameters": {
+										"first-value": "Salvo.Get(\"k1\")",
+										"comparison": 5,
+										"second-value": "150"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 940282014524092,
+									"parameters": {
+										"key": "\"p1\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 562220158898892,
+									"parameters": {
+										"variable": "venycoins",
+										"value": "30"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 793446051489954,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"PEDIDO: FAXINA GERAL  +30|\""
+									}
+								}
+							],
+							"sid": 610470170673524
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 528053648594449,
+									"parameters": {
+										"first-value": "Salvo.Get(\"p2\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 431497936531600,
+									"parameters": {
+										"first-value": "Salvo.Get(\"k6\")",
+										"comparison": 5,
+										"second-value": "300"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 894067096384075,
+									"parameters": {
+										"key": "\"p2\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 751905003135052,
+									"parameters": {
+										"variable": "venycoins",
+										"value": "30"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 204789643802633,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"PEDIDO: COFRINHO  +30|\""
+									}
+								}
+							],
+							"sid": 279512480886577
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 125022345448280,
+									"parameters": {
+										"first-value": "Salvo.Get(\"p3\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 683665265269701,
+									"parameters": {
+										"first-value": "Salvo.Get(\"k2\")",
+										"comparison": 5,
+										"second-value": "60"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 138590407880220,
+									"parameters": {
+										"key": "\"p3\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 133853087589104,
+									"parameters": {
+										"variable": "venycoins",
+										"value": "25"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 876387272588135,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"PEDIDO: SAPATEIRO  +25|\""
+									}
+								}
+							],
+							"sid": 884727029330520
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 788546308971210,
+									"parameters": {
+										"first-value": "Salvo.Get(\"p4\")",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 923072739621262,
+									"parameters": {
+										"first-value": "Salvo.Get(\"k7\")",
+										"comparison": 5,
+										"second-value": "30"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 115595347948186,
+									"parameters": {
+										"key": "\"p4\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 810320738344357,
+									"parameters": {
+										"variable": "venycoins",
+										"value": "25"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 618582621826209,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"PEDIDO: SEM PARAR  +25|\""
+									}
+								}
+							],
+							"sid": 138614403410341
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 107205344718995,
+							"parameters": {
+								"variable": "combo",
+								"comparison": 4,
+								"value": "Salvo.Get(\"k7\")"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Salvo",
+							"sid": 380284528642295,
+							"parameters": {
+								"key": "\"k7\"",
+								"value": "combo"
+							}
+						}
+					],
+					"sid": 680127789751670
+				}
+			],
+			"sid": 430323987537243
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CORRIDA DE CHEFES",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 523955804268484,
+							"parameters": {
+								"variable": "corrida",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 209463120077671,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 440390136960208,
+							"parameters": {
+								"first-value": "left(LayoutName, 4)",
+								"comparison": 0,
+								"second-value": "\"fase\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 764815304905829,
+							"parameters": {
+								"variable": "corridaT",
+								"value": "corridaT + dt"
+							}
+						}
+					],
+					"sid": 853484015560700
+				}
+			],
+			"sid": 294547632202564
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CRONOMETRO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 468090866106281
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "cronoTexto",
+							"sid": 292968996671760,
+							"parameters": {
+								"text": "((corrida > 0) | (cronoLigado = 1)) ? (int(((corrida > 0) ? corridaT : stTempo) / 60) & \":\" & zeropad(int(((corrida > 0) ? corridaT : stTempo)) % 60, 2) & \".\" & int((((corrida > 0) ? corridaT : stTempo) % 1) * 10)) : \"\""
+							}
+						}
+					],
+					"sid": 354062065794372
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 720659068206647,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 293654719679185,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 508088118577382,
+							"parameters": {
+								"first-value": "left(LayoutName, 4)",
+								"comparison": 0,
+								"second-value": "\"fase\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 217688935540299,
+							"parameters": {
+								"variable": "stTempo",
+								"value": "stTempo + dt"
+							}
+						}
+					],
+					"sid": 315195067749857
+				}
+			],
+			"sid": 793856342214143
+		}
+	],
+	"sid": 887001554910924
+}

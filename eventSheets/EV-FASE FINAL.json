@@ -16937,41 +16937,34 @@
 					],
 					"actions": [
 						{
-							"id": "set-opacity",
-							"objectClass": "barraTempo",
-							"sid": 558485596256450,
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 680591871971763,
 							"parameters": {
-								"opacity": "100"
+								"variable": "miniOn",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 297587120395135,
+							"parameters": {
+								"variable": "miniNome",
+								"value": "\"SR PICARETA\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 542721330040377,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "clamp(picaretaBoss.vidaMiniBosses / (32000 * ((dificuldade = 0) ? 0.7 : ((dificuldade = 2) ? 1.35 : 1))), 0, 1)"
 							}
 						}
 					],
-					"sid": 998723380591364,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-animation-playing",
-									"objectClass": "barraTempo",
-									"sid": 211406345136278,
-									"parameters": {
-										"animation": "\"cheia\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-width",
-									"objectClass": "barraTempo",
-									"sid": 770601429116625,
-									"parameters": {
-										"width": "max(1, 404 * clamp(picaretaBoss.vidaMiniBosses / 32000, 0, 1))"
-									}
-								}
-							],
-							"sid": 971884701925053
-						}
-					]
+					"sid": 998723380591364
 				},
 				{
 					"eventType": "block",
@@ -16984,11 +16977,21 @@
 					],
 					"actions": [
 						{
-							"id": "set-opacity",
-							"objectClass": "barraTempo",
-							"sid": 121767829550021,
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 188953676874875,
 							"parameters": {
-								"opacity": "0"
+								"variable": "miniOn",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 761533792173235,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "0"
 							}
 						}
 					],
@@ -17640,6 +17643,15 @@
 						}
 					],
 					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 882953194251707,
+							"parameters": {
+								"variable": "corridaVenceu",
+								"value": "1"
+							}
+						},
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",

@@ -1,0 +1,1656 @@
+{
+	"name": "EV-FLORISTA",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-SISTEMAS"
+		},
+		{
+			"eventType": "variable",
+			"name": "lojaCur",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "0 1 flor da ilha, 2 vaso, 3 a 13 jardim",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 300939623042227
+		},
+		{
+			"eventType": "variable",
+			"name": "lojaFala",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 514728546723605
+		},
+		{
+			"eventType": "variable",
+			"name": "lojaFalaT",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 582005917473297
+		},
+		{
+			"eventType": "variable",
+			"name": "lojaTreme",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 292829133376080
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "LOJA DA FLORISTA",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "cada ilha vende 2 flores. Flor usada vale pro jogo todo. Precos e textos nas listas"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 883328025494138
+						}
+					],
+					"actions": [
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 313817423377859,
+							"parameters": {
+								"time-scale": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 997570574645608,
+							"parameters": {
+								"variable": "lojaCur",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 366594037907305,
+							"parameters": {
+								"variable": "lojaFala",
+								"value": "tokenat(\"Oi, topetudo! Flor aqui é igual amigo: uma já ajuda, três é melhor.|O calor daqui é ruim pra flor e bom pra cacto. Leva um!|Cheirinho de mar! Aqui até a flor pede pra ir pra praia.|Flor de cemitério não é triste. Ela só gosta de silêncio.|Tu chegou até aqui! Eu plantei uma muda pra cada pessoa que tu ajudou.\", lojaIlha - 1, \"|\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 714374469835128,
+							"parameters": {
+								"variable": "lojaFalaT",
+								"value": "5"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "fundoLoja",
+							"sid": 725901020319799,
+							"parameters": {
+								"frame-number": "lojaIlha - 1"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "moedaLogo",
+							"sid": 630292843054264,
+							"parameters": {
+								"opacity": "100"
+							}
+						}
+					],
+					"sid": 368604823132439
+				},
+				{
+					"functionName": "loja escolher",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 488855319010068,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 520974279453376,
+									"parameters": {
+										"variable": "lojaCur",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 815521193034364,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 710163346356403,
+											"parameters": {
+												"first-value": "Salvo.Get(\"vs\")",
+												"comparison": 5,
+												"second-value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 419407588626897,
+											"parameters": {
+												"variable": "lojaFala",
+												"value": "\"Tu já tem todos os vasos que eu sei fazer!\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 422685159069330,
+											"parameters": {
+												"variable": "lojaFalaT",
+												"value": "3"
+											}
+										}
+									],
+									"sid": 694413851574673
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 473173336729712
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 749830846251659,
+											"parameters": {
+												"first-value": "venycoins",
+												"comparison": 2,
+												"second-value": "(60 + Salvo.Get(\"vs\") * 80)"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 828093267101090,
+											"parameters": {
+												"variable": "lojaFala",
+												"value": "\"Falta moeda pro vaso. As fases tão cheias delas!\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 263945664693797,
+											"parameters": {
+												"variable": "lojaFalaT",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 177442773698167,
+											"parameters": {
+												"variable": "lojaTreme",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 638305947399861
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 216202960366136
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 926853620084414,
+											"parameters": {
+												"variable": "venycoins",
+												"value": "0 - (60 + Salvo.Get(\"vs\") * 80)"
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Salvo",
+											"sid": 472142514731701,
+											"parameters": {
+												"key": "\"vs\"",
+												"value": "Salvo.Get(\"vs\") + 1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 430438910042660,
+											"parameters": {
+												"variable": "lojaFala",
+												"value": "\"Mais um vaso! Agora cabe mais uma flor.\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 305197578774105,
+											"parameters": {
+												"variable": "lojaFalaT",
+												"value": "3"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 577853869032144,
+											"parameters": {
+												"audio-file": "placa 1 som",
+												"loop": "not-looping",
+												"volume": "audioSfx + 8",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										},
+										{
+											"callFunction": "salvar jogo",
+											"sid": 149801186488991
+										}
+									],
+									"sid": 216364490233425
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 569685100356139
+								}
+							],
+							"actions": [],
+							"sid": 933927512721920,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 141571586774610,
+											"parameters": {
+												"first-value": "Salvo.Get(\"f\" & (((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2))))",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 858662964669844,
+											"parameters": {
+												"variable": "lojaCur",
+												"comparison": 4,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 402295957180333,
+											"parameters": {
+												"variable": "lojaFala",
+												"value": "\"Essa tu ainda não tem. Procura a loja certa!\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 400346989292724,
+											"parameters": {
+												"variable": "lojaFalaT",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 796202301758937,
+											"parameters": {
+												"variable": "lojaTreme",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 883632608970581
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 635071891892022
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 727398295405744,
+											"parameters": {
+												"first-value": "Salvo.Get(\"f\" & (((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2))))",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 490113167939492,
+											"parameters": {
+												"first-value": "venycoins",
+												"comparison": 2,
+												"second-value": "int(tokenat(\"40|40|55|55|60|60|75|75|90|90|0\", ((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2)) - 1, \"|\"))"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 992497446218099,
+											"parameters": {
+												"variable": "lojaFala",
+												"value": "\"Falta moeda pra essa. Volta depois que eu guardo!\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 961339111229292,
+											"parameters": {
+												"variable": "lojaFalaT",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 449061224247732,
+											"parameters": {
+												"variable": "lojaTreme",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 983260701274922
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 110606163319516
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 524591809925246,
+											"parameters": {
+												"first-value": "Salvo.Get(\"f\" & (((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2))))",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 179438493779657,
+											"parameters": {
+												"variable": "venycoins",
+												"value": "0 - int(tokenat(\"40|40|55|55|60|60|75|75|90|90|0\", ((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2)) - 1, \"|\"))"
+											}
+										},
+										{
+											"id": "add-key",
+											"objectClass": "Salvo",
+											"sid": 443478650570562,
+											"parameters": {
+												"key": "\"f\" & ((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2))",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 613316536622957,
+											"parameters": {
+												"variable": "lojaFala",
+												"value": "\"É tua! Escolhe ela de novo pra usar.\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 970270075186101,
+											"parameters": {
+												"variable": "lojaFalaT",
+												"value": "3"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 921774076572968,
+											"parameters": {
+												"audio-file": "placa 1 som",
+												"loop": "not-looping",
+												"volume": "audioSfx + 8",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										},
+										{
+											"callFunction": "salvar jogo",
+											"sid": 293339221883361
+										}
+									],
+									"sid": 620311244703259
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 568415738743383
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 263354921263459,
+											"parameters": {
+												"first-value": "Salvo.Get(\"f\" & (((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2))))",
+												"comparison": 0,
+												"second-value": "1"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 243834693762604,
+											"parameters": {
+												"first-value": "((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2))",
+												"comparison": 1,
+												"second-value": "11"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 424239733060784,
+											"parameters": {
+												"first-value": "((Salvo.Get(\"f1\") = 2) + (Salvo.Get(\"f2\") = 2) + (Salvo.Get(\"f3\") = 2) + (Salvo.Get(\"f4\") = 2) + (Salvo.Get(\"f5\") = 2) + (Salvo.Get(\"f6\") = 2) + (Salvo.Get(\"f7\") = 2) + (Salvo.Get(\"f8\") = 2) + (Salvo.Get(\"f9\") = 2) + (Salvo.Get(\"f10\") = 2))",
+												"comparison": 5,
+												"second-value": "(1 + Salvo.Get(\"vs\"))"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 690804693281619,
+											"parameters": {
+												"variable": "lojaFala",
+												"value": "\"Teus vasos tão cheios. Tira uma flor ou compra um vaso.\""
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 908622940064797,
+											"parameters": {
+												"variable": "lojaFalaT",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 832144743984077,
+											"parameters": {
+												"variable": "lojaTreme",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 708613997247937
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 296932428335955
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Salvo",
+											"sid": 679012879684690,
+											"parameters": {
+												"key": "\"f\" & ((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2))",
+												"value": "3 - Salvo.Get(\"f\" & (((lojaCur < 2) ? ((lojaIlha - 1) * 2 + lojaCur + 1) : (lojaCur - 2))))"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 641063038229238,
+											"parameters": {
+												"audio-file": "selecionar opcoes som",
+												"loop": "not-looping",
+												"volume": "audioSfx + 6",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										},
+										{
+											"callFunction": "salvar jogo",
+											"sid": 897299771871672
+										}
+									],
+									"sid": 801634497250363
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 834795022763257,
+							"parameters": {
+								"key": 68
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 530594039332177,
+							"parameters": {
+								"key": 39
+							}
+						}
+					],
+					"actions": [],
+					"sid": 762015892517466,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 720240398947230,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 658796213654879,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 971423901242574,
+											"parameters": {
+												"variable": "lojaCur",
+												"comparison": 2,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 822761380456006,
+											"parameters": {
+												"variable": "lojaCur",
+												"value": "(lojaCur + 1) % 3"
+											}
+										}
+									],
+									"sid": 350623946129980
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 452408354260917
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 260065442629967,
+											"parameters": {
+												"variable": "lojaCur",
+												"value": "3 + (lojaCur - 2) % 11"
+											}
+										}
+									],
+									"sid": 990530375977562
+								}
+							]
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 997866566862390,
+							"parameters": {
+								"key": 65
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 208623051369708,
+							"parameters": {
+								"key": 37
+							}
+						}
+					],
+					"actions": [],
+					"sid": 404412996701925,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 156698811381144,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 600988008144209,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 413651351254106,
+											"parameters": {
+												"variable": "lojaCur",
+												"comparison": 2,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 982863379323575,
+											"parameters": {
+												"variable": "lojaCur",
+												"value": "(lojaCur + 2) % 3"
+											}
+										}
+									],
+									"sid": 227398547136461
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 504143954681811
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 541959399331849,
+											"parameters": {
+												"variable": "lojaCur",
+												"value": "3 + (lojaCur + 7) % 11"
+											}
+										}
+									],
+									"sid": 511070899346679
+								}
+							]
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 153391319144297,
+							"parameters": {
+								"key": 83
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 737285135789255,
+							"parameters": {
+								"key": 40
+							}
+						}
+					],
+					"actions": [],
+					"sid": 432511000774892,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 438327592308102,
+									"parameters": {
+										"variable": "lojaCur",
+										"comparison": 2,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 349098193084101,
+									"parameters": {
+										"variable": "lojaCur",
+										"value": "3 + lojaCur * 4"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 340521502743724,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 788954726147144
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 855803938012527,
+							"parameters": {
+								"key": 87
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 864695647654210,
+							"parameters": {
+								"key": 38
+							}
+						}
+					],
+					"actions": [],
+					"sid": 933036639127874,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 621652213552408,
+									"parameters": {
+										"variable": "lojaCur",
+										"comparison": 4,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 130435536302769,
+									"parameters": {
+										"variable": "lojaCur",
+										"value": "min(2, int((lojaCur - 3) / 4))"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 261538878431630,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 129178360143462
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 924341238355472,
+							"parameters": {
+								"key": 13
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 486063833324213,
+							"parameters": {
+								"key": 32
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 680876794042212,
+							"parameters": {
+								"key": 69
+							}
+						}
+					],
+					"actions": [],
+					"sid": 206818877353232,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"callFunction": "loja escolher",
+									"sid": 312196190656787
+								}
+							],
+							"sid": 669548139081785
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 953366390681034,
+							"parameters": {
+								"key": 27
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 563783642631308,
+							"parameters": {
+								"key": 8
+							}
+						}
+					],
+					"actions": [],
+					"sid": 913979428587211,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 708878727065574,
+									"parameters": {
+										"layout": "\"mapa\""
+									}
+								}
+							],
+							"sid": 373470009937088
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 308627320537360,
+							"parameters": {
+								"object": "cartaFlor"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 479347472684181,
+							"parameters": {
+								"variable": "lojaCur",
+								"comparison": 0,
+								"value": "cartaFlor.num"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 490835752918038,
+							"parameters": {
+								"variable": "lojaCur",
+								"value": "cartaFlor.num"
+							}
+						}
+					],
+					"sid": 593381783990859
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 646960619101258,
+							"parameters": {
+								"object": "vagaFlor"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 649360452944465,
+							"parameters": {
+								"variable": "lojaCur",
+								"comparison": 0,
+								"value": "vagaFlor.num + 2"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 629522730205133,
+							"parameters": {
+								"variable": "lojaCur",
+								"value": "vagaFlor.num + 2"
+							}
+						}
+					],
+					"sid": 790899577788392
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 479356646998018,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "cartaFlor"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 164014645296270,
+							"parameters": {
+								"variable": "lojaCur",
+								"value": "cartaFlor.num"
+							}
+						},
+						{
+							"callFunction": "loja escolher",
+							"sid": 142154288462256
+						}
+					],
+					"sid": 981977796359941
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 804146516540168,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "vagaFlor"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 394160478330785,
+							"parameters": {
+								"variable": "lojaCur",
+								"value": "vagaFlor.num + 2"
+							}
+						},
+						{
+							"callFunction": "loja escolher",
+							"sid": 939902044696279
+						}
+					],
+					"sid": 271052574985755
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 745152422405834
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 551586690640855,
+							"parameters": {
+								"variable": "lojaFalaT",
+								"value": "max(0, lojaFalaT - dt)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 636910190134662,
+							"parameters": {
+								"variable": "lojaTreme",
+								"value": "max(0, lojaTreme - dt * 4)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "florista",
+							"sid": 347510103325155,
+							"parameters": {
+								"animation": "(lojaFalaT > 0.4) ? \"falando\" : \"regando\"",
+								"from": "current-frame"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "cartaFlor",
+							"sid": 965282361896490,
+							"parameters": {
+								"frame-number": "(Self.num = lojaCur) ? 1 : 0"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "cartaFlor",
+							"sid": 837472229435386,
+							"parameters": {
+								"y": "lerp(Self.Y, (Self.num = lojaCur) ? 318 : 330, 1 - 0.0006 ^ dt)"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "vagaFlor",
+							"sid": 891616415906832,
+							"parameters": {
+								"frame-number": "((Self.num + 2 = lojaCur) ? 1 : 0) + ((Salvo.Get(\"f\" & Self.num) = 2) ? 2 : 0)"
+							}
+						}
+					],
+					"sid": 861473002199137,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "iconeFlor",
+									"sid": 148186232530393,
+									"parameters": {
+										"instance-variable": "lugar",
+										"comparison": 2,
+										"value": "10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "iconeFlor",
+									"sid": 657429492595992,
+									"parameters": {
+										"frame-number": "(Self.lugar = 2) ? 12 : ((lojaIlha - 1) * 2 + Self.lugar)"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "iconeFlor",
+									"sid": 994008205505348,
+									"parameters": {
+										"width": "Self.ImageWidth * 4",
+										"height": "Self.ImageHeight * 4"
+									}
+								},
+								{
+									"id": "set-y",
+									"objectClass": "iconeFlor",
+									"sid": 501033170966559,
+									"parameters": {
+										"y": "((Self.lugar = lojaCur) ? 198 : 210) + sin(time * 120 + Self.lugar * 70) * 4"
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "iconeFlor",
+									"sid": 402751000802587,
+									"parameters": {
+										"angle": "(Self.lugar = lojaCur) ? sin(time * 700) * lojaTreme * 14 : 0"
+									}
+								}
+							],
+							"sid": 476071378900334
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "iconeFlor",
+									"sid": 484605203457532,
+									"parameters": {
+										"instance-variable": "lugar",
+										"comparison": 0,
+										"value": "10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "iconeFlor",
+									"sid": 422781792226055,
+									"parameters": {
+										"frame-number": "(Salvo.Get(\"f\" & Self.num) > 0) ? (Self.num - 1) : 11"
+									}
+								}
+							],
+							"sid": 127258345353016
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 296994346606159,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 197717395617419,
+									"parameters": {
+										"text": "tokenat(\"MARGARIDA TEIMOSA|GIRASSOL CURIOSO|CACTO ABRAÇADO|LÍRIO ELÉTRICO|HIBISCO GRUDENTO|FLOR DE COCO|ROSA NOTURNA|FLOR FANTASMA|BOCA DE DRAGÃO|FLOR DA LUA|FLOR ARCO-ÍRIS\", ((lojaIlha - 1) * 2 + 1) - 1, \"|\")"
+									}
+								}
+							],
+							"sid": 967857891221251
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 913743059225410,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 224110231264834,
+									"parameters": {
+										"text": "tokenat(\"Venymar ganha +1 coração.|O raio do Abstrato carrega 30% mais rápido.|A rasteira ganha espinho e machuca muito mais.|O raio do Abstrato sai 50% mais forte.|As moedas perto de ti vêm sozinhas.|O combo demora mais pra acabar.|O cristal de cura enche 2 corações.|Uma vez por tentativa, com 1 coração, o Abstrato te dá mais um.|Teus tiros ficam 20% mais fortes.|O especial da arma recarrega mais rápido.|Prêmio dos cristais: tiro colorido e +1 coração. Não ocupa vaso.\", ((lojaIlha - 1) * 2 + 1) - 1, \"|\")"
+									}
+								}
+							],
+							"sid": 717154345344506
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 227307476565370,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "20"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 668071126073811,
+									"parameters": {
+										"text": "(Salvo.Get(\"f\" & (((lojaIlha - 1) * 2 + 1))) = 2) ? \"USANDO\" : ((Salvo.Get(\"f\" & (((lojaIlha - 1) * 2 + 1))) = 1) ? \"USAR\" : (tokenat(\"40|40|55|55|60|60|75|75|90|90|0\", ((lojaIlha - 1) * 2 + 1) - 1, \"|\") & \" VENYCOINS\"))"
+									}
+								}
+							],
+							"sid": 729813813172603
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 115532574695577,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 222762945425829,
+									"parameters": {
+										"text": "tokenat(\"MARGARIDA TEIMOSA|GIRASSOL CURIOSO|CACTO ABRAÇADO|LÍRIO ELÉTRICO|HIBISCO GRUDENTO|FLOR DE COCO|ROSA NOTURNA|FLOR FANTASMA|BOCA DE DRAGÃO|FLOR DA LUA|FLOR ARCO-ÍRIS\", ((lojaIlha - 1) * 2 + 2) - 1, \"|\")"
+									}
+								}
+							],
+							"sid": 702422916736031
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 946251586136229,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "11"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 172363994048729,
+									"parameters": {
+										"text": "tokenat(\"Venymar ganha +1 coração.|O raio do Abstrato carrega 30% mais rápido.|A rasteira ganha espinho e machuca muito mais.|O raio do Abstrato sai 50% mais forte.|As moedas perto de ti vêm sozinhas.|O combo demora mais pra acabar.|O cristal de cura enche 2 corações.|Uma vez por tentativa, com 1 coração, o Abstrato te dá mais um.|Teus tiros ficam 20% mais fortes.|O especial da arma recarrega mais rápido.|Prêmio dos cristais: tiro colorido e +1 coração. Não ocupa vaso.\", ((lojaIlha - 1) * 2 + 2) - 1, \"|\")"
+									}
+								}
+							],
+							"sid": 773909237617226
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 937790267951046,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "21"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 588212450786148,
+									"parameters": {
+										"text": "(Salvo.Get(\"f\" & (((lojaIlha - 1) * 2 + 2))) = 2) ? \"USANDO\" : ((Salvo.Get(\"f\" & (((lojaIlha - 1) * 2 + 2))) = 1) ? \"USAR\" : (tokenat(\"40|40|55|55|60|60|75|75|90|90|0\", ((lojaIlha - 1) * 2 + 2) - 1, \"|\") & \" VENYCOINS\"))"
+									}
+								}
+							],
+							"sid": 618759819123230
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 898416373721379,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 976247702119351,
+									"parameters": {
+										"text": "\"VASO NOVO\""
+									}
+								}
+							],
+							"sid": 305700661514030
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 111173841594641,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "12"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 476951895995951,
+									"parameters": {
+										"text": "\"Mais um lugar pra usar flor ao mesmo tempo. Dá pra ter até 3.\""
+									}
+								}
+							],
+							"sid": 933506270363736
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 400464897516812,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "22"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 663678894650818,
+									"parameters": {
+										"text": "(Salvo.Get(\"vs\") >= 2) ? \"JÁ TEM TODOS\" : ((60 + Salvo.Get(\"vs\") * 80) & \" VENYCOINS\")"
+									}
+								}
+							],
+							"sid": 882425171559741
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 826029100413566,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "30"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 459313811735753,
+									"parameters": {
+										"text": "lojaFala"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "textoLoja",
+									"sid": 718552056023779,
+									"parameters": {
+										"opacity": "(lojaFalaT > 0) ? 100 : 0"
+									}
+								}
+							],
+							"sid": 838385545919689
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 753302298728499,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "31"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 725815995426578,
+									"parameters": {
+										"text": "\"TEU JARDIM    \" & ((Salvo.Get(\"f1\") = 2) + (Salvo.Get(\"f2\") = 2) + (Salvo.Get(\"f3\") = 2) + (Salvo.Get(\"f4\") = 2) + (Salvo.Get(\"f5\") = 2) + (Salvo.Get(\"f6\") = 2) + (Salvo.Get(\"f7\") = 2) + (Salvo.Get(\"f8\") = 2) + (Salvo.Get(\"f9\") = 2) + (Salvo.Get(\"f10\") = 2)) & \" DE \" & (1 + Salvo.Get(\"vs\")) & \" EM USO\""
+									}
+								}
+							],
+							"sid": 384222462192450
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 262838818919302,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "33"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 940242375332320,
+									"parameters": {
+										"text": "\"x \" & venycoins"
+									}
+								}
+							],
+							"sid": 984914315585801
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoLoja",
+									"sid": 766321730016615,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "32"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoLoja",
+									"sid": 581139353201398,
+									"parameters": {
+										"text": "(lojaCur < 3) ? \"\" : ((Salvo.Get(\"f\" & (lojaCur - 2)) > 0) ? (tokenat(\"MARGARIDA TEIMOSA|GIRASSOL CURIOSO|CACTO ABRAÇADO|LÍRIO ELÉTRICO|HIBISCO GRUDENTO|FLOR DE COCO|ROSA NOTURNA|FLOR FANTASMA|BOCA DE DRAGÃO|FLOR DA LUA|FLOR ARCO-ÍRIS\", lojaCur - 3, \"|\") & \": \" & tokenat(\"Venymar ganha +1 coração.|O raio do Abstrato carrega 30% mais rápido.|A rasteira ganha espinho e machuca muito mais.|O raio do Abstrato sai 50% mais forte.|As moedas perto de ti vêm sozinhas.|O combo demora mais pra acabar.|O cristal de cura enche 2 corações.|Uma vez por tentativa, com 1 coração, o Abstrato te dá mais um.|Teus tiros ficam 20% mais fortes.|O especial da arma recarrega mais rápido.|Prêmio dos cristais: tiro colorido e +1 coração. Não ocupa vaso.\", lojaCur - 3, \"|\")) : \"???\")"
+									}
+								}
+							],
+							"sid": 650178646417706
+						}
+					]
+				}
+			],
+			"sid": 672388650100078
+		}
+	],
+	"sid": 889394884593210
+}

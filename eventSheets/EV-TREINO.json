@@ -1,0 +1,707 @@
+{
+	"name": "EV-TREINO",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-RG MOTOR"
+		},
+		{
+			"eventType": "variable",
+			"name": "trTotal",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 238904853923487
+		},
+		{
+			"eventType": "variable",
+			"name": "trTempo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 493243916856849
+		},
+		{
+			"eventType": "variable",
+			"name": "trGolpe",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 463823219030939
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "SALA DE TREINO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "o boneco nao morre: a vida volta todo tick e o que faltou vira o numero de dano"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 238579030996372
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 526994931906856,
+							"parameters": {
+								"variable": "trTotal",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 618458535923715,
+							"parameters": {
+								"variable": "trTempo",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 332416271072519
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "bonecoTreino",
+							"sid": 374951024025588,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "bonecoTreino",
+							"sid": 454015450773027,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 107046288485242
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 453660973792099
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bonecoTreino",
+							"sid": 976666570450796,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 274617504541214
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "bonecoTreino",
+							"sid": 540489643192835,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "bonecoTreino.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bonecoTreino",
+							"sid": 750045617910594,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.08"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 542367154186661,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 580448982158839
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 643290313885049
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bonecoTreino",
+							"sid": 199237106071857,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						}
+					],
+					"sid": 412299961461531
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "bonecoTreino",
+							"sid": 291924070720492,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bonecoTreino",
+							"sid": 840617152314112,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "bonecoTreino",
+							"sid": 102129233341644,
+							"parameters": {
+								"animation": "\"branco\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 846130501051030,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "bonecoTreino",
+									"sid": 288310622320800,
+									"parameters": {
+										"instance-variable": "rgFlash",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "bonecoTreino",
+									"sid": 879338780571350,
+									"parameters": {
+										"animation": "\"parado\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 113488273375331
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "bonecoTreino",
+							"sid": 519514631010578
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "bonecoTreino",
+							"sid": 341070977101298,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 426559852450357,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 963409297033552,
+							"parameters": {
+								"object-to-create": "corpoInimigo",
+								"layer": "\"frente\"",
+								"x": "bonecoTreino.X",
+								"y": "bonecoTreino.Y - 74",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "corpoInimigo",
+							"sid": 349476545099118,
+							"parameters": {
+								"animation": "\"guarda\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "corpoInimigo",
+							"sid": 142855772089830,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 346327322143551,
+							"parameters": {
+								"instance-variable": "vx",
+								"value": "((bonecoTreino.X < player.X) ? -1 : 1) * random(420, 640)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 159559776695996,
+							"parameters": {
+								"instance-variable": "vy",
+								"value": "random(-1150, -900)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 158150964683683,
+							"parameters": {
+								"instance-variable": "giro",
+								"value": "sign(Self.vx) * random(380, 700)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 181870899386006,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 364655634046280,
+							"parameters": {
+								"instance-variable": "soltou",
+								"value": "0"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 583629948021364,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 399267963678012,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 874036598459434,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 145888360041785,
+							"parameters": {
+								"variable": "comboMax",
+								"value": "max(comboMax, combo)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 799763021226989,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "max(camTremor, 9)"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 561289341128210,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 645301125587792,
+							"parameters": [
+								"0.06",
+								"0.05"
+							]
+						}
+					],
+					"sid": 489567205241946
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 233385575059057,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 461129117548878,
+							"parameters": {
+								"object": "bonecoTreino"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 451895003105765,
+							"parameters": {
+								"object": "bonecoTreino"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "bonecoTreino",
+							"sid": 168967969492267,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "bonecoTreino",
+							"sid": 572148817783630,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bonecoTreino",
+							"sid": 915926211141582,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "bonecoTreino",
+							"sid": 580787350021925,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 810497820433326,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "bonecoTreino",
+							"sid": 520031486575304,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 176754206313702
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 925561751119570,
+							"parameters": {
+								"object": "bonecoTreino"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "bonecoTreino",
+							"sid": 731971263302144,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 587060373349170,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "bonecoTreino",
+									"sid": 781393699290709,
+									"parameters": {
+										"instance-variable": "vidaMiniBosses",
+										"comparison": 2,
+										"value": "100000"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 883312071288873,
+									"parameters": {
+										"variable": "trTotal",
+										"value": "trTotal + 100000 - bonecoTreino.vidaMiniBosses"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 112078857420767,
+									"parameters": {
+										"variable": "trTempo",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "treinoTexto",
+									"sid": 661366204287779,
+									"parameters": {
+										"x": "bonecoTreino.X",
+										"y": "bonecoTreino.Y - 270"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "bonecoTreino",
+									"sid": 824282406687896,
+									"parameters": {
+										"instance-variable": "vidaMiniBosses",
+										"value": "100000"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "bonecoTreino",
+									"sid": 497198154587078,
+									"parameters": {
+										"instance-variable": "rgVidaAnt",
+										"value": "100000"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "bonecoTreino",
+									"sid": 920017314970417,
+									"parameters": {
+										"instance-variable": "rgFlash",
+										"value": "0.06"
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "bonecoTreino",
+									"sid": 647409785818097,
+									"parameters": {
+										"angle": "(player.X < Self.X) ? 9 : -9"
+									}
+								}
+							],
+							"sid": 685231917952829
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 339410801978697
+						}
+					],
+					"actions": [
+						{
+							"id": "set-angle",
+							"objectClass": "bonecoTreino",
+							"sid": 672053859255820,
+							"parameters": {
+								"angle": "anglelerp(Self.Angle, 0, 1 - 0.002 ^ dt)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 686693766842701,
+							"parameters": {
+								"variable": "trTempo",
+								"value": "max(0, trTempo - dt)"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "treinoTexto",
+							"sid": 356010659814208,
+							"parameters": {
+								"text": "(trTempo > 0) ? (\"DANO \" & round(trTotal)) : \"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 770243618883383,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 311691178208640
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 337443277699936,
+							"parameters": {
+								"variable": "trTempo",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 359211276764067,
+							"parameters": {
+								"variable": "trTotal",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 790062728630745
+				}
+			],
+			"sid": 247024175767215
+		}
+	],
+	"sid": 753175651605178
+}

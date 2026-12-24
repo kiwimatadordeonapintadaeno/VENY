@@ -1387,6 +1387,346 @@
 						},
 						{
 							"eventType": "comment",
+							"text": "fase 1-1"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 814010570466531,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"reporter\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 328718869430080,
+									"parameters": {
+										"object": "reporter",
+										"which": "lowest",
+										"expression": "distance(reporter.X, reporter.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 890840146041203,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "reporter.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 469951487285317,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "reporter.Y - 170"
+									}
+								}
+							],
+							"sid": 392717822590060
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 469702636350236,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"arrependido\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 763222369422618,
+									"parameters": {
+										"object": "guardaBom",
+										"which": "lowest",
+										"expression": "distance(guardaBom.X, guardaBom.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 343526614791273,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "guardaBom.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 772784954154389,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "guardaBom.Y - 176"
+									}
+								}
+							],
+							"sid": 321084593830723
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 408365506230209,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"frutas\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 136709075995073,
+									"parameters": {
+										"object": "barcoFuga",
+										"which": "lowest",
+										"expression": "distance(barcoFuga.X, barcoFuga.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 813384512837892,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "barcoFuga.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 740270163616668,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "barcoFuga.Y - 230"
+									}
+								}
+							],
+							"sid": 153566659337700
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 359626346491812,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"valdir\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 274970843650692,
+									"parameters": {
+										"object": "valdir",
+										"which": "lowest",
+										"expression": "distance(valdir.X, valdir.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 475656576874902,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "valdir.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 337665830397624,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "valdir.Y - 170"
+									}
+								}
+							],
+							"sid": 175592292973848
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 397547317691731,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"vampiro\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 228639323422306,
+									"parameters": {
+										"object": "janelaVampiro",
+										"which": "lowest",
+										"expression": "distance(janelaVampiro.X, janelaVampiro.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 737479304550259,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "janelaVampiro.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 128636829971408,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "janelaVampiro.Y - 240"
+									}
+								}
+							],
+							"sid": 181156849744442
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 852205432994651,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"picareta\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 775141943723075,
+									"parameters": {
+										"object": "janelaVampiro",
+										"which": "lowest",
+										"expression": "distance(janelaVampiro.X, janelaVampiro.Y, player.X + 100, player.Y - 200)"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 922873504372482,
+									"parameters": {
+										"first-value": "distance(janelaVampiro.X, janelaVampiro.Y, player.X, player.Y)",
+										"comparison": 2,
+										"second-value": "900"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 879130733544688,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "janelaVampiro.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 175535408415719,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "janelaVampiro.Y - 240"
+									}
+								}
+							],
+							"sid": 478841814219630
+						},
+						{
+							"eventType": "comment",
+							"text": "treino"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 997380630981235,
+									"parameters": {
+										"variable": "dialogoQuem",
+										"comparison": 0,
+										"value": "\"pedinte\""
+									}
+								},
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 838402726162365,
+									"parameters": {
+										"object": "pedinte",
+										"which": "lowest",
+										"expression": "distance(pedinte.X, pedinte.Y, player.X + 100, player.Y - 200)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 402284362831264,
+									"parameters": {
+										"variable": "dialogoX",
+										"value": "pedinte.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 605630091260768,
+									"parameters": {
+										"variable": "dialogoY",
+										"value": "pedinte.Y - 170"
+									}
+								}
+							],
+							"sid": 310415314951390
+						},
+						{
+							"eventType": "comment",
 							"text": "fase final"
 						},
 						{
@@ -2484,11 +2824,11 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "on-key-pressed",
+							"id": "on-key-code-pressed",
 							"objectClass": "Keyboard",
 							"sid": 601523724113110,
 							"parameters": {
-								"key": 69
+								"keycode": "tFalar"
 							}
 						},
 						{

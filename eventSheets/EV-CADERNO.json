@@ -1,0 +1,3205 @@
+{
+	"name": "EV-CADERNO",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-SISTEMAS"
+		},
+		{
+			"eventType": "variable",
+			"name": "cadAba",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 756702979808501
+		},
+		{
+			"eventType": "variable",
+			"name": "cadIt",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 713758147968514
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CADERNO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "4 paginas: missoes, conquistas, livro de personagens (o nerd que explica) e extras. Personagem escuro ainda nao apareceu"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 128625834003835
+						}
+					],
+					"actions": [
+						{
+							"id": "set-time-scale",
+							"objectClass": "System",
+							"sid": 159864943728480,
+							"parameters": {
+								"time-scale": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 496813985419961,
+							"parameters": {
+								"variable": "cadIt",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 553390621144812
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 244225848841964,
+							"parameters": {
+								"key": 68
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 459463793292032,
+							"parameters": {
+								"key": 39
+							}
+						}
+					],
+					"actions": [],
+					"sid": 462677330030930,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 416707801638420,
+									"parameters": {
+										"variable": "cadAba",
+										"value": "(cadAba + 1) % 4"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 251418739628323,
+									"parameters": {
+										"variable": "cadIt",
+										"value": "0"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 731355412138690,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 748355361162715
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 294379645269184,
+							"parameters": {
+								"key": 65
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 220257860090756,
+							"parameters": {
+								"key": 37
+							}
+						}
+					],
+					"actions": [],
+					"sid": 684858079797201,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 798527597336564,
+									"parameters": {
+										"variable": "cadAba",
+										"value": "(cadAba + 3) % 4"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 473687591144045,
+									"parameters": {
+										"variable": "cadIt",
+										"value": "0"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 759709710333312,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 929897031421054
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 258989806600609,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "abaCaderno"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 802445390006158,
+							"parameters": {
+								"variable": "cadAba",
+								"value": "abaCaderno.num"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 382509884997144,
+							"parameters": {
+								"variable": "cadIt",
+								"value": "0"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 100615192403603,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 654616884746238
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 884686438031718,
+							"parameters": {
+								"key": 27
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 767180135134015,
+							"parameters": {
+								"key": 8
+							}
+						}
+					],
+					"actions": [],
+					"sid": 661072359341278,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 948471357079217,
+									"parameters": {
+										"layout": "\"mapa\""
+									}
+								}
+							],
+							"sid": 377482051255543
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 483525023473492,
+							"parameters": {
+								"key": 83
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 337408677621203,
+							"parameters": {
+								"key": 40
+							}
+						}
+					],
+					"actions": [],
+					"sid": 861242175420808,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 374923915857553,
+									"parameters": {
+										"variable": "cadAba",
+										"comparison": 5,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 481565662020098,
+									"parameters": {
+										"variable": "cadIt",
+										"value": "(cadIt + 1) % ((cadAba = 2) ? 25 : 3)"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 402313380046281,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 821030020702343
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 846137513458300,
+							"parameters": {
+								"key": 87
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 649829799575805,
+							"parameters": {
+								"key": 38
+							}
+						}
+					],
+					"actions": [],
+					"sid": 795125674632479,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 207662372456247,
+									"parameters": {
+										"variable": "cadAba",
+										"comparison": 5,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 453015681635906,
+									"parameters": {
+										"variable": "cadIt",
+										"value": "(cadIt + ((cadAba = 2) ? 24 : 2)) % ((cadAba = 2) ? 25 : 3)"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 320887360125738,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 760693842984570
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 497634917949826,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "molduraLivro"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 555626009360857,
+							"parameters": {
+								"variable": "cadAba",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 956645633113287,
+							"parameters": {
+								"variable": "cadIt",
+								"value": "(cadIt + 1) % 25"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 718353866558258,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 612292790406965
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 607852024102694,
+							"parameters": {
+								"object": "textoCad"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 996368395959989,
+							"parameters": {
+								"variable": "cadAba",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoCad",
+							"sid": 640242489446836,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 5,
+								"value": "600"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoCad",
+							"sid": 526297116982262,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 3,
+								"value": "602"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 650435476015769,
+							"parameters": {
+								"variable": "cadIt",
+								"value": "textoCad.num - 600"
+							}
+						}
+					],
+					"sid": 158462066995547
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 665711374006328,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "textoCad"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 399808836614793,
+							"parameters": {
+								"variable": "cadAba",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoCad",
+							"sid": 450240341189241,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 5,
+								"value": "600"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoCad",
+							"sid": 293016910657519,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 3,
+								"value": "602"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 833391424501098,
+							"parameters": {
+								"variable": "cadIt",
+								"value": "textoCad.num - 600"
+							}
+						},
+						{
+							"callFunction": "caderno abrir",
+							"sid": 716319627445749
+						}
+					],
+					"sid": 307703750336593
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 839521331601708,
+							"parameters": {
+								"key": 13
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 426323758231906,
+							"parameters": {
+								"key": 32
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 447625652687030,
+							"parameters": {
+								"key": 69
+							}
+						}
+					],
+					"actions": [],
+					"sid": 828610491044571,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 863804646855607,
+									"parameters": {
+										"variable": "cadAba",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "caderno abrir",
+									"sid": 489983701082012
+								}
+							],
+							"sid": 393801818542015
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"functionName": "caderno abrir",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 280303617125278,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 265903285917965,
+									"parameters": {
+										"variable": "cadIt",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 308655139340564,
+									"parameters": {
+										"variable": "faseLiberada",
+										"comparison": 5,
+										"value": "14"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 352129184585373,
+									"parameters": {
+										"variable": "corrida",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 369662019013906,
+									"parameters": {
+										"variable": "corridaT",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 755529060826019,
+									"parameters": {
+										"variable": "corridaVenceu",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 354517790110438,
+									"parameters": {
+										"variable": "veioDoMapa",
+										"value": "1"
+									}
+								},
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 775401494023060,
+									"parameters": {
+										"layout": "\"fase 1\""
+									}
+								}
+							],
+							"sid": 350656488949164
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 811464234698079,
+									"parameters": {
+										"variable": "cadIt",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 529179080530124,
+									"parameters": {
+										"variable": "faseLiberada",
+										"comparison": 2,
+										"value": "14"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 171863851236170,
+									"parameters": {
+										"audio-file": "placa errada som",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 676630391071247
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 313067125734548,
+									"parameters": {
+										"variable": "cadIt",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 647992791107701,
+									"parameters": {
+										"variable": "veioDoMapa",
+										"value": "1"
+									}
+								},
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 988003805019235,
+									"parameters": {
+										"layout": "\"treino\""
+									}
+								}
+							],
+							"sid": 744729641893900
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 207489669351457,
+									"parameters": {
+										"variable": "cadIt",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 119906032790275,
+									"parameters": {
+										"layout": "\"mapa\""
+									}
+								}
+							],
+							"sid": 728075146234761
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 179841371158980
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "abaCaderno",
+							"sid": 978219252566293,
+							"parameters": {
+								"animation": "(Self.num = cadAba) ? \"aberta\" : \"normal\"",
+								"from": "current-frame"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "abaCaderno",
+							"sid": 765805636482326,
+							"parameters": {
+								"frame-number": "Self.num"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "molduraLivro",
+							"sid": 155810900302579,
+							"parameters": {
+								"opacity": "(cadAba = 2) ? 100 : 0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "retratoLivro",
+							"sid": 414664951111550,
+							"parameters": {
+								"opacity": "(cadAba = 2) ? 100 : 0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "balaoLivro",
+							"sid": 411325937807761,
+							"parameters": {
+								"opacity": "(cadAba = 2) ? 100 : 0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "nerd",
+							"sid": 600360787391465,
+							"parameters": {
+								"opacity": "(cadAba = 2) ? 100 : 0"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "retratoLivro",
+							"sid": 735814898567245,
+							"parameters": {
+								"frame-number": "cadIt"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "retratoLivro",
+							"sid": 442111935930779,
+							"parameters": {
+								"animation": "(faseLiberada >= int(tokenat(\"0|0|0|0|1|1|1|2|3|4|4|5|5|6|7|7|8|9|10|10|11|12|2|2|2\", cadIt, \"|\"))) ? \"visto\" : \"escuro\"",
+								"from": "current-frame"
+							}
+						}
+					],
+					"sid": 786803541402360,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 672882022830505,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 5,
+										"value": "300"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 226940144825646,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 3,
+										"value": "419"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "textoCad",
+									"sid": 885401369913474,
+									"parameters": {
+										"opacity": "(cadAba = 0) ? 100 : 0"
+									}
+								}
+							],
+							"sid": 658821982973314
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 476091963364423,
+									"parameters": {
+										"variable": "cadAba",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 235002319779631,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 5,
+										"value": "300"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 792083904625439,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 3,
+										"value": "419"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "textoCad",
+									"sid": 991594077281697,
+									"parameters": {
+										"opacity": "100"
+									}
+								}
+							],
+							"sid": 469764969672365
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 202554426645964,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 5,
+										"value": "500"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 708739443224799,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 3,
+										"value": "502"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "textoCad",
+									"sid": 347275098095886,
+									"parameters": {
+										"opacity": "(cadAba = 2) ? 100 : 0"
+									}
+								}
+							],
+							"sid": 125602535065727
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 901025482685350,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 5,
+										"value": "600"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 561386128007991,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 3,
+										"value": "612"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "textoCad",
+									"sid": 722273759593430,
+									"parameters": {
+										"opacity": "(cadAba = 3) ? 100 : 0"
+									}
+								}
+							],
+							"sid": 580079550310945
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 843266789555298,
+							"parameters": {
+								"variable": "cadAba",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 126790186073918,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 701225981961166,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "300"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 241785239966135,
+									"parameters": {
+										"text": "\"VALE ROXO   \" & ((Salvo.Get(\"mfase 1-1\") = 1) ? \"FEITO   \" : \"\") & \"cristais \" & (Salvo.Get(\"cfase 1-11\") + Salvo.Get(\"cfase 1-12\") + Salvo.Get(\"cfase 1-13\")) & \"/3\""
+									}
+								}
+							],
+							"sid": 455910886534345
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 884600346853065,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "400"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 986039444989562,
+									"parameters": {
+										"text": "\"Leva 3 marmitas pro primo do morador.\""
+									}
+								}
+							],
+							"sid": 670316547604813
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 925663673921495,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "301"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 494161349036261,
+									"parameters": {
+										"text": "\"A MINA   \" & ((Salvo.Get(\"mfase 2-1\") = 1) ? \"FEITO   \" : \"\") & \"cristais \" & (Salvo.Get(\"cfase 2-11\") + Salvo.Get(\"cfase 2-12\") + Salvo.Get(\"cfase 2-13\")) & \"/3\""
+									}
+								}
+							],
+							"sid": 168330190653774
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 919801422080222,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "401"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 920459957024822,
+									"parameters": {
+										"text": "\"Acha os 3 capacetes do minerador.\""
+									}
+								}
+							],
+							"sid": 554324740765536
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 362604917764984,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "302"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 969563431771675,
+									"parameters": {
+										"text": "\"TERRA SEM LEI   \" & ((Salvo.Get(\"mfase 1-2\") = 1) ? \"FEITO   \" : \"\") & \"cristais \" & (Salvo.Get(\"cfase 1-21\") + Salvo.Get(\"cfase 1-22\") + Salvo.Get(\"cfase 1-23\")) & \"/3\""
+									}
+								}
+							],
+							"sid": 886957698508781
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 897770434530925,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "402"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 431925596437429,
+									"parameters": {
+										"text": "\"Acha as 3 ferraduras do vaqueiro.\""
+									}
+								}
+							],
+							"sid": 681039332221509
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 317119772321079,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "303"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 482730859847033,
+									"parameters": {
+										"text": "\"CIDADE DO FUTURO   \" & ((Salvo.Get(\"mfase 2-2\") = 1) ? \"FEITO   \" : \"\") & \"cristais \" & (Salvo.Get(\"cfase 2-21\") + Salvo.Get(\"cfase 2-22\") + Salvo.Get(\"cfase 2-23\")) & \"/3\""
+									}
+								}
+							],
+							"sid": 826823241855195
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 777005860689767,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "403"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 958351734379255,
+									"parameters": {
+										"text": "\"Recupera as 3 fitas do entregador.\""
+									}
+								}
+							],
+							"sid": 515615503069508
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 952946262090458,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "304"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 904041110121566,
+									"parameters": {
+										"text": "\"PRAIA DAS FRUTAS   \" & ((Salvo.Get(\"mfase 1-3\") = 1) ? \"FEITO   \" : \"\") & \"cristais \" & (Salvo.Get(\"cfase 1-31\") + Salvo.Get(\"cfase 1-32\") + Salvo.Get(\"cfase 1-33\")) & \"/3\""
+									}
+								}
+							],
+							"sid": 858551750395555
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 183967211338631,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "404"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 896236896529782,
+									"parameters": {
+										"text": "\"Junta 3 mudas de coco.\""
+									}
+								}
+							],
+							"sid": 936154745265993
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 836728991374312,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "305"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 869895603094689,
+									"parameters": {
+										"text": "\"VULCÃO DA PIMENTA   \" & ((Salvo.Get(\"mfase 2-3\") = 1) ? \"FEITO   \" : \"\") & \"cristais \" & (Salvo.Get(\"cfase 2-31\") + Salvo.Get(\"cfase 2-32\") + Salvo.Get(\"cfase 2-33\")) & \"/3\""
+									}
+								}
+							],
+							"sid": 929119609568498
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 302302669823428,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "405"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 433837217562044,
+									"parameters": {
+										"text": "\"Pega 3 garrafas de água pro bombeiro.\""
+									}
+								}
+							],
+							"sid": 483731202646202
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 444596896096829,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "306"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 640960808946517,
+									"parameters": {
+										"text": "\"CEMITÉRIO DA HORA EXTRA   \" & ((Salvo.Get(\"mfase 1-4\") = 1) ? \"FEITO   \" : \"\") & \"cristais \" & (Salvo.Get(\"cfase 1-41\") + Salvo.Get(\"cfase 1-42\") + Salvo.Get(\"cfase 1-43\")) & \"/3\""
+									}
+								}
+							],
+							"sid": 901024244359544
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 508232731879426,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "406"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 379771438265926,
+									"parameters": {
+										"text": "\"Acha as 3 velas da viúva.\""
+									}
+								}
+							],
+							"sid": 682250887841675
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 662519454717394,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "307"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 386038226250064,
+									"parameters": {
+										"text": "\"FÁBRICA DE ALEGRIA   \" & ((Salvo.Get(\"mfase 2-4\") = 1) ? \"FEITO   \" : \"\") & \"cristais \" & (Salvo.Get(\"cfase 2-41\") + Salvo.Get(\"cfase 2-42\") + Salvo.Get(\"cfase 2-43\")) & \"/3\""
+									}
+								}
+							],
+							"sid": 839438155076232
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 671736875745244,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "407"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 651769332769516,
+									"parameters": {
+										"text": "\"Recupera as 3 receitas da vovó.\""
+									}
+								}
+							],
+							"sid": 158517881049402
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 555785467581484,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "310"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 909870945994059,
+									"parameters": {
+										"text": "\"FAXINA GERAL   \" & ((Salvo.Get(\"p1\") = 1) ? \"FEITO   \" : \"\") & \"+30\""
+									}
+								}
+							],
+							"sid": 849618056827231
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 123934421186902,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "410"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 249623649506393,
+									"parameters": {
+										"text": "\"Derrota 150 inimigos.  (\" & min(150, Salvo.Get(\"k1\")) & \" de 150)\""
+									}
+								}
+							],
+							"sid": 591069625662878
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 299660276553824,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "311"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 197972897285868,
+									"parameters": {
+										"text": "\"COFRINHO   \" & ((Salvo.Get(\"p2\") = 1) ? \"FEITO   \" : \"\") & \"+30\""
+									}
+								}
+							],
+							"sid": 789938499057497
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 565301709183617,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "411"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 114678975923321,
+									"parameters": {
+										"text": "\"Pega 300 moedas no total.  (\" & min(300, Salvo.Get(\"k6\")) & \" de 300)\""
+									}
+								}
+							],
+							"sid": 420401867756995
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 883173225949882,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "312"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 153170482238495,
+									"parameters": {
+										"text": "\"SAPATEIRO   \" & ((Salvo.Get(\"p3\") = 1) ? \"FEITO   \" : \"\") & \"+25\""
+									}
+								}
+							],
+							"sid": 914510404045369
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 162007241744550,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "412"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 634064580621865,
+									"parameters": {
+										"text": "\"Pisa em 60 inimigos.  (\" & min(60, Salvo.Get(\"k2\")) & \" de 60)\""
+									}
+								}
+							],
+							"sid": 265047549385832
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 904549462225862,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "313"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 364873982418259,
+									"parameters": {
+										"text": "\"SEM PARAR   \" & ((Salvo.Get(\"p4\") = 1) ? \"FEITO   \" : \"\") & \"+25\""
+									}
+								}
+							],
+							"sid": 526554364603726
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 506293874794653,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "413"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 472110683796736,
+									"parameters": {
+										"text": "\"Chega no combo 30.  (\" & min(30, Salvo.Get(\"k7\")) & \" de 30)\""
+									}
+								}
+							],
+							"sid": 781278070411680
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 995847279791130,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "315"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 917478337224365,
+									"parameters": {
+										"text": "\"CRISTAIS ESCONDIDOS   \" & (Salvo.Get(\"cfase 1-11\") + Salvo.Get(\"cfase 1-12\") + Salvo.Get(\"cfase 1-13\") + Salvo.Get(\"cfase 2-11\") + Salvo.Get(\"cfase 2-12\") + Salvo.Get(\"cfase 2-13\") + Salvo.Get(\"cfase 1-21\") + Salvo.Get(\"cfase 1-22\") + Salvo.Get(\"cfase 1-23\") + Salvo.Get(\"cfase 2-21\") + Salvo.Get(\"cfase 2-22\") + Salvo.Get(\"cfase 2-23\") + Salvo.Get(\"cfase 1-31\") + Salvo.Get(\"cfase 1-32\") + Salvo.Get(\"cfase 1-33\") + Salvo.Get(\"cfase 2-31\") + Salvo.Get(\"cfase 2-32\") + Salvo.Get(\"cfase 2-33\") + Salvo.Get(\"cfase 1-41\") + Salvo.Get(\"cfase 1-42\") + Salvo.Get(\"cfase 1-43\") + Salvo.Get(\"cfase 2-41\") + Salvo.Get(\"cfase 2-42\") + Salvo.Get(\"cfase 2-43\")) & \" de 24\""
+									}
+								}
+							],
+							"sid": 153982792863449
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 516484168400178,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "415"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 746566897326460,
+									"parameters": {
+										"text": "\"3 em cada run and gun. Moita brilhando é suspeita: atira nela.\""
+									}
+								}
+							],
+							"sid": 254657557489896
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 540964724497749,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 5,
+										"value": "300"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 154112317120178,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 3,
+										"value": "419"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 179833100233142,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 215482329271266,
+											"parameters": {
+												"first-value": "0",
+												"comparison": 0,
+												"second-value": "1"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 753288532790313
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 896551459277220,
+											"parameters": {
+												"first-value": "((textoCad.num = 308) | (textoCad.num = 309) | (textoCad.num = 314) | ((textoCad.num > 315) & (textoCad.num < 400)) | (textoCad.num = 408) | (textoCad.num = 409) | (textoCad.num = 414) | (textoCad.num > 415))",
+												"comparison": 0,
+												"second-value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "textoCad",
+											"sid": 815243173473051,
+											"parameters": {
+												"text": "\"\""
+											}
+										}
+									],
+									"sid": 721423690126268
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 694042104875169,
+							"parameters": {
+								"variable": "cadAba",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 735768000846014,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 617545177439969,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "300"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 623457361367326,
+									"parameters": {
+										"text": "(Salvo.Get(\"q1\") = 1) ? \"PRIMEIROS PASSOS   FEITO\" : \"PRIMEIROS PASSOS\""
+									}
+								}
+							],
+							"sid": 957430655786042
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 627213250832362,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "400"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 826982356559402,
+									"parameters": {
+										"text": "\"Termina a primeira fase.\""
+									}
+								}
+							],
+							"sid": 899095803315051
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 465975307070085,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "301"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 614813960134723,
+									"parameters": {
+										"text": "(Salvo.Get(\"q2\") = 1) ? \"PISOTEADOR   FEITO\" : \"PISOTEADOR\""
+									}
+								}
+							],
+							"sid": 721913535849666
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 406706431032460,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "401"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 795001781350268,
+									"parameters": {
+										"text": "\"Pisa em 25 inimigos.\""
+									}
+								}
+							],
+							"sid": 715428804158009
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 532998342007480,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "302"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 873386651464033,
+									"parameters": {
+										"text": "(Salvo.Get(\"q3\") = 1) ? \"ENCERADEIRA   FEITO\" : \"ENCERADEIRA\""
+									}
+								}
+							],
+							"sid": 835897672072277
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 189035236406539,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "402"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 343286972192297,
+									"parameters": {
+										"text": "\"Dá 150 rasteiras.\""
+									}
+								}
+							],
+							"sid": 974693748825490
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 888726965308541,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "303"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 317407616906646,
+									"parameters": {
+										"text": "(Salvo.Get(\"q4\") = 1) ? \"EMBALADO   FEITO\" : \"EMBALADO\""
+									}
+								}
+							],
+							"sid": 941829881574828
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 327043138187234,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "403"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 783723380790699,
+									"parameters": {
+										"text": "\"Faz um combo de 20.\""
+									}
+								}
+							],
+							"sid": 962408676215650
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 417045224517453,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "304"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 113929109627559,
+									"parameters": {
+										"text": "(Salvo.Get(\"q5\") = 1) ? \"IMPARÁVEL   FEITO\" : \"IMPARÁVEL\""
+									}
+								}
+							],
+							"sid": 765285778605603
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 937548479439460,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "404"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 945725188615603,
+									"parameters": {
+										"text": "\"Faz um combo de 50.\""
+									}
+								}
+							],
+							"sid": 378943227291423
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 196898976462766,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "305"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 771692205302697,
+									"parameters": {
+										"text": "(Salvo.Get(\"q6\") = 1) ? \"NEM UM ARRANHÃO   FEITO\" : \"NEM UM ARRANHÃO\""
+									}
+								}
+							],
+							"sid": 709815351369058
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 356798264977230,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "405"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 704207289516823,
+									"parameters": {
+										"text": "\"Termina uma run and gun sem levar dano.\""
+									}
+								}
+							],
+							"sid": 649578135585299
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 612853074648807,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "306"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 157604383633324,
+									"parameters": {
+										"text": "(Salvo.Get(\"q7\") = 1) ? \"DE PRIMEIRA   FEITO\" : \"DE PRIMEIRA\""
+									}
+								}
+							],
+							"sid": 567032565929666
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 430128793620776,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "406"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 751337946223716,
+									"parameters": {
+										"text": "\"Termina uma run and gun sem morrer.\""
+									}
+								}
+							],
+							"sid": 442201753968617
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 434371643481947,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "307"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 679602794153653,
+									"parameters": {
+										"text": "(Salvo.Get(\"q8\") = 1) ? \"CASCA GROSSA   FEITO\" : \"CASCA GROSSA\""
+									}
+								}
+							],
+							"sid": 810038146558627
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 704586269160151,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "407"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 183510739099170,
+									"parameters": {
+										"text": "\"Termina uma run and gun no difícil.\""
+									}
+								}
+							],
+							"sid": 460955580283683
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 746879393205688,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "308"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 255392478983351,
+									"parameters": {
+										"text": "(Salvo.Get(\"q9\") = 1) ? \"NOTA MÁXIMA   FEITO\" : \"NOTA MÁXIMA\""
+									}
+								}
+							],
+							"sid": 959305243351242
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 686867168949988,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "408"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 252394039967858,
+									"parameters": {
+										"text": "\"Tira S+ em uma fase.\""
+									}
+								}
+							],
+							"sid": 554251628398084
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 363879022314738,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "309"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 136971480789319,
+									"parameters": {
+										"text": "(Salvo.Get(\"q10\") = 1) ? \"GARIMPEIRO   FEITO\" : \"GARIMPEIRO\""
+									}
+								}
+							],
+							"sid": 763778816510959
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 905801448388310,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "409"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 568218577392772,
+									"parameters": {
+										"text": "\"Acha os 3 cristais escondidos de uma fase.\""
+									}
+								}
+							],
+							"sid": 973470549093104
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 201582223798107,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "310"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 183745650907773,
+									"parameters": {
+										"text": "(Salvo.Get(\"q11\") = 1) ? \"ARCO-ÍRIS   FEITO\" : \"ARCO-ÍRIS\""
+									}
+								}
+							],
+							"sid": 631092792625626
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 407225288391775,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "410"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 986795535223094,
+									"parameters": {
+										"text": "\"Acha todos os cristais escondidos.\""
+									}
+								}
+							],
+							"sid": 217028806857990
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 984850433532415,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "311"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 172601967627657,
+									"parameters": {
+										"text": "(Salvo.Get(\"q12\") = 1) ? \"GENTE BOA   FEITO\" : \"GENTE BOA\""
+									}
+								}
+							],
+							"sid": 483676428526712
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 159117124104282,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "411"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 962701994352011,
+									"parameters": {
+										"text": "\"Cumpre 3 missões.\""
+									}
+								}
+							],
+							"sid": 906725323519950
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 604656758898962,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "312"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 551255966996190,
+									"parameters": {
+										"text": "(Salvo.Get(\"q13\") = 1) ? \"AMIGO DO POVO   FEITO\" : \"AMIGO DO POVO\""
+									}
+								}
+							],
+							"sid": 235066514816102
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 957232680374828,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "412"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 596864118862776,
+									"parameters": {
+										"text": "\"Cumpre todas as missões.\""
+									}
+								}
+							],
+							"sid": 439409530831915
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 663935059949077,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "313"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 530800953161655,
+									"parameters": {
+										"text": "(Salvo.Get(\"q14\") = 1) ? \"JARDINEIRO   FEITO\" : \"JARDINEIRO\""
+									}
+								}
+							],
+							"sid": 544038698545126
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 938682103270138,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "413"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 408091674268340,
+									"parameters": {
+										"text": "\"Usa 3 flores ao mesmo tempo.\""
+									}
+								}
+							],
+							"sid": 426105536025978
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 798815549713747,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "314"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 638142663535162,
+									"parameters": {
+										"text": "(Salvo.Get(\"q15\") = 1) ? \"PÉ-DE-MEIA   FEITO\" : \"PÉ-DE-MEIA\""
+									}
+								}
+							],
+							"sid": 893344935142648
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 930182097085515,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "414"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 968591419815881,
+									"parameters": {
+										"text": "\"Junta 200 venycoins de uma vez.\""
+									}
+								}
+							],
+							"sid": 802273544884102
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 296040524368429,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "315"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 942308985071342,
+									"parameters": {
+										"text": "(Salvo.Get(\"q16\") = 1) ? \"LUVA DE PELICA   FEITO\" : \"LUVA DE PELICA\""
+									}
+								}
+							],
+							"sid": 875637986352450
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 954110952689191,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "415"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 304842106736362,
+									"parameters": {
+										"text": "\"Vence um chefe sem levar dano.\""
+									}
+								}
+							],
+							"sid": 616588236973395
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 949983485949532,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "316"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 268325708014915,
+									"parameters": {
+										"text": "(Salvo.Get(\"q17\") = 1) ? \"O SHOW ACABOU   FEITO\" : \"O SHOW ACABOU\""
+									}
+								}
+							],
+							"sid": 782787966573913
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 486516949679769,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "416"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 755340860338673,
+									"parameters": {
+										"text": "\"Termina o jogo.\""
+									}
+								}
+							],
+							"sid": 129577456389435
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 689565867445581,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "317"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 566069208522029,
+									"parameters": {
+										"text": "(Salvo.Get(\"q18\") = 1) ? \"MARATONISTA   FEITO\" : \"MARATONISTA\""
+									}
+								}
+							],
+							"sid": 904939270321751
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 181317195247194,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "417"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 783757788457924,
+									"parameters": {
+										"text": "\"Termina a corrida de chefes.\""
+									}
+								}
+							],
+							"sid": 488089973722936
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 878738391990995,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "318"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 406156368603060,
+									"parameters": {
+										"text": "(Salvo.Get(\"q19\") = 1) ? \"TEIMOSO   FEITO\" : \"TEIMOSO\""
+									}
+								}
+							],
+							"sid": 862369989079602
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 720027071159371,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "418"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 335495513905508,
+									"parameters": {
+										"text": "\"Morre 50 vezes. Acontece.\""
+									}
+								}
+							],
+							"sid": 322627511507694
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 711983821282433,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "319"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 289722592511306,
+									"parameters": {
+										"text": "(Salvo.Get(\"q20\") = 1) ? \"CHEGA DE AULA   FEITO\" : \"CHEGA DE AULA\""
+									}
+								}
+							],
+							"sid": 976064222748056
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 473797852698270,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "419"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 160733502801410,
+									"parameters": {
+										"text": "\"Ajuda o Abstrato a expulsar o nerd 4 vezes.\""
+									}
+								}
+							],
+							"sid": 652639330517763
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 220459728353231,
+							"parameters": {
+								"variable": "cadAba",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 737159206126948,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 345125759593266,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "500"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 813980260937978,
+									"parameters": {
+										"text": "(faseLiberada >= int(tokenat(\"0|0|0|0|1|1|1|2|3|4|4|5|5|6|7|7|8|9|10|10|11|12|2|2|2\", cadIt, \"|\"))) ? uppercase(tokenat(\"Venymar|Abstrato|Sr Picareta|Florista|Guarda do Picareta|Sapo linguarudo|Madame|Guarda de cristal|Criança Roxa|Zé Caolho|Laçador|Cobrador|Hacker|Doutor Doctor|Bombado|Baiacu|Malagueta|Chica|Coveiro|Fantasma do RH|Ratão|Vampiro|Repórter|Guarda arrependido|Nerd\", cadIt, \"|\")) : \"???\""
+									}
+								}
+							],
+							"sid": 459680571402201
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 404375126459619,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "501"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 992364702337414,
+									"parameters": {
+										"text": "(cadIt + 1) & \" de 25\""
+									}
+								}
+							],
+							"sid": 742838395132839
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 646409189395821,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "502"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 929131751160844,
+									"parameters": {
+										"text": "(faseLiberada >= int(tokenat(\"0|0|0|0|1|1|1|2|3|4|4|5|5|6|7|7|8|9|10|10|11|12|2|2|2\", cadIt, \"|\"))) ? tokenat(\"O protagonista. Mora no Vale Roxo, usa um topete alto e atira com a própria arma. Não fala. Ninguém sabe de onde ele veio.|Um macaco preto e branco que flutua. Fala pelo Venymar e solta um raio de tempo em tempo.|Empresário. Comprou as cinco ilhas pra tirar os cristais delas. Aparece em televisões que ele mesmo mandou instalar.|Vende flores em todas as ilhas. Cada flor dá uma melhoria pro Venymar ou pro Abstrato.|Funcionário da segurança. Para, mira e só depois atira. Trabalha em todas as ilhas.|Sapo mineiro do Vale Roxo. Enche a bochecha e estica a língua na altura da cabeça. Passar de rasteira desvia.|Moradora do Vale Roxo que aceitou o contrato do Picareta. Arremessa cristais e gira.|Usa um escudo de cristal que devolve os tiros. Precisa baixar o escudo pra atacar.|Chefe da primeira ilha. Um cristal do Picareta fez ela crescer demais.|Chefe do bando da Vila Poeira. Usa tapa-olho, chapéu e duas armas.|Capanga do deserto. Laça quem passa e puxa pra perto.|Cuida das dívidas da cidade do futuro. Ataca com papel e carimbo.|Trabalha sentado numa cadeira voadora. Embaralha o que aparece pela frente.|Chefe da segunda ilha. Cientista contratado pelo Picareta.|Salva-vidas da Praia das Frutas. Joga coco e rola pela areia.|Peixe que incha quando leva tiro. Inchado, machuca quem encosta.|Comanda a horda do vulcão. É uma pimenta.|Chefe da terceira ilha. Era cantora antes de assinar com o Picareta.|Cuida do cemitério. Obriga os mortos a fazer hora extra.|Carimba advertência em quem passa. Atravessa parede.|Cozinheiro da fábrica. Prepara a comida que é vendida enlatada.|Chefe da quarta ilha. Dono do castelo até o Picareta comprar.|Filma escondida o que o Picareta faz nas ilhas. As gravações servem de prova.|Guarda que não concorda com as ordens que recebe. Aparece em mais de uma ilha.|Sou eu. Corrijo informações imprecisas. Também escrevi este livro.\", cadIt, \"|\") : \"Ainda não tenho dados sobre este. Continue jogando que eu anoto.\""
+									}
+								}
+							],
+							"sid": 165467613343766
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 190936943257055,
+							"parameters": {
+								"variable": "cadAba",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 746004856839687,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 235233930467416,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "600"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 692869367000442,
+									"parameters": {
+										"text": "\"CORRIDA DE CHEFES\""
+									}
+								}
+							],
+							"sid": 218094410438039
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 899310733508629,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "610"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 778806245262587,
+									"parameters": {
+										"text": "(faseLiberada >= 14) ? (\"Todos os chefes seguidos, contra o relógio.\" & ((Salvo.Get(\"cr\") > 0) ? (\"  Teu recorde: \" & int(Salvo.Get(\"cr\") / 60) & \":\" & zeropad(int(Salvo.Get(\"cr\")) % 60, 2)) : \"\")) : \"Libera quando tu terminar o jogo.\""
+									}
+								}
+							],
+							"sid": 530125082686106
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 427100699758761,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "601"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 151086423353269,
+									"parameters": {
+										"text": "\"SALA DE TREINO\""
+									}
+								}
+							],
+							"sid": 188919873583003
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 571971770743110,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "611"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 213985234757737,
+									"parameters": {
+										"text": "\"Um boneco que aguenta tudo, pra testar tiro, especial e raio.\""
+									}
+								}
+							],
+							"sid": 399386448382057
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 736407571054738,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "602"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 653802701976027,
+									"parameters": {
+										"text": "\"VOLTAR PRO MAPA\""
+									}
+								}
+							],
+							"sid": 796095673861759
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 115898466398072,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 0,
+										"value": "612"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "textoCad",
+									"sid": 722090934387822,
+									"parameters": {
+										"text": "\"\""
+									}
+								}
+							],
+							"sid": 341770880963383
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 609435693448598,
+									"parameters": {
+										"object": "textoCad"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 810231900931165,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 5,
+										"value": "600"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "textoCad",
+									"sid": 709870489894313,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 3,
+										"value": "602"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-font-color",
+									"objectClass": "textoCad",
+									"sid": 717592871914271,
+									"parameters": {
+										"color": "(textoCad.num - 600 = cadIt) ? rgbEx(220, 40, 120) : rgbEx(51, 36, 77)"
+									}
+								}
+							],
+							"sid": 739417570119840
+						}
+					]
+				}
+			],
+			"sid": 865919038461894
+		}
+	],
+	"sid": 341534441705264
+}

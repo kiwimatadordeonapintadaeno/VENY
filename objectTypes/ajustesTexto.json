@@ -1,0 +1,37 @@
+{
+	"name": "ajustesTexto",
+	"plugin-id": "Text",
+	"sid": 969501722542490,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "posicao",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 395708042028517
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 405583317707184
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 277210780493758
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "water",
+			"name": "Water"
+		},
+		{
+			"effectId": "outline",
+			"name": "Outline"
+		}
+	]
+}

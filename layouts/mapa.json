@@ -556,6 +556,191 @@
 						"angle": 0,
 						"zElevation": 0
 					}
+				},
+				{
+					"type": "iconeMapa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "florista",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 33000257,
+					"sid": 411597775857369,
+					"tags": "",
+					"instanceVariables": {
+						"ilha": 1
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 411597775857369,
+						"expanded": true
+					},
+					"world": {
+						"x": 236,
+						"y": 790,
+						"width": 116,
+						"height": 100,
+						"originX": 0.5,
+						"originY": 0.9,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "iconeMapa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "florista",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 33000258,
+					"sid": 674466487533731,
+					"tags": "",
+					"instanceVariables": {
+						"ilha": 2
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 674466487533731,
+						"expanded": true
+					},
+					"world": {
+						"x": 560,
+						"y": 600,
+						"width": 116,
+						"height": 100,
+						"originX": 0.5,
+						"originY": 0.9,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "iconeMapa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "florista",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 33000259,
+					"sid": 498217008944208,
+					"tags": "",
+					"instanceVariables": {
+						"ilha": 3
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 498217008944208,
+						"expanded": true
+					},
+					"world": {
+						"x": 1010,
+						"y": 836,
+						"width": 116,
+						"height": 100,
+						"originX": 0.5,
+						"originY": 0.9,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "iconeMapa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "florista",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 33000260,
+					"sid": 588218082528456,
+					"tags": "",
+					"instanceVariables": {
+						"ilha": 4
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 588218082528456,
+						"expanded": true
+					},
+					"world": {
+						"x": 1240,
+						"y": 612,
+						"width": 116,
+						"height": 100,
+						"originX": 0.5,
+						"originY": 0.9,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "iconeMapa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "florista",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 33000261,
+					"sid": 208506823307598,
+					"tags": "",
+					"instanceVariables": {
+						"ilha": 5
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 208506823307598,
+						"expanded": true
+					},
+					"world": {
+						"x": 1610,
+						"y": 300,
+						"width": 116,
+						"height": 100,
+						"originX": 0.5,
+						"originY": 0.9,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
 				}
 			],
 			"sid": 266941737532381,
@@ -672,18 +857,18 @@
 							}
 						},
 						"BetterOutline": {
-							"isEnabled": false,
+							"isEnabled": true,
 							"parameters": {
 								"color": [
-									0,
+									1,
 									0,
 									0,
 									1
 								],
-								"width": 5,
+								"width": 6,
 								"precision-step": 1,
 								"samples": 16,
-								"opacity": 1
+								"opacity": 0
 							}
 						}
 					},
@@ -839,6 +1024,43 @@
 			"subLayers": [],
 			"instances": [
 				{
+					"type": "iconeMapa",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "caderno",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 33000262,
+					"sid": 314467572471559,
+					"tags": "",
+					"instanceVariables": {
+						"ilha": 9
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 314467572471559,
+						"expanded": true
+					},
+					"world": {
+						"x": 1610,
+						"y": 890,
+						"width": 98,
+						"height": 112,
+						"originX": 0.5306122448979592,
+						"originY": 0.9464285714285714,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
 					"type": "textoMapa",
 					"properties": {
 						"text": "MAPA",
@@ -892,6 +1114,797 @@
 						"y": 80,
 						"width": 1160,
 						"height": 150,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "cartaoDif",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "normal",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 32000165,
+					"sid": 208689453251731,
+					"tags": "",
+					"instanceVariables": {
+						"num": 0
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 208689453251731,
+						"expanded": true
+					},
+					"world": {
+						"x": 414,
+						"y": 1500,
+						"width": 420,
+						"height": 392,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "cartaoDif",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "normal",
+						"initial-frame": 1,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 32000166,
+					"sid": 576194594575595,
+					"tags": "",
+					"instanceVariables": {
+						"num": 1
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 576194594575595,
+						"expanded": true
+					},
+					"world": {
+						"x": 854,
+						"y": 1500,
+						"width": 420,
+						"height": 392,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "cartaoDif",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "normal",
+						"initial-frame": 2,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 32000167,
+					"sid": 410435197524443,
+					"tags": "",
+					"instanceVariables": {
+						"num": 2
+					},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 410435197524443,
+						"expanded": true
+					},
+					"world": {
+						"x": 1294,
+						"y": 1500,
+						"width": 420,
+						"height": 392,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "textoDif",
+					"properties": {
+						"text": "FÁCIL",
+						"enable-bbcode": true,
+						"font": "Impact",
+						"size": 40,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 32000168,
+					"sid": 846367685824595,
+					"tags": "",
+					"instanceVariables": {
+						"num": 0
+					},
+					"behaviors": {},
+					"effects": {
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 4,
+								"cl": [
+									0,
+									0,
+									0,
+									1
+								],
+								"diag": 0.7071
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 846367685824595,
+						"expanded": true
+					},
+					"world": {
+						"x": 414,
+						"y": 1500,
+						"width": 400,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "textoDif",
+					"properties": {
+						"text": "5 corações e inimigo fraquinho. Pra curtir a história.",
+						"enable-bbcode": true,
+						"font": "Impact",
+						"size": 22,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 32000169,
+					"sid": 735729157902062,
+					"tags": "",
+					"instanceVariables": {
+						"num": 10
+					},
+					"behaviors": {},
+					"effects": {
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 3,
+								"cl": [
+									0,
+									0,
+									0,
+									1
+								],
+								"diag": 0.7071
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 735729157902062,
+						"expanded": true
+					},
+					"world": {
+						"x": 414,
+						"y": 1500,
+						"width": 370,
+						"height": 130,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "textoDif",
+					"properties": {
+						"text": "MÉDIO",
+						"enable-bbcode": true,
+						"font": "Impact",
+						"size": 40,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 32000170,
+					"sid": 283590805233948,
+					"tags": "",
+					"instanceVariables": {
+						"num": 1
+					},
+					"behaviors": {},
+					"effects": {
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 4,
+								"cl": [
+									0,
+									0,
+									0,
+									1
+								],
+								"diag": 0.7071
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 283590805233948,
+						"expanded": true
+					},
+					"world": {
+						"x": 854,
+						"y": 1500,
+						"width": 400,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "textoDif",
+					"properties": {
+						"text": "3 corações. O jogo do jeito que foi feito.",
+						"enable-bbcode": true,
+						"font": "Impact",
+						"size": 22,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 32000171,
+					"sid": 834142205965817,
+					"tags": "",
+					"instanceVariables": {
+						"num": 11
+					},
+					"behaviors": {},
+					"effects": {
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 3,
+								"cl": [
+									0,
+									0,
+									0,
+									1
+								],
+								"diag": 0.7071
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 834142205965817,
+						"expanded": true
+					},
+					"world": {
+						"x": 854,
+						"y": 1500,
+						"width": 370,
+						"height": 130,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "textoDif",
+					"properties": {
+						"text": "DIFÍCIL",
+						"enable-bbcode": true,
+						"font": "Impact",
+						"size": 40,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 32000172,
+					"sid": 303747985049299,
+					"tags": "",
+					"instanceVariables": {
+						"num": 2
+					},
+					"behaviors": {},
+					"effects": {
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 4,
+								"cl": [
+									0,
+									0,
+									0,
+									1
+								],
+								"diag": 0.7071
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 303747985049299,
+						"expanded": true
+					},
+					"world": {
+						"x": 1294,
+						"y": 1500,
+						"width": 400,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "textoDif",
+					"properties": {
+						"text": "Mais inimigo, menos cura e menos checkpoint. Depois não chora.",
+						"enable-bbcode": true,
+						"font": "Impact",
+						"size": 22,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 32000173,
+					"sid": 687271627764766,
+					"tags": "",
+					"instanceVariables": {
+						"num": 12
+					},
+					"behaviors": {},
+					"effects": {
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 3,
+								"cl": [
+									0,
+									0,
+									0,
+									1
+								],
+								"diag": 0.7071
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 687271627764766,
+						"expanded": true
+					},
+					"world": {
+						"x": 1294,
+						"y": 1500,
+						"width": 370,
+						"height": 130,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "textoDif",
+					"properties": {
+						"text": "QUAL DIFICULDADE?",
+						"enable-bbcode": true,
+						"font": "Impact",
+						"size": 64,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.78,
+							1,
+							0,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 32000174,
+					"sid": 836245057555654,
+					"tags": "",
+					"instanceVariables": {
+						"num": 20
+					},
+					"behaviors": {},
+					"effects": {
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 6,
+								"cl": [
+									0,
+									0,
+									0,
+									1
+								],
+								"diag": 0.7071
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 836245057555654,
+						"expanded": true
+					},
+					"world": {
+						"x": 854,
+						"y": -200,
+						"width": 1500,
+						"height": 90,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "coracaoExtra",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "cheio",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 32000175,
+					"sid": 346759601813681,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 346759601813681,
+						"expanded": true
+					},
+					"world": {
+						"x": -900,
+						"y": -900,
+						"width": 48,
+						"height": 42,
+						"originX": 0.5,
+						"originY": 0.5238095238095238,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "caixaAviso",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "a",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 33000121,
+					"sid": 657747179670352,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"instanceFolderItem": {
+						"sid": 657747179670352,
+						"expanded": true
+					},
+					"world": {
+						"x": 854,
+						"y": -130,
+						"width": 760,
+						"height": 92,
+						"originX": 0.5,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "avisoTexto2",
+					"properties": {
+						"text": "",
+						"enable-bbcode": true,
+						"font": "Impact",
+						"size": 34,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 33000122,
+					"sid": 865530081905890,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 4,
+								"cl": [
+									0,
+									0,
+									0,
+									1
+								],
+								"diag": 0.7071
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 865530081905890,
+						"expanded": true
+					},
+					"world": {
+						"x": 894,
+						"y": -84,
+						"width": 640,
+						"height": 70,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"zElevation": 0
+					}
+				},
+				{
+					"type": "textoDica",
+					"properties": {
+						"text": "C abre o caderno    F vai na Florista",
+						"enable-bbcode": true,
+						"font": "Impact",
+						"size": 22,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 33000263,
+					"sid": 684512516231340,
+					"tags": "",
+					"instanceVariables": {
+						"num": 1
+					},
+					"behaviors": {},
+					"effects": {
+						"Outline": {
+							"isEnabled": true,
+							"parameters": {
+								"width": 4,
+								"cl": [
+									0,
+									0,
+									0,
+									1
+								],
+								"diag": 0.7071
+							}
+						}
+					},
+					"instanceFolderItem": {
+						"sid": 684512516231340,
+						"expanded": true
+					},
+					"world": {
+						"x": 1480,
+						"y": 930,
+						"width": 420,
+						"height": 39,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

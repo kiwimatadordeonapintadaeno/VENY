@@ -3,7 +3,35 @@
 	"events": [
 		{
 			"eventType": "include",
+			"includeSheet": "EV-SISTEMAS"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "EV-SALVAR"
+		},
+		{
+			"eventType": "include",
 			"includeSheet": "EV-DIALOGOS"
+		},
+		{
+			"eventType": "variable",
+			"name": "mapaFase",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 109733586281509
+		},
+		{
+			"eventType": "variable",
+			"name": "difAberto",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 341805778510584
 		},
 		{
 			"eventType": "variable",
@@ -52,6 +80,243 @@
 			"description": "",
 			"isActiveOnStart": true,
 			"children": [
+				{
+					"eventType": "comment",
+					"text": "corrida de chefes: ganhou vai pro proximo, saiu pelo pause cancela"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 802580358354537
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 539159668202749,
+							"parameters": {
+								"variable": "corrida",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 124020464814301,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 827699877522279,
+									"parameters": {
+										"variable": "corridaVenceu",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 668239797723918,
+									"parameters": {
+										"variable": "corrida",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 241698201131700
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 431904787744711
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 333024547616824,
+									"parameters": {
+										"variable": "corridaVenceu",
+										"value": "0"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 435909478416589,
+									"parameters": {
+										"variable": "corrida",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 354804286963735,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 575220983577473,
+											"parameters": {
+												"variable": "corrida",
+												"comparison": 3,
+												"value": "5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "go-to-layout-by-name",
+											"objectClass": "System",
+											"sid": 976385524178934,
+											"parameters": {
+												"layout": "tokenat(\"fase 1|fase 2|fase 3|fase 4|fase final\", corrida - 1, \"|\")"
+											}
+										}
+									],
+									"sid": 518044379958239
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 356280863351304
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 913549919636966,
+											"parameters": {
+												"variable": "corrida",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 907053763889368,
+											"parameters": {
+												"variable": "avFila",
+												"value": "avFila & \"CORRIDA COMPLETA!|\""
+											}
+										}
+									],
+									"sid": 757873312210694,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 370574197108871,
+													"parameters": {
+														"first-value": "Salvo.Get(\"q18\")",
+														"comparison": 0,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "add-key",
+													"objectClass": "Salvo",
+													"sid": 166205151058588,
+													"parameters": {
+														"key": "\"q18\"",
+														"value": "1"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 980068466448363,
+													"parameters": {
+														"variable": "avFila",
+														"value": "avFila & \"CONQUISTA: MARATONISTA|\""
+													}
+												}
+											],
+											"sid": 804271604466578
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 123272047629162,
+													"parameters": {
+														"first-value": "Salvo.Get(\"cr\")",
+														"comparison": 0,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "add-key",
+													"objectClass": "Salvo",
+													"sid": 413479272608342,
+													"parameters": {
+														"key": "\"cr\"",
+														"value": "int(corridaT)"
+													}
+												}
+											],
+											"sid": 552833686550016
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 349133725139761,
+													"parameters": {
+														"first-value": "Salvo.Get(\"cr\")",
+														"comparison": 4,
+														"second-value": "int(corridaT)"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "add-key",
+													"objectClass": "Salvo",
+													"sid": 935340541964838,
+													"parameters": {
+														"key": "\"cr\"",
+														"value": "int(corridaT)"
+													}
+												}
+											],
+											"sid": 907262656355976
+										}
+									]
+								}
+							]
+						}
+					]
+				},
 				{
 					"eventType": "block",
 					"conditions": [
@@ -152,15 +417,6 @@
 							"sid": 853328821943903,
 							"parameters": {
 								"variable": "vitoria",
-								"value": "0"
-							}
-						},
-						{
-							"id": "set-eventvar-value",
-							"objectClass": "System",
-							"sid": 232618844608407,
-							"parameters": {
-								"variable": "finalFase5",
 								"value": "0"
 							}
 						},
@@ -388,7 +644,7 @@
 							"objectClass": "textoMapa",
 							"sid": 376095937024130,
 							"parameters": {
-								"text": "tokenat(\"VALE ROXO|A MINA|CRIANÇA ROXA|TERRA SEM LEI|CIDADE DO FUTURO|DOUTOR DOCTOR|PRAIA DAS FRUTAS|VULCÃO DA PIMENTA|CHICA DELAS FRUTAS|CEMITÉRIO DA HORA EXTRA|FÁBRICA DE ALEGRIA ENLATADA|VAMPIRO|O GRANDE SHOW\", noAtual - 1, \"|\") & newline & \"[size=24]CLIQUE no lugar pra ir   A e D andam   ENTER entra   ESC volta pro menu[/size]\""
+								"text": "tokenat(\"VALE ROXO|A MINA|CRIANÇA ROXA|TERRA SEM LEI|CIDADE DO FUTURO|DOUTOR DOCTOR|PRAIA DAS FRUTAS|VULCÃO DA PIMENTA|CHICA DELAS FRUTAS|CEMITÉRIO DA HORA EXTRA|FÁBRICA DE ALEGRIA ENLATADA|VAMPIRO|O GRANDE SHOW\", noAtual - 1, \"|\") & ((Salvo.Get(\"n\" & mapaFase) > 0) ? (\"   [color=#FFCE3C]\" & tokenat(\"-|D|C|B|A|S|S+\", Salvo.Get(\"n\" & mapaFase), \"|\") & \"[/color]\") : \"\") & newline & \"[size=24]\" & ((len(mapaFase) > 7) ? (\"CRISTAIS \" & (Salvo.Get(\"c\" & mapaFase & 1) + Salvo.Get(\"c\" & mapaFase & 2) + Salvo.Get(\"c\" & mapaFase & 3)) & \" de 3\" & ((Salvo.Get(\"t\" & mapaFase) > 0) ? (\"    MELHOR TEMPO \" & int(Salvo.Get(\"t\" & mapaFase) / 60) & \":\" & zeropad(int(Salvo.Get(\"t\" & mapaFase)) % 60, 2)) : \"\") & ((Salvo.Get(\"m\" & mapaFase) = 1) ? \"    MISSÃO FEITA\" : \"\")) : \"CHEFE\") & newline & \"CLIQUE ou ENTER entra    A e D andam    ESC volta pro menu[/size]\""
 							}
 						},
 						{
@@ -552,6 +808,415 @@
 					"text": "andar"
 				},
 				{
+					"eventType": "comment",
+					"text": "PERGUNTA DA DIFICULDADE: difAberto 0 fechado, 1 perguntando, 2 escolheu"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 536734510689420
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 347444583122079,
+							"parameters": {
+								"variable": "difAberto",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 340858560320077
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 714368157459145,
+							"parameters": {
+								"key": 13
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 828045683459255,
+							"parameters": {
+								"key": 32
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 720444492953124,
+							"parameters": {
+								"key": 69
+							}
+						}
+					],
+					"actions": [],
+					"sid": 750131359412508,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 144153715063608,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 546879999985534,
+									"parameters": {
+										"variable": "difAberto",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 161694043625575,
+									"parameters": {
+										"variable": "mapaEntrar",
+										"value": "1"
+									}
+								},
+								{
+									"callFunction": "salvar jogo",
+									"sid": 983253422521532
+								}
+							],
+							"sid": 818347334379282
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 572162889556549,
+							"parameters": {
+								"key": 68
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 467520257703561,
+							"parameters": {
+								"key": 39
+							}
+						}
+					],
+					"actions": [],
+					"sid": 403779286349534,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 976388631203573,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 465026339089486,
+									"parameters": {
+										"variable": "dificuldade",
+										"value": "min(2, dificuldade + 1)"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 985063651798462,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 564158532204760
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 323390778995600,
+							"parameters": {
+								"key": 65
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 318162274350310,
+							"parameters": {
+								"key": 37
+							}
+						}
+					],
+					"actions": [],
+					"sid": 894393818692044,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 968047269566452,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 100087850059994,
+									"parameters": {
+										"variable": "dificuldade",
+										"value": "max(0, dificuldade - 1)"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 798107613291268,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 195753234006721
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 610125622638790,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "cartaoDif"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 650036195734061,
+							"parameters": {
+								"variable": "difAberto",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 493104859243764,
+							"parameters": {
+								"variable": "dificuldade",
+								"value": "cartaoDif.num"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 103885113598518,
+							"parameters": {
+								"variable": "difAberto",
+								"value": "2"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 119930681884120,
+							"parameters": {
+								"variable": "mapaEntrar",
+								"value": "1"
+							}
+						},
+						{
+							"callFunction": "salvar jogo",
+							"sid": 629954244315307
+						}
+					],
+					"sid": 685837493995861
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 563984684046766
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "cartaoDif",
+							"sid": 739868058921982,
+							"parameters": {
+								"y": "lerp(Self.Y, 540 + ((difAberto > 0) ? 0 : 1100) - ((Self.num = dificuldade) ? 26 : 0), 1 - 0.0006 ^ dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "cartaoDif",
+							"sid": 425889619605940,
+							"parameters": {
+								"animation": "(Self.num = dificuldade) ? \"escolhido\" : \"normal\"",
+								"from": "current-frame"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "cartaoDif",
+							"sid": 529773415109405,
+							"parameters": {
+								"frame-number": "Self.num"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "textoDif",
+							"sid": 741009820608426,
+							"parameters": {
+								"y": "lerp(Self.Y, (Self.num = 20) ? ((difAberto > 0) ? 210 : -200) : (((Self.num >= 10) ? 640 : 378) + ((difAberto > 0) ? 0 : 1100) - (((Self.num % 10) = dificuldade) ? 26 : 0)), 1 - 0.0006 ^ dt)"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "textoMapa",
+							"sid": 351809810574940,
+							"parameters": {
+								"opacity": "(difAberto > 0) ? 0 : 100"
+							}
+						}
+					],
+					"sid": 886934931539499
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 744245489356310,
+							"parameters": {
+								"variable": "mapaEntrar",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 475763000086388,
+							"parameters": {
+								"variable": "difAberto",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 674750238183637,
+							"parameters": {
+								"variable": "mapaAndando",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 646032129659400,
+							"parameters": {
+								"variable": "mapaPronto",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 998288190605719,
+							"parameters": {
+								"variable": "mapaEntrar",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 505297456144564,
+							"parameters": {
+								"variable": "difAberto",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 844657866282853
+				},
+				{
 					"eventType": "block",
 					"conditions": [
 						{
@@ -635,6 +1300,16 @@
 										"variable": "noAtual",
 										"comparison": 2,
 										"value": "min(faseLiberada, 13)"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 369232186409298,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "0"
 									}
 								}
 							],
@@ -748,6 +1423,16 @@
 										"comparison": 4,
 										"value": "1"
 									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 528341532453178,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "0"
+									}
 								}
 							],
 							"actions": [
@@ -843,6 +1528,16 @@
 										"variable": "mapaPronto",
 										"comparison": 0,
 										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 374966065170891,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "0"
 									}
 								}
 							],
@@ -1213,6 +1908,16 @@
 										"comparison": 0,
 										"value": "1"
 									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 706121366834984,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "0"
+									}
 								}
 							],
 							"actions": [
@@ -1272,6 +1977,16 @@
 								"variable": "mapaPronto",
 								"comparison": 0,
 								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 348153970159946,
+							"parameters": {
+								"variable": "difAberto",
+								"comparison": 0,
+								"value": "2"
 							}
 						}
 					],
@@ -1373,6 +2088,16 @@
 										"comparison": 0,
 										"value": "0"
 									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 631639735958954,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "0"
+									}
 								}
 							],
 							"actions": [
@@ -1425,6 +2150,417 @@
 								}
 							],
 							"sid": 120385419048648
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 582228847504156
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 425847183707287,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 847105181648171,
+									"parameters": {
+										"variable": "difAberto",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 242614944589208,
+									"parameters": {
+										"variable": "mapaEntrar",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 413453850852158
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "comment",
+					"text": "LOJA, CADERNO E CORRIDA"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 686938658324397
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 668510721310912,
+							"parameters": {
+								"variable": "mapaFase",
+								"value": "tokenat(\"fase 1-1|fase 2-1|fase 1|fase 1-2|fase 2-2|fase 2|fase 1-3|fase 2-3|fase 3|fase 1-4|fase 2-4|fase 4|fase final\", noAtual - 1, \"|\")"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "iconeMapa",
+							"sid": 847310941786685,
+							"parameters": {
+								"angle": "sin(time * 110 + Self.ilha * 50) * 3"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "textoDica",
+							"sid": 610283923338117,
+							"parameters": {
+								"opacity": "(difAberto > 0) ? 0 : 100"
+							}
+						}
+					],
+					"sid": 314061337331847,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "iconeMapa",
+									"sid": 384035858579770,
+									"parameters": {
+										"instance-variable": "ilha",
+										"comparison": 2,
+										"value": "9"
+									}
+								},
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 465665411640192,
+									"parameters": {
+										"object": "iconeMapa"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "iconeMapa",
+									"sid": 315793373573786,
+									"parameters": {
+										"opacity": "(faseLiberada >= int(tokenat(\"2|4|7|10|13\", iconeMapa.ilha - 1, \"|\"))) ? 100 : 0"
+									}
+								}
+							],
+							"sid": 352123363756789
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 895103268578079,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "iconeMapa"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 849862754354814,
+							"parameters": {
+								"variable": "dialogoCena",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 841472222685995,
+							"parameters": {
+								"variable": "mapaSaindo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 620779588051910,
+							"parameters": {
+								"variable": "difAberto",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 989295811029784,
+							"parameters": {
+								"variable": "mapaPronto",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 966611377434432,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "iconeMapa",
+									"sid": 349801807474126,
+									"parameters": {
+										"instance-variable": "ilha",
+										"comparison": 0,
+										"value": "9"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 358437482351686,
+									"parameters": {
+										"layout": "\"caderno\""
+									}
+								}
+							],
+							"sid": 269865181567210
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 955967949330432
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 607247816696125,
+									"parameters": {
+										"first-value": "faseLiberada",
+										"comparison": 5,
+										"second-value": "int(tokenat(\"2|4|7|10|13\", iconeMapa.ilha - 1, \"|\"))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 170635380612722,
+									"parameters": {
+										"variable": "lojaIlha",
+										"value": "iconeMapa.ilha"
+									}
+								},
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 661736440300501,
+									"parameters": {
+										"layout": "\"florista\""
+									}
+								}
+							],
+							"sid": 163502006619321
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 811592512557996,
+							"parameters": {
+								"key": 67
+							}
+						}
+					],
+					"actions": [],
+					"sid": 523788180557425,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 587626015977907,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 792400604545755,
+									"parameters": {
+										"variable": "mapaSaindo",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 328485375859348,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 719498894641714,
+									"parameters": {
+										"variable": "mapaPronto",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 842179381283400,
+									"parameters": {
+										"layout": "\"caderno\""
+									}
+								}
+							],
+							"sid": 607183466232989
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 485038714165019,
+							"parameters": {
+								"key": 70
+							}
+						}
+					],
+					"actions": [],
+					"sid": 507758128355789,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 715956680476079,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 609225059239655,
+									"parameters": {
+										"variable": "mapaSaindo",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 135753010399969,
+									"parameters": {
+										"variable": "difAberto",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 135061576001779,
+									"parameters": {
+										"variable": "mapaPronto",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 212144228101010,
+									"parameters": {
+										"variable": "faseLiberada",
+										"comparison": 5,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 895457097078740,
+									"parameters": {
+										"variable": "lojaIlha",
+										"value": "int(tokenat(\"1|1|1|2|2|2|3|3|3|4|4|4|5|5|5\", noAtual - 1, \"|\"))"
+									}
+								},
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 443205660491062,
+									"parameters": {
+										"layout": "\"florista\""
+									}
+								}
+							],
+							"sid": 234659677607406
 						}
 					],
 					"isOrBlock": true

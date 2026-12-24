@@ -1043,11 +1043,11 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "on-key-pressed",
+							"id": "on-key-code-pressed",
 							"objectClass": "Keyboard",
 							"sid": 882640862937976,
 							"parameters": {
-								"key": 69
+								"keycode": "tFalar"
 							}
 						}
 					],
@@ -1176,11 +1176,20 @@
 									"sid": 291959310528286
 								},
 								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 966961195422766,
+									"parameters": {
+										"variable": "notaFase",
+										"value": "LayoutName"
+									}
+								},
+								{
 									"id": "go-to-layout-by-name",
 									"objectClass": "System",
 									"sid": 781627918261250,
 									"parameters": {
-										"layout": "\"mapa\""
+										"layout": "\"nota\""
 									}
 								}
 							],
@@ -1190,6 +1199,1314 @@
 				}
 			],
 			"sid": 258828073156643
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 770640029036430,
+					"parameters": {
+						"first-value": "minibossRoxa.Count",
+						"comparison": 4,
+						"second-value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "minibossRoxa",
+					"sid": 472640226019478,
+					"parameters": {
+						"instance-variable": "rgAtivo",
+						"comparison": 0,
+						"value": "1"
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 499833319836194,
+					"parameters": {
+						"variable": "arenaAtual",
+						"comparison": 4,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 916143410812695,
+					"parameters": {
+						"variable": "miniOn",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 376151210800467,
+					"parameters": {
+						"variable": "miniNome",
+						"value": "\"A MADAME\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 501690071647893,
+					"parameters": {
+						"variable": "miniVida",
+						"value": "clamp(minibossRoxa.vidaMiniBosses / (7500 * ((dificuldade = 0) ? 0.7 : ((dificuldade = 2) ? 1.35 : 1))), 0, 1)"
+					}
+				}
+			],
+			"sid": 968508162065495
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "else",
+					"objectClass": "System",
+					"sid": 838915468128689
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 121520235999769,
+					"parameters": {
+						"variable": "miniOn",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 620111900836060,
+					"parameters": {
+						"variable": "miniVida",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 326888471871780
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "SAPO LINGUARUDO (so nessa fase)",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "0 espera, 1 enche a bochecha (aviso), 2 lingua na altura da cabeca: passa de RASTEIRA por baixo e bate nele. Pisar tambem vale"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "sapoLingua",
+							"sid": 975902641044655,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "sapoLingua",
+							"sid": 668165673003360,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 965666617572788
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 737977036814600
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "sapoLingua",
+							"sid": 524468379009271,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 208857514854277
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "sapoLingua",
+							"sid": 155128195141612,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "sapoLingua.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "sapoLingua",
+							"sid": 797554518206827,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.08"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 362659986271335,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 931540195792268
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 812234471081625
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "sapoLingua",
+							"sid": 158695446502252,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						}
+					],
+					"sid": 784685252608270
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "sapoLingua",
+							"sid": 553722511947393,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "sapoLingua",
+							"sid": 862125294805429,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "sapoLingua",
+							"sid": 823418762725663,
+							"parameters": {
+								"animation": "\"branco\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 756558086808911,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sapoLingua",
+									"sid": 802388446453020,
+									"parameters": {
+										"instance-variable": "rgFlash",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "sapoLingua",
+									"sid": 821927583313162,
+									"parameters": {
+										"animation": "\"parado\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 657444741809949
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "sapoLingua",
+							"sid": 231103391902148
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "sapoLingua",
+							"sid": 191604123523224,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 281174426674193,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 789662234256851,
+							"parameters": {
+								"object-to-create": "corpoInimigo",
+								"layer": "\"frente\"",
+								"x": "sapoLingua.X",
+								"y": "sapoLingua.Y - 74",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "corpoInimigo",
+							"sid": 446960106384606,
+							"parameters": {
+								"animation": "\"sapo\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "corpoInimigo",
+							"sid": 537256594879073,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 697467070083457,
+							"parameters": {
+								"instance-variable": "vx",
+								"value": "((sapoLingua.X < player.X) ? -1 : 1) * random(420, 640)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 130498740412215,
+							"parameters": {
+								"instance-variable": "vy",
+								"value": "random(-1150, -900)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 708568125143442,
+							"parameters": {
+								"instance-variable": "giro",
+								"value": "sign(Self.vx) * random(380, 700)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 927143189611856,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 802671760954130,
+							"parameters": {
+								"instance-variable": "soltou",
+								"value": "0"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 903679275889216,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 910458504588160,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 938091067244793,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 767008809759866,
+							"parameters": {
+								"variable": "comboMax",
+								"value": "max(comboMax, combo)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 576919811591670,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "max(camTremor, 9)"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 621508838256392,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 760395335098484,
+							"parameters": [
+								"0.06",
+								"0.05"
+							]
+						}
+					],
+					"sid": 390632097715872
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 575054546244338,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 322993319744913,
+							"parameters": {
+								"object": "sapoLingua"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 219621544175140,
+							"parameters": {
+								"object": "sapoLingua"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "sapoLingua",
+							"sid": 738752590852463,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "sapoLingua",
+							"sid": 263975530938885,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "sapoLingua",
+							"sid": 260445099159261,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "sapoLingua",
+							"sid": 311339857798367,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 196189205918694,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "sapoLingua",
+							"sid": 644247789382965,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 140321920917072
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 202762058971175
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "linguaSapo",
+							"sid": 650266121178678
+						},
+						{
+							"id": "destroy",
+							"objectClass": "linguaPonta",
+							"sid": 343162392510091
+						}
+					],
+					"sid": 423205060711086
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 134342868762577,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 254562590508559,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 732700241672211,
+							"parameters": {
+								"object": "sapoLingua"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "sapoLingua",
+							"sid": 671873064351491,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "sapoLingua",
+							"sid": 861032045741304,
+							"parameters": {
+								"instance-variable": "rgTempo",
+								"value": "Self.rgTempo + dt"
+							}
+						}
+					],
+					"sid": 434472340830080,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sapoLingua",
+									"sid": 834097397095942,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "sapoLingua",
+									"sid": 280585541567426,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 254392834513871
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sapoLingua",
+									"sid": 799868891985414,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "sapoLingua",
+									"sid": 541731776124950,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 111492699829955
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sapoLingua",
+									"sid": 395183643317113,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "sapoLingua",
+									"sid": 555337059245189,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"value": "(player.X < Self.X) ? -1 : 1"
+									}
+								}
+							],
+							"sid": 864934911482119,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "sapoLingua",
+											"sid": 927486738125214,
+											"parameters": {
+												"animation": "\"parado\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "sapoLingua",
+											"sid": 144665367617820,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "sapoLingua",
+											"sid": 128215222774954,
+											"parameters": {
+												"animation": "\"parado\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 951997252471876
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "sapoLingua",
+											"sid": 692464922821188,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "1.3"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 985004266184853,
+											"parameters": {
+												"first-value": "abs(player.X - sapoLingua.X)",
+												"comparison": 2,
+												"second-value": "560"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 150550988694830,
+											"parameters": {
+												"first-value": "abs(player.Y - sapoLingua.Y)",
+												"comparison": 2,
+												"second-value": "220"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "sapoLingua",
+											"sid": 763736179271193,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "sapoLingua",
+											"sid": 155885496752068,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 235153918763568,
+											"parameters": {
+												"audio-file": "bola roxa pular",
+												"loop": "not-looping",
+												"volume": "audioSfx - 4",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 704382060421688
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sapoLingua",
+									"sid": 880985977625300,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 308458191494432,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "sapoLingua",
+											"sid": 789861723831909,
+											"parameters": {
+												"animation": "\"preparar\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "sapoLingua",
+											"sid": 814380926430622,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "sapoLingua",
+											"sid": 516594210508257,
+											"parameters": {
+												"animation": "\"preparar\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 385321692356334
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "sapoLingua",
+											"sid": 975801105367481,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.62"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "sapoLingua",
+											"sid": 849172754336161,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "2"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "sapoLingua",
+											"sid": 860394192887031,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 243146926858503,
+											"parameters": {
+												"object-to-create": "linguaSapo",
+												"layer": "\"inimigos\"",
+												"x": "sapoLingua.X + sapoLingua.rgLado * 50",
+												"y": "sapoLingua.Y - 92",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "linguaSapo",
+											"sid": 748692545759263,
+											"parameters": {
+												"instance-variable": "dono",
+												"value": "sapoLingua.UID"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "linguaSapo",
+											"sid": 640741280925646,
+											"parameters": {
+												"instance-variable": "tempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "linguaSapo",
+											"sid": 323643351604963,
+											"parameters": {
+												"width": "4",
+												"height": "24"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "linguaSapo",
+											"sid": 169043891387424,
+											"parameters": {
+												"angle": "(sapoLingua.rgLado < 0) ? 180 : 0"
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 455494970928717,
+											"parameters": {
+												"object-to-create": "linguaPonta",
+												"layer": "\"inimigos\"",
+												"x": "sapoLingua.X",
+												"y": "sapoLingua.Y - 92",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 654250911061565,
+											"parameters": {
+												"audio-file": "whoosh amarelo",
+												"loop": "not-looping",
+												"volume": "audioSfx",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 824548332824285
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "sapoLingua",
+									"sid": 657246421166685,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 924201066186916,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "sapoLingua",
+											"sid": 692754170188507,
+											"parameters": {
+												"animation": "\"lingua\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "sapoLingua",
+											"sid": 720340886747606,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "sapoLingua",
+											"sid": 276760488756570,
+											"parameters": {
+												"animation": "\"lingua\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 738803612604760
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "sapoLingua",
+											"sid": 359935096654809,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.72"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "sapoLingua",
+											"sid": 416041991802905,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "sapoLingua",
+											"sid": 675171754424026,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 831044773089030
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 466128704379493,
+							"parameters": {
+								"object": "linguaSapo"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "linguaSapo",
+							"sid": 966801199961530,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "Self.tempo + dt"
+							}
+						},
+						{
+							"id": "set-width",
+							"objectClass": "linguaSapo",
+							"sid": 472874040614117,
+							"parameters": {
+								"width": "max(4, 400 * ((Self.tempo < 0.16) ? (Self.tempo / 0.16) : ((Self.tempo > 0.46) ? (1 - (Self.tempo - 0.46) / 0.22) : 1)))"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "linguaPonta",
+							"sid": 632458191161447,
+							"parameters": {
+								"x": "linguaSapo.X + cos(linguaSapo.Angle) * linguaSapo.Width",
+								"y": "linguaSapo.Y"
+							}
+						}
+					],
+					"sid": 200372401857086,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 168607788100912,
+									"parameters": {
+										"object": "linguaSapo"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 858263027209981,
+									"parameters": {
+										"instance-variable": "levandoDano",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 795100605849347,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 607915240417225,
+									"parameters": {
+										"variable": "rgQuem",
+										"value": "\"SAPO LINGUARUDO\""
+									}
+								},
+								{
+									"callFunction": "player levar dano",
+									"sid": 792835671869742
+								}
+							],
+							"sid": 115102480078473
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 978825271023933,
+									"parameters": {
+										"object": "linguaPonta"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 960748020770003,
+									"parameters": {
+										"instance-variable": "levandoDano",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 249990117620577,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 817342505337967,
+									"parameters": {
+										"variable": "rgQuem",
+										"value": "\"SAPO LINGUARUDO\""
+									}
+								},
+								{
+									"callFunction": "player levar dano",
+									"sid": 471709035177283
+								}
+							],
+							"sid": 494258314475530
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "linguaSapo",
+									"sid": 100563918400423,
+									"parameters": {
+										"instance-variable": "tempo",
+										"comparison": 4,
+										"value": "0.68"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "linguaSapo",
+									"sid": 688028282754534
+								},
+								{
+									"id": "destroy",
+									"objectClass": "linguaPonta",
+									"sid": 273486559025584
+								}
+							],
+							"sid": 755636835734512
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "sapoLingua",
+							"sid": 450224804170524
+						}
+					],
+					"actions": [],
+					"sid": 530315611578004,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "linguaSapo",
+									"sid": 432661952729862,
+									"parameters": {
+										"instance-variable": "dono",
+										"comparison": 0,
+										"value": "sapoLingua.UID"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "linguaSapo",
+									"sid": 455665243861571
+								},
+								{
+									"id": "destroy",
+									"objectClass": "linguaPonta",
+									"sid": 951889837956028
+								}
+							],
+							"sid": 759191722647194
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 114379190908705,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "linguaSapo",
+							"sid": 429046872408271
+						},
+						{
+							"id": "destroy",
+							"objectClass": "linguaPonta",
+							"sid": 807050312550291
+						}
+					],
+					"sid": 840803843353413
+				}
+			],
+			"sid": 542801637628804
 		}
 	],
 	"sid": 176132165216193

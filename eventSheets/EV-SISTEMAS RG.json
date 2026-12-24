@@ -1,0 +1,1732 @@
+{
+	"name": "EV-SISTEMAS RG",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-SISTEMAS"
+		},
+		{
+			"eventType": "variable",
+			"name": "florReviveu",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 513448189572065
+		},
+		{
+			"eventType": "variable",
+			"name": "moitaBrilho",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 386388788603143
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "ESTATISTICAS DA FASE",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 878325447721933
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 220406259572263,
+							"parameters": {
+								"variable": "stCombo",
+								"value": "max(stCombo, combo)"
+							}
+						}
+					],
+					"sid": 868130711381570
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 533251912865562,
+							"parameters": {
+								"instance-variable": "levandoDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 772021580562451
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 327621968548351,
+							"parameters": {
+								"variable": "stDano",
+								"value": "stDano + 1"
+							}
+						}
+					],
+					"sid": 641305334559452
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 167564715351958,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 197628821123146
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 518410497879728,
+							"parameters": {
+								"variable": "stMortes",
+								"value": "stMortes + 1"
+							}
+						},
+						{
+							"id": "add-key",
+							"objectClass": "Salvo",
+							"sid": 812021527825577,
+							"parameters": {
+								"key": "\"k4\"",
+								"value": "Salvo.Get(\"k4\") + 1"
+							}
+						}
+					],
+					"sid": 323154158653542
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 755839190401262,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 992467656435351
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Salvo",
+							"sid": 179754231951689,
+							"parameters": {
+								"key": "\"k3\"",
+								"value": "Salvo.Get(\"k3\") + 1"
+							}
+						}
+					],
+					"sid": 563524063586842
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "inimigosRG",
+							"sid": 343559686173916
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "inimigosRG",
+							"sid": 554342204554067,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 117998664402568,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Salvo",
+							"sid": 996398461544457,
+							"parameters": {
+								"key": "\"k1\"",
+								"value": "Salvo.Get(\"k1\") + 1"
+							}
+						}
+					],
+					"sid": 198804575337165
+				}
+			],
+			"sid": 549180168210477
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "FLORES EM USO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 627082820598303
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 601108783934000,
+							"parameters": {
+								"variable": "florReviveu",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "player",
+							"sid": 718493656477998,
+							"parameters": {
+								"instance-variable": "dano",
+								"value": "Self.dano * ((Salvo.Get(\"f9\") = 2) ? 1.2 : 1)"
+							}
+						}
+					],
+					"sid": 697211704337204
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 230099704712947,
+							"parameters": {
+								"first-value": "Salvo.Get(\"f3\")",
+								"comparison": 0,
+								"second-value": "2"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 604635204279674,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 422182005395225,
+							"parameters": {
+								"object": "miniBosses"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "miniBosses",
+							"sid": 366330547603025,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 368402579341132,
+							"parameters": {
+								"object": "miniBosses"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "miniBosses",
+							"sid": 802744528856971,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "900 * dt"
+							}
+						}
+					],
+					"sid": 545830126144147
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 961300262626780,
+							"parameters": {
+								"first-value": "Salvo.Get(\"f5\")",
+								"comparison": 0,
+								"second-value": "2"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 985066514508604,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 869586525443817,
+							"parameters": {
+								"object": "moedaSimples"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 617333288824209,
+							"parameters": {
+								"first-value": "distance(moedaSimples.X, moedaSimples.Y, player.X, player.Y - 60)",
+								"comparison": 2,
+								"second-value": "360"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 476764419412515,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 657753545912764,
+									"parameters": {
+										"first-value": "find(rgPegos, \"|m\" & round(moedaSimples.X) & \"|\")",
+										"comparison": 2,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 989971857787384,
+									"parameters": {
+										"first-value": "distance(moedaSimples.X, moedaSimples.Y, player.X, player.Y - 60)",
+										"comparison": 4,
+										"second-value": "300"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 520862850076289,
+									"parameters": {
+										"variable": "rgPegos",
+										"value": "rgPegos & \"m\" & round(moedaSimples.X) & \"|\""
+									}
+								}
+							],
+							"sid": 572423594656707
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "moedaSimples",
+									"sid": 155192350666926,
+									"parameters": {
+										"x": "Self.X + cos(angle(Self.X, Self.Y, player.X, player.Y - 60)) * 1000 * dt",
+										"y": "Self.Y + sin(angle(Self.X, Self.Y, player.X, player.Y - 60)) * 1000 * dt"
+									}
+								}
+							],
+							"sid": 601250687302415
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 253061512642235,
+							"parameters": {
+								"first-value": "Salvo.Get(\"f6\")",
+								"comparison": 0,
+								"second-value": "2"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 621798197952957,
+							"parameters": {
+								"variable": "comboTempo",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 950185510504013,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 996782701466697,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "comboTempo + dt * 0.35"
+							}
+						}
+					],
+					"sid": 639121822470910
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 218091148450102,
+							"parameters": {
+								"first-value": "Salvo.Get(\"f8\")",
+								"comparison": 0,
+								"second-value": "2"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 663677929223216,
+							"parameters": {
+								"instance-variable": "vidas",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 171381154751566,
+							"parameters": {
+								"variable": "florReviveu",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 789043538370467,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 204409241257091,
+							"parameters": {
+								"variable": "florReviveu",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "player",
+							"sid": 349452659832680,
+							"parameters": {
+								"instance-variable": "vidas",
+								"value": "2"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 873435837334112,
+							"parameters": {
+								"object-to-create": "textoColetar",
+								"layer": "\"textos\"",
+								"x": "player.X",
+								"y": "player.Y - 240",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoColetar",
+							"sid": 254489629660406,
+							"parameters": {
+								"text": "\"FLOR FANTASMA: +1\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 122543104441822,
+							"parameters": {
+								"audio-file": "placa 1 som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 914361764309507
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 400663153386917,
+							"parameters": {
+								"first-value": "Salvo.Get(\"f10\")",
+								"comparison": 0,
+								"second-value": "2"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 657259518734781,
+							"parameters": {
+								"variable": "especialRecarga",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 454795923052811,
+							"parameters": {
+								"variable": "especialRecarga",
+								"value": "max(0, especialRecarga - dt * 0.4)"
+							}
+						}
+					],
+					"sid": 596369221162090
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 225049282452630,
+							"parameters": {
+								"instance-variable": "vidas",
+								"comparison": 4,
+								"value": "vidaMax"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "player",
+							"sid": 185292177554648,
+							"parameters": {
+								"instance-variable": "vidas",
+								"value": "vidaMax"
+							}
+						}
+					],
+					"sid": 261140153102484
+				}
+			],
+			"sid": 136436977894629
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CRISTAIS ESCONDIDOS",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "3 por run and gun. Moita que brilha esconde um: 4 tiros quebram. num 0 = moita so com moeda"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 106420580726130
+						}
+					],
+					"actions": [],
+					"sid": 252334220563964,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 890206018353981,
+									"parameters": {
+										"object": "cristalSecreto"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 185444233017267,
+									"parameters": {
+										"first-value": "Salvo.Get(\"c\" & LayoutName & cristalSecreto.num)",
+										"comparison": 5,
+										"second-value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "cristalSecreto",
+									"sid": 791680468521097
+								}
+							],
+							"sid": 294699505351049
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 240149415804550,
+							"parameters": {
+								"object": "cristalSecreto"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "cristalSecreto",
+							"sid": 695568488043153,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "cristalSecreto",
+							"sid": 310644464186510,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "Self.tempo + dt"
+							}
+						}
+					],
+					"sid": 887456798651821,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 441803438278731,
+									"parameters": {
+										"object": "cristalSecreto"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "cristalSecreto",
+									"sid": 213234762200068,
+									"parameters": {
+										"instance-variable": "tempo",
+										"comparison": 4,
+										"value": "0.35"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 257958408972302,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 863487533917190,
+									"parameters": {
+										"key": "\"c\" & LayoutName & cristalSecreto.num",
+										"value": "1"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 519621574899148,
+									"parameters": {
+										"variable": "venycoins",
+										"value": "5"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 956839112010598,
+									"parameters": {
+										"object-to-create": "textoColetar",
+										"layer": "\"textos\"",
+										"x": "cristalSecreto.X",
+										"y": "cristalSecreto.Y - 140",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "textoColetar",
+									"sid": 236331387764461,
+									"parameters": {
+										"text": "\"CRISTAL \" & (Salvo.Get(\"c\" & LayoutName & 1) + Salvo.Get(\"c\" & LayoutName & 2) + Salvo.Get(\"c\" & LayoutName & 3)) & \" DE 3\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 340445185915192,
+									"parameters": {
+										"audio-file": "placa 1 som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 8",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "cristalSecreto",
+									"sid": 724355905368342
+								}
+							],
+							"sid": 310796931307824
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 501893356868470
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 883548510711604,
+							"parameters": {
+								"variable": "moitaBrilho",
+								"value": "moitaBrilho + dt"
+							}
+						},
+						{
+							"id": "set-x",
+							"objectClass": "moitaSecreta",
+							"sid": 258390826715806,
+							"parameters": {
+								"x": "Self.x0 + sin(time * 3000) * Self.mexe * 6"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "moitaSecreta",
+							"sid": 789973294231064,
+							"parameters": {
+								"instance-variable": "mexe",
+								"value": "max(0, Self.mexe - dt * 5)"
+							}
+						}
+					],
+					"sid": 115758506528165
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 844488104610423,
+							"parameters": {
+								"variable": "moitaBrilho",
+								"comparison": 4,
+								"value": "1.5"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 254537402034825,
+							"parameters": {
+								"variable": "moitaBrilho",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 998517609815001,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 924531443821416,
+									"parameters": {
+										"object": "moitaSecreta"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 646859862770363,
+									"parameters": {
+										"first-value": "abs(moitaSecreta.X - scrollx)",
+										"comparison": 2,
+										"second-value": "1000"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 575626250245014,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 179166729913001,
+											"parameters": {
+												"count": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 894300840241668,
+											"parameters": {
+												"object-to-create": "particula",
+												"layer": "\"frente\"",
+												"x": "moitaSecreta.X + random(-44, 44)",
+												"y": "moitaSecreta.Y - random(30, 100)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "particula",
+											"sid": 729001110119476,
+											"parameters": {
+												"animation": "\"caco\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "particula",
+											"sid": 789793948116364,
+											"parameters": {
+												"frame-number": "choose(2, 3)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 682123880724932,
+											"parameters": {
+												"instance-variable": "tempo",
+												"value": "random(0.3, 0.6)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 826359118942735,
+											"parameters": {
+												"instance-variable": "vx",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 861161533741231,
+											"parameters": {
+												"instance-variable": "vy",
+												"value": "random(-420, -260)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 178906941584258,
+											"parameters": {
+												"instance-variable": "giro",
+												"value": "400"
+											}
+										}
+									],
+									"sid": 465233897490755
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "balaPlayer",
+							"sid": 498488394438902,
+							"parameters": {
+								"object": "moitaSecreta"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "balaPlayer",
+							"sid": 796264798137955
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "moitaSecreta",
+							"sid": 473297068911768,
+							"parameters": {
+								"instance-variable": "vida",
+								"value": "Self.vida - 1"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "moitaSecreta",
+							"sid": 819159238762654,
+							"parameters": {
+								"instance-variable": "mexe",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "moitaSecreta",
+							"sid": 737949303682241,
+							"parameters": {
+								"frame-number": "(Self.vida <= 1) ? 2 : ((Self.vida <= 3) ? 1 : 0)"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 783216865043443,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx - 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 763400282346438
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 876382955340781,
+							"parameters": {
+								"object": "moitaSecreta"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "moitaSecreta",
+							"sid": 801910887930504,
+							"parameters": {
+								"instance-variable": "vida",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 331299903271127,
+							"parameters": {
+								"audio-file": "bola roxa explodindo",
+								"loop": "not-looping",
+								"volume": "audioSfx - 2",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 550471899134431,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 841194164497785,
+									"parameters": {
+										"count": "12"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 843968847604784,
+									"parameters": {
+										"object-to-create": "particula",
+										"layer": "\"frente\"",
+										"x": "moitaSecreta.X + random(-40, 40)",
+										"y": "moitaSecreta.Y - 50 + random(-40, 40)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "particula",
+									"sid": 372614284734674,
+									"parameters": {
+										"animation": "\"caco\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "particula",
+									"sid": 200915701299339,
+									"parameters": {
+										"frame-number": "choose(1, 2, 3)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 197103615090411,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "random(0.5, 1.1)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 393518781246916,
+									"parameters": {
+										"instance-variable": "vx",
+										"value": "0 + random(-560, 560)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 820325525302884,
+									"parameters": {
+										"instance-variable": "vy",
+										"value": "random(-820, -120)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 734975022225162,
+									"parameters": {
+										"instance-variable": "giro",
+										"value": "random(-720, 720)"
+									}
+								}
+							],
+							"sid": 150749375242638
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 844676216797201,
+									"parameters": {
+										"first-value": "Salvo.Get(\"c\" & LayoutName & moitaSecreta.num)",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "moitaSecreta",
+									"sid": 979630355716356,
+									"parameters": {
+										"instance-variable": "num",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 360705071774014,
+									"parameters": {
+										"object-to-create": "cristalSecreto",
+										"layer": "\"chao\"",
+										"x": "moitaSecreta.X",
+										"y": "moitaSecreta.Y - 40",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "cristalSecreto",
+									"sid": 894300721672552,
+									"parameters": {
+										"animation": "\"girando\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "cristalSecreto",
+									"sid": 350032404974827,
+									"parameters": {
+										"instance-variable": "num",
+										"value": "moitaSecreta.num"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "cristalSecreto",
+									"sid": 278913166595680,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 220417381336747
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 941429138161480
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 596286371449174,
+									"parameters": {
+										"variable": "venycoins",
+										"value": "3"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 253409941159911,
+									"parameters": {
+										"object-to-create": "textoColetar",
+										"layer": "\"textos\"",
+										"x": "moitaSecreta.X",
+										"y": "moitaSecreta.Y - 140",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "textoColetar",
+									"sid": 891787380223092,
+									"parameters": {
+										"text": "\"+3 VENYCOINS\""
+									}
+								}
+							],
+							"sid": 998583601279467
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "moitaSecreta",
+									"sid": 254492364817004
+								}
+							],
+							"sid": 778108045127849
+						}
+					]
+				}
+			],
+			"sid": 672062706492640
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "MISSAO DA FASE",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "alguem pede 3 coisas no comeco da fase. As marmitas da 1-1 contam como a missao dela"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 580693340076326
+						}
+					],
+					"actions": [],
+					"sid": 443953314554122,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 934829592850015,
+									"parameters": {
+										"object": "itemMissao"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 982015211538432,
+									"parameters": {
+										"first-value": "Salvo.Get(\"m\" & LayoutName)",
+										"comparison": 5,
+										"second-value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "itemMissao",
+									"sid": 571049715843252
+								}
+							],
+							"sid": 256477319472989
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 285775548729230,
+									"parameters": {
+										"object": "itemMissao"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 141758676682418,
+									"parameters": {
+										"first-value": "find(rgPegos, \"|i\" & itemMissao.num & \"|\")",
+										"comparison": 5,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "itemMissao",
+									"sid": 544279733890251
+								}
+							],
+							"sid": 436693853061472
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 672771531568584
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "itemMissao",
+							"sid": 166341094714599,
+							"parameters": {
+								"y": "Self.y0 + sin(time * 200 + Self.num * 60) * 8"
+							}
+						}
+					],
+					"sid": 233990350713010
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 742516679410861,
+							"parameters": {
+								"object": "itemMissao"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 120518139050803,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 932067959013192,
+							"parameters": {
+								"variable": "rgPegos",
+								"value": "rgPegos & \"i\" & itemMissao.num & \"|\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 948598003551485,
+							"parameters": {
+								"object-to-create": "textoColetar",
+								"layer": "\"textos\"",
+								"x": "itemMissao.X",
+								"y": "itemMissao.Y - 90",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoColetar",
+							"sid": 976412105966324,
+							"parameters": {
+								"text": "\"MISSÃO \" & (3 - itemMissao.Count + 1) & \" DE 3\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 428661191466199,
+							"parameters": {
+								"audio-file": "placa 1 som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "itemMissao",
+							"sid": 725815162427446
+						}
+					],
+					"sid": 915086737920438
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 832718833685015,
+							"parameters": {
+								"first-value": "Salvo.Get(\"m\" & LayoutName)",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 589077611368889,
+							"parameters": {
+								"first-value": "(find(rgPegos, \"|i1|\") >= 0) + (find(rgPegos, \"|i2|\") >= 0) + (find(rgPegos, \"|i3|\") >= 0) + ((rgMarmitas >= 3) ? 3 : 0)",
+								"comparison": 5,
+								"second-value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-key",
+							"objectClass": "Salvo",
+							"sid": 343163181156722,
+							"parameters": {
+								"key": "\"m\" & LayoutName",
+								"value": "1"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 564386327339156,
+							"parameters": {
+								"variable": "venycoins",
+								"value": "15"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 931736404957198,
+							"parameters": {
+								"variable": "avFila",
+								"value": "avFila & \"MISSÃO CUMPRIDA  +15|\""
+							}
+						}
+					],
+					"sid": 956084256760073
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 667303165077777
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 514556770066609,
+							"parameters": {
+								"first-value": "pedinte.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "pedinte",
+							"sid": 223060711727377,
+							"parameters": {
+								"animation": "((Salvo.Get(\"m\" & LayoutName) = 1) ? \"feliz-\" : \"parado-\") & mid(LayoutName, 5, 1) & right(LayoutName, 1)",
+								"from": "current-frame"
+							}
+						}
+					],
+					"sid": 869987307782555,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 387639346769544,
+									"parameters": {
+										"first-value": "player.X",
+										"comparison": 2,
+										"second-value": "pedinte.X"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "pedinte",
+									"sid": 613291107459957,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 136968863936947
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 681530834362259
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "pedinte",
+									"sid": 234533625891075,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 205303270640136
+						}
+					]
+				}
+			],
+			"sid": 938956372952590
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "MODO LEVE",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 569900240774073
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 261454850347930,
+							"parameters": {
+								"variable": "modoLeve",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "fundoVivo",
+							"sid": 378486670695869
+						},
+						{
+							"id": "destroy",
+							"objectClass": "vivoMina",
+							"sid": 740520077769733
+						},
+						{
+							"id": "destroy",
+							"objectClass": "vivoSeco",
+							"sid": 576828795105183
+						},
+						{
+							"id": "destroy",
+							"objectClass": "vivoNeon",
+							"sid": 399456340570248
+						},
+						{
+							"id": "destroy",
+							"objectClass": "vivoPraia",
+							"sid": 798194464516254
+						},
+						{
+							"id": "destroy",
+							"objectClass": "vivoVulcao",
+							"sid": 802330457793965
+						},
+						{
+							"id": "destroy",
+							"objectClass": "vivoNoite",
+							"sid": 972266814267864
+						},
+						{
+							"id": "destroy",
+							"objectClass": "vivoFabrica",
+							"sid": 114941324063575
+						},
+						{
+							"id": "destroy",
+							"objectClass": "pingoChuva",
+							"sid": 890751493131005
+						}
+					],
+					"sid": 974488878242492
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 500119325077668,
+							"parameters": {
+								"variable": "modoLeve",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 991021729453332,
+							"parameters": {
+								"first-value": "particula.Count",
+								"comparison": 4,
+								"second-value": "14"
+							}
+						},
+						{
+							"id": "pick-nth-instance",
+							"objectClass": "System",
+							"sid": 357668423172904,
+							"parameters": {
+								"object": "particula",
+								"instance": "14"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "particula",
+							"sid": 540341878925410
+						}
+					],
+					"sid": 739010066542454
+				}
+			],
+			"sid": 333637844151704
+		}
+	],
+	"sid": 201698306491127
+}

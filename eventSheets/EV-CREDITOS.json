@@ -2,6 +2,45 @@
 	"name": "EV-CREDITOS",
 	"events": [
 		{
+			"eventType": "include",
+			"includeSheet": "EV-SISTEMAS"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 140593141497425
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 494665453649254,
+					"parameters": {
+						"variable": "corrida",
+						"comparison": 4,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "go-to-layout-by-name",
+					"objectClass": "System",
+					"sid": 964730191240423,
+					"parameters": {
+						"layout": "\"mapa\""
+					}
+				}
+			],
+			"sid": 805020924994151
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "EV-SALVAR"
+		},
+		{
 			"eventType": "variable",
 			"name": "tempoTextoVenymarEscrever",
 			"type": "number",

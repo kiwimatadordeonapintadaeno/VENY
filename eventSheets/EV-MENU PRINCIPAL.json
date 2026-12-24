@@ -2,6 +2,10 @@
 	"name": "EV-MENU PRINCIPAL",
 	"events": [
 		{
+			"eventType": "include",
+			"includeSheet": "EV-SALVAR"
+		},
+		{
 			"eventType": "variable",
 			"name": "inicio",
 			"type": "number",
@@ -288,15 +292,6 @@
 					"sid": 673641938473232,
 					"parameters": {
 						"variable": "vitoria",
-						"value": "0"
-					}
-				},
-				{
-					"id": "set-eventvar-value",
-					"objectClass": "System",
-					"sid": 114009540355253,
-					"parameters": {
-						"variable": "finalFase5",
 						"value": "0"
 					}
 				},
@@ -1587,24 +1582,6 @@
 										{
 											"type": "comment",
 											"text": "fase5"
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "fase5Capa",
-											"sid": 659435238459827,
-											"parameters": {
-												"instance-variable": "widthInicial",
-												"value": "Self.Width"
-											}
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "fase5Capa",
-											"sid": 332659306040085,
-											"parameters": {
-												"instance-variable": "heightInicial",
-												"value": "Self.Height"
-											}
 										}
 									],
 									"sid": 990234571026488
@@ -1958,42 +1935,6 @@
 											"sid": 494228412000713,
 											"parameters": {
 												"seconds": "delayDaProximaCarta"
-											}
-										},
-										{
-											"id": "set-position",
-											"objectClass": "fase5Capa",
-											"sid": 440035262167560,
-											"parameters": {
-												"x": "fase4Capa.X + 650",
-												"y": "LayoutHeight/2 + distanciaPraACapaDescer"
-											}
-										},
-										{
-											"id": "set-size",
-											"objectClass": "fase5Capa",
-											"sid": 625403944948316,
-											"parameters": {
-												"width": "1",
-												"height": "1"
-											}
-										},
-										{
-											"id": "tween-two-properties",
-											"objectClass": "fase5Capa",
-											"sid": 545688721505416,
-											"behaviorType": "Tween",
-											"parameters": {
-												"tags": "\"\"",
-												"property": "size",
-												"end-x": "Self.widthInicial * divisaoDaCapa",
-												"end-y": "Self.heightInicial * divisaoDaCapa",
-												"time": "tempoPraAparecerACapa",
-												"ease": "easeoutelastic",
-												"destroy-on-complete": "no",
-												"loop": "no",
-												"ping-pong": "no",
-												"repeat-count": "1"
 											}
 										}
 									],
@@ -2666,137 +2607,6 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "compare-eventvar",
-											"objectClass": "System",
-											"sid": 734002609187614,
-											"parameters": {
-												"variable": "faseSelecionada",
-												"comparison": 0,
-												"value": "5"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-position",
-											"objectClass": "tutorialCapa",
-											"sid": 133575212111971,
-											"parameters": {
-												"x": "lerp(Self.X, LayoutWidth/2 - distanciaEntreCapas * 5, lerpDaFase)",
-												"y": "LayoutHeight/2 + distanciaPraACapaDescer"
-											}
-										},
-										{
-											"id": "set-size",
-											"objectClass": "fase5Capa",
-											"sid": 758540950467006,
-											"parameters": {
-												"width": "lerp(Self.Width, Self.widthInicial, lerpDaFase)",
-												"height": "lerp(Self.Height, Self.heightInicial, lerpDaFase)"
-											}
-										}
-									],
-									"sid": 414441310642784,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "key-is-down",
-													"objectClass": "Keyboard",
-													"sid": 369266323059958,
-													"parameters": {
-														"key": 13
-													}
-												},
-												{
-													"id": "key-is-down",
-													"objectClass": "Keyboard",
-													"sid": 265561972812112,
-													"parameters": {
-														"key": 32
-													}
-												}
-											],
-											"actions": [],
-											"sid": 777800882244633,
-											"children": [
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "compare-eventvar",
-															"objectClass": "System",
-															"sid": 558384463517851,
-															"parameters": {
-																"variable": "trocandoDeTela",
-																"comparison": 0,
-																"value": "0"
-															}
-														},
-														{
-															"id": "trigger-once-while-true",
-															"objectClass": "System",
-															"sid": 430231915788786
-														}
-													],
-													"actions": [
-														{
-															"id": "stop-all",
-															"objectClass": "Audio",
-															"sid": 755442451638664
-														},
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 832638102041982,
-															"parameters": {
-																"variable": "menuPrincipal",
-																"value": "0"
-															}
-														},
-														{
-															"id": "go-to-layout",
-															"objectClass": "System",
-															"sid": 119991033889791,
-															"parameters": {
-																"layout": "fase 5"
-															}
-														}
-													],
-													"sid": 226907136262362
-												}
-											],
-											"isOrBlock": true
-										}
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "else",
-											"objectClass": "System",
-											"sid": 679958457377826
-										}
-									],
-									"actions": [
-										{
-											"id": "set-size",
-											"objectClass": "fase5Capa",
-											"sid": 955939669696345,
-											"parameters": {
-												"width": "lerp(Self.Width, Self.widthInicial * divisaoDaCapa, lerpDaFase)",
-												"height": "lerp(Self.Height, Self.heightInicial * divisaoDaCapa, lerpDaFase)"
-											}
-										}
-									],
-									"sid": 951075822773391
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
 											"id": "key-is-down",
 											"objectClass": "Keyboard",
 											"sid": 974299370393381,
@@ -2826,7 +2636,7 @@
 													"parameters": {
 														"variable": "faseSelecionada",
 														"comparison": 2,
-														"value": "5"
+														"value": "4"
 													}
 												}
 											],
@@ -2977,15 +2787,6 @@
 								},
 								{
 									"id": "set-position",
-									"objectClass": "fase5Capa",
-									"sid": 129881197408101,
-									"parameters": {
-										"x": "tutorialCapa.X + distanciaEntreCapas * 5",
-										"y": "tutorialCapa.Y"
-									}
-								},
-								{
-									"id": "set-position",
 									"objectClass": "tutorialCapaTexto",
 									"sid": 635687982087766,
 									"parameters": {
@@ -3027,15 +2828,6 @@
 									"parameters": {
 										"x": "fase4Capa.X",
 										"y": "fase4Capa.Y - fase4Capa.Height/1.5"
-									}
-								},
-								{
-									"id": "set-position",
-									"objectClass": "fase5CapaTexto",
-									"sid": 804383237541309,
-									"parameters": {
-										"x": "fase5Capa.X",
-										"y": "fase5Capa.Y - fase5Capa.Height/1.5"
 									}
 								}
 							],
@@ -3221,6 +3013,15 @@
 												"x": "telaCheiaTexto.X",
 												"y": "telaCheiaTexto.Y + distanciaEntreTextosDeOpcoes * Self.posicao"
 											}
+										},
+										{
+											"id": "set-position",
+											"objectClass": "ajustesTexto",
+											"sid": 828297873898208,
+											"parameters": {
+												"x": "telaCheiaTexto.X",
+												"y": "telaCheiaTexto.Y + distanciaEntreTextosDeOpcoes * Self.posicao"
+											}
 										}
 									],
 									"sid": 148766023819996
@@ -3258,7 +3059,7 @@
 									"sid": 722567550759718,
 									"parameters": {
 										"variable": "opcaoMaxima",
-										"value": "3"
+										"value": "4"
 									}
 								}
 							],
@@ -4122,6 +3923,128 @@
 										}
 									],
 									"sid": 272333455513771
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 248520794474366,
+											"parameters": {
+												"variable": "opcaoDoMenu",
+												"comparison": 0,
+												"value": "ajustesTexto.posicao"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-font-color",
+											"objectClass": "ajustesTexto",
+											"sid": 524522295294585,
+											"parameters": {
+												"color": "rgbEx(200, 255, 0)"
+											}
+										},
+										{
+											"id": "set-font-size",
+											"objectClass": "ajustesTexto",
+											"sid": 236165071578269,
+											"parameters": {
+												"size-pt": "lerp((tamanhoInicialDosTextosDoMenu/2), (tamanhoInicialDosTextosDoMenu/2) + 10, 0.1)"
+											}
+										}
+									],
+									"sid": 797412620969221,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 208052313246536,
+													"parameters": {
+														"key": 13
+													}
+												},
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 137046380003936,
+													"parameters": {
+														"key": 32
+													}
+												}
+											],
+											"actions": [],
+											"sid": 562329685611741,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-eventvar",
+															"objectClass": "System",
+															"sid": 785243446275102,
+															"parameters": {
+																"variable": "trocandoDeTela",
+																"comparison": 0,
+																"value": "0"
+															}
+														},
+														{
+															"id": "trigger-once-while-true",
+															"objectClass": "System",
+															"sid": 956717432771162
+														}
+													],
+													"actions": [
+														{
+															"id": "go-to-layout",
+															"objectClass": "System",
+															"sid": 380620592222900,
+															"parameters": {
+																"layout": "ajustes"
+															}
+														}
+													],
+													"sid": 281091440417635
+												}
+											],
+											"isOrBlock": true
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 634183695932706
+										}
+									],
+									"actions": [
+										{
+											"id": "set-font-color",
+											"objectClass": "ajustesTexto",
+											"sid": 821832061767923,
+											"parameters": {
+												"color": "rgbEx(255, 255, 255)"
+											}
+										},
+										{
+											"id": "set-font-size",
+											"objectClass": "ajustesTexto",
+											"sid": 430154398156757,
+											"parameters": {
+												"size-pt": "(tamanhoInicialDosTextosDoMenu/2)"
+											}
+										}
+									],
+									"sid": 264103382741388
 								},
 								{
 									"eventType": "comment",
@@ -5424,16 +5347,56 @@
 														{
 															"id": "set-eventvar-value",
 															"objectClass": "System",
-															"sid": 137404986683240,
+															"sid": 199780208077023,
 															"parameters": {
 																"variable": "trocandoDeTela",
 																"value": "1"
 															}
 														},
 														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 444852786678844,
+															"parameters": {
+																"variable": "saveModo",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 449451399109873,
+															"parameters": {
+																"variable": "saveCursor",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 196628521870425,
+															"parameters": {
+																"variable": "saveConfirma",
+																"value": "0"
+															}
+														},
+														{
+															"callFunction": "menu principal sair",
+															"sid": 604101332429744
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 539962413304431,
+															"parameters": {
+																"variable": "opcaoSelecionada",
+																"value": "\"saves\""
+															}
+														},
+														{
 															"id": "play",
 															"objectClass": "Audio",
-															"sid": 107392135208802,
+															"sid": 884992153455778,
 															"parameters": {
 																"audio-file": "escolher opcao do menu som",
 																"loop": "not-looping",
@@ -5443,95 +5406,29 @@
 															}
 														},
 														{
-															"id": "tween-one-property",
-															"objectClass": "telaPreta",
-															"sid": 700906189763954,
-															"behaviorType": "Tween",
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 358127203723577,
 															"parameters": {
-																"tags": "\"\"",
-																"property": "offsetOpacity",
-																"end-value": "100",
-																"time": "1.2",
-																"ease": "default",
-																"destroy-on-complete": "no",
-																"loop": "no",
-																"ping-pong": "no",
-																"repeat-count": "1"
+																"variable": "opcaoDoMenu",
+																"value": "0"
 															}
 														},
 														{
 															"id": "wait",
 															"objectClass": "System",
-															"sid": 248908896376382,
+															"sid": 740845193148891,
 															"parameters": {
-																"seconds": "1.5"
+																"seconds": "1.0"
 															}
-														},
-														{
-															"id": "stop-all",
-															"objectClass": "Audio",
-															"sid": 843783568422679
 														},
 														{
 															"id": "set-eventvar-value",
 															"objectClass": "System",
-															"sid": 354186800016793,
+															"sid": 794392181171558,
 															"parameters": {
-																"variable": "faseLiberada",
+																"variable": "trocandoDeTela",
 																"value": "0"
-															}
-														},
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 694613298680519,
-															"parameters": {
-																"variable": "venycoins",
-																"value": "0"
-															}
-														},
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 740561678753400,
-															"parameters": {
-																"variable": "rgFase",
-																"value": "\"\""
-															}
-														},
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 956794162638087,
-															"parameters": {
-																"variable": "faseVista",
-																"value": "0"
-															}
-														},
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 184998843190898,
-															"parameters": {
-																"variable": "noAtual",
-																"value": "1"
-															}
-														},
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 429207758984618,
-															"parameters": {
-																"variable": "menuPrincipal",
-																"value": "0"
-															}
-														},
-														{
-															"id": "go-to-layout",
-															"objectClass": "System",
-															"sid": 932709454931486,
-															"parameters": {
-																"layout": "tutorial"
 															}
 														}
 													],
@@ -5669,6 +5566,33 @@
 															}
 														},
 														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 485112938667050,
+															"parameters": {
+																"variable": "saveModo",
+																"value": "0"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 438229892281338,
+															"parameters": {
+																"variable": "saveCursor",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 599446149223638,
+															"parameters": {
+																"variable": "saveConfirma",
+																"value": "0"
+															}
+														},
+														{
 															"callFunction": "menu principal sair",
 															"sid": 496329226272676
 														},
@@ -5678,7 +5602,7 @@
 															"sid": 670751307735714,
 															"parameters": {
 																"variable": "opcaoSelecionada",
-																"value": "\"jogar\"\n"
+																"value": "\"saves\""
 															}
 														},
 														{
@@ -6998,6 +6922,2250 @@
 		{
 			"eventType": "group",
 			"disabled": false,
+			"title": "TELA DE SAVES",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "JOGAR abre pra continuar (saveModo 0). NOVO JOGO abre pra comecar do zero (saveModo 1). DELETE apaga"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 986797671638737
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "salvar jogo",
+							"sid": 990150975348770
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 910860742859298,
+							"parameters": {
+								"variable": "saveSlot",
+								"value": "0"
+							}
+						},
+						{
+							"id": "check-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 728651928319053,
+							"parameters": {
+								"key": "\"venymar-save-1\""
+							}
+						},
+						{
+							"id": "check-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 575252550011292,
+							"parameters": {
+								"key": "\"venymar-save-2\""
+							}
+						},
+						{
+							"id": "check-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 516178660122118,
+							"parameters": {
+								"key": "\"venymar-save-3\""
+							}
+						},
+						{
+							"id": "check-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 828421797715843,
+							"parameters": {
+								"key": "\"venymar-config\""
+							}
+						},
+						{
+							"id": "check-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 138843125946216,
+							"parameters": {
+								"key": "\"venymar-teclas\""
+							}
+						}
+					],
+					"sid": 987394612236928
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 205465121748644,
+							"parameters": {
+								"key": "\"venymar-save-1\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "get-item",
+							"objectClass": "LocalStorage",
+							"sid": 626274884743886,
+							"parameters": {
+								"key": "\"venymar-save-1\""
+							}
+						}
+					],
+					"sid": 588754730155125
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 170077384297819,
+							"parameters": {
+								"key": "\"venymar-save-2\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "get-item",
+							"objectClass": "LocalStorage",
+							"sid": 874642806254708,
+							"parameters": {
+								"key": "\"venymar-save-2\""
+							}
+						}
+					],
+					"sid": 627595378785116
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 554546000227191,
+							"parameters": {
+								"key": "\"venymar-save-3\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "get-item",
+							"objectClass": "LocalStorage",
+							"sid": 217212985759013,
+							"parameters": {
+								"key": "\"venymar-save-3\""
+							}
+						}
+					],
+					"sid": 899803213705239
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 540206154811566,
+							"parameters": {
+								"key": "\"venymar-config\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "get-item",
+							"objectClass": "LocalStorage",
+							"sid": 242124860327492,
+							"parameters": {
+								"key": "\"venymar-config\""
+							}
+						}
+					],
+					"sid": 337794468492841
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-exists",
+							"objectClass": "LocalStorage",
+							"sid": 660724926274465,
+							"parameters": {
+								"key": "\"venymar-teclas\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "get-item",
+							"objectClass": "LocalStorage",
+							"sid": 195875566826055,
+							"parameters": {
+								"key": "\"venymar-teclas\""
+							}
+						}
+					],
+					"sid": 583152484576924
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-get",
+							"objectClass": "LocalStorage",
+							"sid": 806889280386225,
+							"parameters": {
+								"key": "\"venymar-save-1\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 847377947689556,
+							"parameters": {
+								"variable": "save1",
+								"value": "str(LocalStorage.ItemValue)"
+							}
+						}
+					],
+					"sid": 588628808559973
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-get",
+							"objectClass": "LocalStorage",
+							"sid": 240845741811558,
+							"parameters": {
+								"key": "\"venymar-save-2\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 318732386999762,
+							"parameters": {
+								"variable": "save2",
+								"value": "str(LocalStorage.ItemValue)"
+							}
+						}
+					],
+					"sid": 184045410915059
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-get",
+							"objectClass": "LocalStorage",
+							"sid": 457773025938022,
+							"parameters": {
+								"key": "\"venymar-save-3\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 254465558001979,
+							"parameters": {
+								"variable": "save3",
+								"value": "str(LocalStorage.ItemValue)"
+							}
+						}
+					],
+					"sid": 203042887828146
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-get",
+							"objectClass": "LocalStorage",
+							"sid": 260467779038386,
+							"parameters": {
+								"key": "\"venymar-config\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 522247750333373,
+							"parameters": {
+								"variable": "cfgUltimo",
+								"value": "str(LocalStorage.ItemValue)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 471965016425505,
+							"parameters": {
+								"variable": "VolGeral",
+								"value": "int(tokenat(cfgUltimo, 0, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 593237597236743,
+							"parameters": {
+								"variable": "volMusica",
+								"value": "int(tokenat(cfgUltimo, 1, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 867981484511251,
+							"parameters": {
+								"variable": "volSfx",
+								"value": "int(tokenat(cfgUltimo, 2, \"|\"))"
+							}
+						}
+					],
+					"sid": 994027005698285
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-item-get",
+							"objectClass": "LocalStorage",
+							"sid": 775836980113383,
+							"parameters": {
+								"key": "\"venymar-teclas\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 765198768110105,
+							"parameters": {
+								"variable": "cfgTeclas",
+								"value": "str(LocalStorage.ItemValue)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 347862101712301,
+							"parameters": {
+								"variable": "tEsq",
+								"value": "int(tokenat(cfgTeclas, 0, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 372455542398655,
+							"parameters": {
+								"variable": "tDir",
+								"value": "int(tokenat(cfgTeclas, 1, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 291392054132126,
+							"parameters": {
+								"variable": "tBaixo",
+								"value": "int(tokenat(cfgTeclas, 2, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 585240679668487,
+							"parameters": {
+								"variable": "tPulo",
+								"value": "int(tokenat(cfgTeclas, 3, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 796285632920108,
+							"parameters": {
+								"variable": "tAbs",
+								"value": "int(tokenat(cfgTeclas, 4, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 114499193835573,
+							"parameters": {
+								"variable": "tFalar",
+								"value": "int(tokenat(cfgTeclas, 5, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 326187736745745,
+							"parameters": {
+								"variable": "tReset",
+								"value": "int(tokenat(cfgTeclas, 6, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 686531507573132,
+							"parameters": {
+								"variable": "tPulo2",
+								"value": "int(tokenat(cfgTeclas, 7, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 741023204826022,
+							"parameters": {
+								"variable": "tremorLigado",
+								"value": "int(tokenat(cfgTeclas, 8, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 243120979978230,
+							"parameters": {
+								"variable": "cronoLigado",
+								"value": "int(tokenat(cfgTeclas, 9, \"|\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 153025831357803,
+							"parameters": {
+								"variable": "modoLeve",
+								"value": "int(tokenat(cfgTeclas, 10, \"|\"))"
+							}
+						}
+					],
+					"sid": 637145323019704
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 828654042231270,
+							"parameters": {
+								"interval-seconds": "0.5"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 890854887750361,
+							"parameters": {
+								"first-value": "VolGeral & \"|\" & volMusica & \"|\" & volSfx",
+								"comparison": 1,
+								"second-value": "cfgUltimo"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 290368293509054,
+							"parameters": {
+								"variable": "opcaoSelecionada",
+								"comparison": 0,
+								"value": "\"opcoes\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 210280180998702,
+							"parameters": {
+								"variable": "cfgUltimo",
+								"value": "VolGeral & \"|\" & volMusica & \"|\" & volSfx"
+							}
+						},
+						{
+							"id": "set-item",
+							"objectClass": "LocalStorage",
+							"sid": 123563977245162,
+							"parameters": {
+								"key": "\"venymar-config\"",
+								"value": "cfgUltimo"
+							}
+						}
+					],
+					"sid": 941852386824686
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 776653009265820
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "cartaoSave",
+							"sid": 248949506131125,
+							"parameters": {
+								"y": "lerp(Self.Y, (opcaoSelecionada = \"saves\") ? ((Self.num = saveCursor) ? 500 : 530) : 1700, 1 - 0.0005 ^ dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "cartaoSave",
+							"sid": 208266718516017,
+							"parameters": {
+								"animation": "(Self.num = saveCursor) ? \"escolhido\" : \"normal\"",
+								"from": "current-frame"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "cartaoSave",
+							"sid": 696775263850013,
+							"parameters": {
+								"angle": "(Self.num = saveCursor) ? sin(time * 180) * 1.6 : 0"
+							}
+						}
+					],
+					"sid": 902382861720185
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 494185831140924,
+							"parameters": {
+								"object": "textoSave"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoSave",
+							"sid": 296053883568035,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 2,
+								"value": "4"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "textoSave",
+							"sid": 676323664461728,
+							"parameters": {
+								"y": "lerp(Self.Y, (opcaoSelecionada = \"saves\") ? ((Self.num = saveCursor) ? 596 : 626) : 1796, 1 - 0.0005 ^ dt)"
+							}
+						}
+					],
+					"sid": 513639854527761
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoSave",
+							"sid": 581247667401478,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "4"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "textoSave",
+							"sid": 482141245984720,
+							"parameters": {
+								"y": "lerp(Self.Y, (opcaoSelecionada = \"saves\") ? 130 : -200, 1 - 0.0005 ^ dt)"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoSave",
+							"sid": 889510156721150,
+							"parameters": {
+								"text": "(saveConfirma > 0) ? \"APAGAR ESSE JOGO PRA SEMPRE?\" : ((saveModo = 1) ? \"ONDE COMEÇA O JOGO NOVO?\" : \"ESCOLHE TEU JOGO\")"
+							}
+						}
+					],
+					"sid": 945198766822003
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoSave",
+							"sid": 637011561283048,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "5"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "textoSave",
+							"sid": 929443688550381,
+							"parameters": {
+								"y": "lerp(Self.Y, (opcaoSelecionada = \"saves\") ? 872 : 1900, 1 - 0.0005 ^ dt)"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoSave",
+							"sid": 434221178958060,
+							"parameters": {
+								"text": "(saveConfirma > 0) ? \"ENTER: APAGA     ESC: NÃO APAGA\" : \"ENTER: JOGAR     DELETE: APAGAR     ESC: VOLTAR\""
+							}
+						}
+					],
+					"sid": 685821707792751
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 660103221142019,
+							"parameters": {
+								"variable": "opcaoSelecionada",
+								"comparison": 0,
+								"value": "\"saves\""
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 914211998215681,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 851505096729749,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 252486085162554,
+									"parameters": {
+										"first-value": "save1",
+										"comparison": 1,
+										"second-value": "\"\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "load",
+									"objectClass": "Salvo",
+									"sid": 180458315241442,
+									"parameters": {
+										"json": "save1"
+									}
+								}
+							],
+							"sid": 414682932528921,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "cartaoSave",
+											"sid": 808918888348229,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "cartaoSave",
+											"sid": 669984917742944,
+											"parameters": {
+												"frame-number": "min(5, 1 + int(max(0, Salvo.Get(\"fl\") - 1) / 3))"
+											}
+										}
+									],
+									"sid": 158022240698565
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "textoSave",
+											"sid": 395885409174888,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "textoSave",
+											"sid": 561965632732345,
+											"parameters": {
+												"text": "((Salvo.Get(\"fl\") >= 14) ? \"ZERADO!\" : ((Salvo.Get(\"fl\") < 1) ? \"TUTORIAL\" : (\"FASE \" & min(13, Salvo.Get(\"fl\")) & \" DE 13\"))) & newline & int(Salvo.Get(\"te\") / 3600) & \"h \" & zeropad(int(Salvo.Get(\"te\") / 60) % 60, 2) & \"min\" & newline & \"VENYCOINS: \" & Salvo.Get(\"vc\")"
+											}
+										}
+									],
+									"sid": 433077524302378
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 504848922268400
+								}
+							],
+							"actions": [],
+							"sid": 530667006633428,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "cartaoSave",
+											"sid": 529611382885533,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "cartaoSave",
+											"sid": 168678831269343,
+											"parameters": {
+												"frame-number": "0"
+											}
+										}
+									],
+									"sid": 238349446928169
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "textoSave",
+											"sid": 624901505491494,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "textoSave",
+											"sid": 495647434165594,
+											"parameters": {
+												"text": "\"VAZIO\""
+											}
+										}
+									],
+									"sid": 532253840125826
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 568200131521132,
+									"parameters": {
+										"first-value": "save2",
+										"comparison": 1,
+										"second-value": "\"\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "load",
+									"objectClass": "Salvo",
+									"sid": 579083349890266,
+									"parameters": {
+										"json": "save2"
+									}
+								}
+							],
+							"sid": 463479192856464,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "cartaoSave",
+											"sid": 154091573616617,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "cartaoSave",
+											"sid": 826958496538257,
+											"parameters": {
+												"frame-number": "min(5, 1 + int(max(0, Salvo.Get(\"fl\") - 1) / 3))"
+											}
+										}
+									],
+									"sid": 450059994494356
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "textoSave",
+											"sid": 760198829118451,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "textoSave",
+											"sid": 363576020658372,
+											"parameters": {
+												"text": "((Salvo.Get(\"fl\") >= 14) ? \"ZERADO!\" : ((Salvo.Get(\"fl\") < 1) ? \"TUTORIAL\" : (\"FASE \" & min(13, Salvo.Get(\"fl\")) & \" DE 13\"))) & newline & int(Salvo.Get(\"te\") / 3600) & \"h \" & zeropad(int(Salvo.Get(\"te\") / 60) % 60, 2) & \"min\" & newline & \"VENYCOINS: \" & Salvo.Get(\"vc\")"
+											}
+										}
+									],
+									"sid": 596183185122159
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 353667196146934
+								}
+							],
+							"actions": [],
+							"sid": 199507865880862,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "cartaoSave",
+											"sid": 723480624659349,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "cartaoSave",
+											"sid": 867215004444448,
+											"parameters": {
+												"frame-number": "0"
+											}
+										}
+									],
+									"sid": 938747521744825
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "textoSave",
+											"sid": 962261293141712,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "textoSave",
+											"sid": 600822559128743,
+											"parameters": {
+												"text": "\"VAZIO\""
+											}
+										}
+									],
+									"sid": 192286913711068
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 640776963479582,
+									"parameters": {
+										"first-value": "save3",
+										"comparison": 1,
+										"second-value": "\"\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "load",
+									"objectClass": "Salvo",
+									"sid": 490890541682006,
+									"parameters": {
+										"json": "save3"
+									}
+								}
+							],
+							"sid": 509824219196620,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "cartaoSave",
+											"sid": 803748800854541,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "cartaoSave",
+											"sid": 476913001292185,
+											"parameters": {
+												"frame-number": "min(5, 1 + int(max(0, Salvo.Get(\"fl\") - 1) / 3))"
+											}
+										}
+									],
+									"sid": 743511840174746
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "textoSave",
+											"sid": 137829000449890,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "textoSave",
+											"sid": 763568854944697,
+											"parameters": {
+												"text": "((Salvo.Get(\"fl\") >= 14) ? \"ZERADO!\" : ((Salvo.Get(\"fl\") < 1) ? \"TUTORIAL\" : (\"FASE \" & min(13, Salvo.Get(\"fl\")) & \" DE 13\"))) & newline & int(Salvo.Get(\"te\") / 3600) & \"h \" & zeropad(int(Salvo.Get(\"te\") / 60) % 60, 2) & \"min\" & newline & \"VENYCOINS: \" & Salvo.Get(\"vc\")"
+											}
+										}
+									],
+									"sid": 426398649811928
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 268444445964619
+								}
+							],
+							"actions": [],
+							"sid": 979415369989622,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "cartaoSave",
+											"sid": 130702745251123,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "cartaoSave",
+											"sid": 922625544861654,
+											"parameters": {
+												"frame-number": "0"
+											}
+										}
+									],
+									"sid": 247492719360628
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "textoSave",
+											"sid": 767783515799406,
+											"parameters": {
+												"instance-variable": "num",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "textoSave",
+											"sid": 708288550424936,
+											"parameters": {
+												"text": "\"VAZIO\""
+											}
+										}
+									],
+									"sid": 102613658580577
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 500283793365378,
+							"parameters": {
+								"key": 68
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 896065932240990,
+							"parameters": {
+								"key": 39
+							}
+						}
+					],
+					"actions": [],
+					"sid": 919264746228181,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 206762693550739,
+									"parameters": {
+										"variable": "opcaoSelecionada",
+										"comparison": 0,
+										"value": "\"saves\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 874372735832196,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 822516981498339,
+									"parameters": {
+										"variable": "saveCursor",
+										"value": "(saveCursor % 3) + 1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 855400928988874,
+									"parameters": {
+										"variable": "saveConfirma",
+										"value": "0"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 795821223613846,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 803735455315610
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 655247600521951,
+							"parameters": {
+								"key": 65
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 594038435601505,
+							"parameters": {
+								"key": 37
+							}
+						}
+					],
+					"actions": [],
+					"sid": 119052579224284,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 429580255685924,
+									"parameters": {
+										"variable": "opcaoSelecionada",
+										"comparison": 0,
+										"value": "\"saves\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 507455123787655,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 888058537026075,
+									"parameters": {
+										"variable": "saveCursor",
+										"value": "((saveCursor + 1) % 3) + 1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 285998572151800,
+									"parameters": {
+										"variable": "saveConfirma",
+										"value": "0"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 275816751869021,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 886522157671659
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 422846390400258,
+							"parameters": {
+								"variable": "opcaoSelecionada",
+								"comparison": 0,
+								"value": "\"saves\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 508828023087729,
+							"parameters": {
+								"variable": "trocandoDeTela",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 603489399191504,
+							"parameters": {
+								"object": "cartaoSave"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 843435684035252,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 563390664298396,
+									"parameters": {
+										"first-value": "cartaoSave.num",
+										"comparison": 1,
+										"second-value": "saveCursor"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 327551134594534,
+									"parameters": {
+										"variable": "saveCursor",
+										"value": "cartaoSave.num"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 145502046299089,
+									"parameters": {
+										"variable": "saveConfirma",
+										"value": "0"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 191363155997454,
+									"parameters": {
+										"audio-file": "selecionar opcoes som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 6",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 114607746642290
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 869909971727776,
+							"parameters": {
+								"key": 46
+							}
+						}
+					],
+					"actions": [],
+					"sid": 630616588522337,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 693233558542844,
+									"parameters": {
+										"variable": "opcaoSelecionada",
+										"comparison": 0,
+										"value": "\"saves\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 664733473912421,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 895840266838824,
+									"parameters": {
+										"first-value": "tokenat(save1 & \"~\" & save2 & \"~\" & save3, saveCursor - 1, \"~\")",
+										"comparison": 1,
+										"second-value": "\"\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 269218960990217,
+									"parameters": {
+										"variable": "saveConfirma",
+										"value": "2"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 802713665486891,
+									"parameters": {
+										"audio-file": "placa errada som",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 131608974615824
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 631311523812012,
+							"parameters": {
+								"key": 13
+							}
+						}
+					],
+					"actions": [],
+					"sid": 550523075403281,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 251073720778376,
+									"parameters": {
+										"variable": "opcaoSelecionada",
+										"comparison": 0,
+										"value": "\"saves\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 994644320995253,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "usar save",
+									"sid": 563531477136579
+								}
+							],
+							"sid": 470790021566597
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 351128114746904,
+							"parameters": {
+								"key": 32
+							}
+						}
+					],
+					"actions": [],
+					"sid": 290805067720730,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 583871725488079,
+									"parameters": {
+										"variable": "opcaoSelecionada",
+										"comparison": 0,
+										"value": "\"saves\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 853361555102475,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "usar save",
+									"sid": 980990030469967
+								}
+							],
+							"sid": 935785482192562
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 275199416078610,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "cartaoSave"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 656508412229044,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 853107593621589,
+									"parameters": {
+										"variable": "opcaoSelecionada",
+										"comparison": 0,
+										"value": "\"saves\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 424627902988245,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 717565177848690,
+									"parameters": {
+										"variable": "saveCursor",
+										"value": "cartaoSave.num"
+									}
+								},
+								{
+									"callFunction": "usar save",
+									"sid": 199122054349938
+								}
+							],
+							"sid": 862216899080717
+						}
+					]
+				},
+				{
+					"functionName": "usar save",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 138113428115061,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 443826060071258,
+									"parameters": {
+										"variable": "saveConfirma",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 781952938540130,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 324434349074493,
+											"parameters": {
+												"variable": "saveCursor",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 693537231406765,
+											"parameters": {
+												"variable": "save1",
+												"value": "\"\""
+											}
+										},
+										{
+											"id": "remove-item",
+											"objectClass": "LocalStorage",
+											"sid": 563747510140906,
+											"parameters": {
+												"key": "\"venymar-save-1\""
+											}
+										}
+									],
+									"sid": 287439001438428
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 164683256105758,
+											"parameters": {
+												"variable": "saveCursor",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 390692176036257,
+											"parameters": {
+												"variable": "save2",
+												"value": "\"\""
+											}
+										},
+										{
+											"id": "remove-item",
+											"objectClass": "LocalStorage",
+											"sid": 205756000698589,
+											"parameters": {
+												"key": "\"venymar-save-2\""
+											}
+										}
+									],
+									"sid": 788209403087917
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 492276683650631,
+											"parameters": {
+												"variable": "saveCursor",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 191440014963721,
+											"parameters": {
+												"variable": "save3",
+												"value": "\"\""
+											}
+										},
+										{
+											"id": "remove-item",
+											"objectClass": "LocalStorage",
+											"sid": 460724075673464,
+											"parameters": {
+												"key": "\"venymar-save-3\""
+											}
+										}
+									],
+									"sid": 915019314997879
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 855245507716984,
+											"parameters": {
+												"variable": "saveConfirma",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 443045769128105,
+											"parameters": {
+												"variable": "saveConfirma",
+												"value": "0"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 730697204419829,
+											"parameters": {
+												"audio-file": "explosao bomba roxa",
+												"loop": "not-looping",
+												"volume": "audioSfx",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 459553090963267
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 156969987494317,
+											"parameters": {
+												"variable": "saveConfirma",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 814125784106093,
+											"parameters": {
+												"variable": "saveConfirma",
+												"value": "0"
+											}
+										},
+										{
+											"callFunction": "comecar save",
+											"sid": 844922510565687
+										}
+									],
+									"sid": 126555169829318
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 839427419998572
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 491721014815456,
+									"parameters": {
+										"variable": "saveModo",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 309680029538004,
+									"parameters": {
+										"first-value": "tokenat(save1 & \"~\" & save2 & \"~\" & save3, saveCursor - 1, \"~\")",
+										"comparison": 1,
+										"second-value": "\"\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 553204684945432,
+									"parameters": {
+										"variable": "saveConfirma",
+										"value": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 410213768433517,
+									"parameters": {
+										"audio-file": "placa errada som",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 843591063005909
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 934347398500853
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "comecar save",
+									"sid": 738137601590173
+								}
+							],
+							"sid": 418173075691585
+						}
+					]
+				},
+				{
+					"functionName": "comecar save",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 472259355139283,
+							"parameters": {
+								"variable": "trocandoDeTela",
+								"value": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 275984832875450,
+							"parameters": {
+								"audio-file": "escolher opcao do menu som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 11",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "telaPreta",
+							"sid": 956075572027379,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.8",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 489445127993395,
+							"parameters": {
+								"seconds": "0.9"
+							}
+						}
+					],
+					"sid": 942582250285396,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 434061307175726,
+									"parameters": {
+										"first-value": "tokenat(save1 & \"~\" & save2 & \"~\" & save3, saveCursor - 1, \"~\")",
+										"comparison": 1,
+										"second-value": "\"\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 371147416556908,
+									"parameters": {
+										"variable": "saveUltimo",
+										"value": "tokenat(save1 & \"~\" & save2 & \"~\" & save3, saveCursor - 1, \"~\")"
+									}
+								},
+								{
+									"callFunction": "carregar jogo",
+									"sid": 587655274433507
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 729441655874251,
+									"parameters": {
+										"variable": "saveSlot",
+										"value": "saveCursor"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 440532328398090,
+									"parameters": {
+										"variable": "menuPrincipal",
+										"value": "0"
+									}
+								},
+								{
+									"id": "stop-all",
+									"objectClass": "Audio",
+									"sid": 309584261972869
+								}
+							],
+							"sid": 592228353784269,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 209838526346133,
+											"parameters": {
+												"variable": "faseLiberada",
+												"comparison": 2,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "go-to-layout",
+											"objectClass": "System",
+											"sid": 398205685057070,
+											"parameters": {
+												"layout": "tutorial"
+											}
+										}
+									],
+									"sid": 985334184113526
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 575199263242587
+										}
+									],
+									"actions": [
+										{
+											"id": "go-to-layout",
+											"objectClass": "System",
+											"sid": 199634556750515,
+											"parameters": {
+												"layout": "mapa"
+											}
+										}
+									],
+									"sid": 411913202793088
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 533642782967922
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "jogo novo",
+									"sid": 337533180188795
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 936413067495064,
+									"parameters": {
+										"variable": "saveSlot",
+										"value": "saveCursor"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 921268183319044,
+									"parameters": {
+										"variable": "menuPrincipal",
+										"value": "0"
+									}
+								},
+								{
+									"id": "stop-all",
+									"objectClass": "Audio",
+									"sid": 800783942470565
+								},
+								{
+									"id": "go-to-layout",
+									"objectClass": "System",
+									"sid": 258706918262092,
+									"parameters": {
+										"layout": "tutorial"
+									}
+								}
+							],
+							"sid": 135755105252834
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 173788314934841,
+							"parameters": {
+								"key": 27
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 875910298852181,
+							"parameters": {
+								"key": 8
+							}
+						}
+					],
+					"actions": [],
+					"sid": 254956782275426,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 365247163627970,
+									"parameters": {
+										"variable": "opcaoSelecionada",
+										"comparison": 0,
+										"value": "\"saves\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 718770883992377,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 965252544776369,
+									"parameters": {
+										"variable": "saveConfirma",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 694377787480452,
+									"parameters": {
+										"variable": "saveConfirma",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 389278500871607
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 744065364438801
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 351281328330971,
+									"parameters": {
+										"variable": "opcaoSelecionada",
+										"comparison": 0,
+										"value": "\"saves\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 394385061175476,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 408246508684728,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 432285007039696,
+									"parameters": {
+										"variable": "opcaoSelecionada",
+										"value": "\"menu\""
+									}
+								},
+								{
+									"callFunction": "menu principal entrar",
+									"sid": 873236959130835
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 771428073570587,
+									"parameters": {
+										"variable": "opcaoDoMenu",
+										"value": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 303029099252148,
+									"parameters": {
+										"seconds": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 511047024387533,
+									"parameters": {
+										"variable": "trocandoDeTela",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 762490600169853
+						}
+					],
+					"isOrBlock": true
+				}
+			],
+			"sid": 835603896359363
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
 			"title": "funcoes do menu",
 			"description": "",
 			"isActiveOnStart": true,
@@ -7986,50 +10154,6 @@
 							],
 							"sid": 693537873494889,
 							"disabled": true
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-outside-layout",
-									"objectClass": "fase5CapaTexto",
-									"sid": 469283565956520
-								}
-							],
-							"actions": [
-								{
-									"id": "set-visible",
-									"objectClass": "fase5CapaTexto",
-									"sid": 235695070274261,
-									"parameters": {
-										"visibility": "invisible"
-									}
-								}
-							],
-							"sid": 276893935818718,
-							"disabled": true
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "else",
-									"objectClass": "System",
-									"sid": 594776347155196
-								}
-							],
-							"actions": [
-								{
-									"id": "set-visible",
-									"objectClass": "fase5CapaTexto",
-									"sid": 895638228252323,
-									"parameters": {
-										"visibility": "visible"
-									}
-								}
-							],
-							"sid": 744113853134643,
-							"disabled": true
 						}
 					],
 					"sid": 514917098933143
@@ -8398,6 +10522,28 @@
 				}
 			],
 			"sid": 250522778283824
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 373477112797085
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 860953679994322,
+					"parameters": {
+						"variable": "corrida",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 426072586381935
 		}
 	],
 	"sid": 631356029646637

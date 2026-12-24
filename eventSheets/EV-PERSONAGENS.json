@@ -1,0 +1,2780 @@
+{
+	"name": "EV-PERSONAGENS",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "EV-SISTEMAS RG"
+		},
+		{
+			"eventType": "variable",
+			"name": "nerdP",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "0 espera, 1 surge, 2 falando, 3 Abstrato irritado, 4 sendo expulso, 5 foi embora",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 190303455470295
+		},
+		{
+			"eventType": "variable",
+			"name": "nerdT",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 335635176265410
+		},
+		{
+			"eventType": "variable",
+			"name": "nerdN",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "quantas letras ele ja falou",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 927758315237239
+		},
+		{
+			"eventType": "variable",
+			"name": "nerdTiro",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 835254267045734
+		},
+		{
+			"eventType": "variable",
+			"name": "nerdG",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 520457216913790
+		},
+		{
+			"eventType": "variable",
+			"name": "nerdTexto",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 959294937986250
+		},
+		{
+			"eventType": "variable",
+			"name": "nerdJeito",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 816109925990670
+		},
+		{
+			"eventType": "variable",
+			"name": "salaDentro",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 492124400425006
+		},
+		{
+			"eventType": "variable",
+			"name": "salaCX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 417405318560295
+		},
+		{
+			"eventType": "variable",
+			"name": "salaCY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 175091137245713
+		},
+		{
+			"eventType": "variable",
+			"name": "salaIndo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 908434712985653
+		},
+		{
+			"eventType": "variable",
+			"name": "abEspera",
+			"type": "number",
+			"initialValue": "12",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 948749531055193
+		},
+		{
+			"eventType": "variable",
+			"name": "abCristais",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 710387164413003
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "O NERD",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "Abstrato fala uma bobagem, o nerd aparece e corrige sem parar. Tiro no balao faz ele gaguejar e o balao encolher. Os textos ficam aqui e em EV-FALAS"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 675845169695140
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 490943055443143,
+							"parameters": {
+								"variable": "nerdP",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 467216691789980,
+							"parameters": {
+								"variable": "nerdT",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 906630251656725,
+							"parameters": {
+								"variable": "nerdTiro",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 637821562665827,
+							"parameters": {
+								"variable": "nerdG",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 414483336206834,
+							"parameters": {
+								"variable": "nerdJeito",
+								"value": "((LayoutName = \"fase 1-1\") ? 1 : ((LayoutName = \"fase 2-2\") ? 2 : ((LayoutName = \"fase 1-3\") ? 3 : 4)))"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "nerd",
+							"sid": 811250810790356,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "balaoNerd",
+							"sid": 759658747053994,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "textoNerd",
+							"sid": 194941124427039,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "propNerd",
+							"sid": 246216068550100,
+							"parameters": {
+								"opacity": "0"
+							}
+						}
+					],
+					"sid": 771500537956381,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 532142419201721,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 1-1\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 604105934365905,
+									"parameters": {
+										"variable": "nerdTexto",
+										"value": "\"N-na verdade, árvore roxa não existe. Isso é um arbusto lenhoso de grande porte com excesso de antocianina, que é um pigmento. E mil anos é um exagero, porque pra saber a idade tem que contar os anéis do tronco, e tu não contou. Eu contei. São quarenta e sete. Inclusive a palavra árvore vem do latim, e o latim, na verdade, veio de outra língua, que veio de outra, que eu também falo. E tem mais. Como eu dizia, árvore roxa não existe. Isso é um arbusto lenhoso de grande porte com excesso de antocianina, que é um pigmento. E mil anos é um exagero, porque pra saber a idade tem que contar os anéis do tronco, e tu não contou. Eu contei. São quarenta e sete. Inclusive a palavra árvore vem do latim, e o latim, na verdade, veio de outra língua, que veio de outra, que eu também falo.\""
+									}
+								}
+							],
+							"sid": 817699182363741
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 312845677052748,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 2-2\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 752967936625558,
+									"parameters": {
+										"variable": "nerdTexto",
+										"value": "\"N-na verdade, mágica não existe. O que existe é levitação por repulsão magnética, que inclusive nem é voo, porque voo exige sustentação aerodinâmica. Então o nome certo não é carro voador, é carro que não encosta. E o plural seria carros que não encostam. Eu mandei uma carta pra fábrica corrigindo o manual. Mandei onze. Eles mudaram de endereço. Na verdade, coincidência. E tem mais. Como eu dizia, mágica não existe. O que existe é levitação por repulsão magnética, que inclusive nem é voo, porque voo exige sustentação aerodinâmica. Então o nome certo não é carro voador, é carro que não encosta. E o plural seria carros que não encostam. Eu mandei uma carta pra fábrica corrigindo o manual. Mandei onze. Eles mudaram de endereço. Na verdade, coincidência.\""
+									}
+								}
+							],
+							"sid": 307016190813503
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 990874963262209,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 1-3\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 287561184621714,
+									"parameters": {
+										"variable": "nerdTexto",
+										"value": "\"N-na verdade, a água não é azul, ela espalha a luz azul. E o coco não é fruta comum, é uma drupa, que nem a azeitona. Já o morango não é fruta, a banana é uma baga, e o abacaxi são várias frutas grudadas fingindo que são uma. Eu contei isso no luau e a festa acabou mais cedo. Acho que foi pra todo mundo ir pra casa pensar no assunto. E tem mais. Como eu dizia, a água não é azul, ela espalha a luz azul. E o coco não é fruta comum, é uma drupa, que nem a azeitona. Já o morango não é fruta, a banana é uma baga, e o abacaxi são várias frutas grudadas fingindo que são uma. Eu contei isso no luau e a festa acabou mais cedo. Acho que foi pra todo mundo ir pra casa pensar no assunto.\""
+									}
+								}
+							],
+							"sid": 295386373862064
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 853426378623528,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 0,
+										"second-value": "\"fase 1-4\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 331770177266991,
+									"parameters": {
+										"variable": "nerdTexto",
+										"value": "\"N-na verdade, morcego não é passarinho, é mamífero, e ele não é cego, ele enxerga muito bem. Tem espécie que enxerga melhor que tu. Só três bebem sangue, e bebem pouquinho, uma colher de chá. Outra coisa, fantasma não faz buu, isso é onomatopeia. E esqueleto não anda, porque não tem músculo. Aquele ali atrás está errado. Eu avisei pra ele e ele ficou triste. E tem mais. Como eu dizia, morcego não é passarinho, é mamífero, e ele não é cego, ele enxerga muito bem. Tem espécie que enxerga melhor que tu. Só três bebem sangue, e bebem pouquinho, uma colher de chá. Outra coisa, fantasma não faz buu, isso é onomatopeia. E esqueleto não anda, porque não tem músculo. Aquele ali atrás está errado. Eu avisei pra ele e ele ficou triste.\""
+									}
+								}
+							],
+							"sid": 411973289032509
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 429360380007962,
+							"parameters": {
+								"first-value": "nerd.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 110110843938112,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 410493148266940,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 120746282957801,
+							"parameters": {
+								"variable": "nerdT",
+								"value": "nerdT + dt"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 486992035096886,
+							"parameters": {
+								"variable": "nerdG",
+								"value": "max(0, nerdG - dt)"
+							}
+						}
+					],
+					"sid": 303085219312695,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 632603989581853,
+									"parameters": {
+										"variable": "nerdP",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 879356828838436,
+									"parameters": {
+										"first-value": "dialogoTerminou",
+										"comparison": 0,
+										"second-value": "\"nerd-\" & LayoutName"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 571784558331583,
+									"parameters": {
+										"variable": "dialogoTerminou",
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 479249569233995,
+									"parameters": {
+										"variable": "nerdP",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 440466045830677,
+									"parameters": {
+										"variable": "nerdT",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 799939586859400,
+									"parameters": {
+										"variable": "nerdN",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "nerd",
+									"sid": 566833236591157,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "nerd",
+									"sid": 688048243953997,
+									"parameters": {
+										"animation": "\"surge\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 716312896593309,
+									"parameters": {
+										"audio-file": "placa 1 som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 2",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 521134120122539
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 351605648908906,
+									"parameters": {
+										"variable": "nerdP",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 898448007436375,
+									"parameters": {
+										"variable": "nerdT",
+										"comparison": 4,
+										"value": "0.8"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 254823813434011,
+									"parameters": {
+										"variable": "nerdP",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 578892570745342,
+									"parameters": {
+										"variable": "nerdT",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "nerd",
+									"sid": 408489436635973,
+									"parameters": {
+										"animation": "\"falando\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "balaoNerd",
+									"sid": 404119858952670,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "textoNerd",
+									"sid": 449250584361463,
+									"parameters": {
+										"opacity": "100"
+									}
+								}
+							],
+							"sid": 943162580306366
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 825133518537484,
+									"parameters": {
+										"variable": "nerdP",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 760295551107011,
+									"parameters": {
+										"variable": "nerdN",
+										"value": "nerdN + dt * (24 + nerdT * 5)"
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "textoNerd",
+									"sid": 739118239428934,
+									"parameters": {
+										"text": "left(nerdTexto, int(nerdN)) & ((nerdG > 0) ? \"- n-n-n\" : \"\")"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "balaoNerd",
+									"sid": 911650492945904,
+									"parameters": {
+										"frame-number": "clamp(ceil((textoNerd.TextHeight - 34) / 60), 0, 15)"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "balaoNerd",
+									"sid": 993158079211448,
+									"parameters": {
+										"x": "nerd.X + random(-6, 6) * nerdG",
+										"y": "nerd.Y - 190"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "textoNerd",
+									"sid": 265920614775664,
+									"parameters": {
+										"x": "balaoNerd.X",
+										"y": "balaoNerd.Y - 500"
+									}
+								}
+							],
+							"sid": 702445449876814,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 551582322818723,
+											"parameters": {
+												"variable": "nerdG",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "nerd",
+											"sid": 868550886438726,
+											"parameters": {
+												"animation": "\"gagueja\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "nerd",
+											"sid": 218249205766639,
+											"parameters": {
+												"animation": "\"gagueja\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 195582972491196
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 777438232825736,
+											"parameters": {
+												"variable": "nerdG",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "nerd",
+											"sid": 970484775907798,
+											"parameters": {
+												"animation": "\"falando\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "nerd",
+											"sid": 999414504362781,
+											"parameters": {
+												"animation": "\"falando\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 111158530716026
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "balaPlayer",
+											"sid": 935851438111603,
+											"parameters": {
+												"object": "balaoNerd"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 908051626610129,
+											"parameters": {
+												"first-value": "balaPlayer.Y",
+												"comparison": 4,
+												"second-value": "balaoNerd.Y - 100 - textoNerd.TextHeight"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "balaPlayer",
+											"sid": 193961866558733
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 567168013356944,
+											"parameters": {
+												"variable": "nerdN",
+												"value": "max(4, nerdN - 18)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 204099269299656,
+											"parameters": {
+												"variable": "nerdG",
+												"value": "0.45"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 577023054164833,
+											"parameters": {
+												"variable": "nerdTiro",
+												"value": "nerdTiro + 1"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 250195624907095,
+											"parameters": {
+												"audio-file": "hit mini roxos",
+												"loop": "not-looping",
+												"volume": "audioSfx - 6",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 473663771260022
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [],
+									"sid": 988793076501413
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 560591878700185,
+											"parameters": {
+												"first-value": "((nerdN >= len(nerdTexto)) | (textoNerd.TextHeight > 900) | (nerdTiro >= 24) | (nerdT >= 22))",
+												"comparison": 0,
+												"second-value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 188270898049875,
+											"parameters": {
+												"variable": "nerdP",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 169241927145084,
+											"parameters": {
+												"variable": "nerdT",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 257884387313443
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 207639472302129,
+									"parameters": {
+										"variable": "nerdP",
+										"comparison": 0,
+										"value": "3"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 507480203700667,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 168562143611126,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"nerdfora-\" & LayoutName"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 526162038946169,
+									"parameters": {
+										"variable": "nerdP",
+										"value": "4"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 147887451965021,
+									"parameters": {
+										"variable": "nerdT",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "propNerd",
+									"sid": 404559268905850,
+									"parameters": {
+										"animation": "(nerdJeito = 2) ? \"bota\" : ((nerdJeito = 3) ? \"mola\" : \"alcapao\")",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "propNerd",
+									"sid": 383245353827273,
+									"parameters": {
+										"opacity": "(nerdJeito = 1) ? 0 : 100"
+									}
+								}
+							],
+							"sid": 523060482069665
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 853460835818492,
+									"parameters": {
+										"variable": "nerdP",
+										"comparison": 0,
+										"value": "4"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 401840887718902,
+									"parameters": {
+										"variable": "nerdT",
+										"comparison": 2,
+										"value": "1.1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "propNerd",
+									"sid": 546563552368994,
+									"parameters": {
+										"x": "(nerdJeito = 2) ? (nerd.X - 80 - 1500 * max(0, 1 - nerdT / 1.1) ^ 2) : nerd.X",
+										"y": "(nerdJeito = 4) ? (nerd.Y + 4) : (nerd.Y + 6)"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "propNerd",
+									"sid": 649211233021537,
+									"parameters": {
+										"width": "Self.ImageWidth * 2 * ((nerdJeito = 4) ? min(1, nerdT / 0.6) : 1)",
+										"height": "Self.ImageHeight * 2 * ((nerdJeito = 3) ? 0.35 : 1)"
+									}
+								}
+							],
+							"sid": 770278493048045
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 653771528215495,
+									"parameters": {
+										"variable": "nerdP",
+										"comparison": 0,
+										"value": "4"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 249720589422745,
+									"parameters": {
+										"variable": "nerdJeito",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 930704846517634,
+									"parameters": {
+										"variable": "nerdT",
+										"comparison": 2,
+										"value": "1.1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 503922084997808,
+									"parameters": {
+										"variable": "nerdT",
+										"comparison": 4,
+										"value": "0.7"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "mascoteAbstrato",
+									"sid": 336394545909945,
+									"parameters": {
+										"x": "lerp(Self.X, nerd.X - 40, (nerdT - 0.7) / 0.4)",
+										"y": "lerp(Self.Y, nerd.Y - 90, (nerdT - 0.7) / 0.4)"
+									}
+								}
+							],
+							"sid": 567395274272999
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 500239305516856,
+									"parameters": {
+										"variable": "nerdP",
+										"comparison": 0,
+										"value": "4"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 434580540379627,
+									"parameters": {
+										"variable": "nerdT",
+										"comparison": 5,
+										"value": "1.1"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 111817510201030,
+									"parameters": {
+										"first-value": "balaoNerd.Opacity",
+										"comparison": 4,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "nerd",
+									"sid": 344797288278846,
+									"parameters": {
+										"animation": "\"expulso\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "balaoNerd",
+									"sid": 675050581285120,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "textoNerd",
+									"sid": 246667567444177,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 624046469868415,
+									"parameters": {
+										"variable": "camTremor",
+										"value": "16"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 863285166910482,
+									"parameters": {
+										"audio-file": "explosao bomba roxa",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 919485304381940,
+									"parameters": {
+										"variable": "nerdG",
+										"value": "-1"
+									}
+								}
+							],
+							"sid": 197563578814666,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 132791960427468,
+											"parameters": {
+												"variable": "nerdTiro",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-key",
+											"objectClass": "Salvo",
+											"sid": 870221234408937,
+											"parameters": {
+												"key": "\"k5\"",
+												"value": "Salvo.Get(\"k5\") + 1"
+											}
+										}
+									],
+									"sid": 948117938601987
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 553881120902217,
+											"parameters": {
+												"count": "8"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 920930688403003,
+											"parameters": {
+												"object-to-create": "particula",
+												"layer": "\"frente\"",
+												"x": "nerd.X + random(-40, 40)",
+												"y": "nerd.Y - 70 + random(-40, 40)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "particula",
+											"sid": 760608320635347,
+											"parameters": {
+												"animation": "\"caco\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "particula",
+											"sid": 945594462487132,
+											"parameters": {
+												"frame-number": "choose(1, 2, 3)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 724935922774057,
+											"parameters": {
+												"instance-variable": "tempo",
+												"value": "random(0.5, 1.1)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 739716501267653,
+											"parameters": {
+												"instance-variable": "vx",
+												"value": "0 + random(-560, 560)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 489793893800433,
+											"parameters": {
+												"instance-variable": "vy",
+												"value": "random(-820, -120)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 691403210704096,
+											"parameters": {
+												"instance-variable": "giro",
+												"value": "random(-720, 720)"
+											}
+										}
+									],
+									"sid": 793170251053758
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 195095550508227,
+									"parameters": {
+										"variable": "nerdP",
+										"comparison": 0,
+										"value": "4"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 391741655950159,
+									"parameters": {
+										"variable": "nerdT",
+										"comparison": 4,
+										"value": "1.1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 767175766106354,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 830237146853217,
+											"parameters": {
+												"variable": "nerdJeito",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "nerd",
+											"sid": 988474910781916,
+											"parameters": {
+												"x": "Self.X + 1500 * dt",
+												"y": "Self.Y + (-1000 + (nerdT - 1.1) * 1900) * dt"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "nerd",
+											"sid": 308509138706768,
+											"parameters": {
+												"angle": "Self.Angle + 700 * dt"
+											}
+										}
+									],
+									"sid": 630504391790436
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 442023899586995,
+											"parameters": {
+												"variable": "nerdJeito",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "nerd",
+											"sid": 657023831866964,
+											"parameters": {
+												"x": "Self.X + 1050 * dt",
+												"y": "Self.Y - 1300 * dt"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "nerd",
+											"sid": 586925162537970,
+											"parameters": {
+												"angle": "Self.Angle + 1000 * dt"
+											}
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "propNerd",
+											"sid": 577199163181801,
+											"parameters": {
+												"opacity": "max(0, Self.Opacity - 120 * dt)"
+											}
+										}
+									],
+									"sid": 143376684782732
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 294479008140169,
+											"parameters": {
+												"variable": "nerdJeito",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "nerd",
+											"sid": 564308722885867,
+											"parameters": {
+												"x": "Self.X",
+												"y": "Self.Y - 2300 * dt"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "nerd",
+											"sid": 920875331519868,
+											"parameters": {
+												"angle": "Self.Angle + 420 * dt"
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "propNerd",
+											"sid": 237030764309055,
+											"parameters": {
+												"width": "Self.ImageWidth * 2",
+												"height": "Self.ImageHeight * 2 * (1 + sin(nerdT * 1500) * 0.25 * max(0, 2.2 - nerdT))"
+											}
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "propNerd",
+											"sid": 861336348176645,
+											"parameters": {
+												"opacity": "(nerdT > 2.4) ? 0 : 100"
+											}
+										}
+									],
+									"sid": 920949194938683
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 322972363299452,
+											"parameters": {
+												"variable": "nerdJeito",
+												"comparison": 0,
+												"value": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-size",
+											"objectClass": "nerd",
+											"sid": 246799766673797,
+											"parameters": {
+												"width": "max(2, Self.Width - 260 * dt)",
+												"height": "max(2, Self.Height - 260 * dt)"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "nerd",
+											"sid": 658138678033077,
+											"parameters": {
+												"y": "Self.Y + 30 * dt"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "nerd",
+											"sid": 271551034135990,
+											"parameters": {
+												"angle": "Self.Angle + 900 * dt"
+											}
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "propNerd",
+											"sid": 391746126331007,
+											"parameters": {
+												"opacity": "(nerdT > 2.2) ? 0 : 100"
+											}
+										}
+									],
+									"sid": 288090909526830
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 843714371055424,
+									"parameters": {
+										"variable": "nerdP",
+										"comparison": 0,
+										"value": "4"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 132354565124752,
+									"parameters": {
+										"variable": "nerdT",
+										"comparison": 4,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 874602439921737,
+									"parameters": {
+										"variable": "nerdP",
+										"value": "5"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "nerd",
+									"sid": 768782791785662,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "propNerd",
+									"sid": 397576414661175,
+									"parameters": {
+										"opacity": "0"
+									}
+								}
+							],
+							"sid": 202289148595547
+						}
+					]
+				}
+			],
+			"sid": 842074104680136
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "REPORTER ESCONDIDA",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "cada filmagem vale pro telao da luta final"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 838648521859683,
+							"parameters": {
+								"first-value": "reporter.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 636220531436357,
+							"parameters": {
+								"first-value": "dialogoTerminou",
+								"comparison": 0,
+								"second-value": "\"rep-\" & LayoutName"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 246205645584244,
+							"parameters": {
+								"variable": "dialogoTerminou",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "reporter",
+							"sid": 513572143497567,
+							"parameters": {
+								"animation": "\"correr\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 612901472330752,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 646917307599358,
+									"parameters": {
+										"first-value": "Salvo.Get(\"r\" & LayoutName)",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 586222416558302,
+									"parameters": {
+										"key": "\"r\" & LayoutName",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 133035598626350,
+									"parameters": {
+										"variable": "avFila",
+										"value": "avFila & \"FILMAGEM \" & (Salvo.Get(\"rfase 2-1\") + Salvo.Get(\"rfase 1-2\") + Salvo.Get(\"rfase 2-2\") + Salvo.Get(\"rfase 1-3\") + Salvo.Get(\"rfase 2-3\") + Salvo.Get(\"rfase 1-4\") ) & \" DE 6|\""
+									}
+								}
+							],
+							"sid": 717631752078533
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-animation-playing",
+							"objectClass": "reporter",
+							"sid": 848027959421395,
+							"parameters": {
+								"animation": "\"correr\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "reporter",
+							"sid": 495549999304317,
+							"parameters": {
+								"x": "Self.X + 620 * dt"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "reporter",
+							"sid": 697591239012350,
+							"parameters": {
+								"opacity": "max(0, Self.Opacity - 60 * dt)"
+							}
+						}
+					],
+					"sid": 407981491366931
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 881713630355793,
+							"parameters": {
+								"first-value": "reporter.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 683987947495802,
+							"parameters": {
+								"first-value": "dialogoCena",
+								"comparison": 0,
+								"second-value": "\"rep-\" & LayoutName"
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "reporter",
+							"sid": 352403512409383,
+							"parameters": {
+								"animation": "\"falando\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "reporter",
+							"sid": 456889315273815,
+							"parameters": {
+								"animation": "\"falando\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 752603512779548
+				}
+			],
+			"sid": 719968626661768
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "GUARDA ARREPENDIDO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 518063634247547,
+							"parameters": {
+								"first-value": "guardaBom.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 842696389814308,
+							"parameters": {
+								"first-value": "dialogoCena",
+								"comparison": 0,
+								"second-value": "\"gua-\" & LayoutName"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "guardaBom",
+							"sid": 441154538546020,
+							"parameters": {
+								"animation": "((dialogoQuem = \"arrependido\") & (dialogoTempo > 0)) ? \"falando\" : \"parado\"",
+								"from": "current-frame"
+							}
+						},
+						{
+							"id": "set-mirrored",
+							"objectClass": "guardaBom",
+							"sid": 774309068626115,
+							"parameters": {
+								"state": "mirrored"
+							}
+						}
+					],
+					"sid": 912741864156885
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 665351506767501,
+							"parameters": {
+								"first-value": "guardaBom.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 564853082718239,
+							"parameters": {
+								"first-value": "dialogoTerminou",
+								"comparison": 0,
+								"second-value": "\"gua-\" & LayoutName"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 615351026197697,
+							"parameters": {
+								"variable": "dialogoTerminou",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "guardaBom",
+							"sid": 925953327088969,
+							"parameters": {
+								"animation": "\"correr\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-mirrored",
+							"objectClass": "guardaBom",
+							"sid": 354173227469643,
+							"parameters": {
+								"state": "not-mirrored"
+							}
+						}
+					],
+					"sid": 439912220414519,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 431356130767555,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"fase 2-1\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 488149812610329,
+									"parameters": {
+										"object-to-create": "cristalCura",
+										"layer": "\"chao\"",
+										"x": "guardaBom.X",
+										"y": "guardaBom.Y - 70",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 581157261160910
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-animation-playing",
+							"objectClass": "guardaBom",
+							"sid": 975365526460294,
+							"parameters": {
+								"animation": "\"correr\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "guardaBom",
+							"sid": 542087472480258,
+							"parameters": {
+								"x": "Self.X + 560 * dt"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "guardaBom",
+							"sid": 982472782597021,
+							"parameters": {
+								"opacity": "max(0, Self.Opacity - 70 * dt)"
+							}
+						}
+					],
+					"sid": 771499526857074
+				}
+			],
+			"sid": 416515267556201
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "SALAS DO PICARETA",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "a porta so aparece quando chega perto. A sala fica no ceu da fase. E entra e sai"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 553447968788141
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 400622904833326,
+							"parameters": {
+								"variable": "salaDentro",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 752611325104301,
+							"parameters": {
+								"variable": "salaIndo",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 801253479997677
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 716944532049881
+						}
+					],
+					"actions": [
+						{
+							"id": "set-opacity",
+							"objectClass": "portaChefe",
+							"sid": 463720530804340,
+							"parameters": {
+								"opacity": "lerp(Self.Opacity, ((distance(Self.X, Self.Y, player.X, player.Y) < 250) | (Self.tipo = 1)) ? 100 : 0, 1 - 0.02 ^ dt)"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "portaDica",
+							"sid": 659996941404203,
+							"parameters": {
+								"opacity": "(distance(Self.X, Self.Y + 236, player.X, player.Y) < 130) ? 100 : 0"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "portaDica",
+							"sid": 872382103793478,
+							"parameters": {
+								"text": "\"E   SÓ CHEFE\""
+							}
+						}
+					],
+					"sid": 874660758569580
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 750188895685878,
+							"parameters": {
+								"object": "portaChefe"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "portaChefe",
+							"sid": 609362215857708,
+							"parameters": {
+								"animation": "\"aberta\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 278825783043096
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 605855090764514,
+							"parameters": {
+								"object": "portaChefe"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "portaChefe",
+							"sid": 475412578492548,
+							"parameters": {
+								"animation": "\"fechada\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "portaChefe",
+							"sid": 625418829317204,
+							"parameters": {
+								"animation": "\"fechada\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 468824938772566
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-code-pressed",
+							"objectClass": "Keyboard",
+							"sid": 486183119673847,
+							"parameters": {
+								"keycode": "tFalar"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 847867338262528,
+							"parameters": {
+								"variable": "salaIndo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 402780406708268,
+							"parameters": {
+								"variable": "dialogoCena",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 594410627994404,
+							"parameters": {
+								"variable": "arenaAtual",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 117122779106497,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 648187346922543,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 129715530622412,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 908796249423227,
+							"parameters": {
+								"object": "portaChefe"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 107571970331178,
+							"parameters": {
+								"variable": "salaIndo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 930716720758647,
+							"parameters": {
+								"group-name": "\"PLAYER COMANDOS\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "player",
+							"sid": 378140636391398,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "0"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "telaPreta",
+							"sid": 602127571109323,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.25",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 172321027528874,
+							"parameters": {
+								"seconds": "0.3"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "player",
+							"sid": 124312573766246,
+							"parameters": {
+								"x": "portaChefe.dx",
+								"y": "portaChefe.dy"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 956928002090284,
+							"parameters": {
+								"variable": "salaDentro",
+								"value": "1 - portaChefe.tipo"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 892747911323564,
+							"parameters": {
+								"variable": "salaCX",
+								"value": "salaPicareta.X + 900"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 514871472626999,
+							"parameters": {
+								"variable": "salaCY",
+								"value": "salaPicareta.Y + 470"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 245166274156671,
+							"parameters": {
+								"variable": "camForca",
+								"value": "salaDentro"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 973024128375336,
+							"parameters": {
+								"variable": "camFX",
+								"value": "salaCX"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 940829315025620,
+							"parameters": {
+								"variable": "camFY",
+								"value": "salaCY"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 109494707181928,
+							"parameters": {
+								"variable": "camFZ",
+								"value": "0.98"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 875025495947019,
+							"parameters": {
+								"variable": "camX",
+								"value": "(salaDentro = 1) ? salaCX : player.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 681495134201316,
+							"parameters": {
+								"variable": "camY",
+								"value": "(salaDentro = 1) ? salaCY : (player.Y - 235)"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "mascoteAbstrato",
+							"sid": 968256223915379,
+							"parameters": {
+								"x": "player.X - 100",
+								"y": "player.Y - 150"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 766588584992168,
+							"parameters": {
+								"seconds": "0.15"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "telaPreta",
+							"sid": 816354459786806,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.25",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 426348680207487,
+							"parameters": {
+								"group-name": "\"PLAYER COMANDOS\"",
+								"state": "activated"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 721797971716595,
+							"parameters": {
+								"variable": "salaIndo",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 472446342835116
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 561457576505793,
+							"parameters": {
+								"variable": "salaDentro",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 517976528361575,
+							"parameters": {
+								"variable": "camForca",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 762449116634051,
+							"parameters": {
+								"variable": "camFX",
+								"value": "salaCX"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 742589525819193,
+							"parameters": {
+								"variable": "camFY",
+								"value": "salaCY"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 273163546397097,
+							"parameters": {
+								"variable": "camFZ",
+								"value": "0.98"
+							}
+						}
+					],
+					"sid": 664507596182358
+				}
+			],
+			"sid": 855413407061404
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "ABSTRATO COMENTA",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "comentarios soltos: combo, morte boba, cristal. Falas em EV-FALAS com nome ab-"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 223859942014045
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 649456998293785,
+							"parameters": {
+								"variable": "abEspera",
+								"value": "9"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 979502158619980,
+							"parameters": {
+								"variable": "abCristais",
+								"value": "cristalSecreto.Count"
+							}
+						}
+					],
+					"sid": 828195571307319
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 727903792451893,
+							"parameters": {
+								"variable": "rgPronto",
+								"comparison": 5,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 535113742690035,
+							"parameters": {
+								"variable": "dialogoCena",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 533610168206302,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 124191978643312,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 992964989639145,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 315037872431424,
+							"parameters": {
+								"variable": "abEspera",
+								"value": "max(0, abEspera - dt)"
+							}
+						}
+					],
+					"sid": 471426337627412,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 190453033055356,
+									"parameters": {
+										"variable": "abEspera",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 731268469249253,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 5,
+										"value": "25"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 601748088420097,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|abcombao|\")",
+										"comparison": 0,
+										"second-value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 522907465015493,
+									"parameters": {
+										"variable": "rgCenas",
+										"value": "rgCenas & \"abcombao|\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 635326265003864,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"ab-combao\" & choose(1, 2, 3)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 388231435488783,
+									"parameters": {
+										"variable": "abEspera",
+										"value": "20"
+									}
+								}
+							],
+							"sid": 534379854982998
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 153172663638325,
+									"parameters": {
+										"variable": "abEspera",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 454518086578597,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 5,
+										"value": "10"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 857980115660553,
+									"parameters": {
+										"variable": "combo",
+										"comparison": 2,
+										"value": "25"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 765181082590518,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|abcombo|\")",
+										"comparison": 0,
+										"second-value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 829773352252275,
+									"parameters": {
+										"variable": "rgCenas",
+										"value": "rgCenas & \"abcombo|\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 401132261576639,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"ab-combo\" & choose(1, 2, 3)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 524286176141243,
+									"parameters": {
+										"variable": "abEspera",
+										"value": "20"
+									}
+								}
+							],
+							"sid": 666402887400260
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 653987877322491,
+									"parameters": {
+										"variable": "stMortes",
+										"comparison": 0,
+										"value": "3"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 438429048804513,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|abmorte3|\")",
+										"comparison": 0,
+										"second-value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 488492932079840,
+									"parameters": {
+										"variable": "rgCenas",
+										"value": "rgCenas & \"abmorte3|\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 560923516594980,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"ab-morte\" & choose(1, 2)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 326768828460287,
+									"parameters": {
+										"variable": "abEspera",
+										"value": "20"
+									}
+								}
+							],
+							"sid": 474611758522731
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 929326555936744,
+									"parameters": {
+										"variable": "stMortes",
+										"comparison": 0,
+										"value": "6"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 225678297572545,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|abmorte6|\")",
+										"comparison": 0,
+										"second-value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 879153833062903,
+									"parameters": {
+										"variable": "rgCenas",
+										"value": "rgCenas & \"abmorte6|\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 897700023872674,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"ab-morte\" & choose(3, 4)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 502501651230135,
+									"parameters": {
+										"variable": "abEspera",
+										"value": "20"
+									}
+								}
+							],
+							"sid": 459494968395238
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 394491345051238,
+									"parameters": {
+										"variable": "stMortes",
+										"comparison": 0,
+										"value": "10"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 418532430012872,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|abmorte10|\")",
+										"comparison": 0,
+										"second-value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 189271111136903,
+									"parameters": {
+										"variable": "rgCenas",
+										"value": "rgCenas & \"abmorte10|\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 628320700093907,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"ab-morte5\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 511032651089481,
+									"parameters": {
+										"variable": "abEspera",
+										"value": "20"
+									}
+								}
+							],
+							"sid": 598640941607109
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 334739179714400,
+									"parameters": {
+										"first-value": "cristalSecreto.Count",
+										"comparison": 2,
+										"second-value": "abCristais"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 583872896258877,
+									"parameters": {
+										"variable": "abCristais",
+										"value": "cristalSecreto.Count"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 529773214278997,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"ab-cristal\" & choose(1, 2, 3)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 855690304230943,
+									"parameters": {
+										"variable": "abEspera",
+										"value": "20"
+									}
+								}
+							],
+							"sid": 878950238055227
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 372313520466960,
+							"parameters": {
+								"first-value": "cristalSecreto.Count",
+								"comparison": 4,
+								"second-value": "abCristais"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 194093956732342,
+							"parameters": {
+								"variable": "abCristais",
+								"value": "cristalSecreto.Count"
+							}
+						}
+					],
+					"sid": 115314697630941
+				}
+			],
+			"sid": 134928808511021
+		}
+	],
+	"sid": 711343951655786
+}

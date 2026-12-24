@@ -2,6 +2,20 @@
 	"name": "EV-TODAS AS FASES",
 	"events": [
 		{
+			"eventType": "include",
+			"includeSheet": "EV-SISTEMAS"
+		},
+		{
+			"eventType": "variable",
+			"name": "bossDano",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 645553691597263
+		},
+		{
 			"eventType": "variable",
 			"name": "iniciarFase",
 			"type": "number",
@@ -82,16 +96,6 @@
 			"sid": 609521805411011
 		},
 		{
-			"eventType": "variable",
-			"name": "finalFase5",
-			"type": "number",
-			"initialValue": "0",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 500504047331699
-		},
-		{
 			"eventType": "include",
 			"includeSheet": "EV-BOSSES"
 		},
@@ -152,15 +156,6 @@
 					"parameters": {
 						"key": "\"fase 4\"",
 						"value": "125"
-					}
-				},
-				{
-					"id": "add-key",
-					"objectClass": "Dictionary",
-					"sid": 542706780494158,
-					"parameters": {
-						"key": "\"fase 5\"",
-						"value": "100"
 					}
 				}
 			],
@@ -353,15 +348,6 @@
 									"sid": 797991004070240,
 									"parameters": {
 										"variable": "vitoria",
-										"value": "0"
-									}
-								},
-								{
-									"id": "set-eventvar-value",
-									"objectClass": "System",
-									"sid": 534280388737018,
-									"parameters": {
-										"variable": "finalFase5",
 										"value": "0"
 									}
 								},
@@ -689,31 +675,6 @@
 										"end-value": "480",
 										"time": "2",
 										"ease": "easeinoutexpo",
-										"destroy-on-complete": "no",
-										"loop": "no",
-										"ping-pong": "no",
-										"repeat-count": "1"
-									}
-								},
-								{
-									"id": "set-x",
-									"objectClass": "abstratoBoss",
-									"sid": 650703941895761,
-									"parameters": {
-										"x": "LayoutWidth/2"
-									}
-								},
-								{
-									"id": "tween-one-property",
-									"objectClass": "abstratoBoss",
-									"sid": 209319188833051,
-									"behaviorType": "Tween",
-									"parameters": {
-										"tags": "\"boss entrada\"",
-										"property": "offsetY",
-										"end-value": "240",
-										"time": "tempoPraComecar * 1.8",
-										"ease": "easeoutexpo",
 										"destroy-on-complete": "no",
 										"loop": "no",
 										"ping-pong": "no",
@@ -1607,6 +1568,15 @@
 											"parameters": {
 												"text": "\"SUA BATALHA DUROU \" & zeropad(tempoMin, 2) & \":\" & zeropad(tempoSeg, 2)"
 											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 181675447812641,
+											"parameters": {
+												"variable": "corridaVenceu",
+												"value": "1"
+											}
 										}
 									],
 									"sid": 124789419150981,
@@ -1651,6 +1621,61 @@
 												}
 											],
 											"sid": 389984702215422
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 806724078961219,
+													"parameters": {
+														"first-value": "bossDano",
+														"comparison": 0,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 314631006069591,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 241575034438968,
+															"parameters": {
+																"first-value": "Salvo.Get(\"q16\")",
+																"comparison": 0,
+																"second-value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "add-key",
+															"objectClass": "Salvo",
+															"sid": 532404774132383,
+															"parameters": {
+																"key": "\"q16\"",
+																"value": "1"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 630667625674717,
+															"parameters": {
+																"variable": "avFila",
+																"value": "avFila & \"CONQUISTA: LUVA DE PELICA|\""
+															}
+														}
+													],
+													"sid": 392639490624620
+												}
+											]
 										}
 									]
 								}
@@ -2909,119 +2934,6 @@
 								}
 							],
 							"sid": 402431217095648
-						},
-						{
-							"eventType": "group",
-							"disabled": false,
-							"title": "FALAS ABSTRATO",
-							"description": "",
-							"isActiveOnStart": true,
-							"children": [
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "on-start-of-layout",
-											"objectClass": "System",
-											"sid": 124794842269060
-										}
-									],
-									"actions": [
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 319006060495390,
-											"parameters": {
-												"key": "\"fase 5-1\"",
-												"value": "\"''VOCÊ NÃO ESTÁ ACORDADO, VENYMAR.''\""
-											}
-										},
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 996056485402520,
-											"parameters": {
-												"key": "\"fase 5-2\"",
-												"value": "\"''FORMA. COR. DOR. É TUDO A MESMA COISA.''\""
-											}
-										},
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 815770761893362,
-											"parameters": {
-												"key": "\"fase 5-3\"",
-												"value": "\"''EU SOU O QUE SOBROU QUANDO VOCÊ FECHOU OS OLHOS.''\""
-											}
-										},
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 892937356074180,
-											"parameters": {
-												"key": "\"fase 5-4\"",
-												"value": "\"''O MESTRE NÃO ME CRIOU. ELE ME ENCONTROU.''\""
-											}
-										},
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 609579343438124,
-											"parameters": {
-												"key": "\"fase 5-5\"",
-												"value": "\"''OLHE PRO CENTRO. ELE JÁ ESTÁ OLHANDO PRA VOCÊ.''\""
-											}
-										},
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 656204526577044,
-											"parameters": {
-												"key": "\"fase 5-6\"",
-												"value": "\"''ESSA NÃO FOI A PRIMEIRA VEZ QUE VOCÊ PERDEU AQUI.''\""
-											}
-										},
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 159859730200366,
-											"parameters": {
-												"key": "\"fase 5-7\"",
-												"value": "\"''SEU ROSTO GIRA. VOCÊ RECONHECE?''\""
-											}
-										},
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 705731216048206,
-											"parameters": {
-												"key": "\"fase 5-8\"",
-												"value": "\"''TRÊS LADOS. NENHUMA SAÍDA.''\""
-											}
-										},
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 839408575364565,
-											"parameters": {
-												"key": "\"fase 5-9\"",
-												"value": "\"''ATÉ O SEU TOPETE É FEITO DE LINHAS.''\""
-											}
-										},
-										{
-											"id": "add-key",
-											"objectClass": "Dictionary",
-											"sid": 670085701249290,
-											"parameters": {
-												"key": "\"fase 5-10\"",
-												"value": "\"''DE NOVO. DE NOVO. DE NOVO.''\""
-											}
-										}
-									],
-									"sid": 405749635146284
-								}
-							],
-							"sid": 656337401383394
 						}
 					],
 					"sid": 985271105879546
@@ -4001,7 +3913,7 @@
 									"objectClass": "System",
 									"sid": 445332669538758,
 									"parameters": {
-										"first-value": "((vitoria = 0) & (LayoutName <> \"fase 5\")) | (finalFase5 = 1)",
+										"first-value": "vitoria = 0",
 										"comparison": 1,
 										"second-value": "0"
 									}
@@ -4043,6 +3955,116 @@
 					]
 				}
 			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "DANO NO CHEFE",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 472199181460891
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 644099016946660,
+							"parameters": {
+								"variable": "bossDano",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "player",
+							"sid": 998979263853685,
+							"parameters": {
+								"instance-variable": "dano",
+								"value": "Self.dano * ((Salvo.Get(\"f9\") = 2) ? 1.2 : 1)"
+							}
+						}
+					],
+					"sid": 878268128336756
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 706472086989384,
+							"parameters": {
+								"instance-variable": "levandoDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 119110788136835
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 337566569373043,
+							"parameters": {
+								"variable": "bossDano",
+								"value": "bossDano + 1"
+							}
+						}
+					],
+					"sid": 425059818423844
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 927945132158721,
+							"parameters": {
+								"first-value": "Salvo.Get(\"f10\")",
+								"comparison": 0,
+								"second-value": "2"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 169264254272860,
+							"parameters": {
+								"variable": "especialRecarga",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 968832952137444,
+							"parameters": {
+								"variable": "especialRecarga",
+								"value": "max(0, especialRecarga - dt * 0.4)"
+							}
+						}
+					],
+					"sid": 300426444885160
+				}
+			],
+			"sid": 399964052020359
 		}
 	],
 	"sid": 844318138402415

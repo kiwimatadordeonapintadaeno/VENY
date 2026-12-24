@@ -208,6 +208,46 @@
 			"sid": 125592318177574
 		},
 		{
+			"eventType": "variable",
+			"name": "lacoFase",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "0 nada, 1 voando, 2 preso no player",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 130711431596319
+		},
+		{
+			"eventType": "variable",
+			"name": "lacoT",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 266884440998862
+		},
+		{
+			"eventType": "variable",
+			"name": "lacoPulos",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 882612154079106
+		},
+		{
+			"eventType": "variable",
+			"name": "lacoDono",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 223419897769523
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "CHEGADA E MUSICA",
@@ -6116,11 +6156,11 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "key-is-down",
+							"id": "key-code-is-down",
 							"objectClass": "Keyboard",
 							"sid": 892835409640803,
 							"parameters": {
-								"key": 83
+								"keycode": "tBaixo"
 							}
 						},
 						{
@@ -8930,41 +8970,34 @@
 					],
 					"actions": [
 						{
-							"id": "set-opacity",
-							"objectClass": "barraTempo",
-							"sid": 436165950974936,
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 707564119596000,
 							"parameters": {
-								"opacity": "100"
+								"variable": "miniOn",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 492821901732890,
+							"parameters": {
+								"variable": "miniNome",
+								"value": "\"ZÉ CAOLHO\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 650280646945876,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "clamp(zeCaolho.vidaMiniBosses / (6500 * ((dificuldade = 0) ? 0.7 : ((dificuldade = 2) ? 1.35 : 1))), 0, 1)"
 							}
 						}
 					],
-					"sid": 366592576425019,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-animation-playing",
-									"objectClass": "barraTempo",
-									"sid": 688308679501482,
-									"parameters": {
-										"animation": "\"cheia\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-width",
-									"objectClass": "barraTempo",
-									"sid": 169678865129666,
-									"parameters": {
-										"width": "max(1, 404 * clamp(zeCaolho.vidaMiniBosses / 6500, 0, 1))"
-									}
-								}
-							],
-							"sid": 707438831705645
-						}
-					]
+					"sid": 366592576425019
 				},
 				{
 					"eventType": "block",
@@ -8977,11 +9010,21 @@
 					],
 					"actions": [
 						{
-							"id": "set-opacity",
-							"objectClass": "barraTempo",
-							"sid": 188975886824803,
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 502647692694918,
 							"parameters": {
-								"opacity": "0"
+								"variable": "miniOn",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 743214572994426,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "0"
 							}
 						}
 					],
@@ -9369,11 +9412,20 @@
 							"sid": 129822296190035
 						},
 						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 357012385777281,
+							"parameters": {
+								"variable": "notaFase",
+								"value": "LayoutName"
+							}
+						},
+						{
 							"id": "go-to-layout-by-name",
 							"objectClass": "System",
 							"sid": 774541750511090,
 							"parameters": {
-								"layout": "\"mapa\""
+								"layout": "\"nota\""
 							}
 						}
 					],
@@ -9880,6 +9932,2184 @@
 				}
 			],
 			"sid": 527411829805100
+		},
+		{
+			"eventType": "comment",
+			"text": "INIMIGOS QUE SO EXISTEM NESTA ILHA"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "LACADOR (so na ilha 2)",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "roda o laco, joga e puxa. Pular 2 vezes solta. lacoFase: 0 nada, 1 voando, 2 preso no player"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lacador",
+							"sid": 453178530523335,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "lacador",
+							"sid": 480909266800006,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 750586449898452
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 691641260492136
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lacador",
+							"sid": 865488779493401,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 999758168582979
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lacador",
+							"sid": 512258949877778,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "lacador.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lacador",
+							"sid": 657484019996648,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.08"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 589538054558052,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 347266327809081
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 920501074251285
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lacador",
+							"sid": 428006975047031,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						}
+					],
+					"sid": 254783761827239
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lacador",
+							"sid": 514356382149752,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lacador",
+							"sid": 978622768856323,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "lacador",
+							"sid": 457301023149983,
+							"parameters": {
+								"animation": "\"branco\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 379754291178679,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 138108561965280,
+									"parameters": {
+										"instance-variable": "rgFlash",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "lacador",
+									"sid": 412727409195396,
+									"parameters": {
+										"animation": "\"parado\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 907841602230387
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "lacador",
+							"sid": 240460569415257
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lacador",
+							"sid": 645020220977542,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 105220731070242,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 365539960635510,
+							"parameters": {
+								"object-to-create": "corpoInimigo",
+								"layer": "\"frente\"",
+								"x": "lacador.X",
+								"y": "lacador.Y - 74",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "corpoInimigo",
+							"sid": 939777180808725,
+							"parameters": {
+								"animation": "\"lacador\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "corpoInimigo",
+							"sid": 588336940726250,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 532835591974630,
+							"parameters": {
+								"instance-variable": "vx",
+								"value": "((lacador.X < player.X) ? -1 : 1) * random(420, 640)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 364068812972666,
+							"parameters": {
+								"instance-variable": "vy",
+								"value": "random(-1150, -900)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 655850554950598,
+							"parameters": {
+								"instance-variable": "giro",
+								"value": "sign(Self.vx) * random(380, 700)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 116248373610827,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 908310132982941,
+							"parameters": {
+								"instance-variable": "soltou",
+								"value": "0"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 456647487181256,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 604815346352839,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 186116177191263,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 285616871542738,
+							"parameters": {
+								"variable": "comboMax",
+								"value": "max(comboMax, combo)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 616420801777385,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "max(camTremor, 9)"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 840089000483231,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 807603702795166,
+							"parameters": [
+								"0.06",
+								"0.05"
+							]
+						}
+					],
+					"sid": 192609841196243
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 453837812656593,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 321761668487086,
+							"parameters": {
+								"object": "lacador"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 751100201994601,
+							"parameters": {
+								"object": "lacador"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lacador",
+							"sid": 678181066591455,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lacador",
+							"sid": 444082193141161,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lacador",
+							"sid": 178078012941787,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "lacador",
+							"sid": 797689631514347,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 327120507867473,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "lacador",
+							"sid": 264697789118240,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 882599472269786
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 658733642435802
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 300683961019901,
+							"parameters": {
+								"variable": "lacoFase",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 594409030962038,
+							"parameters": {
+								"variable": "lacoT",
+								"value": "0"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "lacoCorda",
+							"sid": 174680598307417
+						},
+						{
+							"id": "set-position",
+							"objectClass": "cordaLaco",
+							"sid": 783195689048053,
+							"parameters": {
+								"x": "-3000",
+								"y": "-900"
+							}
+						}
+					],
+					"sid": 722173450356752
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-code-pressed",
+							"objectClass": "Keyboard",
+							"sid": 600950942926068,
+							"parameters": {
+								"keycode": "tPulo"
+							}
+						},
+						{
+							"id": "on-key-code-pressed",
+							"objectClass": "Keyboard",
+							"sid": 917719711200671,
+							"parameters": {
+								"keycode": "tPulo2"
+							}
+						},
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 680578278091438,
+							"parameters": {
+								"key": 38
+							}
+						}
+					],
+					"actions": [],
+					"sid": 527072443002349,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 487273156845248,
+									"parameters": {
+										"variable": "lacoFase",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 799529023398917,
+									"parameters": {
+										"variable": "lacoPulos",
+										"value": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 481001113773142,
+									"parameters": {
+										"audio-file": "whoosh amarelo",
+										"loop": "not-looping",
+										"volume": "audioSfx - 4",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 751469512121660
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 567442080328107,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 807570210686699,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 451383776986663,
+							"parameters": {
+								"variable": "lacoFase",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 563100355179671,
+							"parameters": {
+								"variable": "lacoT",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 157751149733206,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 943267625137851,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 817439707729668,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 732298434558484,
+							"parameters": {
+								"object": "lacador"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lacador",
+							"sid": 710608618224553,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lacador",
+							"sid": 806155664284933,
+							"parameters": {
+								"instance-variable": "rgTempo",
+								"value": "Self.rgTempo + dt"
+							}
+						}
+					],
+					"sid": 651456432095062,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 391378027784930,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "lacador",
+									"sid": 440658103152883,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 626035898525004
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 373504735830663,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "lacador",
+									"sid": 126345998179549,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 813642260468536
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 640529145281410,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 395771599708902,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lacador",
+											"sid": 135348777245805,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 2,
+												"value": "1.5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 773832098114251,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										}
+									],
+									"sid": 916189674476106
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 240627080644472,
+											"parameters": {
+												"first-value": "abs(player.X - lacador.X)",
+												"comparison": 4,
+												"second-value": "430"
+											}
+										},
+										{
+											"id": "is-overlapping-at-offset",
+											"objectClass": "lacador",
+											"sid": 699920511159081,
+											"parameters": {
+												"object": "chao",
+												"offset-x": "lacador.rgLado * 60",
+												"offset-y": "14"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 955045562756207,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "lacador",
+													"sid": 281058469342172,
+													"parameters": {
+														"animation": "\"andar\""
+													},
+													"isInverted": true
+												},
+												{
+													"id": "is-animation-playing",
+													"objectClass": "lacador",
+													"sid": 410697844150450,
+													"parameters": {
+														"animation": "\"branco\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "lacador",
+													"sid": 791456605948428,
+													"parameters": {
+														"animation": "\"andar\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 686986652339748
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "lacador",
+													"sid": 150517716405105,
+													"parameters": {
+														"instance-variable": "rgLado",
+														"comparison": 0,
+														"value": "-1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "simulate-control",
+													"objectClass": "lacador",
+													"sid": 585473548692032,
+													"behaviorType": "Platform",
+													"parameters": {
+														"control": "left"
+													}
+												}
+											],
+											"sid": 959166737556271
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "lacador",
+													"sid": 162704347949460,
+													"parameters": {
+														"instance-variable": "rgLado",
+														"comparison": 0,
+														"value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "simulate-control",
+													"objectClass": "lacador",
+													"sid": 983067812614519,
+													"behaviorType": "Platform",
+													"parameters": {
+														"control": "right"
+													}
+												}
+											],
+											"sid": 528303824856523
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 351370213824399
+										}
+									],
+									"actions": [],
+									"sid": 584172135468101,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "lacador",
+													"sid": 134960045415179,
+													"parameters": {
+														"animation": "\"parado\""
+													},
+													"isInverted": true
+												},
+												{
+													"id": "is-animation-playing",
+													"objectClass": "lacador",
+													"sid": 512334710827400,
+													"parameters": {
+														"animation": "\"branco\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "lacador",
+													"sid": 614049856506030,
+													"parameters": {
+														"animation": "\"parado\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 507571288036999
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lacador",
+											"sid": 272069828606149,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "1.5"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 868313974609641,
+											"parameters": {
+												"first-value": "abs(player.X - lacador.X)",
+												"comparison": 2,
+												"second-value": "720"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 691103426607456,
+											"parameters": {
+												"first-value": "abs(player.Y - lacador.Y)",
+												"comparison": 2,
+												"second-value": "280"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 705027375566453,
+											"parameters": {
+												"variable": "lacoFase",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lacador",
+											"sid": 478114377587900,
+											"parameters": {
+												"instance-variable": "podeLevarDano",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 520217575908816,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 827395110314176,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 119050629269334,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 201615793387325,
+											"parameters": {
+												"audio-file": "whoosh amarelo",
+												"loop": "not-looping",
+												"volume": "audioSfx - 6",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 356104793252560
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 465800592448873,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 856036809204349,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lacador",
+											"sid": 699419618291772,
+											"parameters": {
+												"animation": "\"girar\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lacador",
+											"sid": 151849748129835,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "lacador",
+											"sid": 102184996458271,
+											"parameters": {
+												"animation": "\"girar\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 135790400143163
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lacador",
+											"sid": 478853742940301,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.9"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 346240690105322,
+											"parameters": {
+												"variable": "lacoFase",
+												"comparison": 1,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 851752909693050,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "4"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 545420388542832,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 752012794560011
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lacador",
+											"sid": 925408706990621,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.9"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 256110633543791,
+											"parameters": {
+												"variable": "lacoFase",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 494347994525248,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "2"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 833297335525568,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 987109878858624,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 295313322066570,
+											"parameters": {
+												"variable": "lacoFase",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 700857989991541,
+											"parameters": {
+												"variable": "lacoT",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 492162126781369,
+											"parameters": {
+												"variable": "lacoPulos",
+												"value": "0"
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 287623947210765,
+											"parameters": {
+												"object-to-create": "lacoCorda",
+												"layer": "\"inimigos\"",
+												"x": "lacador.X + lacador.rgLado * 60",
+												"y": "lacador.Y - 84",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "lacoCorda",
+											"sid": 645262060320660,
+											"parameters": {
+												"animation": "\"voando\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacoCorda",
+											"sid": 813814718262105,
+											"parameters": {
+												"instance-variable": "vx",
+												"value": "lacador.rgLado * 980"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacoCorda",
+											"sid": 507333150613007,
+											"parameters": {
+												"instance-variable": "vy",
+												"value": "clamp((player.Y - lacador.Y + 14) / max(120, abs(player.X - lacador.X)) * 980, -420, 420)"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 330060789310056,
+											"parameters": {
+												"audio-file": "whoosh amarelo",
+												"loop": "not-looping",
+												"volume": "audioSfx + 2",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 403333162079654
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 508919403298087,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 223123915442753,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lacador",
+											"sid": 878760463107929,
+											"parameters": {
+												"animation": "\"jogar\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lacador",
+											"sid": 641907763889113,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "lacador",
+											"sid": 268213387415443,
+											"parameters": {
+												"animation": "\"jogar\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 287745767261880
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 623724097126716,
+											"parameters": {
+												"variable": "lacoFase",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 582699751085084,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 928504641680343,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 862720618655484
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 453332499768688,
+											"parameters": {
+												"variable": "lacoFase",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 171914466166013,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "4"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 625358796978851,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 187422469817461
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 781532421960441,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 902568746129044,
+									"parameters": {
+										"variable": "lacoDono",
+										"value": "lacoT + 0.2"
+									}
+								}
+							],
+							"sid": 779772749648124,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lacador",
+											"sid": 423106585671183,
+											"parameters": {
+												"animation": "\"puxar\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lacador",
+											"sid": 746880470001661,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "lacador",
+											"sid": 436186440220076,
+											"parameters": {
+												"animation": "\"puxar\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 184499265741699
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 103930726394459
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 711555130570570,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										}
+									],
+									"sid": 410248085699047
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 560686316754713,
+											"parameters": {
+												"variable": "lacoFase",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-vector-x",
+											"objectClass": "player",
+											"sid": 862137114434095,
+											"behaviorType": "Platform",
+											"parameters": {
+												"vector-x": "clamp(Self.Platform.VectorX, -240, 240)"
+											}
+										}
+									],
+									"sid": 655506000397018,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "player",
+													"sid": 625848112642040,
+													"parameters": {
+														"object": "chao",
+														"offset-x": "sign(lacador.X - player.X) * 30",
+														"offset-y": "-20"
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-x",
+													"objectClass": "player",
+													"sid": 305873410602614,
+													"parameters": {
+														"x": "Self.X + sign(lacador.X - Self.X) * 330 * dt"
+													}
+												}
+											],
+											"sid": 926551428046657
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 776203471186278,
+													"parameters": {
+														"first-value": "abs(player.X - lacador.X)",
+														"comparison": 2,
+														"second-value": "92"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 615895262325873,
+													"parameters": {
+														"variable": "rgQuem",
+														"value": "\"LAÇO\""
+													}
+												},
+												{
+													"callFunction": "player levar dano",
+													"sid": 728798078083208
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 266458434291964,
+													"parameters": {
+														"variable": "lacoFase",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 217359383589765,
+													"parameters": {
+														"variable": "lacoT",
+														"value": "0"
+													}
+												}
+											],
+											"sid": 151704874421099
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 770396017670429,
+											"parameters": {
+												"variable": "lacoFase",
+												"comparison": 1,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 713972587401625,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "4"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 736430118125627,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 414875281831381
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 998501188623640,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "4"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 417574004161391,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lacador",
+											"sid": 463165140058564,
+											"parameters": {
+												"animation": "\"parado\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lacador",
+											"sid": 496790766195347,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "lacador",
+											"sid": 353926913302535,
+											"parameters": {
+												"animation": "\"parado\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 920242401274596
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lacador",
+											"sid": 864317926921521,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "1.1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 324422800729979,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lacador",
+											"sid": 588611838901112,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 980104742580995
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 168450968609074,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 5,
+										"value": "2"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacador",
+									"sid": 882057376139228,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 3,
+										"value": "3"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 368739909553591,
+									"parameters": {
+										"variable": "lacoFase",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "cordaLaco",
+									"sid": 126345685188536,
+									"parameters": {
+										"x": "lacador.X + lacador.rgLado * 46",
+										"y": "lacador.Y - 80"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "cordaLaco",
+									"sid": 664300182831169,
+									"parameters": {
+										"width": "max(4, distance(lacador.X + lacador.rgLado * 46, lacador.Y - 80, lacoCorda.X - lacador.rgLado * 34, lacoCorda.Y))"
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "cordaLaco",
+									"sid": 738100858329237,
+									"parameters": {
+										"angle": "angle(lacador.X + lacador.rgLado * 46, lacador.Y - 80, lacoCorda.X - lacador.rgLado * 34, lacoCorda.Y)"
+									}
+								}
+							],
+							"sid": 875495978798989
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 984417424040710,
+							"parameters": {
+								"variable": "lacoFase",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 660182353346328,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 624122518320740,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 178174603006728,
+							"parameters": {
+								"variable": "lacoT",
+								"value": "lacoT + dt"
+							}
+						}
+					],
+					"sid": 618267532889524
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 775666295342699,
+							"parameters": {
+								"variable": "lacoFase",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 917083443103101,
+							"parameters": {
+								"object": "lacoCorda"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "lacoCorda",
+							"sid": 718132397711232,
+							"parameters": {
+								"x": "Self.X + Self.vx * dt",
+								"y": "Self.Y + Self.vy * dt"
+							}
+						},
+						{
+							"id": "set-mirrored",
+							"objectClass": "lacoCorda",
+							"sid": 448499754509496,
+							"parameters": {
+								"state": "not-mirrored"
+							}
+						}
+					],
+					"sid": 566054848092343,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lacoCorda",
+									"sid": 339994915547386,
+									"parameters": {
+										"instance-variable": "vx",
+										"comparison": 2,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "lacoCorda",
+									"sid": 893777360153124,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 638924276991721
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 386750196429274,
+									"parameters": {
+										"object": "lacoCorda"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 458291096138393,
+									"parameters": {
+										"instance-variable": "rasteira",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 419512401682244,
+									"parameters": {
+										"variable": "lacoFase",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 232214676545651,
+									"parameters": {
+										"variable": "lacoT",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 488547916798133,
+									"parameters": {
+										"variable": "lacoDono",
+										"value": "0.35"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 895738100427200,
+									"parameters": {
+										"variable": "lacoPulos",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "lacoCorda",
+									"sid": 804140620374242,
+									"parameters": {
+										"animation": "\"preso\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 534228001466844,
+									"parameters": {
+										"variable": "avisoTexto",
+										"value": "\"PULA 2 VEZES PRA SOLTAR!\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 860178849634695,
+									"parameters": {
+										"variable": "avisoT",
+										"value": "1.4"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 604331595600104,
+									"parameters": {
+										"audio-file": "placa 1 som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 2",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 309955770511377
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 339926683476307,
+									"parameters": {
+										"variable": "lacoFase",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 678861574638419,
+									"parameters": {
+										"first-value": "(lacoT > 0.78) ? 1 : 0",
+										"comparison": 0,
+										"second-value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 269290284379485,
+									"parameters": {
+										"variable": "lacoFase",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 793405781668425,
+									"parameters": {
+										"variable": "lacoT",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 146981396279403
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 962985950015862,
+							"parameters": {
+								"variable": "lacoFase",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "lacoCorda",
+							"sid": 223375168468484,
+							"parameters": {
+								"x": "player.X",
+								"y": "player.Y - 62"
+							}
+						}
+					],
+					"sid": 313867629703569,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 191705608693135,
+									"parameters": {
+										"variable": "lacoPulos",
+										"comparison": 5,
+										"value": "2"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 144581756307215,
+									"parameters": {
+										"variable": "lacoT",
+										"comparison": 4,
+										"value": "3.2"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 638494396772085,
+									"parameters": {
+										"first-value": "lacoT",
+										"comparison": 4,
+										"second-value": "lacoDono"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 670424770839715,
+									"parameters": {
+										"variable": "lacoFase",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 408759892339738,
+									"parameters": {
+										"variable": "lacoT",
+										"value": "0"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 140925843434872,
+									"parameters": {
+										"audio-file": "hit mini roxos",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 102307969937298,
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 880969697783700,
+							"parameters": {
+								"variable": "lacoFase",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "lacoCorda",
+							"sid": 864868590617616
+						},
+						{
+							"id": "set-position",
+							"objectClass": "cordaLaco",
+							"sid": 342634801203408,
+							"parameters": {
+								"x": "-3000",
+								"y": "-900"
+							}
+						}
+					],
+					"sid": 994626744955087
+				}
+			],
+			"sid": 671252302815769
 		}
 	],
 	"sid": 621171888811177

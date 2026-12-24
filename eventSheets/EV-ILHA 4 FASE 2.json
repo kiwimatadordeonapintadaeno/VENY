@@ -8663,41 +8663,34 @@
 					],
 					"actions": [
 						{
-							"id": "set-opacity",
-							"objectClass": "barraTempo",
-							"sid": 476314274310145,
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 951838673214486,
 							"parameters": {
-								"opacity": "100"
+								"variable": "miniOn",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 220506026084308,
+							"parameters": {
+								"variable": "miniNome",
+								"value": "\"RATÃO COZINHEIRO\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 564737271800868,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "clamp(ratao.vidaMiniBosses / (9500 * ((dificuldade = 0) ? 0.7 : ((dificuldade = 2) ? 1.35 : 1))), 0, 1)"
 							}
 						}
 					],
-					"sid": 230071682767384,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-animation-playing",
-									"objectClass": "barraTempo",
-									"sid": 448674683292523,
-									"parameters": {
-										"animation": "\"cheia\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-width",
-									"objectClass": "barraTempo",
-									"sid": 916043329045618,
-									"parameters": {
-										"width": "max(1, 404 * clamp(ratao.vidaMiniBosses / 9500, 0, 1))"
-									}
-								}
-							],
-							"sid": 608996632322774
-						}
-					]
+					"sid": 230071682767384
 				},
 				{
 					"eventType": "block",
@@ -8710,11 +8703,21 @@
 					],
 					"actions": [
 						{
-							"id": "set-opacity",
-							"objectClass": "barraTempo",
-							"sid": 404057153212030,
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 932266207094411,
 							"parameters": {
-								"opacity": "0"
+								"variable": "miniOn",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 502418588983207,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "0"
 							}
 						}
 					],
@@ -9082,11 +9085,20 @@
 							"sid": 459631543613881
 						},
 						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 390694508292120,
+							"parameters": {
+								"variable": "notaFase",
+								"value": "LayoutName"
+							}
+						},
+						{
 							"id": "go-to-layout-by-name",
 							"objectClass": "System",
 							"sid": 680022286406768,
 							"parameters": {
-								"layout": "\"mapa\""
+								"layout": "\"nota\""
 							}
 						}
 					],
@@ -9172,11 +9184,11 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "key-is-down",
+							"id": "key-code-is-down",
 							"objectClass": "Keyboard",
 							"sid": 924513535741482,
 							"parameters": {
-								"key": 87
+								"keycode": "tPulo2"
 							}
 						},
 						{
@@ -9206,11 +9218,11 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "key-is-down",
+							"id": "key-code-is-down",
 							"objectClass": "Keyboard",
 							"sid": 640283218931500,
 							"parameters": {
-								"key": 83
+								"keycode": "tBaixo"
 							}
 						},
 						{
@@ -9616,11 +9628,11 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "on-key-pressed",
+											"id": "on-key-code-pressed",
 											"objectClass": "Keyboard",
 											"sid": 338381592314734,
 											"parameters": {
-												"key": 32
+												"keycode": "tPulo"
 											}
 										}
 									],
@@ -9676,11 +9688,11 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "key-is-down",
+													"id": "key-code-is-down",
 													"objectClass": "Keyboard",
 													"sid": 395557788352862,
 													"parameters": {
-														"key": 65
+														"keycode": "tEsq"
 													}
 												},
 												{
@@ -9692,11 +9704,11 @@
 													}
 												},
 												{
-													"id": "key-is-down",
+													"id": "key-code-is-down",
 													"objectClass": "Keyboard",
 													"sid": 962314194533726,
 													"parameters": {
-														"key": 68
+														"keycode": "tDir"
 													}
 												},
 												{
@@ -9865,6 +9877,2084 @@
 				}
 			],
 			"sid": 887592673386859
+		},
+		{
+			"eventType": "comment",
+			"text": "INIMIGOS QUE SO EXISTEM NESTA ILHA"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CAIXA MORDIDA (so na ilha 4)",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "finge que e caixa e pisca de vez em quando. Fechada nao leva dano. Chegou perto: acorda e vem pulando"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaMordida",
+							"sid": 128192333975831,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "caixaMordida",
+							"sid": 769438630764902,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 994533295923647
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 234707794310979
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaMordida",
+							"sid": 238304056239348,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 316195331682086
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaMordida",
+							"sid": 632233060866412,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "caixaMordida.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaMordida",
+							"sid": 349166866961743,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.08"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 728803282913003,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 406007613575393
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 668848736516013
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaMordida",
+							"sid": 621129033790766,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						}
+					],
+					"sid": 607881147047940
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaMordida",
+							"sid": 278194031365980,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaMordida",
+							"sid": 807944781219549,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "caixaMordida",
+							"sid": 689686480100352,
+							"parameters": {
+								"animation": "\"branco\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 458622645758618,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "caixaMordida",
+									"sid": 719300857078302,
+									"parameters": {
+										"instance-variable": "rgFlash",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "caixaMordida",
+									"sid": 341047092861173,
+									"parameters": {
+										"animation": "\"pousar\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 366254428780776
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "caixaMordida",
+							"sid": 784605201791857
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaMordida",
+							"sid": 970675011138684,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 163227192146546,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 915142632172691,
+							"parameters": {
+								"object-to-create": "corpoInimigo",
+								"layer": "\"frente\"",
+								"x": "caixaMordida.X",
+								"y": "caixaMordida.Y - 74",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "corpoInimigo",
+							"sid": 200922074877489,
+							"parameters": {
+								"animation": "\"caixaMordida\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "corpoInimigo",
+							"sid": 504984328671392,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 737444659396091,
+							"parameters": {
+								"instance-variable": "vx",
+								"value": "((caixaMordida.X < player.X) ? -1 : 1) * random(420, 640)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 181631938936766,
+							"parameters": {
+								"instance-variable": "vy",
+								"value": "random(-1150, -900)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 768609166076924,
+							"parameters": {
+								"instance-variable": "giro",
+								"value": "sign(Self.vx) * random(380, 700)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 360217392242506,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 916399204575492,
+							"parameters": {
+								"instance-variable": "soltou",
+								"value": "0"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 175794904926285,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 335939308443916,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 107590901599507,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 739731199801044,
+							"parameters": {
+								"variable": "comboMax",
+								"value": "max(comboMax, combo)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 824548283594398,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "max(camTremor, 9)"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 668941684619876,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 443167299093723,
+							"parameters": [
+								"0.06",
+								"0.05"
+							]
+						}
+					],
+					"sid": 543404291564711
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 483394803688400,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 281675753462250,
+							"parameters": {
+								"object": "caixaMordida"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 833137154554025,
+							"parameters": {
+								"object": "caixaMordida"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaMordida",
+							"sid": 197256252029295,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaMordida",
+							"sid": 677029680046415,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaMordida",
+							"sid": 427261781298989,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "caixaMordida",
+							"sid": 271095086195567,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 192277374287906,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "caixaMordida",
+							"sid": 910196723971067,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 661556224503034
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 309005745195860,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 581069081404587,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 839340227151842,
+							"parameters": {
+								"object": "caixaMordida"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "caixaMordida",
+							"sid": 951105438775838,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "caixaMordida",
+							"sid": 455256574602697,
+							"parameters": {
+								"instance-variable": "rgTempo",
+								"value": "Self.rgTempo + dt"
+							}
+						}
+					],
+					"sid": 439165502683749,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "caixaMordida",
+									"sid": 148571263915633,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "caixaMordida",
+									"sid": 499317076784315,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 630340958377359
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "caixaMordida",
+									"sid": 109958546100168,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "caixaMordida",
+									"sid": 340656840846916,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 169653581653546
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "caixaMordida",
+									"sid": 398815725963777,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "caixaMordida",
+									"sid": 888571895597882,
+									"parameters": {
+										"instance-variable": "podeLevarDano",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-vector-x",
+									"objectClass": "caixaMordida",
+									"sid": 416122679047622,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-x": "0"
+									}
+								}
+							],
+							"sid": 543687713018075,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "caixaMordida",
+											"sid": 426297305321452,
+											"parameters": {
+												"animation": "\"fingindo\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "caixaMordida",
+											"sid": 261764578322649,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "caixaMordida",
+											"sid": 929005424772396,
+											"parameters": {
+												"animation": "\"fingindo\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 396854762569898
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 113376938692238,
+											"parameters": {
+												"first-value": "max(abs(player.X - caixaMordida.X), abs(player.Y - caixaMordida.Y))",
+												"comparison": 2,
+												"second-value": "240"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaMordida",
+											"sid": 549711716676882,
+											"parameters": {
+												"instance-variable": "rgArena",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 869407497299242,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 682063603665265,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 142880094760538,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 111706411963095,
+											"parameters": {
+												"audio-file": "risada abstrato inicio",
+												"loop": "not-looping",
+												"volume": "audioSfx - 6",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 798883570508135,
+									"isOrBlock": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "caixaMordida",
+									"sid": 861420839792763,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 325484332881631,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "caixaMordida",
+											"sid": 117418722684910,
+											"parameters": {
+												"animation": "\"acordar\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "caixaMordida",
+											"sid": 833898551938814,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "caixaMordida",
+											"sid": 126948135373024,
+											"parameters": {
+												"animation": "\"acordar\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 659457197983759
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaMordida",
+											"sid": 345675920198879,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.45"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 418883413507451,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 824129359799647,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 806765414099812
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "caixaMordida",
+									"sid": 887540665708564,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 232975629326576,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "caixaMordida",
+											"sid": 929830922559577,
+											"parameters": {
+												"animation": "\"pular\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "caixaMordida",
+											"sid": 318706581161161,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "caixaMordida",
+											"sid": 753981180957914,
+											"parameters": {
+												"animation": "\"pular\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 801452482726264
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaMordida",
+											"sid": 521840536470464,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"comparison": 0,
+												"value": "-1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "simulate-control",
+											"objectClass": "caixaMordida",
+											"sid": 786839887309161,
+											"behaviorType": "Platform",
+											"parameters": {
+												"control": "left"
+											}
+										}
+									],
+									"sid": 139234018691696
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaMordida",
+											"sid": 992794130667344,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "simulate-control",
+											"objectClass": "caixaMordida",
+											"sid": 707205987768459,
+											"behaviorType": "Platform",
+											"parameters": {
+												"control": "right"
+											}
+										}
+									],
+									"sid": 383554864123925
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaMordida",
+											"sid": 901454961227250,
+											"parameters": {
+												"instance-variable": "podeLevarDano",
+												"comparison": 0,
+												"value": "1"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "player",
+											"sid": 957393427119681,
+											"parameters": {
+												"instance-variable": "rasteira",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 159843516816289,
+											"parameters": {
+												"object": "caixaMordida"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "player",
+											"sid": 669108240082678,
+											"parameters": {
+												"instance-variable": "levandoDano",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 525228810710628,
+											"parameters": {
+												"variable": "rgMorrendo",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 655828088500375,
+											"parameters": {
+												"variable": "rgQuem",
+												"value": "\"CAIXA MORDIDA\""
+											}
+										},
+										{
+											"callFunction": "player levar dano",
+											"sid": 640678995489822
+										}
+									],
+									"sid": 905752829840331
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaMordida",
+											"sid": 281664389598206,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.15"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "caixaMordida",
+											"sid": 896473457077583,
+											"behaviorType": "Platform",
+											"parameters": {}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 752796073863382,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 909080274637595,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 850261448417926,
+											"parameters": {
+												"audio-file": "hit mini roxos",
+												"loop": "not-looping",
+												"volume": "audioSfx - 6",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 549018683830026
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "caixaMordida",
+									"sid": 817207214344059,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 863452806952753,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "caixaMordida",
+											"sid": 666240095714745,
+											"parameters": {
+												"animation": "\"pousar\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "caixaMordida",
+											"sid": 145560213145264,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "caixaMordida",
+											"sid": 115692924995551,
+											"parameters": {
+												"animation": "\"pousar\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 419668171456657
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaMordida",
+											"sid": 979576037435293,
+											"parameters": {
+												"instance-variable": "podeLevarDano",
+												"comparison": 0,
+												"value": "1"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "player",
+											"sid": 886634506740374,
+											"parameters": {
+												"instance-variable": "rasteira",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 155008047680103,
+											"parameters": {
+												"object": "caixaMordida"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "player",
+											"sid": 831333363218358,
+											"parameters": {
+												"instance-variable": "levandoDano",
+												"comparison": 0,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 733093104206566,
+											"parameters": {
+												"variable": "rgMorrendo",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 116121404095011,
+											"parameters": {
+												"variable": "rgQuem",
+												"value": "\"CAIXA MORDIDA\""
+											}
+										},
+										{
+											"callFunction": "player levar dano",
+											"sid": 129880422397094
+										}
+									],
+									"sid": 217170387160355
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "caixaMordida",
+											"sid": 724470517192372,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.34"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 456188288216442,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "2"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 268906200529972,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 406409336163991,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										},
+										{
+											"id": "set-vector-y",
+											"objectClass": "caixaMordida",
+											"sid": 863370498179228,
+											"behaviorType": "Platform",
+											"parameters": {
+												"vector-y": "-740"
+											}
+										}
+									],
+									"sid": 706196041627643
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 487711073950732,
+											"parameters": {
+												"first-value": "abs(player.X - caixaMordida.X)",
+												"comparison": 4,
+												"second-value": "1000"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 328175239154220,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "caixaMordida",
+											"sid": 964147645419787,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 628308926276171
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 491698496528551
+		},
+		{
+			"eventType": "variable",
+			"name": "ato24",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 133546249408077
+		},
+		{
+			"eventType": "variable",
+			"name": "ato24T",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 673043435797293
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CENA: PICARETA COMPRA O VAMPIRO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 223495983530669
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 555201094986648,
+							"parameters": {
+								"first-value": "find(rgCenas, \"|ato24|\")",
+								"comparison": 5,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "janelaVampiro",
+							"sid": 914563518259151,
+							"parameters": {
+								"animation": "\"fechada\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 419200278637719
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 996809064944495
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 703750975846874,
+							"parameters": {
+								"variable": "ato24",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 936207276823292,
+							"parameters": {
+								"variable": "ato24T",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 316807083511322
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 368059819878618,
+							"parameters": {
+								"variable": "ato24",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 608641444662257,
+							"parameters": {
+								"variable": "rgPronto",
+								"comparison": 5,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 326027995520360,
+							"parameters": {
+								"first-value": "find(rgCenas, \"|ato24|\")",
+								"comparison": 0,
+								"second-value": "-1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 667131900759087,
+							"parameters": {
+								"variable": "dialogoCena",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 849475202982447,
+							"parameters": {
+								"variable": "arenaAtual",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 768275737401639,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 333707155106395,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 536942571492110,
+							"parameters": {
+								"first-value": "abs(player.X - 1632)",
+								"comparison": 2,
+								"second-value": "260"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 159139225567092,
+							"parameters": {
+								"first-value": "abs(player.Y - 5184)",
+								"comparison": 2,
+								"second-value": "60"
+							}
+						},
+						{
+							"id": "is-on-floor",
+							"objectClass": "player",
+							"sid": 364757337828017,
+							"behaviorType": "Platform"
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 807841218306739,
+							"parameters": {
+								"variable": "rgCenas",
+								"value": "rgCenas & \"ato24|\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 790070181752436,
+							"parameters": {
+								"variable": "ato24",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 708185168397649,
+							"parameters": {
+								"variable": "ato24T",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 129726641199784
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 739185865045369,
+							"parameters": {
+								"variable": "ato24",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 985065275129714,
+							"parameters": {
+								"variable": "ato24",
+								"comparison": 2,
+								"value": "90"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 903665959780606,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 243053817339686,
+							"parameters": {
+								"variable": "ato24T",
+								"value": "ato24T + dt"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 477815495539142,
+							"parameters": {
+								"group-name": "\"PLAYER COMANDOS\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "player",
+							"sid": 988834043953742,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "player",
+							"sid": 592326664606045,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 294837409504883,
+							"parameters": {
+								"variable": "camForca",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 666603898100460,
+							"parameters": {
+								"variable": "camFX",
+								"value": "1632"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 171968335845875,
+							"parameters": {
+								"variable": "camFY",
+								"value": "4924"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 546132522279028,
+							"parameters": {
+								"variable": "camFZ",
+								"value": "1.35"
+							}
+						}
+					],
+					"sid": 614966011635295,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 447623068722923,
+									"parameters": {
+										"variable": "dialogoTravou",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "is-on-floor",
+									"objectClass": "player",
+									"sid": 547645491265903,
+									"behaviorType": "Platform"
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "player",
+									"sid": 555866545421985,
+									"parameters": {
+										"animation": "\"parado-\" & skin",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 149344959664988
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 925786515642985,
+							"parameters": {
+								"variable": "ato24",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 511132564525578,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 150196636607786,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 850483876886443,
+									"parameters": {
+										"variable": "ato24T",
+										"comparison": 5,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 809859602818444,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 396396357553886,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|ato24aa|\")",
+										"comparison": 0,
+										"second-value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 295115971644660,
+									"parameters": {
+										"variable": "rgCenas",
+										"value": "rgCenas & \"ato24aa|\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 756445427511130,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"ato24a\""
+									}
+								}
+							],
+							"sid": 810714179623618
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 929773297392589,
+									"parameters": {
+										"variable": "dialogoTerminou",
+										"comparison": 0,
+										"value": "\"ato24a\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 586537811306900,
+									"parameters": {
+										"variable": "dialogoTerminou",
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 266201935887046,
+									"parameters": {
+										"variable": "ato24",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 507124665861495,
+									"parameters": {
+										"variable": "ato24T",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "janelaVampiro",
+									"sid": 744605827616888,
+									"parameters": {
+										"animation": "\"assina\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 664617105751944
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 443396279071733,
+							"parameters": {
+								"variable": "ato24",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 404018477636271,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 143419731778938,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 781150383656787,
+									"parameters": {
+										"variable": "ato24T",
+										"comparison": 5,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 386044760740489,
+									"parameters": {
+										"variable": "ato24",
+										"value": "3"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 593318821606360,
+									"parameters": {
+										"variable": "ato24T",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "janelaVampiro",
+									"sid": 360393842552713,
+									"parameters": {
+										"animation": "\"risada\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 506264218370441,
+									"parameters": {
+										"audio-file": "risada abstrato inicio",
+										"loop": "not-looping",
+										"volume": "audioSfx + 2",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 662936716042194
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 506857717768193,
+							"parameters": {
+								"variable": "ato24",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 618072361004782,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 735736250400540,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 509481711739709,
+									"parameters": {
+										"variable": "ato24T",
+										"comparison": 5,
+										"value": "1.6"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 483818647146762,
+									"parameters": {
+										"variable": "dialogoCena",
+										"comparison": 0,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 762891505132568,
+									"parameters": {
+										"first-value": "find(rgCenas, \"|ato24bb|\")",
+										"comparison": 0,
+										"second-value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 734386570208123,
+									"parameters": {
+										"variable": "rgCenas",
+										"value": "rgCenas & \"ato24bb|\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 148652376908762,
+									"parameters": {
+										"variable": "dialogoCena",
+										"value": "\"ato24b\""
+									}
+								}
+							],
+							"sid": 802584319672615
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 759763524465732,
+									"parameters": {
+										"variable": "dialogoTerminou",
+										"comparison": 0,
+										"value": "\"ato24b\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 323700030735051,
+									"parameters": {
+										"variable": "dialogoTerminou",
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 628678406268230,
+									"parameters": {
+										"variable": "ato24",
+										"value": "4"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 931568673458845,
+									"parameters": {
+										"variable": "ato24T",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "janelaVampiro",
+									"sid": 734121578226766,
+									"parameters": {
+										"animation": "\"fechada\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 566720033022771
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 689863675626908,
+							"parameters": {
+								"variable": "ato24",
+								"comparison": 0,
+								"value": "4"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 802284900710072,
+							"parameters": {
+								"variable": "pause",
+								"comparison": 1,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 192505685108600,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 116232421797546,
+									"parameters": {
+										"variable": "ato24T",
+										"comparison": 5,
+										"value": "0.8"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 562426052327963,
+									"parameters": {
+										"variable": "ato24",
+										"value": "90"
+									}
+								}
+							],
+							"sid": 848952721204055
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 327357003260836,
+							"parameters": {
+								"variable": "ato24",
+								"comparison": 0,
+								"value": "90"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 966618100126452,
+							"parameters": {
+								"variable": "ato24",
+								"value": "99"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 472628663413489,
+							"parameters": {
+								"variable": "camForca",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 892513208771901,
+							"parameters": {
+								"group-name": "\"PLAYER COMANDOS\"",
+								"state": "activated"
+							}
+						}
+					],
+					"sid": 366166196591389
+				}
+			],
+			"sid": 221743271326934
 		}
 	],
 	"sid": 712955269106986

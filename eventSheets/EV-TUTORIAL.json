@@ -433,11 +433,11 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "on-key-pressed",
+									"id": "on-key-code-pressed",
 									"objectClass": "Keyboard",
 									"sid": 787231923063310,
 									"parameters": {
-										"key": 69
+										"keycode": "tFalar"
 									}
 								}
 							],

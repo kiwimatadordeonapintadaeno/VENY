@@ -1,0 +1,29 @@
+{
+	"name": "textoAjuste",
+	"plugin-id": "Text",
+	"sid": 190952312614600,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "num",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 217117603569992
+		},
+		{
+			"name": "lado",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 280551724625425
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "outline",
+			"name": "Outline"
+		}
+	]
+}

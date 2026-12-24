@@ -258,6 +258,56 @@
 			"sid": 204130076995874
 		},
 		{
+			"eventType": "variable",
+			"name": "lodoX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "onde o bicho morreu",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 454825549737339
+		},
+		{
+			"eventType": "variable",
+			"name": "lodoY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 725482099240840
+		},
+		{
+			"eventType": "variable",
+			"name": "lodoT",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 278939165498720
+		},
+		{
+			"eventType": "variable",
+			"name": "lodoA",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 537446832398831
+		},
+		{
+			"eventType": "variable",
+			"name": "lodoO",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 531659827673542
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "CHEGADA E MUSICA",
@@ -1157,19 +1207,19 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "on-key-pressed",
+							"id": "on-key-code-pressed",
 							"objectClass": "Keyboard",
 							"sid": 619438491758121,
 							"parameters": {
-								"key": 32
+								"keycode": "tPulo"
 							}
 						},
 						{
-							"id": "on-key-pressed",
+							"id": "on-key-code-pressed",
 							"objectClass": "Keyboard",
 							"sid": 357777654261461,
 							"parameters": {
-								"key": 87
+								"keycode": "tPulo2"
 							}
 						},
 						{
@@ -1221,11 +1271,11 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "key-is-down",
+							"id": "key-code-is-down",
 							"objectClass": "Keyboard",
 							"sid": 408564358462930,
 							"parameters": {
-								"key": 83
+								"keycode": "tBaixo"
 							}
 						},
 						{
@@ -3893,11 +3943,20 @@
 									"sid": 275976410558067
 								},
 								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 425543129250875,
+									"parameters": {
+										"variable": "notaFase",
+										"value": "LayoutName"
+									}
+								},
+								{
 									"id": "go-to-layout-by-name",
 									"objectClass": "System",
 									"sid": 976273623212458,
 									"parameters": {
-										"layout": "\"mapa\""
+										"layout": "\"nota\""
 									}
 								}
 							],
@@ -9121,6 +9180,3289 @@
 				}
 			],
 			"sid": 433151375374061
+		},
+		{
+			"eventType": "comment",
+			"text": "INIMIGOS QUE SO EXISTEM NESTA ILHA"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "TIROS DOS EXCLUSIVOS",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "cristal, reflexo do escudo, espinho do baiacu e virus do hacker. fixo = 1 e o virus grudado na cabeca"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 769416701223268
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "tiroEx",
+							"sid": 294441617389612
+						}
+					],
+					"sid": 732082848021388
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 317472720917627,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "tiroEx",
+							"sid": 363440756226224
+						}
+					],
+					"sid": 683875401728188
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 861593486701949,
+							"parameters": {
+								"object": "tiroEx"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "tiroEx",
+							"sid": 958629979319780,
+							"parameters": {
+								"instance-variable": "fixo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "tiroEx",
+							"sid": 404610375138843,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "Self.tempo + -1 * dt"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "tiroEx",
+							"sid": 443543849716087,
+							"parameters": {
+								"x": "Self.X + Self.vx * dt",
+								"y": "Self.Y + Self.vy * dt"
+							}
+						}
+					],
+					"sid": 413672132716762,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "tiroEx",
+									"sid": 612935263114926,
+									"parameters": {
+										"animation": "\"virus\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle",
+									"objectClass": "tiroEx",
+									"sid": 210161042413260,
+									"parameters": {
+										"angle": "angle(0, 0, Self.vx, Self.vy)"
+									}
+								}
+							],
+							"sid": 871626571538700
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "tiroEx",
+									"sid": 649166288488131,
+									"parameters": {
+										"object": "chao"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "tiroEx",
+									"sid": 608994464139324,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 375783738812858
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "tiroEx",
+									"sid": 545019278971710,
+									"parameters": {
+										"animation": "\"virus\""
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "tiroEx",
+									"sid": 444450636850631,
+									"parameters": {
+										"object": "balaPlayer"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "tiroEx",
+									"sid": 962854614575034,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "0"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "balaPlayer",
+									"sid": 186751388664293
+								}
+							],
+							"sid": 771148958930322
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "tiroEx",
+									"sid": 696032725026046,
+									"parameters": {
+										"animation": "\"virus\""
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 203412207839220,
+									"parameters": {
+										"object": "tiroEx"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 357127620908140,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 215107889669687,
+									"parameters": {
+										"variable": "pInverte",
+										"value": "3.5"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "tiroEx",
+									"sid": 691178045395268,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 569124370676850,
+									"parameters": {
+										"variable": "avisoTexto",
+										"value": "\"VIRUS! CONTROLES TROCADOS!\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 924877739313760,
+									"parameters": {
+										"variable": "avisoT",
+										"value": "1.6"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 363029125938793,
+									"parameters": {
+										"audio-file": "placa 1 som",
+										"loop": "not-looping",
+										"volume": "audioSfx + 4",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 183062646419401
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "tiroEx",
+									"sid": 185925910298053,
+									"parameters": {
+										"animation": "\"virus\""
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 627981293013914,
+									"parameters": {
+										"object": "tiroEx"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 769432290729136,
+									"parameters": {
+										"instance-variable": "levandoDano",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 647000233197770,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 986265464557056,
+									"parameters": {
+										"variable": "rgQuem",
+										"value": "\"CRISTAL DO ESCUDO\""
+									}
+								},
+								{
+									"callFunction": "player levar dano",
+									"sid": 466733509969007
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "tiroEx",
+									"sid": 824979784244397,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 868990341629412
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "tiroEx",
+									"sid": 232270063286729,
+									"parameters": {
+										"instance-variable": "tempo",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 597859310845264,
+									"parameters": {
+										"audio-file": "hit mini roxos",
+										"loop": "not-looping",
+										"volume": "audioSfx - 8",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 732167169610805,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 918240656492988,
+											"parameters": {
+												"count": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 194037735243383,
+											"parameters": {
+												"object-to-create": "particula",
+												"layer": "\"frente\"",
+												"x": "tiroEx.X + random(-40, 40)",
+												"y": "tiroEx.Y + random(-40, 40)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "particula",
+											"sid": 473714069774961,
+											"parameters": {
+												"animation": "\"caco\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "particula",
+											"sid": 277617625435213,
+											"parameters": {
+												"frame-number": "choose(1, 2, 3)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 953862428452567,
+											"parameters": {
+												"instance-variable": "tempo",
+												"value": "random(0.5, 1.1)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 736443938355162,
+											"parameters": {
+												"instance-variable": "vx",
+												"value": "0 + random(-560, 560)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 763596639990144,
+											"parameters": {
+												"instance-variable": "vy",
+												"value": "random(-820, -120)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "particula",
+											"sid": 340412649280998,
+											"parameters": {
+												"instance-variable": "giro",
+												"value": "random(-720, 720)"
+											}
+										}
+									],
+									"sid": 811421328286353
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "tiroEx",
+											"sid": 795994315442255
+										}
+									],
+									"sid": 727506800080215
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 942243876445147
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "GUARDA DO ESCUDO (so na ilha 1)",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "0 anda com o escudo na frente: tiro de frente VOLTA. 1 abaixa, 2 e 21 joga cristal, 3 aberto: hora de bater. Por tras e de rasteira sempre pega"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "guardaCristal",
+							"sid": 612017153640352,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "guardaCristal",
+							"sid": 457007946463492,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 808191217054859
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 747900218332366
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "guardaCristal",
+							"sid": 346208398402659,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 465570237600231
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "guardaCristal",
+							"sid": 608877515358471,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "guardaCristal.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "guardaCristal",
+							"sid": 274388674020362,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.08"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 417380962823256,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 892517996983792
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 292645135959423
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "guardaCristal",
+							"sid": 344694475334935,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						}
+					],
+					"sid": 675812316347835
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "guardaCristal",
+							"sid": 192799983507114,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "guardaCristal",
+							"sid": 895945544584536,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "guardaCristal",
+							"sid": 373504178413778,
+							"parameters": {
+								"animation": "\"branco\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 853448030960757,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 825462489028772,
+									"parameters": {
+										"instance-variable": "rgFlash",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "guardaCristal",
+									"sid": 284039666563380,
+									"parameters": {
+										"animation": "\"parado\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 998161218667786
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "guardaCristal",
+							"sid": 576450427011026
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "guardaCristal",
+							"sid": 177831051768996,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 153304786372316,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 226670886830455,
+							"parameters": {
+								"object-to-create": "corpoInimigo",
+								"layer": "\"frente\"",
+								"x": "guardaCristal.X",
+								"y": "guardaCristal.Y - 74",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "corpoInimigo",
+							"sid": 926619777107781,
+							"parameters": {
+								"animation": "\"guardaCristal\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "corpoInimigo",
+							"sid": 893184049640461,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 941043854587048,
+							"parameters": {
+								"instance-variable": "vx",
+								"value": "((guardaCristal.X < player.X) ? -1 : 1) * random(420, 640)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 176592206530231,
+							"parameters": {
+								"instance-variable": "vy",
+								"value": "random(-1150, -900)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 260068852597869,
+							"parameters": {
+								"instance-variable": "giro",
+								"value": "sign(Self.vx) * random(380, 700)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 246675212758167,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 604732357390429,
+							"parameters": {
+								"instance-variable": "soltou",
+								"value": "0"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 591513962910105,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 768940109521407,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 883847573746103,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 374068100593720,
+							"parameters": {
+								"variable": "comboMax",
+								"value": "max(comboMax, combo)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 689870480406707,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "max(camTremor, 9)"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 934324506058411,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 318761552575416,
+							"parameters": [
+								"0.06",
+								"0.05"
+							]
+						}
+					],
+					"sid": 475880862409659
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 686071066079314,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 106428020152169,
+							"parameters": {
+								"object": "guardaCristal"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 765334617119655,
+							"parameters": {
+								"object": "guardaCristal"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "guardaCristal",
+							"sid": 455970533586650,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "guardaCristal",
+							"sid": 100604982374712,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "guardaCristal",
+							"sid": 817565440628334,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "guardaCristal",
+							"sid": 381501012915936,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 623559585962710,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "guardaCristal",
+							"sid": 897982625205837,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 869540254302903
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 555831224115562,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 811453243095025,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 666516223615425,
+							"parameters": {
+								"object": "guardaCristal"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "guardaCristal",
+							"sid": 876215594504242,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "guardaCristal",
+							"sid": 787992592958579,
+							"parameters": {
+								"instance-variable": "rgTempo",
+								"value": "Self.rgTempo + dt"
+							}
+						}
+					],
+					"sid": 612938882756929,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 973049130952283,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "guardaCristal",
+									"sid": 170075004550374,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 586740425107437
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 787282190649364,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "guardaCristal",
+									"sid": 472477739956118,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 553471467155608
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 323577927285843
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guardaCristal",
+									"sid": 545601742617167,
+									"parameters": {
+										"instance-variable": "ref",
+										"value": "max(0, Self.ref - dt)"
+									}
+								}
+							],
+							"sid": 114915622970839
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 332575436217867,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guardaCristal",
+									"sid": 966799794020525,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"value": "(player.X < Self.X) ? -1 : 1"
+									}
+								}
+							],
+							"sid": 164996503954806
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 828765005281226,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 2,
+										"value": "3"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 288939406591792,
+									"parameters": {
+										"instance-variable": "rasteira",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 828214727555520,
+									"parameters": {
+										"object": "guardaCristal"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guardaCristal",
+									"sid": 690249529910281,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"value": "3"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "guardaCristal",
+									"sid": 718584430258907,
+									"parameters": {
+										"instance-variable": "rgTempo",
+										"value": "0"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 745820757596738,
+									"parameters": {
+										"audio-file": "hit mini roxos",
+										"loop": "not-looping",
+										"volume": "audioSfx",
+										"stereo-pan": "0",
+										"tag-optional": "\"sfx\""
+									}
+								}
+							],
+							"sid": 164693020157956
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 872136155583630,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 983629500671021,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "guardaCristal",
+											"sid": 666712040192563,
+											"parameters": {
+												"animation": "(abs(player.X - guardaCristal.X) > 190) ? \"andar\" : \"parado\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "guardaCristal",
+											"sid": 185085763993756,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "guardaCristal",
+											"sid": 951190801151964,
+											"parameters": {
+												"animation": "(abs(player.X - guardaCristal.X) > 190) ? \"andar\" : \"parado\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 514677810537687
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 336780216751476,
+											"parameters": {
+												"first-value": "(player.X - guardaCristal.X) * guardaCristal.rgLado",
+												"comparison": 2,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 554355360594278,
+											"parameters": {
+												"instance-variable": "vira",
+												"value": "Self.vira + dt"
+											}
+										}
+									],
+									"sid": 231068376200422,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "guardaCristal",
+													"sid": 894103436364819,
+													"parameters": {
+														"instance-variable": "vira",
+														"comparison": 5,
+														"value": "0.7"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guardaCristal",
+													"sid": 610316489102615,
+													"parameters": {
+														"instance-variable": "rgLado",
+														"value": "(player.X < Self.X) ? -1 : 1"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "guardaCristal",
+													"sid": 260117939458025,
+													"parameters": {
+														"instance-variable": "vira",
+														"value": "0"
+													}
+												}
+											],
+											"sid": 199237320634057
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 265654483566567
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 154542244273469,
+											"parameters": {
+												"instance-variable": "vira",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 720512645563421
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 364072317667599,
+											"parameters": {
+												"first-value": "(player.X - guardaCristal.X) * guardaCristal.rgLado",
+												"comparison": 5,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 990485946312521,
+											"parameters": {
+												"instance-variable": "podeLevarDano",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 219350898868262,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 692489655276730,
+													"parameters": {
+														"object": "balaPlayer"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 396047472924554,
+													"parameters": {
+														"first-value": "abs(balaPlayer.X - (guardaCristal.X + guardaCristal.rgLado * 95))",
+														"comparison": 2,
+														"second-value": "68"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 499889528260709,
+													"parameters": {
+														"first-value": "abs(balaPlayer.Y - (guardaCristal.Y - 84))",
+														"comparison": 2,
+														"second-value": "90"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 595805181090403,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "guardaCristal",
+															"sid": 222115515591666,
+															"parameters": {
+																"instance-variable": "ref",
+																"comparison": 3,
+																"value": "0"
+															}
+														},
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 962898867880848,
+															"parameters": {
+																"first-value": "tiroEx.Count",
+																"comparison": 2,
+																"second-value": "6"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "guardaCristal",
+															"sid": 787544439786340,
+															"parameters": {
+																"instance-variable": "ref",
+																"value": "0.24"
+															}
+														},
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 915993521678448,
+															"parameters": {
+																"object-to-create": "tiroEx",
+																"layer": "\"inimigos\"",
+																"x": "guardaCristal.X + guardaCristal.rgLado * 100",
+																"y": "balaPlayer.Y",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "tiroEx",
+															"sid": 582065769622432,
+															"parameters": {
+																"animation": "\"voltou\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tiroEx",
+															"sid": 622115154646224,
+															"parameters": {
+																"instance-variable": "vx",
+																"value": "guardaCristal.rgLado * 640"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tiroEx",
+															"sid": 351917507307918,
+															"parameters": {
+																"instance-variable": "vy",
+																"value": "random(-70, 70)"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tiroEx",
+															"sid": 404142173517945,
+															"parameters": {
+																"instance-variable": "tempo",
+																"value": "1.5"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "tiroEx",
+															"sid": 730784817993919,
+															"parameters": {
+																"instance-variable": "fixo",
+																"value": "0"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 449245664315505,
+															"parameters": {
+																"audio-file": "acertar dano no mini boss",
+																"loop": "not-looping",
+																"volume": "audioSfx - 2",
+																"stereo-pan": "0",
+																"tag-optional": "\"sfx\""
+															}
+														}
+													],
+													"sid": 363242660962721
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "destroy",
+															"objectClass": "balaPlayer",
+															"sid": 971355047813070
+														}
+													],
+													"sid": 231134052630732
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 588373940571084,
+											"parameters": {
+												"first-value": "abs(player.X - guardaCristal.X)",
+												"comparison": 4,
+												"second-value": "190"
+											}
+										},
+										{
+											"id": "is-overlapping-at-offset",
+											"objectClass": "guardaCristal",
+											"sid": 589676248413481,
+											"parameters": {
+												"object": "chao",
+												"offset-x": "guardaCristal.rgLado * 60",
+												"offset-y": "14"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 500604614548842,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "guardaCristal",
+													"sid": 548914029233442,
+													"parameters": {
+														"instance-variable": "rgLado",
+														"comparison": 0,
+														"value": "-1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "simulate-control",
+													"objectClass": "guardaCristal",
+													"sid": 784308477823913,
+													"behaviorType": "Platform",
+													"parameters": {
+														"control": "left"
+													}
+												}
+											],
+											"sid": 944305640360818
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "guardaCristal",
+													"sid": 585194432097402,
+													"parameters": {
+														"instance-variable": "rgLado",
+														"comparison": 0,
+														"value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "simulate-control",
+													"objectClass": "guardaCristal",
+													"sid": 870113490179290,
+													"behaviorType": "Platform",
+													"parameters": {
+														"control": "right"
+													}
+												}
+											],
+											"sid": 700064347197628
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "guardaCristal",
+											"sid": 768288745310734,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "2.6"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 294390361996488,
+											"parameters": {
+												"first-value": "abs(player.X - guardaCristal.X)",
+												"comparison": 2,
+												"second-value": "950"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 759388491950203,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 602547265025718,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 970443735801331
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 889021708022237,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 291070379143096,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "guardaCristal",
+											"sid": 791485969322491,
+											"parameters": {
+												"animation": "\"baixar\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "guardaCristal",
+											"sid": 905758478351606,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "guardaCristal",
+											"sid": 725465024434738,
+											"parameters": {
+												"animation": "\"baixar\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 535349954523694
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "guardaCristal",
+											"sid": 838723208671703,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.55"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 420481672438656,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "2"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 271680874042035,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 303016338897898
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 788969666427941,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 357799353821958,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "guardaCristal",
+											"sid": 878496686166376,
+											"parameters": {
+												"animation": "\"jogar\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "guardaCristal",
+											"sid": 180908283662140,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "guardaCristal",
+											"sid": 186577718399930,
+											"parameters": {
+												"animation": "\"jogar\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 180620616598696
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "guardaCristal",
+											"sid": 100733522228414,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.22"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 273039578792215,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "21"
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 959596359075527,
+											"parameters": {
+												"object-to-create": "tiroEx",
+												"layer": "\"inimigos\"",
+												"x": "guardaCristal.X + guardaCristal.rgLado * 50",
+												"y": "guardaCristal.Y - 100",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "tiroEx",
+											"sid": 559873348623008,
+											"parameters": {
+												"animation": "\"cristal\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "tiroEx",
+											"sid": 983037447580818,
+											"parameters": {
+												"instance-variable": "vx",
+												"value": "guardaCristal.rgLado * 600"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "tiroEx",
+											"sid": 226222970066064,
+											"parameters": {
+												"instance-variable": "vy",
+												"value": "clamp((player.Y - 70 - guardaCristal.Y + 100) / max(200, abs(player.X - guardaCristal.X)) * 600, -320, 320)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "tiroEx",
+											"sid": 383361706644816,
+											"parameters": {
+												"instance-variable": "tempo",
+												"value": "2.4"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "tiroEx",
+											"sid": 330003950123805,
+											"parameters": {
+												"instance-variable": "fixo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 344289624356581,
+											"parameters": {
+												"audio-file": "whoosh amarelo",
+												"loop": "not-looping",
+												"volume": "audioSfx - 2",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 960053322605192
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 989940745387347,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "21"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 366524276829142,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "guardaCristal",
+											"sid": 335661282484108,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.6"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 892601162023026,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 970394993080417,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 904312013242289
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "guardaCristal",
+									"sid": 761104883721081,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 474494259034542,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "guardaCristal",
+											"sid": 305191679679323,
+											"parameters": {
+												"animation": "\"aberto\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "guardaCristal",
+											"sid": 878491903210663,
+											"parameters": {
+												"animation": "\"branco\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "guardaCristal",
+											"sid": 217186546057540,
+											"parameters": {
+												"animation": "\"aberto\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 623804012975106
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "guardaCristal",
+											"sid": 262789099337192,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "1.25"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 937523122093466,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 345753165430821,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "guardaCristal",
+											"sid": 515805468451357,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										}
+									],
+									"sid": 733304983761328
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 649455658080730
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "LODO DE CRISTAL (so na ilha 1)",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "morreu: vira 2 menores (g vira m, m vira p). tam 3 = grande, 1 = pequeno"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lodoRoxo",
+							"sid": 793481064269882,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "lodoRoxo",
+							"sid": 934791097655265,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 839739909866867
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 778838500981831
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lodoRoxo",
+							"sid": 452957988416605,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 326724167671591
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lodoRoxo",
+							"sid": 485652731603620,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "lodoRoxo.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lodoRoxo",
+							"sid": 113724069982247,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.08"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 642568607072109,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 960678850055157
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 161575050208049
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lodoRoxo",
+							"sid": 600313415102302,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						}
+					],
+					"sid": 646247531167520
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lodoRoxo",
+							"sid": 338773508349082,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lodoRoxo",
+							"sid": 626390545294719,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "lodoRoxo",
+							"sid": 524275864984824,
+							"parameters": {
+								"animation": "\"branco \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 700003205268473,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lodoRoxo",
+									"sid": 701548330326073,
+									"parameters": {
+										"instance-variable": "rgFlash",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "lodoRoxo",
+									"sid": 384992644177940,
+									"parameters": {
+										"animation": "\"parado \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 109888546816026
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "lodoRoxo",
+							"sid": 231586451937744
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lodoRoxo",
+							"sid": 343578342578539,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 106866925226313,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 658183451661150,
+							"parameters": {
+								"object-to-create": "corpoInimigo",
+								"layer": "\"frente\"",
+								"x": "lodoRoxo.X",
+								"y": "lodoRoxo.Y - 74",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "corpoInimigo",
+							"sid": 515506782432036,
+							"parameters": {
+								"animation": "\"lodo\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "corpoInimigo",
+							"sid": 152420760272518,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 614719012391469,
+							"parameters": {
+								"instance-variable": "vx",
+								"value": "((lodoRoxo.X < player.X) ? -1 : 1) * random(420, 640)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 264654770724341,
+							"parameters": {
+								"instance-variable": "vy",
+								"value": "random(-1150, -900)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 760866800021896,
+							"parameters": {
+								"instance-variable": "giro",
+								"value": "sign(Self.vx) * random(380, 700)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 364092002052381,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 460868326216265,
+							"parameters": {
+								"instance-variable": "soltou",
+								"value": "0"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 799432233233895,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 916756171368326,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 705750031503799,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 922702456964262,
+							"parameters": {
+								"variable": "comboMax",
+								"value": "max(comboMax, combo)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 430199789661246,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "max(camTremor, 9)"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 916651038677931,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 461420672329834,
+							"parameters": [
+								"0.06",
+								"0.05"
+							]
+						}
+					],
+					"sid": 846187026791111
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 243713720384332,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 482197832884296,
+							"parameters": {
+								"object": "lodoRoxo"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 801053316761736,
+							"parameters": {
+								"object": "lodoRoxo"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lodoRoxo",
+							"sid": 894103736999854,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lodoRoxo",
+							"sid": 218910268051723,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lodoRoxo",
+							"sid": 875085890228810,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "lodoRoxo",
+							"sid": 725727423236091,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 742383464664991,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "lodoRoxo",
+							"sid": 402410839277019,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 760134468942145
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "lodoRoxo",
+							"sid": 295490558427114
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lodoRoxo",
+							"sid": 336972739343836,
+							"parameters": {
+								"instance-variable": "tam",
+								"comparison": 4,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lodoRoxo",
+							"sid": 672435099243941,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 149310582004225,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 675691110256085,
+							"parameters": {
+								"first-value": "lodoRoxo.Count",
+								"comparison": 2,
+								"second-value": "16"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 999747263060153,
+							"parameters": {
+								"variable": "lodoX",
+								"value": "lodoRoxo.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 247131337486803,
+							"parameters": {
+								"variable": "lodoY",
+								"value": "lodoRoxo.Y"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 121705488156060,
+							"parameters": {
+								"variable": "lodoT",
+								"value": "lodoRoxo.tam - 1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 612816341944469,
+							"parameters": {
+								"variable": "lodoA",
+								"value": "lodoRoxo.rgArena"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 225569503280814,
+							"parameters": {
+								"variable": "lodoO",
+								"value": "lodoRoxo.rgOnda"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 561365352825455,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 2",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 494246591131917,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 176774607438998,
+									"parameters": {
+										"count": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 904771100552208,
+									"parameters": {
+										"object-to-create": "lodoRoxo",
+										"layer": "\"inimigos\"",
+										"x": "lodoX + (loopindex * 2 - 1) * 34",
+										"y": "lodoY - 20",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 618785291545712,
+									"parameters": {
+										"instance-variable": "tam",
+										"value": "lodoT"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 603138205200549,
+									"parameters": {
+										"instance-variable": "vidaMiniBosses",
+										"value": "lodoT * 45"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 578292432080733,
+									"parameters": {
+										"instance-variable": "rgVidaAnt",
+										"value": "lodoT * 45"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 976749324149851,
+									"parameters": {
+										"instance-variable": "rgFlash",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 332858893922766,
+									"parameters": {
+										"instance-variable": "rgBatido",
+										"value": "-1"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 113601559238557,
+									"parameters": {
+										"instance-variable": "rgArena",
+										"value": "lodoA"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 298468283111020,
+									"parameters": {
+										"instance-variable": "rgOnda",
+										"value": "lodoO"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 415029030467807,
+									"parameters": {
+										"instance-variable": "rgAtivo",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 549448014049758,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"value": "2"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 230018795675632,
+									"parameters": {
+										"instance-variable": "rgTempo",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lodoRoxo",
+									"sid": 323439211104914,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"value": "loopindex * 2 - 1"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "lodoRoxo",
+									"sid": 410116498044264,
+									"parameters": {
+										"animation": "\"pulo \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "lodoRoxo",
+									"sid": 570580255492222,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "lodoRoxo",
+									"sid": 896055093201343,
+									"parameters": {
+										"collisions": "enabled"
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "lodoRoxo",
+									"sid": 859068014626578,
+									"behaviorType": "Platform",
+									"parameters": {
+										"state": "enabled"
+									}
+								},
+								{
+									"id": "set-max-speed",
+									"objectClass": "lodoRoxo",
+									"sid": 784056957798571,
+									"behaviorType": "Platform",
+									"parameters": {
+										"max-speed": "330"
+									}
+								},
+								{
+									"id": "set-vector-y",
+									"objectClass": "lodoRoxo",
+									"sid": 948040557202398,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-y": "-720"
+									}
+								}
+							],
+							"sid": 669953323489047
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 284909963992853,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 151233326880490,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 900058837531331,
+							"parameters": {
+								"object": "lodoRoxo"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "lodoRoxo",
+							"sid": 987671930968339,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lodoRoxo",
+							"sid": 893319427251685,
+							"parameters": {
+								"instance-variable": "rgTempo",
+								"value": "Self.rgTempo + dt"
+							}
+						}
+					],
+					"sid": 147996547001209,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lodoRoxo",
+									"sid": 314693928149206,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "lodoRoxo",
+									"sid": 318081153466715,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 711824504416963
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lodoRoxo",
+									"sid": 391478487205268,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "lodoRoxo",
+									"sid": 217678966038982,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 120237806327415
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lodoRoxo",
+									"sid": 221032348281407,
+									"parameters": {
+										"instance-variable": "podeLevarDano",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 460776856868594,
+									"parameters": {
+										"instance-variable": "rasteira",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 996725959840500,
+									"parameters": {
+										"object": "lodoRoxo"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 790090361794469,
+									"parameters": {
+										"instance-variable": "levandoDano",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 858690384833825,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 974059918708250,
+									"parameters": {
+										"variable": "rgQuem",
+										"value": "\"LODO DE CRISTAL\""
+									}
+								},
+								{
+									"callFunction": "player levar dano",
+									"sid": 263077664879321
+								}
+							],
+							"sid": 335871979069128
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lodoRoxo",
+									"sid": 398648196480747,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 589616159140749,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lodoRoxo",
+											"sid": 446137020053037,
+											"parameters": {
+												"animation": "\"parado \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lodoRoxo",
+											"sid": 486971188812024,
+											"parameters": {
+												"animation": "\"branco \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "lodoRoxo",
+											"sid": 300642024032076,
+											"parameters": {
+												"animation": "\"parado \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 922895954683397
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lodoRoxo",
+											"sid": 518573831897877,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.35 + lodoRoxo.tam * 0.16"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lodoRoxo",
+											"sid": 925801643770400,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "1"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lodoRoxo",
+											"sid": 156747877423796,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lodoRoxo",
+											"sid": 671170867905475,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"value": "(player.X < Self.X) ? -1 : 1"
+											}
+										}
+									],
+									"sid": 704835126706275
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lodoRoxo",
+									"sid": 185074521644482,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 753647904549269,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lodoRoxo",
+											"sid": 998164829416022,
+											"parameters": {
+												"animation": "\"agacha \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lodoRoxo",
+											"sid": 976666615959066,
+											"parameters": {
+												"animation": "\"branco \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "lodoRoxo",
+											"sid": 986991283936827,
+											"parameters": {
+												"animation": "\"agacha \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 209469613008503
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lodoRoxo",
+											"sid": 131647391277501,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lodoRoxo",
+											"sid": 134503496474108,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "2"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lodoRoxo",
+											"sid": 790244470942496,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-vector-y",
+											"objectClass": "lodoRoxo",
+											"sid": 588288027162057,
+											"behaviorType": "Platform",
+											"parameters": {
+												"vector-y": "-560 - lodoRoxo.tam * 110"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 188732169679742,
+											"parameters": {
+												"audio-file": "bola roxa pular",
+												"loop": "not-looping",
+												"volume": "audioSfx - 8",
+												"stereo-pan": "0",
+												"tag-optional": "\"sfx\""
+											}
+										}
+									],
+									"sid": 907649921160881
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lodoRoxo",
+									"sid": 729264116202981,
+									"parameters": {
+										"instance-variable": "rgEstado",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 106040904805953,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lodoRoxo",
+											"sid": 783494425906419,
+											"parameters": {
+												"animation": "\"pulo \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "lodoRoxo",
+											"sid": 134399164027928,
+											"parameters": {
+												"animation": "\"branco \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "lodoRoxo",
+											"sid": 230805640076338,
+											"parameters": {
+												"animation": "\"pulo \" & tokenat(\"p|m|g\", lodoRoxo.tam - 1, \"|\")",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 750871710372053
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lodoRoxo",
+											"sid": 928408294257820,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"comparison": 0,
+												"value": "-1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "simulate-control",
+											"objectClass": "lodoRoxo",
+											"sid": 488977785071773,
+											"behaviorType": "Platform",
+											"parameters": {
+												"control": "left"
+											}
+										}
+									],
+									"sid": 320204861710601
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lodoRoxo",
+											"sid": 163879179913528,
+											"parameters": {
+												"instance-variable": "rgLado",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "simulate-control",
+											"objectClass": "lodoRoxo",
+											"sid": 641011420084020,
+											"behaviorType": "Platform",
+											"parameters": {
+												"control": "right"
+											}
+										}
+									],
+									"sid": 440456534380629
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "lodoRoxo",
+											"sid": 590670079770148,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"comparison": 5,
+												"value": "0.15"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "lodoRoxo",
+											"sid": 755683239113740,
+											"behaviorType": "Platform",
+											"parameters": {}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lodoRoxo",
+											"sid": 885752265298378,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "lodoRoxo",
+											"sid": 652196773540868,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 593040767669551
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 177995220665120
 		}
 	],
 	"sid": 979222948326539

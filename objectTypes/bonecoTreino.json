@@ -1,0 +1,94 @@
+{
+	"name": "bonecoTreino",
+	"plugin-id": "Sprite",
+	"sid": 467429414455033,
+	"isGlobal": false,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 206865783345931
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 80,
+						"height": 95,
+						"originX": 0.5,
+						"originY": 0.9894736842105263,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 330000674,
+						"collisionPoly": {
+							"points": [
+								0.275,
+								0.04211,
+								0.75,
+								0.04211,
+								0.75,
+								0.98947,
+								0.275,
+								0.98947
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 466935665164540,
+				"name": "parado",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 80,
+						"height": 95,
+						"originX": 0.5,
+						"originY": 0.9894736842105263,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 330000675,
+						"collisionPoly": {
+							"points": [
+								0.275,
+								0.04211,
+								0.75,
+								0.04211,
+								0.75,
+								0.98947,
+								0.275,
+								0.98947
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 314587070878041,
+				"name": "branco",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

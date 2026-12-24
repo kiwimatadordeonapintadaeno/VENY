@@ -330,7 +330,7 @@
 							"sid": 303332573321000,
 							"parameters": {
 								"variable": "partCor",
-								"value": "((corpoInimigo.AnimationName = \"guarda\") | (corpoInimigo.AnimationName = \"estivador\") | (corpoInimigo.AnimationName = \"chaveiro\") | (corpoInimigo.AnimationName = \"helice\") | (corpoInimigo.AnimationName = \"zumbi\") | (corpoInimigo.AnimationName = \"vigia\") | (corpoInimigo.AnimationName = \"fantasma\") | (corpoInimigo.AnimationName = \"morcego\") | (corpoInimigo.AnimationName = \"amianto\") | (corpoInimigo.AnimationName = \"milho\") | (corpoInimigo.AnimationName = \"pimentinha\") | (corpoInimigo.AnimationName = \"brasinha\") | (corpoInimigo.AnimationName = \"praia\") | (corpoInimigo.AnimationName = \"surfista\") | (corpoInimigo.AnimationName = \"abacaxi\") | (corpoInimigo.AnimationName = \"gaivota\") | (corpoInimigo.AnimationName = \"punk\") | (corpoInimigo.AnimationName = \"cana\") | (corpoInimigo.AnimationName = \"entrega\") | (corpoInimigo.AnimationName = \"bandido\") | (corpoInimigo.AnimationName = \"dinamiteiro\") | (corpoInimigo.AnimationName = \"urubu\") | (corpoInimigo.AnimationName = \"drone\")) ? 4 : 0"
+								"value": "((corpoInimigo.AnimationName = \"guarda\") | (corpoInimigo.AnimationName = \"sapo\") | (corpoInimigo.AnimationName = \"guardaCristal\") | (corpoInimigo.AnimationName = \"lodo\") | (corpoInimigo.AnimationName = \"lacador\") | (corpoInimigo.AnimationName = \"hacker\") | (corpoInimigo.AnimationName = \"baiacu\") | (corpoInimigo.AnimationName = \"caramujo\") | (corpoInimigo.AnimationName = \"rh\") | (corpoInimigo.AnimationName = \"caixaMordida\") | (corpoInimigo.AnimationName = \"estivador\") | (corpoInimigo.AnimationName = \"chaveiro\") | (corpoInimigo.AnimationName = \"helice\") | (corpoInimigo.AnimationName = \"zumbi\") | (corpoInimigo.AnimationName = \"vigia\") | (corpoInimigo.AnimationName = \"fantasma\") | (corpoInimigo.AnimationName = \"morcego\") | (corpoInimigo.AnimationName = \"amianto\") | (corpoInimigo.AnimationName = \"milho\") | (corpoInimigo.AnimationName = \"pimentinha\") | (corpoInimigo.AnimationName = \"brasinha\") | (corpoInimigo.AnimationName = \"praia\") | (corpoInimigo.AnimationName = \"surfista\") | (corpoInimigo.AnimationName = \"abacaxi\") | (corpoInimigo.AnimationName = \"gaivota\") | (corpoInimigo.AnimationName = \"punk\") | (corpoInimigo.AnimationName = \"cana\") | (corpoInimigo.AnimationName = \"entrega\") | (corpoInimigo.AnimationName = \"bandido\") | (corpoInimigo.AnimationName = \"dinamiteiro\") | (corpoInimigo.AnimationName = \"urubu\") | (corpoInimigo.AnimationName = \"drone\")) ? 4 : 0"
 							}
 						},
 						{
@@ -804,6 +804,106 @@
 			"sid": 579778399850136
 		},
 		{
+			"eventType": "variable",
+			"name": "comboRank",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 420884790760297
+		},
+		{
+			"eventType": "variable",
+			"name": "comboRankAnt",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 846633275023841
+		},
+		{
+			"eventType": "variable",
+			"name": "comboAnt",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 488079153534151
+		},
+		{
+			"eventType": "variable",
+			"name": "comboFlash",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 822685971305331
+		},
+		{
+			"eventType": "variable",
+			"name": "comboVis",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 309408812015352
+		},
+		{
+			"eventType": "variable",
+			"name": "miniVida",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "0 a 1, barra do miniboss",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 340922387821948
+		},
+		{
+			"eventType": "variable",
+			"name": "miniNome",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 823398858583021
+		},
+		{
+			"eventType": "variable",
+			"name": "miniOn",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 412816147484708
+		},
+		{
+			"eventType": "variable",
+			"name": "miniRastro",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 263848717176357
+		},
+		{
+			"eventType": "variable",
+			"name": "miniVis",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 216510904647778
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "COMBO",
@@ -905,7 +1005,7 @@
 									"sid": 791179220064078,
 									"parameters": {
 										"variable": "venycoins",
-										"value": "int(combo / 5) * 2"
+										"value": "int(combo / 5) * 2 * max(1, comboRank - 1)"
 									}
 								},
 								{
@@ -926,7 +1026,7 @@
 									"objectClass": "textoColetar",
 									"sid": 379761522584385,
 									"parameters": {
-										"text": "\"COMBO x\" & combo & \"  +\" & (int(combo / 5) * 2)"
+										"text": "\"COMBO x\" & combo & \"  +\" & (int(combo / 5) * 2 * max(1, comboRank - 1))"
 									}
 								},
 								{
@@ -972,77 +1072,740 @@
 					]
 				},
 				{
+					"eventType": "comment",
+					"text": "notas: 1 D, 2 C, 3 B, 4 A, 5 S, 6 S+. Cada morte encurta a recarga do especial; nota alta vale mais moeda"
+				},
+				{
 					"eventType": "block",
 					"conditions": [
 						{
 							"id": "every-tick",
 							"objectClass": "System",
-							"sid": 404304108925247
+							"sid": 397501748548174
 						}
 					],
 					"actions": [
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 793368126851269,
+							"sid": 324712047072932,
 							"parameters": {
 								"variable": "comboPop",
 								"value": "lerp(comboPop, 0, 1 - 0.002 ^ dt)"
 							}
 						},
 						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 528309841810356,
+							"parameters": {
+								"variable": "comboFlash",
+								"value": "max(0, comboFlash - dt * 2.4)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 345801819976849,
+							"parameters": {
+								"variable": "comboRank",
+								"value": "((combo >= 30) ? 6 : ((combo >= 20) ? 5 : ((combo >= 14) ? 4 : ((combo >= 9) ? 3 : ((combo >= 5) ? 2 : ((combo >= 2) ? 1 : 0))))))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 340548065066665,
+							"parameters": {
+								"variable": "comboVis",
+								"value": "lerp(comboVis, (combo >= 2) ? 1 : 0, 1 - 0.0008 ^ dt)"
+							}
+						}
+					],
+					"sid": 654109579183612
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 252955967465486,
+							"parameters": {
+								"variable": "comboRank",
+								"comparison": 4,
+								"value": "comboRankAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 320028958324149,
+							"parameters": {
+								"variable": "comboFlash",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 401916554974577,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "max(camTremor, 3 + comboRank * 1.5)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 991848937311016,
+							"parameters": {
+								"variable": "comboRankAnt",
+								"value": "comboRank"
+							}
+						}
+					],
+					"sid": 423279888254957
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 597562987115129,
+							"parameters": {
+								"variable": "comboRank",
+								"comparison": 2,
+								"value": "comboRankAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 835064855338827,
+							"parameters": {
+								"variable": "comboRankAnt",
+								"value": "comboRank"
+							}
+						}
+					],
+					"sid": 892999895154697
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 388894015175673,
+							"parameters": {
+								"variable": "combo",
+								"comparison": 4,
+								"value": "comboAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 661489898542828,
+							"parameters": {
+								"variable": "comboAnt",
+								"value": "combo"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 878170211185985,
+							"parameters": {
+								"variable": "especialRecarga",
+								"value": "max(0, especialRecarga - 0.12 * comboRank)"
+							}
+						},
+						{
+							"id": "stop",
+							"objectClass": "Audio",
+							"sid": 852673938715946,
+							"parameters": {
+								"tag": "\"combo\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 448092945403838,
+							"parameters": {
+								"audio-file": "placa 1 som",
+								"loop": "not-looping",
+								"volume": "audioSfx - 2",
+								"stereo-pan": "0",
+								"tag-optional": "\"combo\""
+							}
+						},
+						{
+							"id": "set-playback-rate",
+							"objectClass": "Audio",
+							"sid": 118865122761892,
+							"parameters": {
+								"tag": "\"combo\"",
+								"playback-rate": "0.8 + min(combo, 32) * 0.045"
+							}
+						}
+					],
+					"sid": 753350482686824
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 607936913727916,
+							"parameters": {
+								"variable": "combo",
+								"comparison": 2,
+								"value": "comboAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 697288626551094,
+							"parameters": {
+								"variable": "comboAnt",
+								"value": "combo"
+							}
+						}
+					],
+					"sid": 736726330994044
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 632510279471517
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 171234880732583,
+							"parameters": {
+								"first-value": "notaCombo.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "notaCombo",
+							"sid": 322223348753175,
+							"parameters": {
+								"animation": "str(max(1, comboRank))",
+								"from": "current-frame"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "notaCombo",
+							"sid": 913688745173108,
+							"parameters": {
+								"width": "Self.ImageWidth * 2 * (1 + comboPop * 0.28 + comboFlash * 0.9)",
+								"height": "Self.ImageHeight * 2 * (1 + comboPop * 0.28 + comboFlash * 0.9)"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "notaCombo",
+							"sid": 769360859285345,
+							"parameters": {
+								"angle": "sin(time * 260) * (2 + comboRank * 0.8) + comboFlash * comboFlash * 200"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "notaCombo",
+							"sid": 856445229059989,
+							"parameters": {
+								"x": "1566 + (1 - comboVis) * 420 + random(-1, 1) * max(0, comboRank - 3) * 1.5",
+								"y": "136 + random(-1, 1) * max(0, comboRank - 3) * 1.5"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "notaCombo",
+							"sid": 515048040137161,
+							"parameters": {
+								"opacity": "min(100, comboVis * 130)"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "fogoCombo",
+							"sid": 166423908703885,
+							"parameters": {
+								"width": "220 * min(1.35, 0.35 + comboRank * 0.17) * (1 + comboPop * 0.2)",
+								"height": "240 * min(1.35, 0.15 + comboRank * 0.2) * (1 + comboPop * 0.35)"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "fogoCombo",
+							"sid": 363458605060879,
+							"parameters": {
+								"x": "1566 + (1 - comboVis) * 420",
+								"y": "236"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "fogoCombo",
+							"sid": 980038746655661,
+							"parameters": {
+								"opacity": "(comboRank >= 2) ? min(100, comboVis * 130) : 0"
+							}
+						},
+						{
 							"id": "set-text",
 							"objectClass": "textoCombo",
-							"sid": 773067755387115,
+							"sid": 177505825271950,
 							"parameters": {
-								"text": "(combo >= 2) ? (\"x\" & combo & newline & ((combo >= 20) ? \"VENYMARAVILHOSO!\" : ((combo >= 15) ? \"DOIDEIRA!\" : ((combo >= 10) ? \"TOPETUDO!\" : ((combo >= 5) ? \"BOA!\" : \"\"))))) : \"\""
+								"text": "(combo >= 2) ? (\"x\" & combo) : \"\""
 							}
 						},
 						{
 							"id": "set-font-size",
 							"objectClass": "textoCombo",
-							"sid": 532146144177018,
+							"sid": 161057590193899,
 							"parameters": {
-								"size-pt": "40 + comboPop * 34"
+								"size-pt": "76 + comboPop * 44 + comboRank * 3"
 							}
 						},
 						{
 							"id": "set-angle",
 							"objectClass": "textoCombo",
-							"sid": 707038983089246,
+							"sid": 524619704304871,
 							"parameters": {
-								"angle": "comboPop * 9 - 4"
+								"angle": "comboPop * 12 - 5"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "textoCombo",
+							"sid": 716421174877190,
+							"parameters": {
+								"x": "1360 + (1 - comboVis) * 620",
+								"y": "142"
 							}
 						},
 						{
 							"id": "set-font-color",
 							"objectClass": "textoCombo",
-							"sid": 330827001817040,
+							"sid": 809426916446861,
 							"parameters": {
-								"color": "rgbEx(255, max(60, 255 - combo * 12), (combo < 5) ? 255 : 60)"
+								"color": "rgbEx(255, (comboRank >= 5) ? (90 + sin(time * 700) * 80) : (255 - comboRank * 14), (comboRank < 2) ? 255 : 80)"
 							}
 						},
 						{
-							"id": "set-width",
-							"objectClass": "barraCombo",
-							"sid": 513495950288343,
+							"id": "set-text",
+							"objectClass": "fraseCombo",
+							"sid": 637066435131691,
 							"parameters": {
-								"width": "max(1, 240 * comboTempo / 4)"
+								"text": "(combo >= 2) ? tokenat(\"EITA!|BOA!|TOPETUDO!|DOIDEIRA!|VENYMARAVILHOSO!|LENDA DAS 5 ILHAS!\", max(1, comboRank) - 1, \"|\") : \"\""
+							}
+						},
+						{
+							"id": "set-font-size",
+							"objectClass": "fraseCombo",
+							"sid": 794829418976150,
+							"parameters": {
+								"size-pt": "36 + comboFlash * 30"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "fraseCombo",
+							"sid": 702068694270056,
+							"parameters": {
+								"angle": "-4 + sin(time * 190) * 2"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "fraseCombo",
+							"sid": 406919622755356,
+							"parameters": {
+								"x": "1490 + (1 - comboVis) * 620",
+								"y": "302"
+							}
+						},
+						{
+							"id": "set-font-color",
+							"objectClass": "fraseCombo",
+							"sid": 825933024565064,
+							"parameters": {
+								"color": "rgbEx(255, 240 - comboRank * 22, (comboRank < 2) ? 255 : 90)"
+							}
+						},
+						{
+							"id": "set-x",
+							"objectClass": "barraCombo2",
+							"sid": 202099629029411,
+							"parameters": {
+								"x": "((Self.AnimationName = \"cheia\") ? 1346 : 1340) + (1 - comboVis) * 620"
 							}
 						},
 						{
 							"id": "set-opacity",
-							"objectClass": "barraCombo",
-							"sid": 969974361232166,
+							"objectClass": "barraCombo2",
+							"sid": 318046204422964,
 							"parameters": {
-								"opacity": "(combo >= 2) ? 100 : 0"
+								"opacity": "min(100, comboVis * 130)"
 							}
 						}
 					],
-					"sid": 805847580527254
+					"sid": 145049558082948,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "barraCombo2",
+									"sid": 772023886321916,
+									"parameters": {
+										"animation": "\"cheia\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-width",
+									"objectClass": "barraCombo2",
+									"sid": 148098718419297,
+									"parameters": {
+										"width": "max(1, 288 * clamp(comboTempo / 4, 0, 1))"
+									}
+								}
+							],
+							"sid": 387975573465474
+						}
+					]
 				}
 			],
 			"sid": 160663648253779
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "MEDIDORES E BARRA DO MINIBOSS",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "cada fase so diz miniOn = 1, miniVida (0 a 1) e miniNome. Aqui aparece, treme e some"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 336362405896909
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 244235499384928,
+							"parameters": {
+								"variable": "miniOn",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 602183545205709,
+							"parameters": {
+								"variable": "miniVis",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 974291495767123,
+							"parameters": {
+								"variable": "miniRastro",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 977151823775894
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 795567797714157
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 777326761394392,
+							"parameters": {
+								"first-value": "medEspecial.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "medEspecial",
+							"sid": 404050635334221,
+							"parameters": {
+								"animation": "(especialRecarga <= 0) ? \"pronto\" : \"carga\"",
+								"from": "current-frame"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "medAbstrato",
+							"sid": 665782402830821,
+							"parameters": {
+								"animation": "((mascoteAbstrato.recarga <= 0) & (mascotePodeEspecial = 1)) ? \"pronto\" : \"carga\"",
+								"from": "current-frame"
+							}
+						}
+					],
+					"sid": 594561755650038,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "medEspecial",
+									"sid": 175002384278257,
+									"parameters": {
+										"animation": "\"carga\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "medEspecial",
+									"sid": 522725560970269,
+									"parameters": {
+										"frame-number": "int(clamp(1 - especialRecarga / especialEspera, 0, 1) * 14)"
+									}
+								}
+							],
+							"sid": 528245147778155
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "medAbstrato",
+									"sid": 855926842180941,
+									"parameters": {
+										"animation": "\"carga\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "medAbstrato",
+									"sid": 858353021995326,
+									"parameters": {
+										"frame-number": "int(clamp(1 - mascoteAbstrato.recarga / mascoteRecarga, 0, 1) * 16)"
+									}
+								}
+							],
+							"sid": 949891179497518
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 214727345632826
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 615206565828785,
+							"parameters": {
+								"first-value": "barraMini.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 378961216341029,
+							"parameters": {
+								"variable": "miniVis",
+								"value": "lerp(miniVis, miniOn, 1 - 0.01 ^ dt)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 225560318745999,
+							"parameters": {
+								"variable": "miniRastro",
+								"value": "max(miniVida, miniRastro - dt * 0.22)"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "barraMini",
+							"sid": 521800875092752,
+							"parameters": {
+								"y": "1040 - miniVis * 130"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "nomeMini",
+							"sid": 381859936166596,
+							"parameters": {
+								"y": "994 - miniVis * 130"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "nomeMini",
+							"sid": 602497338642446,
+							"parameters": {
+								"text": "miniNome"
+							}
+						}
+					],
+					"sid": 905467631158600,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "barraMini",
+									"sid": 747519202451592,
+									"parameters": {
+										"animation": "\"vida\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-width",
+									"objectClass": "barraMini",
+									"sid": 780059393737133,
+									"parameters": {
+										"width": "max(1, 560 * miniVida)"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "barraMini",
+									"sid": 534243632558129,
+									"parameters": {
+										"opacity": "(miniVida > 0) ? 100 : 0"
+									}
+								}
+							],
+							"sid": 949107154040873
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "barraMini",
+									"sid": 821798998197301,
+									"parameters": {
+										"animation": "\"rastro\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-width",
+									"objectClass": "barraMini",
+									"sid": 742787585924873,
+									"parameters": {
+										"width": "max(1, 560 * miniRastro)"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "barraMini",
+									"sid": 839882385420619,
+									"parameters": {
+										"opacity": "(miniRastro > 0.004) ? 100 : 0"
+									}
+								}
+							],
+							"sid": 528546524397261
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "barraMini",
+									"sid": 531568269237996,
+									"parameters": {
+										"animation": "\"moldura\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-x",
+									"objectClass": "barraMini",
+									"sid": 451384549195001,
+									"parameters": {
+										"x": "854 + ((miniRastro > miniVida + 0.004) ? random(-3, 3) : 0)"
+									}
+								}
+							],
+							"sid": 954437735489966
+						}
+					]
+				}
+			],
+			"sid": 680058458921258
 		}
 	],
 	"sid": 985554711138489

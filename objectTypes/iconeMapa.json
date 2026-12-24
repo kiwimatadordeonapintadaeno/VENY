@@ -1,0 +1,72 @@
+{
+	"name": "iconeMapa",
+	"plugin-id": "Sprite",
+	"sid": 818981039406074,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "ilha",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 303037175030302
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 58,
+						"height": 50,
+						"originX": 0.5,
+						"originY": 0.9,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 330000671,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 452196913104740,
+				"name": "florista",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 49,
+						"height": 56,
+						"originX": 0.5306122448979592,
+						"originY": 0.9464285714285714,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 330000672,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 406234961831312,
+				"name": "caderno",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

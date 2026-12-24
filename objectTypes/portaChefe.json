@@ -1,0 +1,86 @@
+{
+	"name": "portaChefe",
+	"plugin-id": "Sprite",
+	"sid": 574916950758046,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "dx",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 308568999586327
+		},
+		{
+			"name": "dy",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 893415168545331
+		},
+		{
+			"name": "tipo",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 733109198798615
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 60,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 340000124,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 166503594302140,
+				"name": "fechada",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 60,
+						"height": 88,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 340000125,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 344838683802808,
+				"name": "aberta",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

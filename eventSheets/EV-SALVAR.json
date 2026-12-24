@@ -1,0 +1,478 @@
+{
+	"name": "EV-SALVAR",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "SAVE AUTOMATICO. 3 espacos. saveSlot = 0 quer dizer que nao salva (testando a fase direto do editor). Pra guardar coisa nova no save: poe no SALVAR JOGO e le no CARREGAR JOGO"
+		},
+		{
+			"eventType": "variable",
+			"name": "cfgTeclas",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 439729332301411
+		},
+		{
+			"eventType": "variable",
+			"name": "saveSlot",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 975044228381416
+		},
+		{
+			"eventType": "variable",
+			"name": "saveTempo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "segundos jogados",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 731387402866613
+		},
+		{
+			"eventType": "variable",
+			"name": "saveUltimo",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 318642999222684
+		},
+		{
+			"eventType": "variable",
+			"name": "save1",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 148317903317933
+		},
+		{
+			"eventType": "variable",
+			"name": "save2",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 902196128138791
+		},
+		{
+			"eventType": "variable",
+			"name": "save3",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 360697266526765
+		},
+		{
+			"eventType": "variable",
+			"name": "cfgUltimo",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 595134189438909
+		},
+		{
+			"eventType": "variable",
+			"name": "saveModo",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 756433479422076
+		},
+		{
+			"eventType": "variable",
+			"name": "saveCursor",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 656086265032035
+		},
+		{
+			"eventType": "variable",
+			"name": "saveConfirma",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 = pediu pra apagar, esperando confirmar",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 227295816209098
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "SAVE AUTOMATICO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "salvar jogo",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 867542267517459,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 936678017258767,
+									"parameters": {
+										"variable": "saveSlot",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 868033071686362,
+									"parameters": {
+										"key": "\"fl\"",
+										"value": "faseLiberada"
+									}
+								},
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 823546586018286,
+									"parameters": {
+										"key": "\"fv\"",
+										"value": "faseVista"
+									}
+								},
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 317526417859435,
+									"parameters": {
+										"key": "\"na\"",
+										"value": "noAtual"
+									}
+								},
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 186712910912790,
+									"parameters": {
+										"key": "\"vc\"",
+										"value": "venycoins"
+									}
+								},
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 392061695778421,
+									"parameters": {
+										"key": "\"di\"",
+										"value": "dificuldade + 1"
+									}
+								},
+								{
+									"id": "add-key",
+									"objectClass": "Salvo",
+									"sid": 351969116638020,
+									"parameters": {
+										"key": "\"te\"",
+										"value": "int(saveTempo / 10) * 10"
+									}
+								}
+							],
+							"sid": 373517382125189,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 257354200719267,
+											"parameters": {
+												"first-value": "Salvo.AsJSON",
+												"comparison": 1,
+												"second-value": "saveUltimo"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 301114426799418,
+											"parameters": {
+												"variable": "saveUltimo",
+												"value": "Salvo.AsJSON"
+											}
+										},
+										{
+											"id": "set-item",
+											"objectClass": "LocalStorage",
+											"sid": 487209324282305,
+											"parameters": {
+												"key": "\"venymar-save-\" & saveSlot",
+												"value": "saveUltimo"
+											}
+										}
+									],
+									"sid": 905070582924776
+								}
+							]
+						}
+					]
+				},
+				{
+					"functionName": "carregar jogo",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "load",
+							"objectClass": "Salvo",
+							"sid": 635109502683637,
+							"parameters": {
+								"json": "saveUltimo"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 989722713599331,
+							"parameters": {
+								"variable": "faseLiberada",
+								"value": "Salvo.Get(\"fl\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 254475423951484,
+							"parameters": {
+								"variable": "faseVista",
+								"value": "Salvo.Get(\"fv\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 610223454508128,
+							"parameters": {
+								"variable": "noAtual",
+								"value": "max(1, Salvo.Get(\"na\"))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 795295252948032,
+							"parameters": {
+								"variable": "venycoins",
+								"value": "Salvo.Get(\"vc\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 859780392669441,
+							"parameters": {
+								"variable": "saveTempo",
+								"value": "Salvo.Get(\"te\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 216294600217233,
+							"parameters": {
+								"variable": "rgFase",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 840477847291735,
+							"parameters": {
+								"variable": "dificuldade",
+								"value": "(Salvo.Get(\"di\") < 1) ? 1 : (Salvo.Get(\"di\") - 1)"
+							}
+						}
+					],
+					"sid": 332488162277207
+				},
+				{
+					"functionName": "jogo novo",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "clear",
+							"objectClass": "Salvo",
+							"sid": 252582961830742
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 531858082865686,
+							"parameters": {
+								"variable": "faseLiberada",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 839015908524845,
+							"parameters": {
+								"variable": "faseVista",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 368763876385052,
+							"parameters": {
+								"variable": "noAtual",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 808551789363887,
+							"parameters": {
+								"variable": "venycoins",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 116406375724808,
+							"parameters": {
+								"variable": "saveTempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 895291944210964,
+							"parameters": {
+								"variable": "rgFase",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 132888059970525,
+							"parameters": {
+								"variable": "saveUltimo",
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 160143769780376,
+							"parameters": {
+								"variable": "dificuldade",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 343446375472359
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 858219247788480,
+							"parameters": {
+								"variable": "saveSlot",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 567323646428275,
+							"parameters": {
+								"variable": "saveTempo",
+								"value": "dt"
+							}
+						}
+					],
+					"sid": 916611058406790
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 994742180571597,
+							"parameters": {
+								"interval-seconds": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "salvar jogo",
+							"sid": 593322675638533
+						}
+					],
+					"sid": 265884796431861
+				}
+			],
+			"sid": 893729726619536
+		}
+	],
+	"sid": 573264867630598
+}

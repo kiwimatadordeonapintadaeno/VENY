@@ -3,7 +3,211 @@
 	"events": [
 		{
 			"eventType": "include",
+			"includeSheet": "EV-SALVAR"
+		},
+		{
+			"eventType": "include",
 			"includeSheet": "EV-DIALOGOS"
+		},
+		{
+			"eventType": "variable",
+			"name": "tremorLigado",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "0 desliga a tremida da tela. Muda na tela de AJUSTES",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 531593686506126
+		},
+		{
+			"eventType": "variable",
+			"name": "cronoLigado",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "cronometro na tela",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 899695417919470
+		},
+		{
+			"eventType": "variable",
+			"name": "modoLeve",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 = PC fraco: tira o que mexe no fundo e corta particulas",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 891183581876645
+		},
+		{
+			"eventType": "variable",
+			"name": "dificuldade",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "0 facil, 1 medio (o jogo como foi feito), 2 dificil. Pergunta no mapa",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 397676488259920
+		},
+		{
+			"eventType": "variable",
+			"name": "vidaMax",
+			"type": "number",
+			"initialValue": "3",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 802435137967708
+		},
+		{
+			"eventType": "variable",
+			"name": "impactoT",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 107985855372242
+		},
+		{
+			"eventType": "variable",
+			"name": "tPulo",
+			"type": "number",
+			"initialValue": "32",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 178625720110970
+		},
+		{
+			"eventType": "variable",
+			"name": "tPulo2",
+			"type": "number",
+			"initialValue": "87",
+			"comment": "W tambem pula, menos se essa tecla for usada em outra coisa",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 822234864774897
+		},
+		{
+			"eventType": "variable",
+			"name": "tEsq",
+			"type": "number",
+			"initialValue": "65",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 821716258411350
+		},
+		{
+			"eventType": "variable",
+			"name": "tDir",
+			"type": "number",
+			"initialValue": "68",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 236243896098384
+		},
+		{
+			"eventType": "variable",
+			"name": "tBaixo",
+			"type": "number",
+			"initialValue": "83",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 256983661681132
+		},
+		{
+			"eventType": "variable",
+			"name": "tAbs",
+			"type": "number",
+			"initialValue": "81",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 817206144035175
+		},
+		{
+			"eventType": "variable",
+			"name": "tFalar",
+			"type": "number",
+			"initialValue": "69",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 607620226915754
+		},
+		{
+			"eventType": "variable",
+			"name": "tReset",
+			"type": "number",
+			"initialValue": "82",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 510457604271442
+		},
+		{
+			"eventType": "variable",
+			"name": "recuoLivre",
+			"type": "number",
+			"initialValue": "180",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 939786927053712
+		},
+		{
+			"eventType": "variable",
+			"name": "pInverte",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "segundos com esquerda e direita trocadas (virus do hacker)",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 813587170767221
+		},
+		{
+			"eventType": "variable",
+			"name": "pDir",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 = quer ir pra direita",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 830740052106762
+		},
+		{
+			"eventType": "variable",
+			"name": "pEsq",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "1 = quer ir pra esquerda",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 701625992268044
+		},
+		{
+			"eventType": "variable",
+			"name": "pYant",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "altura do pe no quadro anterior",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 687894164111950
+		},
+		{
+			"eventType": "variable",
+			"name": "pDesce",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "tempo pra atravessar a plataforma de proposito (S + pulo)",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 237750119199961
 		},
 		{
 			"eventType": "variable",
@@ -757,11 +961,11 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "on-key-pressed",
+									"id": "on-key-code-pressed",
 									"objectClass": "Keyboard",
 									"sid": 483110468587709,
 									"parameters": {
-										"key": 81
+										"keycode": "tAbs"
 									}
 								}
 							],
@@ -1551,19 +1755,19 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "on-key-pressed",
+									"id": "on-key-code-pressed",
 									"objectClass": "Keyboard",
 									"sid": 455333317301152,
 									"parameters": {
-										"key": 32
+										"keycode": "tPulo"
 									}
 								},
 								{
-									"id": "on-key-pressed",
+									"id": "on-key-code-pressed",
 									"objectClass": "Keyboard",
 									"sid": 980939643096216,
 									"parameters": {
-										"key": 87
+										"keycode": "tPulo2"
 									}
 								},
 								{
@@ -1593,11 +1797,11 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "key-is-down",
+									"id": "key-code-is-down",
 									"objectClass": "Keyboard",
 									"sid": 248498193365085,
 									"parameters": {
-										"key": 83
+										"keycode": "tBaixo"
 									},
 									"isInverted": true
 								}
@@ -1794,6 +1998,164 @@
 							"sid": 628691575707498
 						},
 						{
+							"eventType": "comment",
+							"text": "teclas de andar. O virus do hacker troca as duas"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 599751062457174
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 317308849665263,
+									"parameters": {
+										"variable": "pDir",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 255012972651040,
+									"parameters": {
+										"variable": "pEsq",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 819972476626316,
+									"parameters": {
+										"variable": "pInverte",
+										"value": "max(0, pInverte - dt)"
+									}
+								}
+							],
+							"sid": 926549427675885
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "key-code-is-down",
+									"objectClass": "Keyboard",
+									"sid": 516645224915533,
+									"parameters": {
+										"keycode": "tDir"
+									}
+								},
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 530189329919604,
+									"parameters": {
+										"key": 39
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 156416642236880,
+									"parameters": {
+										"variable": "pDir",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 765533440986091,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "key-code-is-down",
+									"objectClass": "Keyboard",
+									"sid": 941088915005885,
+									"parameters": {
+										"keycode": "tEsq"
+									}
+								},
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 429035569010501,
+									"parameters": {
+										"key": 37
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 212663030231678,
+									"parameters": {
+										"variable": "pEsq",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 448545014179663,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 420468948422756,
+									"parameters": {
+										"variable": "pInverte",
+										"comparison": 4,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 107021832926668,
+									"parameters": {
+										"first-value": "pDir",
+										"comparison": 1,
+										"second-value": "pEsq"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 363163334880103,
+									"parameters": {
+										"variable": "pDir",
+										"value": "1 - pDir"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 109608454562727,
+									"parameters": {
+										"variable": "pEsq",
+										"value": "1 - pEsq"
+									}
+								}
+							],
+							"sid": 897485077400312
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -1814,19 +2176,13 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "key-is-down",
-											"objectClass": "Keyboard",
-											"sid": 136983479482401,
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 969340449077628,
 											"parameters": {
-												"key": 68
-											}
-										},
-										{
-											"id": "key-is-down",
-											"objectClass": "Keyboard",
-											"sid": 390977383021110,
-											"parameters": {
-												"key": 39
+												"variable": "pDir",
+												"comparison": 0,
+												"value": "1"
 											}
 										}
 									],
@@ -1917,26 +2273,19 @@
 											],
 											"sid": 156879693049438
 										}
-									],
-									"isOrBlock": true
+									]
 								},
 								{
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "key-is-down",
-											"objectClass": "Keyboard",
-											"sid": 960706928823364,
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 984604905348162,
 											"parameters": {
-												"key": 65
-											}
-										},
-										{
-											"id": "key-is-down",
-											"objectClass": "Keyboard",
-											"sid": 490613367404287,
-											"parameters": {
-												"key": 37
+												"variable": "pEsq",
+												"comparison": 0,
+												"value": "1"
 											}
 										}
 									],
@@ -2027,8 +2376,7 @@
 											],
 											"sid": 305197682646866
 										}
-									],
-									"isOrBlock": true
+									]
 								}
 							]
 						},
@@ -2040,11 +2388,11 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "key-is-down",
+									"id": "key-code-is-down",
 									"objectClass": "Keyboard",
 									"sid": 705415459996818,
 									"parameters": {
-										"key": 83
+										"keycode": "tBaixo"
 									}
 								},
 								{
@@ -2214,11 +2562,11 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "key-is-down",
+													"id": "key-code-is-down",
 													"objectClass": "Keyboard",
 													"sid": 156029682482329,
 													"parameters": {
-														"key": 68
+														"keycode": "tDir"
 													}
 												},
 												{
@@ -2247,11 +2595,11 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "key-is-down",
+													"id": "key-code-is-down",
 													"objectClass": "Keyboard",
 													"sid": 394557504791876,
 													"parameters": {
-														"key": 65
+														"keycode": "tEsq"
 													}
 												},
 												{
@@ -2403,11 +2751,11 @@
 													}
 												},
 												{
-													"id": "key-is-down",
+													"id": "key-code-is-down",
 													"objectClass": "Keyboard",
 													"sid": 301036584638923,
 													"parameters": {
-														"key": 83
+														"keycode": "tBaixo"
 													},
 													"isInverted": true
 												}
@@ -2433,11 +2781,11 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "key-is-down",
+									"id": "key-code-is-down",
 									"objectClass": "Keyboard",
 									"sid": 752644827751871,
 									"parameters": {
-										"key": 83
+										"keycode": "tBaixo"
 									}
 								},
 								{
@@ -2457,20 +2805,20 @@
 									}
 								},
 								{
-									"id": "key-is-down",
+									"id": "key-code-is-down",
 									"objectClass": "Keyboard",
 									"sid": 534236585764085,
 									"parameters": {
-										"key": 68
+										"keycode": "tDir"
 									},
 									"isInverted": true
 								},
 								{
-									"id": "key-is-down",
+									"id": "key-code-is-down",
 									"objectClass": "Keyboard",
 									"sid": 553753165114613,
 									"parameters": {
-										"key": 65
+										"keycode": "tEsq"
 									},
 									"isInverted": true
 								},
@@ -2537,11 +2885,11 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "key-is-down",
+											"id": "key-code-is-down",
 											"objectClass": "Keyboard",
 											"sid": 558338997863347,
 											"parameters": {
-												"key": 83
+												"keycode": "tBaixo"
 											}
 										},
 										{
@@ -2590,6 +2938,76 @@
 														"offset-x": "0",
 														"offset-y": "10"
 													}
+												},
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "player",
+													"sid": 631590370657592,
+													"parameters": {
+														"object": "plataformaMovel",
+														"offset-x": "0",
+														"offset-y": "10"
+													}
+												},
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "player",
+													"sid": 158051980834455,
+													"parameters": {
+														"object": "carroVoador",
+														"offset-x": "0",
+														"offset-y": "10"
+													}
+												},
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "player",
+													"sid": 952521731148687,
+													"parameters": {
+														"object": "placaNeon",
+														"offset-x": "0",
+														"offset-y": "10"
+													}
+												},
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "player",
+													"sid": 132985368766203,
+													"parameters": {
+														"object": "jangada",
+														"offset-x": "0",
+														"offset-y": "10"
+													}
+												},
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "player",
+													"sid": 806538937387319,
+													"parameters": {
+														"object": "crosta",
+														"offset-x": "0",
+														"offset-y": "10"
+													}
+												},
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "player",
+													"sid": 835389621106058,
+													"parameters": {
+														"object": "caixaoBoia",
+														"offset-x": "0",
+														"offset-y": "10"
+													}
+												},
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "player",
+													"sid": 581142653222405,
+													"parameters": {
+														"object": "garraFabrica",
+														"offset-x": "0",
+														"offset-y": "10"
+													}
 												}
 											],
 											"actions": [
@@ -2606,6 +3024,15 @@
 													"parameters": {
 														"variable": "pBuffer",
 														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 249278212848282,
+													"parameters": {
+														"variable": "pDesce",
+														"value": "0.35"
 													}
 												}
 											],
@@ -2865,11 +3292,11 @@
 									"isInverted": true
 								},
 								{
-									"id": "key-is-down",
+									"id": "key-code-is-down",
 									"objectClass": "Keyboard",
 									"sid": 600229855951050,
 									"parameters": {
-										"key": 83
+										"keycode": "tBaixo"
 									}
 								},
 								{
@@ -3013,11 +3440,11 @@
 									"isInverted": true
 								},
 								{
-									"id": "key-is-down",
+									"id": "key-code-is-down",
 									"objectClass": "Keyboard",
 									"sid": 843416266182847,
 									"parameters": {
-										"key": 83
+										"keycode": "tBaixo"
 									},
 									"isInverted": true
 								}
@@ -3065,20 +3492,20 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "key-is-down",
+											"id": "key-code-is-down",
 											"objectClass": "Keyboard",
 											"sid": 278962146692545,
 											"parameters": {
-												"key": 68
+												"keycode": "tDir"
 											},
 											"isInverted": true
 										},
 										{
-											"id": "key-is-down",
+											"id": "key-code-is-down",
 											"objectClass": "Keyboard",
 											"sid": 969821695532288,
 											"parameters": {
-												"key": 65
+												"keycode": "tEsq"
 											},
 											"isInverted": true
 										},
@@ -3101,11 +3528,11 @@
 											"isInverted": true
 										},
 										{
-											"id": "key-is-down",
+											"id": "key-code-is-down",
 											"objectClass": "Keyboard",
 											"sid": 278711654379451,
 											"parameters": {
-												"key": 83
+												"keycode": "tBaixo"
 											},
 											"isInverted": true
 										}
@@ -3161,6 +3588,800 @@
 								}
 							],
 							"sid": 193710552778719
+						},
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "POUSAR NAS PLATAFORMAS",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "segura o player quando ele cai em cima de plataforma que da pra atravessar, mesmo se ela tiver subindo. S + pulo continua descendo"
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-start-of-layout",
+											"objectClass": "System",
+											"sid": 360456343879396
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 497131911105393,
+											"parameters": {
+												"variable": "pInverte",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 684520357924501,
+											"parameters": {
+												"variable": "pDesce",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 165266381452375,
+											"parameters": {
+												"variable": "pYant",
+												"value": "player.Y"
+											}
+										}
+									],
+									"sid": 402115963918003
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 896066401040390
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 405026375287174,
+											"parameters": {
+												"variable": "pDesce",
+												"value": "max(0, pDesce - dt)"
+											}
+										}
+									],
+									"sid": 830724660639187
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 711329422740006,
+											"parameters": {
+												"variable": "pDesce",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "player",
+											"sid": 162684668013367,
+											"behaviorType": "Platform",
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 494946887315535,
+											"parameters": {
+												"first-value": "player.Platform.VectorY",
+												"comparison": 5,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 726541905913615,
+											"parameters": {
+												"object": "plataformaRoxa"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 581752772939316,
+											"parameters": {
+												"object": "plataformaRoxa"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 983526112720121,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 572573872281863,
+													"parameters": {
+														"first-value": "((player.Y - plataformaRoxa.Y > 1) & (player.Y - plataformaRoxa.Y < 40) & ((pYant <= plataformaRoxa.Y + 10) | (player.Platform.VectorY < 260))) ? 1 : 0",
+														"comparison": 0,
+														"second-value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-y",
+													"objectClass": "player",
+													"sid": 907104686016890,
+													"parameters": {
+														"y": "plataformaRoxa.Y - 1"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 690603088038556,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "0"
+													}
+												}
+											],
+											"sid": 442703929348566
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 676739659129780,
+											"parameters": {
+												"variable": "pDesce",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "player",
+											"sid": 258133757898927,
+											"behaviorType": "Platform",
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 743569901574147,
+											"parameters": {
+												"first-value": "player.Platform.VectorY",
+												"comparison": 5,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 505533149008876,
+											"parameters": {
+												"object": "plataformaMovel"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 368880030960724,
+											"parameters": {
+												"object": "plataformaMovel"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 458061405341903,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 288562302227410,
+													"parameters": {
+														"first-value": "((player.Y - plataformaMovel.Y > 1) & (player.Y - plataformaMovel.Y < 40) & ((pYant <= plataformaMovel.Y + 10) | (player.Platform.VectorY < 260))) ? 1 : 0",
+														"comparison": 0,
+														"second-value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-y",
+													"objectClass": "player",
+													"sid": 972455484493489,
+													"parameters": {
+														"y": "plataformaMovel.Y - 1"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 239986625180166,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "0"
+													}
+												}
+											],
+											"sid": 501271737953551
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 539778253544963,
+											"parameters": {
+												"variable": "pDesce",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "player",
+											"sid": 940916613054967,
+											"behaviorType": "Platform",
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 138508008713254,
+											"parameters": {
+												"first-value": "player.Platform.VectorY",
+												"comparison": 5,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 628094924407082,
+											"parameters": {
+												"object": "carroVoador"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 709744128551704,
+											"parameters": {
+												"object": "carroVoador"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 683557301556043,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 781313488584096,
+													"parameters": {
+														"first-value": "((player.Y - carroVoador.Y > 1) & (player.Y - carroVoador.Y < 40) & ((pYant <= carroVoador.Y + 10) | (player.Platform.VectorY < 260))) ? 1 : 0",
+														"comparison": 0,
+														"second-value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-y",
+													"objectClass": "player",
+													"sid": 940808315582028,
+													"parameters": {
+														"y": "carroVoador.Y - 1"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 411738934030369,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "0"
+													}
+												}
+											],
+											"sid": 760732155298079
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 984950865215863,
+											"parameters": {
+												"variable": "pDesce",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "player",
+											"sid": 572473568896106,
+											"behaviorType": "Platform",
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 891833979084858,
+											"parameters": {
+												"first-value": "player.Platform.VectorY",
+												"comparison": 5,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 486271898379711,
+											"parameters": {
+												"object": "placaNeon"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 722832348022527,
+											"parameters": {
+												"object": "placaNeon"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 817301991368184,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 672249668083011,
+													"parameters": {
+														"first-value": "((player.Y - placaNeon.Y > 1) & (player.Y - placaNeon.Y < 40) & ((pYant <= placaNeon.Y + 10) | (player.Platform.VectorY < 260))) ? 1 : 0",
+														"comparison": 0,
+														"second-value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-y",
+													"objectClass": "player",
+													"sid": 378158095689574,
+													"parameters": {
+														"y": "placaNeon.Y - 1"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 959249316497142,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "0"
+													}
+												}
+											],
+											"sid": 196393616545070
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 193992951365673,
+											"parameters": {
+												"variable": "pDesce",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "player",
+											"sid": 886128965877776,
+											"behaviorType": "Platform",
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 961896129712801,
+											"parameters": {
+												"first-value": "player.Platform.VectorY",
+												"comparison": 5,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 324674603355849,
+											"parameters": {
+												"object": "jangada"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 322336991409696,
+											"parameters": {
+												"object": "jangada"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 448964315868363,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 778213474258657,
+													"parameters": {
+														"first-value": "((player.Y - jangada.Y > 1) & (player.Y - jangada.Y < 40) & ((pYant <= jangada.Y + 10) | (player.Platform.VectorY < 260))) ? 1 : 0",
+														"comparison": 0,
+														"second-value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-y",
+													"objectClass": "player",
+													"sid": 677146187233617,
+													"parameters": {
+														"y": "jangada.Y - 1"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 677203843387171,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "0"
+													}
+												}
+											],
+											"sid": 930594400245183
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 812758129261358,
+											"parameters": {
+												"variable": "pDesce",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "player",
+											"sid": 581693853850525,
+											"behaviorType": "Platform",
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 357100467366060,
+											"parameters": {
+												"first-value": "player.Platform.VectorY",
+												"comparison": 5,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 483725048097566,
+											"parameters": {
+												"object": "crosta"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 510951147601556,
+											"parameters": {
+												"object": "crosta"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 121851606049616,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 870104668722752,
+													"parameters": {
+														"first-value": "((player.Y - crosta.Y > 1) & (player.Y - crosta.Y < 40) & ((pYant <= crosta.Y + 10) | (player.Platform.VectorY < 260))) ? 1 : 0",
+														"comparison": 0,
+														"second-value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-y",
+													"objectClass": "player",
+													"sid": 397570381580934,
+													"parameters": {
+														"y": "crosta.Y - 1"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 392839917725201,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "0"
+													}
+												}
+											],
+											"sid": 942049040449192
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 200945146251784,
+											"parameters": {
+												"variable": "pDesce",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "player",
+											"sid": 109031007837862,
+											"behaviorType": "Platform",
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 575636618065610,
+											"parameters": {
+												"first-value": "player.Platform.VectorY",
+												"comparison": 5,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 481137814711628,
+											"parameters": {
+												"object": "caixaoBoia"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 515448278446337,
+											"parameters": {
+												"object": "caixaoBoia"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 717167467172683,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 338088037533705,
+													"parameters": {
+														"first-value": "((player.Y - caixaoBoia.Y > 1) & (player.Y - caixaoBoia.Y < 40) & ((pYant <= caixaoBoia.Y + 10) | (player.Platform.VectorY < 260))) ? 1 : 0",
+														"comparison": 0,
+														"second-value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-y",
+													"objectClass": "player",
+													"sid": 878437986260062,
+													"parameters": {
+														"y": "caixaoBoia.Y - 1"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 494787149298257,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "0"
+													}
+												}
+											],
+											"sid": 459696330465462
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 524724545780937,
+											"parameters": {
+												"variable": "pDesce",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-on-floor",
+											"objectClass": "player",
+											"sid": 646044894151164,
+											"behaviorType": "Platform",
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 830943817654654,
+											"parameters": {
+												"first-value": "player.Platform.VectorY",
+												"comparison": 5,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "player",
+											"sid": 198226818887713,
+											"parameters": {
+												"object": "garraFabrica"
+											}
+										},
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 555474102606101,
+											"parameters": {
+												"object": "garraFabrica"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 190936968186325,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 728661423091738,
+													"parameters": {
+														"first-value": "((player.Y - garraFabrica.Y > 1) & (player.Y - garraFabrica.Y < 40) & ((pYant <= garraFabrica.Y + 10) | (player.Platform.VectorY < 260))) ? 1 : 0",
+														"comparison": 0,
+														"second-value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-y",
+													"objectClass": "player",
+													"sid": 605422563920819,
+													"parameters": {
+														"y": "garraFabrica.Y - 1"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "player",
+													"sid": 906277163067708,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "0"
+													}
+												}
+											],
+											"sid": 119158636739017
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-tick",
+											"objectClass": "System",
+											"sid": 822670773890776
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 853805554843880,
+											"parameters": {
+												"variable": "pYant",
+												"value": "player.Y"
+											}
+										}
+									],
+									"sid": 458452074908799
+								}
+							],
+							"sid": 548999299734311
 						}
 					],
 					"sid": 300906800343828
@@ -3532,6 +4753,121 @@
 									"sid": 141039156829506,
 									"children": [
 										{
+											"eventType": "comment",
+											"text": "mede ate onde da pra ser empurrado sem entrar no chao nem na parede"
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-click",
+													"objectClass": "Mouse",
+													"sid": 184373640276254,
+													"parameters": {
+														"mouse-button": "left",
+														"click-type": "clicked"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 662304834677355,
+													"parameters": {
+														"variable": "recuoLivre",
+														"value": "180"
+													}
+												}
+											],
+											"sid": 623595936901076,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for",
+															"objectClass": "System",
+															"sid": 290781530021049,
+															"parameters": {
+																"name": "\"recuo\"",
+																"start-index": "1",
+																"end-index": "12"
+															}
+														},
+														{
+															"id": "compare-eventvar",
+															"objectClass": "System",
+															"sid": 492006754496056,
+															"parameters": {
+																"variable": "recuoLivre",
+																"comparison": 5,
+																"value": "180"
+															}
+														}
+													],
+													"actions": [],
+													"sid": 879012879072172,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-overlapping-at-offset",
+																	"objectClass": "player",
+																	"sid": 545580594396991,
+																	"parameters": {
+																		"object": "chao",
+																		"offset-x": "cos(armaVenymar.Angle + 180) * loopindex * 15",
+																		"offset-y": "min(0, sin(armaVenymar.Angle + 180) * loopindex * 15) - 6"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 314163036482306,
+																	"parameters": {
+																		"variable": "recuoLivre",
+																		"value": "max(0, (loopindex - 1) * 15 - 6)"
+																	}
+																}
+															],
+															"sid": 504872605083442
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-overlapping-at-offset",
+																	"objectClass": "player",
+																	"sid": 830713397309952,
+																	"parameters": {
+																		"object": "parede",
+																		"offset-x": "cos(armaVenymar.Angle + 180) * loopindex * 15",
+																		"offset-y": "min(0, sin(armaVenymar.Angle + 180) * loopindex * 15) - 6"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 106445212954064,
+																	"parameters": {
+																		"variable": "recuoLivre",
+																		"value": "max(0, (loopindex - 1) * 15 - 6)"
+																	}
+																}
+															],
+															"sid": 609427813731733
+														}
+													]
+												}
+											]
+										},
+										{
 											"eventType": "block",
 											"conditions": [
 												{
@@ -3566,8 +4902,8 @@
 															"parameters": {
 																"tags": "\"recuo\"",
 																"property": "position",
-																"end-x": "Self.X + cos(armaVenymar.Angle + 180) * 180",
-																"end-y": "Self.Y + min(0, sin(armaVenymar.Angle + 180) * 180)",
+																"end-x": "Self.X + cos(armaVenymar.Angle + 180) * recuoLivre",
+																"end-y": "Self.Y + min(0, sin(armaVenymar.Angle + 180) * recuoLivre)",
 																"time": "0.7",
 																"ease": "easeoutexpo",
 																"destroy-on-complete": "no",
@@ -3597,8 +4933,8 @@
 															"parameters": {
 																"tags": "\"recuo\"",
 																"property": "position",
-																"end-x": "Self.X + cos(armaVenymar.Angle + 180) * 180",
-																"end-y": "Self.Y + sin(armaVenymar.Angle + 180) * 180",
+																"end-x": "Self.X + cos(armaVenymar.Angle + 180) * recuoLivre",
+																"end-y": "Self.Y + sin(armaVenymar.Angle + 180) * recuoLivre",
 																"time": "0.7",
 																"ease": "easeoutexpo",
 																"destroy-on-complete": "no",
@@ -3633,16 +4969,6 @@
 													"parameters": {
 														"variable": "especialRecarga",
 														"value": "especialEspera"
-													}
-												},
-												{
-													"id": "move-at-angle",
-													"objectClass": "player",
-													"sid": 830526048419242,
-													"disabled": true,
-													"parameters": {
-														"angle": "armaVenymar.Angle + 180",
-														"distance": "180"
 													}
 												},
 												{
@@ -3868,19 +5194,13 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "is-overlapping-another-object",
+													"id": "is-overlapping-at-offset",
 													"objectClass": "player",
-													"sid": 631047963620633,
+													"sid": 843388776961779,
 													"parameters": {
-														"object": "chao"
-													}
-												},
-												{
-													"id": "is-overlapping-another-object",
-													"objectClass": "player",
-													"sid": 490441669458236,
-													"parameters": {
-														"object": "parede"
+														"object": "chao",
+														"offset-x": "0",
+														"offset-y": "-10"
 													}
 												}
 											],
@@ -3895,8 +5215,34 @@
 													}
 												}
 											],
-											"sid": 322654412265615,
-											"isOrBlock": true
+											"sid": 291762220571918
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "player",
+													"sid": 232355937515543,
+													"parameters": {
+														"object": "parede",
+														"offset-x": "0",
+														"offset-y": "-10"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "stop-tweens",
+													"objectClass": "player",
+													"sid": 259944931549043,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"recuo\""
+													}
+												}
+											],
+											"sid": 721935674645394
 										}
 									]
 								},
@@ -3908,11 +5254,11 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "on-key-pressed",
+											"id": "on-key-code-pressed",
 											"objectClass": "Keyboard",
 											"sid": 552353525929090,
 											"parameters": {
-												"key": 81
+												"keycode": "tAbs"
 											}
 										}
 									],
@@ -3950,7 +5296,7 @@
 													"sid": 265412828069189,
 													"parameters": {
 														"instance-variable": "recarga",
-														"value": "(LayoutName = \"tutorial\") ? 4 : mascoteRecarga"
+														"value": "(LayoutName = \"tutorial\") ? 4 : (mascoteRecarga * ((Salvo.Get(\"f2\") = 2) ? 0.7 : 1))"
 													}
 												},
 												{
@@ -4026,7 +5372,7 @@
 									"objectClass": "vidas",
 									"sid": 174633659754477,
 									"parameters": {
-										"animation": "str(player.vidas)",
+										"animation": "str(min(3, player.vidas))",
 										"from": "beginning"
 									}
 								}
@@ -5118,7 +6464,7 @@
 									"sid": 201870353131614,
 									"parameters": {
 										"instance-variable": "bossesVida",
-										"value": "player.dano * mascoteDano * dt / 0.75"
+										"value": "player.dano * mascoteDano * ((Salvo.Get(\"f4\") = 2) ? 1.5 : 1) * dt / 0.75"
 									}
 								}
 							],
@@ -5223,7 +6569,7 @@
 									"sid": 378498998162370,
 									"parameters": {
 										"instance-variable": "vidaMiniBosses",
-										"value": "player.dano * mascoteDano * dt / 0.75"
+										"value": "player.dano * mascoteDano * ((Salvo.Get(\"f4\") = 2) ? 1.5 : 1) * dt / 0.75"
 									}
 								}
 							],
@@ -6680,7 +8026,7 @@
 									"sid": 453244217157342,
 									"parameters": {
 										"x": "fundoPausa.X",
-										"y": "jogarTexto.Y + distanciaEntreTextosPause * (Self.posicao-1)"
+										"y": "jogarTexto.Y + (distanciaEntreTextosPause - ((recomecarTexto.Count > 0) ? 26 : 0)) * (Self.posicao-1)"
 									}
 								},
 								{
@@ -6713,7 +8059,7 @@
 									"sid": 187041856958100,
 									"parameters": {
 										"x": "fundoPausa.X",
-										"y": "jogarTexto.Y + distanciaEntreTextosPause * (Self.posicao-1)"
+										"y": "jogarTexto.Y + (distanciaEntreTextosPause - ((recomecarTexto.Count > 0) ? 26 : 0)) * (Self.posicao-1)"
 									}
 								},
 								{
@@ -6746,7 +8092,7 @@
 									"sid": 780897299902357,
 									"parameters": {
 										"x": "fundoPausa.X",
-										"y": "jogarTexto.Y + distanciaEntreTextosPause * (Self.posicao-1)"
+										"y": "jogarTexto.Y + (distanciaEntreTextosPause - ((recomecarTexto.Count > 0) ? 26 : 0)) * (Self.posicao-1)"
 									}
 								},
 								{
@@ -6816,6 +8162,23 @@
 									"sid": 284754610072603,
 									"parameters": {
 										"text": "(veioDoMapa = 1) ? \"DESEJA VOLTAR PRO MAPA?\" : \"DESEJA RETORNAR AO MENU PRINCIPAL?\""
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "recomecarTexto",
+									"sid": 896899085648617,
+									"parameters": {
+										"x": "fundoPausa.X",
+										"y": "jogarTexto.Y + (distanciaEntreTextosPause - ((recomecarTexto.Count > 0) ? 26 : 0)) * (Self.posicao-1)"
+									}
+								},
+								{
+									"id": "set-font-size",
+									"objectClass": "recomecarTexto",
+									"sid": 564060057257877,
+									"parameters": {
+										"size-pt": "lerp(Self.FaceSize, tamanhoDoTextoPause, 0.3)"
 									}
 								}
 							],
@@ -7016,7 +8379,7 @@
 															"sid": 498676089761927,
 															"parameters": {
 																"variable": "opcaoMaxima",
-																"value": "4"
+																"value": "((recomecarTexto.Count > 0) ? 5 : 4)"
 															}
 														}
 													],
@@ -7478,6 +8841,133 @@
 														{
 															"eventType": "group",
 															"disabled": false,
+															"title": "PAUSE RECOMECAR",
+															"description": "",
+															"isActiveOnStart": true,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-instance-variable",
+																			"objectClass": "recomecarTexto",
+																			"sid": 281106518427461,
+																			"parameters": {
+																				"instance-variable": "posicao",
+																				"comparison": 0,
+																				"value": "opcaoDoMenu"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-font-color",
+																			"objectClass": "recomecarTexto",
+																			"sid": 243580455490482,
+																			"parameters": {
+																				"color": "rgbEx(200, 255, 0)"
+																			}
+																		}
+																	],
+																	"sid": 817739033035232,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "compare-eventvar",
+																					"objectClass": "System",
+																					"sid": 840373932410004,
+																					"parameters": {
+																						"variable": "opcaoSelecionada",
+																						"comparison": 0,
+																						"value": "\"sair\""
+																					},
+																					"isInverted": true
+																				}
+																			],
+																			"actions": [],
+																			"sid": 820561594733552,
+																			"children": [
+																				{
+																					"eventType": "block",
+																					"conditions": [
+																						{
+																							"id": "on-key-pressed",
+																							"objectClass": "Keyboard",
+																							"sid": 962987513123111,
+																							"parameters": {
+																								"key": 32
+																							}
+																						},
+																						{
+																							"id": "on-key-pressed",
+																							"objectClass": "Keyboard",
+																							"sid": 831154139173478,
+																							"parameters": {
+																								"key": 13
+																							}
+																						}
+																					],
+																					"actions": [
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 723711608870638,
+																							"parameters": {
+																								"variable": "pause",
+																								"value": "-1"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 894032972513056,
+																							"parameters": {
+																								"variable": "rgFase",
+																								"value": "\"\""
+																							}
+																						},
+																						{
+																							"id": "restart-layout",
+																							"objectClass": "System",
+																							"sid": 515483085006230
+																						}
+																					],
+																					"sid": 752718101717234,
+																					"isOrBlock": true
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "else",
+																			"objectClass": "System",
+																			"sid": 303422241224904
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-font-color",
+																			"objectClass": "recomecarTexto",
+																			"sid": 492400278740507,
+																			"parameters": {
+																				"color": "rgbEx(255, 255, 255)"
+																			}
+																		}
+																	],
+																	"sid": 978492572337651
+																}
+															],
+															"sid": 911271295142968
+														},
+														{
+															"eventType": "group",
+															"disabled": false,
 															"title": "PAUSE OPCOES",
 															"description": "",
 															"isActiveOnStart": true,
@@ -7844,7 +9334,7 @@
 																							"sid": 257811936882750,
 																							"parameters": {
 																								"variable": "opcaoMaxima",
-																								"value": "4"
+																								"value": "((recomecarTexto.Count > 0) ? 5 : 4)"
 																							}
 																						},
 																						{
@@ -8752,44 +10242,165 @@
 		{
 			"eventType": "group",
 			"disabled": false,
-			"title": "reiniciar jogo quando apertar R",
+			"title": "reiniciar a fase segurando R",
 			"description": "",
 			"isActiveOnStart": true,
 			"children": [
 				{
+					"eventType": "comment",
+					"text": "tem que SEGURAR o R por 1 segundo, pra ninguem perder a fase sem querer"
+				},
+				{
+					"eventType": "variable",
+					"name": "rSegura",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 675604608485135
+				},
+				{
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "on-key-pressed",
+							"id": "key-code-is-down",
 							"objectClass": "Keyboard",
-							"sid": 345545179761782,
+							"sid": 260747217153430,
 							"parameters": {
-								"key": 82
+								"keycode": "tReset"
 							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 880096387264840,
+							"parameters": {
+								"variable": "rSegura",
+								"value": "dt"
+							}
+						}
+					],
+					"sid": 925460414761905,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 723467281896811,
+									"parameters": {
+										"variable": "rSegura",
+										"comparison": 5,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 372257532916685,
+									"parameters": {
+										"variable": "rSegura",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 861311155830138,
+									"parameters": {
+										"variable": "pause",
+										"value": "0"
+									}
+								},
+								{
+									"id": "stop-all",
+									"objectClass": "Audio",
+									"sid": 450395901648372
+								},
+								{
+									"id": "restart-layout",
+									"objectClass": "System",
+									"sid": 142267135902901
+								}
+							],
+							"sid": 163314287331367
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 898719262888654
 						}
 					],
 					"actions": [
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 861311155830138,
+							"sid": 241489221892627,
 							"parameters": {
-								"variable": "pause",
+								"variable": "rSegura",
 								"value": "0"
+							}
+						}
+					],
+					"sid": 525029245917249
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-code-pressed",
+							"objectClass": "Keyboard",
+							"sid": 399105682423824,
+							"parameters": {
+								"keycode": "tReset"
 							}
 						},
 						{
-							"id": "stop-all",
-							"objectClass": "Audio",
-							"sid": 450395901648372
-						},
-						{
-							"id": "restart-layout",
+							"id": "compare-two-values",
 							"objectClass": "System",
-							"sid": 142267135902901
+							"sid": 401363828525522,
+							"parameters": {
+								"first-value": "player.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
 						}
 					],
-					"sid": 357691631396883
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 101089835539872,
+							"parameters": {
+								"object-to-create": "textoColetar",
+								"layer": "player.LayerName",
+								"x": "player.X",
+								"y": "player.Y - 190",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "textoColetar",
+							"sid": 216096247570103,
+							"parameters": {
+								"text": "\"SEGURA O R PRA RECOMEÇAR\""
+							}
+						}
+					],
+					"sid": 456516354028177
 				}
 			],
 			"sid": 804475255559781
@@ -9059,11 +10670,11 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "on-key-pressed",
+							"id": "on-key-code-pressed",
 							"objectClass": "Keyboard",
 							"sid": 172404153816057,
 							"parameters": {
-								"key": 69
+								"keycode": "tFalar"
 							}
 						}
 					],
@@ -9989,6 +11600,265 @@
 				}
 			],
 			"sid": 392710388605783
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CARREGOU: OUTLINE VERMELHA E AURA DO ABSTRATO",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "especial da arma pronto = o Venymar pisca com contorno vermelho (BetterOutline, parametro 4 = opacidade). Raio pronto = fogo amarelo e ciano no Abstrato"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 430378746845345
+						}
+					],
+					"actions": [
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "player",
+							"sid": 184369628444281,
+							"parameters": {
+								"effect": "\"BetterOutline\"",
+								"parameter-index": "4",
+								"value": "((especialRecarga <= 0) & (dialogoTravou = 0)) ? ((sin(time * 900) > -0.2) ? 1 : 0.1) : 0"
+							}
+						}
+					],
+					"sid": 383936297192092
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 660723073517281
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 340947507546887,
+							"parameters": {
+								"first-value": "mascoteAbstrato.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 614277882488458,
+							"parameters": {
+								"first-value": "auraAbstrato.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position",
+							"objectClass": "auraAbstrato",
+							"sid": 939391326536925,
+							"parameters": {
+								"x": "mascoteAbstrato.X",
+								"y": "mascoteAbstrato.BBoxBottom + 14 * (mascoteAbstrato.BBoxBottom - mascoteAbstrato.BBoxTop) / 120"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "auraAbstrato",
+							"sid": 973262294214669,
+							"parameters": {
+								"width": "168 * (mascoteAbstrato.BBoxBottom - mascoteAbstrato.BBoxTop) / 120",
+								"height": "200 * (mascoteAbstrato.BBoxBottom - mascoteAbstrato.BBoxTop) / 120"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "auraAbstrato",
+							"sid": 436114937958048,
+							"parameters": {
+								"opacity": "lerp(Self.Opacity, ((mascoteAbstrato.recarga <= 0) & (mascotePodeEspecial = 1) & (mascoteAbstrato.especial <= 0)) ? 95 : 0, 1 - 0.01 ^ dt)"
+							}
+						}
+					],
+					"sid": 273206821669525
+				}
+			],
+			"sid": 931066853953832
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CORACOES DO FACIL",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "no facil sao 5 coracoes: os 2 a mais ficam do lado dos 3 de sempre e empurram a moeda"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 779289641818887
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 444422212655819,
+							"parameters": {
+								"first-value": "vidas.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 148707593509047,
+							"parameters": {
+								"variable": "vidaMax",
+								"value": "(LayoutName = \"tutorial\") ? 3 : (((dificuldade = 0) ? 5 : 3) + ((Salvo.Get(\"f1\") = 2) ? 1 : 0) + ((Salvo.Get(\"f11\") = 2) ? 1 : 0))"
+							}
+						}
+					],
+					"sid": 519593468660907,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 586925424435250,
+									"parameters": {
+										"variable": "vidaMax",
+										"comparison": 4,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "player",
+									"sid": 687863089322194,
+									"parameters": {
+										"instance-variable": "vidas",
+										"value": "vidaMax"
+									}
+								},
+								{
+									"id": "set-x",
+									"objectClass": "moedaLogo",
+									"sid": 107285114227707,
+									"parameters": {
+										"x": "Self.X + (vidaMax - 3) * vidas.Height"
+									}
+								},
+								{
+									"id": "set-x",
+									"objectClass": "moedasTexto",
+									"sid": 733211512632231,
+									"parameters": {
+										"x": "Self.X + (vidaMax - 3) * vidas.Height"
+									}
+								}
+							],
+							"sid": 864736057402160,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 822056082955368,
+											"parameters": {
+												"count": "vidaMax - 3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 635533701374371,
+											"parameters": {
+												"object-to-create": "coracaoExtra",
+												"layer": "vidas.LayerName",
+												"x": "vidas.BBoxRight + vidas.Height * (loopindex + 0.5)",
+												"y": "(vidas.BBoxTop + vidas.BBoxBottom) / 2",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "coracaoExtra",
+											"sid": 368284212297768,
+											"parameters": {
+												"width": "vidas.Height",
+												"height": "vidas.Height"
+											}
+										}
+									],
+									"sid": 300217990026548
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 658865626968005
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 988952574741406,
+							"parameters": {
+								"first-value": "coracaoExtra.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "coracaoExtra",
+							"sid": 791500919796813,
+							"parameters": {
+								"animation": "(player.vidas >= 4 + Self.IID) ? \"cheio\" : \"vazio\"",
+								"from": "current-frame"
+							}
+						}
+					],
+					"sid": 477731131574587
+				}
+			],
+			"sid": 417066176489491
 		}
 	],
 	"sid": 181787515875972

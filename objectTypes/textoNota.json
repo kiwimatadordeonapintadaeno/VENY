@@ -1,0 +1,22 @@
+{
+	"name": "textoNota",
+	"plugin-id": "Text",
+	"sid": 259329846051912,
+	"isGlobal": false,
+	"instanceVariables": [
+		{
+			"name": "num",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 387320290605665
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "outline",
+			"name": "Outline"
+		}
+	]
+}

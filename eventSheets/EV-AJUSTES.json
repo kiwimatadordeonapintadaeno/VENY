@@ -1,0 +1,1349 @@
+{
+	"name": "EV-AJUSTES",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "ajCursor",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 366649010495972
+		},
+		{
+			"eventType": "variable",
+			"name": "ajEspera",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "2 e 1 = esperando a tecla nova, 3 = acabou de trocar",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 593296684405948
+		},
+		{
+			"eventType": "variable",
+			"name": "ajAntes",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 893113772132684
+		},
+		{
+			"eventType": "variable",
+			"name": "ajNova",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 409922836973930
+		},
+		{
+			"eventType": "comment",
+			"text": "AJUSTES: troca de tecla, tremida da tela. Linha nova: poe um textoAjuste com o proximo num e uma condicao em ajuste escolher"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 101641911643852
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 843319247905216,
+					"parameters": {
+						"variable": "ajCursor",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 903103291368742,
+					"parameters": {
+						"variable": "ajEspera",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 456452523466232
+		},
+		{
+			"functionName": "ajuste escolher",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 561271765355840,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 222615751792345,
+							"parameters": {
+								"first-value": "ajCursor",
+								"comparison": 2,
+								"second-value": "7"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 448245051916607,
+							"parameters": {
+								"variable": "ajEspera",
+								"value": "2"
+							}
+						}
+					],
+					"sid": 776186127191773
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 722314878051780,
+							"parameters": {
+								"variable": "ajCursor",
+								"comparison": 0,
+								"value": "7"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 901797202202596,
+							"parameters": {
+								"variable": "tremorLigado",
+								"value": "1 - tremorLigado"
+							}
+						}
+					],
+					"sid": 135080221490310
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 464515803586538,
+							"parameters": {
+								"variable": "ajCursor",
+								"comparison": 0,
+								"value": "8"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 923473950098284,
+							"parameters": {
+								"variable": "cronoLigado",
+								"value": "1 - cronoLigado"
+							}
+						}
+					],
+					"sid": 255444594414908
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 731924738144186,
+							"parameters": {
+								"variable": "ajCursor",
+								"comparison": 0,
+								"value": "9"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 137831333262689,
+							"parameters": {
+								"variable": "modoLeve",
+								"value": "1 - modoLeve"
+							}
+						}
+					],
+					"sid": 446153863678637
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 446017734782092,
+							"parameters": {
+								"variable": "ajCursor",
+								"comparison": 0,
+								"value": "10"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 987159727437045,
+							"parameters": {
+								"variable": "tEsq",
+								"value": "65"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 365843588253500,
+							"parameters": {
+								"variable": "tDir",
+								"value": "68"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 564314863946518,
+							"parameters": {
+								"variable": "tBaixo",
+								"value": "83"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 951524998785030,
+							"parameters": {
+								"variable": "tPulo",
+								"value": "32"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 941097037584348,
+							"parameters": {
+								"variable": "tAbs",
+								"value": "81"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 112555218648248,
+							"parameters": {
+								"variable": "tFalar",
+								"value": "69"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 505987913840644,
+							"parameters": {
+								"variable": "tReset",
+								"value": "82"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 529900602981019,
+							"parameters": {
+								"variable": "tPulo2",
+								"value": "87"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 470113878144567,
+							"parameters": {
+								"variable": "tremorLigado",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 349460602078810
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 527250290282393,
+							"parameters": {
+								"variable": "ajCursor",
+								"comparison": 0,
+								"value": "11"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 247409388958321,
+							"parameters": {
+								"layout": "menu principal"
+							}
+						}
+					],
+					"sid": 877306484848847
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-any-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 806757632658383
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 907283403562344,
+					"parameters": {
+						"variable": "ajEspera",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 872091241967700,
+					"parameters": {
+						"variable": "ajNova",
+						"value": "Keyboard.LastKeyCode"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 596848610735966,
+					"parameters": {
+						"variable": "ajEspera",
+						"value": "3"
+					}
+				}
+			],
+			"sid": 587729364452877,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 293631392008924,
+							"parameters": {
+								"first-value": "find(\"|13|27|8|37|38|39|40|\", \"|\" & ajNova & \"|\")",
+								"comparison": 2,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 949292012044875,
+							"parameters": {
+								"variable": "ajAntes",
+								"value": "((ajCursor = 0) ? tEsq : ((ajCursor = 1) ? tDir : ((ajCursor = 2) ? tBaixo : ((ajCursor = 3) ? tPulo : ((ajCursor = 4) ? tAbs : ((ajCursor = 5) ? tFalar : ((ajCursor = 6) ? tReset : 0)))))))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 321025606772374,
+							"parameters": {
+								"variable": "tEsq",
+								"value": "(ajCursor = 0) ? ajNova : ((tEsq = ajNova) ? ajAntes : tEsq)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 518161934969963,
+							"parameters": {
+								"variable": "tDir",
+								"value": "(ajCursor = 1) ? ajNova : ((tDir = ajNova) ? ajAntes : tDir)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 510911442491246,
+							"parameters": {
+								"variable": "tBaixo",
+								"value": "(ajCursor = 2) ? ajNova : ((tBaixo = ajNova) ? ajAntes : tBaixo)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 845578664826112,
+							"parameters": {
+								"variable": "tPulo",
+								"value": "(ajCursor = 3) ? ajNova : ((tPulo = ajNova) ? ajAntes : tPulo)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 934796175068799,
+							"parameters": {
+								"variable": "tAbs",
+								"value": "(ajCursor = 4) ? ajNova : ((tAbs = ajNova) ? ajAntes : tAbs)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 362409997818471,
+							"parameters": {
+								"variable": "tFalar",
+								"value": "(ajCursor = 5) ? ajNova : ((tFalar = ajNova) ? ajAntes : tFalar)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 350764106430719,
+							"parameters": {
+								"variable": "tReset",
+								"value": "(ajCursor = 6) ? ajNova : ((tReset = ajNova) ? ajAntes : tReset)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 839788745182906,
+							"parameters": {
+								"variable": "tPulo2",
+								"value": "(tPulo2 = ajNova) ? 0 : tPulo2"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 657629042871973,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 504002036453315
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 197697506158830,
+					"parameters": {
+						"key": 38
+					}
+				},
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 191939507293425,
+					"parameters": {
+						"key": 87
+					}
+				}
+			],
+			"actions": [],
+			"sid": 750620736917389,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 745338921732821,
+							"parameters": {
+								"variable": "ajEspera",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 383368050267850,
+							"parameters": {
+								"variable": "ajCursor",
+								"value": "(ajCursor + 11) % 12"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 249075739715824,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 785283743319087
+				}
+			],
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 163753843812156,
+					"parameters": {
+						"key": 40
+					}
+				},
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 300501281567655,
+					"parameters": {
+						"key": 83
+					}
+				}
+			],
+			"actions": [],
+			"sid": 825328838836719,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 595381222937961,
+							"parameters": {
+								"variable": "ajEspera",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 381039629338315,
+							"parameters": {
+								"variable": "ajCursor",
+								"value": "(ajCursor + 1) % 12"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 852576297505569,
+							"parameters": {
+								"audio-file": "selecionar opcoes som",
+								"loop": "not-looping",
+								"volume": "audioSfx + 6",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 528365691920208
+				}
+			],
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 323210192477948,
+					"parameters": {
+						"key": 13
+					}
+				},
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 150700084107945,
+					"parameters": {
+						"key": 32
+					}
+				}
+			],
+			"actions": [],
+			"sid": 839461365750819,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 814909980291601,
+							"parameters": {
+								"variable": "ajEspera",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "ajuste escolher",
+							"sid": 303169667736427
+						}
+					],
+					"sid": 440393207454489
+				}
+			],
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 148163758109002,
+					"parameters": {
+						"key": 27
+					}
+				},
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 409941084075811,
+					"parameters": {
+						"key": 8
+					}
+				}
+			],
+			"actions": [],
+			"sid": 609124234434459,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 148172618144844,
+							"parameters": {
+								"variable": "ajEspera",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 200824631727498,
+							"parameters": {
+								"layout": "menu principal"
+							}
+						}
+					],
+					"sid": 392196956033690
+				}
+			],
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "cursor-is-over-object",
+					"objectClass": "Mouse",
+					"sid": 474125849775625,
+					"parameters": {
+						"object": "textoAjuste"
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 764283638847430,
+					"parameters": {
+						"variable": "ajEspera",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "textoAjuste",
+					"sid": 613999467066773,
+					"parameters": {
+						"instance-variable": "num",
+						"comparison": 2,
+						"value": "50"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 579477439626094,
+					"parameters": {
+						"variable": "ajCursor",
+						"value": "textoAjuste.num"
+					}
+				}
+			],
+			"sid": 521459732738679
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 761302952486619,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "textoAjuste"
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 499314052512393,
+					"parameters": {
+						"variable": "ajEspera",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "textoAjuste",
+					"sid": 863569769016588,
+					"parameters": {
+						"instance-variable": "num",
+						"comparison": 2,
+						"value": "50"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 741393650578444,
+					"parameters": {
+						"variable": "ajCursor",
+						"value": "textoAjuste.num"
+					}
+				},
+				{
+					"callFunction": "ajuste escolher",
+					"sid": 388567091897094
+				}
+			],
+			"sid": 632653606828099
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 385524967018200
+				}
+			],
+			"actions": [],
+			"sid": 279023291828706,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 869221508514058,
+							"parameters": {
+								"variable": "ajEspera",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 397438190616777,
+							"parameters": {
+								"variable": "ajEspera",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 767610857695118
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 751610741829111
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 729667204101641,
+							"parameters": {
+								"variable": "ajEspera",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 435736000499100,
+							"parameters": {
+								"variable": "ajEspera",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 111638634302292
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 713648111030059,
+							"parameters": {
+								"object": "textoAjuste"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 509456463500813,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 2,
+								"value": "50"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-font-color",
+							"objectClass": "textoAjuste",
+							"sid": 228528022119019,
+							"parameters": {
+								"color": "(textoAjuste.num = ajCursor) ? rgbEx(200, 255, 0) : rgbEx(255, 255, 255)"
+							}
+						}
+					],
+					"sid": 248417834253573
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 624045771055784,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 757604910707386,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 979124670684071,
+							"parameters": {
+								"text": "((ajEspera > 0) & (ajEspera < 3) & (ajCursor = 0)) ? \"APERTA A TECLA\" : ((tEsq = 32) ? \"ESPAÇO\" : ((tEsq = 16) ? \"SHIFT\" : ((tEsq = 17) ? \"CTRL\" : ((tEsq = 18) ? \"ALT\" : ((tEsq = 9) ? \"TAB\" : uppercase(Keyboard.StringFromKeyCode(tEsq)))))))"
+							}
+						}
+					],
+					"sid": 686205782258484
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 188994651517455,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 291499803508415,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 899000861488854,
+							"parameters": {
+								"text": "((ajEspera > 0) & (ajEspera < 3) & (ajCursor = 1)) ? \"APERTA A TECLA\" : ((tDir = 32) ? \"ESPAÇO\" : ((tDir = 16) ? \"SHIFT\" : ((tDir = 17) ? \"CTRL\" : ((tDir = 18) ? \"ALT\" : ((tDir = 9) ? \"TAB\" : uppercase(Keyboard.StringFromKeyCode(tDir)))))))"
+							}
+						}
+					],
+					"sid": 189708712070062
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 584816730597170,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 819643584050825,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 340106845363191,
+							"parameters": {
+								"text": "((ajEspera > 0) & (ajEspera < 3) & (ajCursor = 2)) ? \"APERTA A TECLA\" : ((tBaixo = 32) ? \"ESPAÇO\" : ((tBaixo = 16) ? \"SHIFT\" : ((tBaixo = 17) ? \"CTRL\" : ((tBaixo = 18) ? \"ALT\" : ((tBaixo = 9) ? \"TAB\" : uppercase(Keyboard.StringFromKeyCode(tBaixo)))))))"
+							}
+						}
+					],
+					"sid": 170022457266168
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 854687089167341,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "3"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 626496205692392,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 443707397211081,
+							"parameters": {
+								"text": "((ajEspera > 0) & (ajEspera < 3) & (ajCursor = 3)) ? \"APERTA A TECLA\" : ((tPulo = 32) ? \"ESPAÇO\" : ((tPulo = 16) ? \"SHIFT\" : ((tPulo = 17) ? \"CTRL\" : ((tPulo = 18) ? \"ALT\" : ((tPulo = 9) ? \"TAB\" : uppercase(Keyboard.StringFromKeyCode(tPulo)))))))"
+							}
+						}
+					],
+					"sid": 502998205827747
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 618591112277842,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "4"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 945564360865110,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 823899962304914,
+							"parameters": {
+								"text": "((ajEspera > 0) & (ajEspera < 3) & (ajCursor = 4)) ? \"APERTA A TECLA\" : ((tAbs = 32) ? \"ESPAÇO\" : ((tAbs = 16) ? \"SHIFT\" : ((tAbs = 17) ? \"CTRL\" : ((tAbs = 18) ? \"ALT\" : ((tAbs = 9) ? \"TAB\" : uppercase(Keyboard.StringFromKeyCode(tAbs)))))))"
+							}
+						}
+					],
+					"sid": 584089021190178
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 148922021277937,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "5"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 580316262833364,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 541735896441979,
+							"parameters": {
+								"text": "((ajEspera > 0) & (ajEspera < 3) & (ajCursor = 5)) ? \"APERTA A TECLA\" : ((tFalar = 32) ? \"ESPAÇO\" : ((tFalar = 16) ? \"SHIFT\" : ((tFalar = 17) ? \"CTRL\" : ((tFalar = 18) ? \"ALT\" : ((tFalar = 9) ? \"TAB\" : uppercase(Keyboard.StringFromKeyCode(tFalar)))))))"
+							}
+						}
+					],
+					"sid": 765242690221587
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 586470027303762,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "6"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 935448440208563,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 629411297884827,
+							"parameters": {
+								"text": "((ajEspera > 0) & (ajEspera < 3) & (ajCursor = 6)) ? \"APERTA A TECLA\" : ((tReset = 32) ? \"ESPAÇO\" : ((tReset = 16) ? \"SHIFT\" : ((tReset = 17) ? \"CTRL\" : ((tReset = 18) ? \"ALT\" : ((tReset = 9) ? \"TAB\" : uppercase(Keyboard.StringFromKeyCode(tReset)))))))"
+							}
+						}
+					],
+					"sid": 105485683511303
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 670702757881333,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "7"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 218656689809730,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 424003647157154,
+							"parameters": {
+								"text": "(tremorLigado = 1) ? \"LIGADA\" : \"DESLIGADA\""
+							}
+						}
+					],
+					"sid": 372093280634690
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 985099676206058,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "8"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 451527291545527,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 715490602729759,
+							"parameters": {
+								"text": "(cronoLigado = 1) ? \"LIGADO\" : \"DESLIGADO\""
+							}
+						}
+					],
+					"sid": 253538645868622
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 605155341491392,
+							"parameters": {
+								"instance-variable": "num",
+								"comparison": 0,
+								"value": "9"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "textoAjuste",
+							"sid": 604230958547556,
+							"parameters": {
+								"instance-variable": "lado",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "textoAjuste",
+							"sid": 256777388528565,
+							"parameters": {
+								"text": "(modoLeve = 1) ? \"LIGADO\" : \"DESLIGADO\""
+							}
+						}
+					],
+					"sid": 674105382269431
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 680956512794166,
+							"parameters": {
+								"variable": "cfgTeclas",
+								"comparison": 1,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 361266287285960,
+							"parameters": {
+								"first-value": "tEsq & \"|\" & tDir & \"|\" & tBaixo & \"|\" & tPulo & \"|\" & tAbs & \"|\" & tFalar & \"|\" & tReset & \"|\" & tPulo2 & \"|\" & tremorLigado & \"|\" & cronoLigado & \"|\" & modoLeve",
+								"comparison": 1,
+								"second-value": "cfgTeclas"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 149392758892636,
+							"parameters": {
+								"variable": "cfgTeclas",
+								"value": "tEsq & \"|\" & tDir & \"|\" & tBaixo & \"|\" & tPulo & \"|\" & tAbs & \"|\" & tFalar & \"|\" & tReset & \"|\" & tPulo2 & \"|\" & tremorLigado & \"|\" & cronoLigado & \"|\" & modoLeve"
+							}
+						},
+						{
+							"id": "set-item",
+							"objectClass": "LocalStorage",
+							"sid": 203674818675996,
+							"parameters": {
+								"key": "\"venymar-teclas\"",
+								"value": "cfgTeclas"
+							}
+						}
+					],
+					"sid": 820220421118995
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 313147310402058,
+							"parameters": {
+								"variable": "cfgTeclas",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 490874845996272,
+							"parameters": {
+								"variable": "cfgTeclas",
+								"value": "\"novo\""
+							}
+						}
+					],
+					"sid": 412486581822429
+				}
+			]
+		}
+	],
+	"sid": 720068236294091
+}

@@ -108,6 +108,26 @@
 			"sid": 637367827795599
 		},
 		{
+			"eventType": "variable",
+			"name": "lodoX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "onde o bicho morreu",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 904146279602254
+		},
+		{
+			"eventType": "variable",
+			"name": "lodoY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 651732755284811
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "CHEGADA E MUSICA",
@@ -7964,41 +7984,34 @@
 					],
 					"actions": [
 						{
-							"id": "set-opacity",
-							"objectClass": "barraTempo",
-							"sid": 551466266646568,
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 559792133132169,
 							"parameters": {
-								"opacity": "100"
+								"variable": "miniOn",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 343398817003253,
+							"parameters": {
+								"variable": "miniNome",
+								"value": "\"O COVEIRO\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 739626968004363,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "clamp(coveiro.vidaMiniBosses / (8500 * ((dificuldade = 0) ? 0.7 : ((dificuldade = 2) ? 1.35 : 1))), 0, 1)"
 							}
 						}
 					],
-					"sid": 988899687059526,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-animation-playing",
-									"objectClass": "barraTempo",
-									"sid": 697148752844811,
-									"parameters": {
-										"animation": "\"cheia\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-width",
-									"objectClass": "barraTempo",
-									"sid": 952196855322852,
-									"parameters": {
-										"width": "max(1, 404 * clamp(coveiro.vidaMiniBosses / 8500, 0, 1))"
-									}
-								}
-							],
-							"sid": 319327983628425
-						}
-					]
+					"sid": 988899687059526
 				},
 				{
 					"eventType": "block",
@@ -8011,11 +8024,21 @@
 					],
 					"actions": [
 						{
-							"id": "set-opacity",
-							"objectClass": "barraTempo",
-							"sid": 598036678510124,
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 402381585402274,
 							"parameters": {
-								"opacity": "0"
+								"variable": "miniOn",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 333344420003027,
+							"parameters": {
+								"variable": "miniVida",
+								"value": "0"
 							}
 						}
 					],
@@ -8383,11 +8406,20 @@
 							"sid": 158668278648539
 						},
 						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 984524322040712,
+							"parameters": {
+								"variable": "notaFase",
+								"value": "LayoutName"
+							}
+						},
+						{
 							"id": "go-to-layout-by-name",
 							"objectClass": "System",
 							"sid": 489778947131088,
 							"parameters": {
-								"layout": "\"mapa\""
+								"layout": "\"nota\""
 							}
 						}
 					],
@@ -8521,6 +8553,1622 @@
 				}
 			],
 			"sid": 817954011674887
+		},
+		{
+			"eventType": "comment",
+			"text": "INIMIGOS QUE SO EXISTEM NESTA ILHA"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "FANTASMA DO RH (so na ilha 4)",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "zumbi que morre perto dela deixa uma lapide de DEMITIDO. Ela voa ate la, carimba e o zumbi VOLTA. Bate nela primeiro, ou quebra a lapide na rasteira"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 128091363654052
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "fantasmaRH",
+							"sid": 237982344145964,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"value": "((Self.rgAtivo = 1) & (abs(Self.X - scrollx) < 854 / camZ - 30) & (abs(Self.Y - scrolly) < 520 / camZ)) ? 1 : 0"
+							}
+						}
+					],
+					"sid": 582612432753344
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "fantasmaRH",
+							"sid": 898659603485348,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"comparison": 2,
+								"value": "fantasmaRH.rgVidaAnt"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "fantasmaRH",
+							"sid": 485793844543337,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "0.08"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 233608304574764,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "(combo > 0) ? max(comboTempo, 2.2) : 0"
+							}
+						}
+					],
+					"sid": 827929418449308
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 984068235154443
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "fantasmaRH",
+							"sid": 635835790625275,
+							"parameters": {
+								"instance-variable": "rgVidaAnt",
+								"value": "Self.vidaMiniBosses"
+							}
+						}
+					],
+					"sid": 933845208360746
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "fantasmaRH",
+							"sid": 688330879581026,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "fantasmaRH",
+							"sid": 156687384052537,
+							"parameters": {
+								"instance-variable": "rgFlash",
+								"value": "max(0, Self.rgFlash - dt)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "fantasmaRH",
+							"sid": 500382971568984,
+							"parameters": {
+								"animation": "\"branco\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 100979155217783,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "fantasmaRH",
+									"sid": 163340302280381,
+									"parameters": {
+										"instance-variable": "rgFlash",
+										"comparison": 3,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fantasmaRH",
+									"sid": 170186762308732,
+									"parameters": {
+										"animation": "\"voando\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 141695841921736
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "fantasmaRH",
+							"sid": 669825880803762
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "fantasmaRH",
+							"sid": 327105371082953,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 889928151114414,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 866956046692205,
+							"parameters": {
+								"object-to-create": "corpoInimigo",
+								"layer": "\"frente\"",
+								"x": "fantasmaRH.X",
+								"y": "fantasmaRH.Y - 0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "corpoInimigo",
+							"sid": 823353358456040,
+							"parameters": {
+								"animation": "\"rh\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "corpoInimigo",
+							"sid": 407468298335938,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 147586099110886,
+							"parameters": {
+								"instance-variable": "vx",
+								"value": "((fantasmaRH.X < player.X) ? -1 : 1) * random(420, 640)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 148101056455681,
+							"parameters": {
+								"instance-variable": "vy",
+								"value": "random(-1150, -900)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 736972789342138,
+							"parameters": {
+								"instance-variable": "giro",
+								"value": "sign(Self.vx) * random(380, 700)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 118312056892187,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "corpoInimigo",
+							"sid": 121344451901385,
+							"parameters": {
+								"instance-variable": "soltou",
+								"value": "0"
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 698682856041243,
+							"parameters": {
+								"variable": "combo",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 495400187240917,
+							"parameters": {
+								"variable": "comboTempo",
+								"value": "4"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 906601860851512,
+							"parameters": {
+								"variable": "comboPop",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 990079410843368,
+							"parameters": {
+								"variable": "comboMax",
+								"value": "max(comboMax, combo)"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 948007299989783,
+							"parameters": {
+								"variable": "camTremor",
+								"value": "max(camTremor, 9)"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 579484506336384,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"callFunction": "hit stop",
+							"sid": 325879359325900,
+							"parameters": [
+								"0.06",
+								"0.05"
+							]
+						}
+					],
+					"sid": 639989571074757
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 780968886830015,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 135271077445365,
+							"parameters": {
+								"object": "fantasmaRH"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 794741922587757,
+							"parameters": {
+								"object": "fantasmaRH"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "fantasmaRH",
+							"sid": 754983689111187,
+							"parameters": {
+								"instance-variable": "podeLevarDano",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "fantasmaRH",
+							"sid": 833107986020526,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"comparison": 1,
+								"value": "rgDeslize"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "fantasmaRH",
+							"sid": 941983016739207,
+							"parameters": {
+								"instance-variable": "rgBatido",
+								"value": "rgDeslize"
+							}
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "fantasmaRH",
+							"sid": 231612788854873,
+							"parameters": {
+								"instance-variable": "vidaMiniBosses",
+								"value": "200"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 205823748760023,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx + 4",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "fantasmaRH",
+							"sid": 656332168707687,
+							"parameters": {
+								"object": "textoHit",
+								"layer": "\"textos\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 603807503116415
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 326460990146876
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "lapideRH",
+							"sid": 715684380668146
+						}
+					],
+					"sid": 733081708376222
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "zumbi",
+							"sid": 757311650287178
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "zumbi",
+							"sid": 183661221217326,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"comparison": 1,
+								"value": "-9"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "zumbi",
+							"sid": 279720623014333,
+							"parameters": {
+								"instance-variable": "rgArena",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 503074789519492,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 397711583870414,
+							"parameters": {
+								"first-value": "lapideRH.Count",
+								"comparison": 2,
+								"second-value": "5"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 515936730171937,
+							"parameters": {
+								"variable": "lodoX",
+								"value": "zumbi.X"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 468996460490302,
+							"parameters": {
+								"variable": "lodoY",
+								"value": "zumbi.Y"
+							}
+						}
+					],
+					"sid": 733691766270488,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 344280916533768,
+									"parameters": {
+										"object": "fantasmaRH",
+										"which": "lowest",
+										"expression": "distance(fantasmaRH.X, fantasmaRH.Y, lodoX, lodoY)"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 563293409381154,
+									"parameters": {
+										"first-value": "distance(fantasmaRH.X, fantasmaRH.Y, lodoX, lodoY)",
+										"comparison": 2,
+										"second-value": "1500"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 916028423777803,
+									"parameters": {
+										"object-to-create": "lapideRH",
+										"layer": "\"atras\"",
+										"x": "lodoX",
+										"y": "lodoY + 2",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "lapideRH",
+									"sid": 346729560085097,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "lapideRH",
+									"sid": 481793222948114,
+									"parameters": {
+										"animation": "\"esperando\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 356440348628328
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 259982997019162,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 495417100584117,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 372678632484054,
+							"parameters": {
+								"object": "fantasmaRH"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "fantasmaRH",
+							"sid": 932721487921058,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 766955530832700,
+							"parameters": {
+								"first-value": "lapideRH.Count",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "fantasmaRH",
+							"sid": 785044398216669,
+							"parameters": {
+								"instance-variable": "rgTempo",
+								"value": "Self.rgTempo + dt"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "fantasmaRH",
+							"sid": 281963559340738,
+							"parameters": {
+								"x": "lerp(Self.X, player.X + ((Self.X < player.X) ? -1 : 1) * 470, 1 - 0.55 ^ dt)",
+								"y": "lerp(Self.Y, Self.rgY + sin(time * 90 + Self.UID * 40) * 40, 1 - 0.1 ^ dt)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "fantasmaRH",
+							"sid": 432204320031872,
+							"parameters": {
+								"instance-variable": "rgLado",
+								"value": "(player.X < Self.X) ? -1 : 1"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "fantasmaRH",
+							"sid": 133730215079935,
+							"parameters": {
+								"instance-variable": "rgEstado",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 877070387719811,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "fantasmaRH",
+									"sid": 767583204939246,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "fantasmaRH",
+									"sid": 551062689724825,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 781556669253709
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "fantasmaRH",
+									"sid": 493741434030510,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "fantasmaRH",
+									"sid": 346183221170658,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 801351199360662
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "fantasmaRH",
+									"sid": 463632690101552,
+									"parameters": {
+										"animation": "(abs(sin(time * 40)) > 0.5) ? \"mirar\" : \"voando\""
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "fantasmaRH",
+									"sid": 486361530278089,
+									"parameters": {
+										"animation": "\"branco\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "fantasmaRH",
+									"sid": 694522103671513,
+									"parameters": {
+										"animation": "(abs(sin(time * 40)) > 0.5) ? \"mirar\" : \"voando\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 500807574192194
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 544068669276929,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 159011309161312,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 120882651522363,
+							"parameters": {
+								"object": "fantasmaRH"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "fantasmaRH",
+							"sid": 139844013090619,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 314937660830836,
+							"parameters": {
+								"first-value": "lapideRH.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 250570838129615,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "fantasmaRH",
+									"sid": 108758415961969,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "fantasmaRH",
+									"sid": 536733698491059,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 458122360009442
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "fantasmaRH",
+									"sid": 484796789595154,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "fantasmaRH",
+									"sid": 123936622132133,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 179465313992551
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-highest-lowest-value",
+									"objectClass": "System",
+									"sid": 578388539161190,
+									"parameters": {
+										"object": "lapideRH",
+										"which": "lowest",
+										"expression": "distance(lapideRH.X, lapideRH.Y, fantasmaRH.X, fantasmaRH.Y)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "fantasmaRH",
+									"sid": 757899509794711,
+									"parameters": {
+										"instance-variable": "rgLado",
+										"value": "(lapideRH.X < Self.X) ? -1 : 1"
+									}
+								}
+							],
+							"sid": 838979989562480,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "fantasmaRH",
+											"sid": 644049468444828,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "fantasmaRH",
+											"sid": 597557565032346,
+											"parameters": {
+												"x": "Self.X + clamp((lapideRH.X - Self.rgLado * 60 - Self.X) * 4, -340, 340) * dt",
+												"y": "Self.Y + clamp((lapideRH.Y - 120 - Self.Y) * 4, -300, 300) * dt"
+											}
+										}
+									],
+									"sid": 736362835383390,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "fantasmaRH",
+													"sid": 131881969208835,
+													"parameters": {
+														"animation": "\"voando\""
+													},
+													"isInverted": true
+												},
+												{
+													"id": "is-animation-playing",
+													"objectClass": "fantasmaRH",
+													"sid": 998131579601498,
+													"parameters": {
+														"animation": "\"branco\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "fantasmaRH",
+													"sid": 618700964251665,
+													"parameters": {
+														"animation": "\"voando\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 975833503977881
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 656106650563834,
+													"parameters": {
+														"first-value": "distance(fantasmaRH.X, fantasmaRH.Y, lapideRH.X - fantasmaRH.rgLado * 60, lapideRH.Y - 120)",
+														"comparison": 2,
+														"second-value": "34"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "fantasmaRH",
+													"sid": 152346979940418,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "1"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "fantasmaRH",
+													"sid": 406524861227384,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "lapideRH",
+													"sid": 456316901782498,
+													"parameters": {
+														"animation": "\"voltando\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 608955987923024,
+													"parameters": {
+														"audio-file": "placa 1 som",
+														"loop": "not-looping",
+														"volume": "audioSfx",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 689475705002147
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "fantasmaRH",
+											"sid": 460141476241434,
+											"parameters": {
+												"instance-variable": "rgEstado",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "fantasmaRH",
+											"sid": 549451349831037,
+											"parameters": {
+												"instance-variable": "rgTempo",
+												"value": "Self.rgTempo + dt"
+											}
+										}
+									],
+									"sid": 255080910289486,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "fantasmaRH",
+													"sid": 129474541689581,
+													"parameters": {
+														"animation": "\"carimbar\""
+													},
+													"isInverted": true
+												},
+												{
+													"id": "is-animation-playing",
+													"objectClass": "fantasmaRH",
+													"sid": 220938443444823,
+													"parameters": {
+														"animation": "\"branco\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "fantasmaRH",
+													"sid": 596077631418752,
+													"parameters": {
+														"animation": "\"carimbar\"",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 846583416945574
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "fantasmaRH",
+													"sid": 668658921278230,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"comparison": 5,
+														"value": "1.1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "fantasmaRH",
+													"sid": 621860064187212,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "fantasmaRH",
+													"sid": 906281662495340,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 795307208279628,
+													"parameters": {
+														"object-to-create": "zumbi",
+														"layer": "\"inimigos\"",
+														"x": "lapideRH.X",
+														"y": "lapideRH.Y - 4",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "zumbi",
+													"sid": 828798668773405,
+													"parameters": {
+														"instance-variable": "vidaMiniBosses",
+														"value": "120"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "zumbi",
+													"sid": 808555374807864,
+													"parameters": {
+														"instance-variable": "rgVidaAnt",
+														"value": "120"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "zumbi",
+													"sid": 817237581356920,
+													"parameters": {
+														"instance-variable": "rgFlash",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "zumbi",
+													"sid": 593528018575323,
+													"parameters": {
+														"instance-variable": "rgBatido",
+														"value": "-1"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "zumbi",
+													"sid": 915493534701843,
+													"parameters": {
+														"instance-variable": "rgArena",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "zumbi",
+													"sid": 671656502106115,
+													"parameters": {
+														"instance-variable": "rgOnda",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "zumbi",
+													"sid": 957921901195232,
+													"parameters": {
+														"instance-variable": "rgAtivo",
+														"value": "1"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "zumbi",
+													"sid": 126645205603969,
+													"parameters": {
+														"instance-variable": "rgEstado",
+														"value": "1"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "zumbi",
+													"sid": 109938329237251,
+													"parameters": {
+														"instance-variable": "rgTempo",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "zumbi",
+													"sid": 166362688918798,
+													"parameters": {
+														"animation": "\"saindo\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-opacity",
+													"objectClass": "zumbi",
+													"sid": 870863630212630,
+													"parameters": {
+														"opacity": "100"
+													}
+												},
+												{
+													"id": "set-collisions-enabled",
+													"objectClass": "zumbi",
+													"sid": 312286324984546,
+													"parameters": {
+														"collisions": "enabled"
+													}
+												},
+												{
+													"id": "set-enabled",
+													"objectClass": "zumbi",
+													"sid": 280654590874539,
+													"behaviorType": "Platform",
+													"parameters": {
+														"state": "enabled"
+													}
+												},
+												{
+													"id": "destroy",
+													"objectClass": "lapideRH",
+													"sid": 749215465271575
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 208674588714647,
+													"parameters": {
+														"variable": "avisoTexto",
+														"value": "\"RECONTRATADO!\""
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 238952857998268,
+													"parameters": {
+														"variable": "avisoT",
+														"value": "0.8"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 497997147364858,
+													"parameters": {
+														"audio-file": "hit mini roxos",
+														"loop": "not-looping",
+														"volume": "audioSfx + 2",
+														"stereo-pan": "0",
+														"tag-optional": "\"sfx\""
+													}
+												}
+											],
+											"sid": 445584585832065
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 167489849824393,
+							"parameters": {
+								"variable": "dialogoTravou",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 256386479542937,
+							"parameters": {
+								"variable": "rgMorrendo",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 181939785567188,
+							"parameters": {
+								"object": "fantasmaRH"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "fantasmaRH",
+							"sid": 524805931881514,
+							"parameters": {
+								"instance-variable": "rgAtivo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 649552096517860,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "fantasmaRH",
+									"sid": 148741687727426,
+									"parameters": {
+										"instance-variable": "podeLevarDano",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 159425533113653,
+									"parameters": {
+										"instance-variable": "rasteira",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "player",
+									"sid": 816980630770488,
+									"parameters": {
+										"object": "fantasmaRH"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "player",
+									"sid": 485960834373505,
+									"parameters": {
+										"instance-variable": "levandoDano",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 144058036813381,
+									"parameters": {
+										"variable": "rgMorrendo",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 895820267313288,
+									"parameters": {
+										"variable": "rgQuem",
+										"value": "\"FANTASMA DO RH\""
+									}
+								},
+								{
+									"callFunction": "player levar dano",
+									"sid": 190259011987883
+								}
+							],
+							"sid": 100384568226529
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "player",
+							"sid": 936124336608340,
+							"parameters": {
+								"instance-variable": "rasteira",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 294566102769323,
+							"parameters": {
+								"object": "lapideRH"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "player",
+							"sid": 934640490602971,
+							"parameters": {
+								"object": "lapideRH"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 780601322322168,
+							"parameters": {
+								"audio-file": "hit mini roxos",
+								"loop": "not-looping",
+								"volume": "audioSfx",
+								"stereo-pan": "0",
+								"tag-optional": "\"sfx\""
+							}
+						}
+					],
+					"sid": 430882630750358,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 618873452131151,
+									"parameters": {
+										"count": "6"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 657885985758202,
+									"parameters": {
+										"object-to-create": "particula",
+										"layer": "\"frente\"",
+										"x": "lapideRH.X + random(-40, 40)",
+										"y": "lapideRH.Y - 50 + random(-40, 40)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "particula",
+									"sid": 811141347996643,
+									"parameters": {
+										"animation": "\"caco\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "particula",
+									"sid": 994013488320289,
+									"parameters": {
+										"frame-number": "2"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 550580290946810,
+									"parameters": {
+										"instance-variable": "tempo",
+										"value": "random(0.5, 1.1)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 966551515875453,
+									"parameters": {
+										"instance-variable": "vx",
+										"value": "0 + random(-560, 560)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 511076856804766,
+									"parameters": {
+										"instance-variable": "vy",
+										"value": "random(-820, -120)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "particula",
+									"sid": 429286633104940,
+									"parameters": {
+										"instance-variable": "giro",
+										"value": "random(-720, 720)"
+									}
+								}
+							],
+							"sid": 353261620396396
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "lapideRH",
+									"sid": 771939111969178
+								}
+							],
+							"sid": 627847012617054
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 780928276013310,
+							"parameters": {
+								"first-value": "fantasmaRH.Count",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "lapideRH",
+							"sid": 354633098321737
+						}
+					],
+					"sid": 968367621963050
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 230988732029787,
+							"parameters": {
+								"object": "lapideRH"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "lapideRH",
+							"sid": 258827769677072,
+							"parameters": {
+								"instance-variable": "tempo",
+								"value": "Self.tempo + dt"
+							}
+						}
+					],
+					"sid": 170950502776894,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "lapideRH",
+									"sid": 984267826149746,
+									"parameters": {
+										"instance-variable": "tempo",
+										"comparison": 4,
+										"value": "14"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "lapideRH",
+									"sid": 152394016415635
+								}
+							],
+							"sid": 401159218511527
+						}
+					]
+				}
+			],
+			"sid": 951524065322481
 		}
 	],
 	"sid": 628130972910016
